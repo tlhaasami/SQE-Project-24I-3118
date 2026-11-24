@@ -1,14 +1,17 @@
-From ef02e6cc12ff85175ce4f07d2554e177dc1cfc86 Mon Sep 17 00:00:00 2001
+From ef4231a431b21d8aeedad73209cfb3457b28f19f Mon Sep 17 00:00:00 2001
 From: tlhaasami <tlhaasami@gmail.com>
-Date: Tue, 24 Nov 2026 23:48:33 +0500
-Subject: [PATCH 1/2] test(unit): DEF-A1-001 expected behaviour as a normal
- test (red until fixed)
+Date: Wed, 25 Nov 2026 00:41:24 +0500
+Subject: [PATCH 1/2] test(unit): DEF-A1-001 expected behaviour as normal tests
+ (red until fixed)
+
+Removes the strict-xfail markers and adds the text forms of true/false a
+form or multipart PATCH can carry.
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 ---
- tests/team/unit/test_def_a1_001_is_converted_text.py | 4 +---
- tests/team/unit/test_fr08_fr09_updates.py            | 5 -----
- 2 files changed, 1 insertion(+), 8 deletions(-)
+ .../unit/test_def_a1_001_is_converted_text.py     |  4 +---
+ tests/team/unit/test_fr08_fr09_updates.py         | 15 +++++++++------
+ 2 files changed, 10 insertions(+), 9 deletions(-)
 
 diff --git a/tests/team/unit/test_def_a1_001_is_converted_text.py b/tests/team/unit/test_def_a1_001_is_converted_text.py
 index 9aff6a4..4467bdf 100644
@@ -33,10 +36,10 @@ index 9aff6a4..4467bdf 100644
      lead = Lead.objects.create(
          org=org_a, created_by=admin_user, first_name="Keep", status="in process",
 diff --git a/tests/team/unit/test_fr08_fr09_updates.py b/tests/team/unit/test_fr08_fr09_updates.py
-index fd8ae49..0ffb797 100644
+index fd8ae49..b70dd30 100644
 --- a/tests/team/unit/test_fr08_fr09_updates.py
 +++ b/tests/team/unit/test_fr08_fr09_updates.py
-@@ -39,11 +39,6 @@ def test_converts_decision_table(row, data, expected):
+@@ -39,16 +39,19 @@ def test_converts_decision_table(row, data, expected):
  
  @pytest.mark.req("BR-03", "FR-08", "FR-10")
  @pytest.mark.technique("EP")
@@ -45,9 +48,23 @@ index fd8ae49..0ffb797 100644
 -    reason="DEF-A1-001: converts() uses bool() on is_converted, so the string "
 -    "'false' (multipart/form PATCH) counts as a conversion request",
 -)
- @pytest.mark.parametrize("text", ["false", "False", "0"])
+-@pytest.mark.parametrize("text", ["false", "False", "0"])
++@pytest.mark.parametrize("text", ["false", "False", "0", " false ", "no", "off", ""])
  def test_converts_string_false_is_not_a_conversion(text):
++    """DEF-A1-001: a form/multipart body carries the flag as text."""
      assert converts({"is_converted": text}) is False
+ 
+ 
++@pytest.mark.req("BR-03", "FR-10")
++@pytest.mark.technique("EP")
++@pytest.mark.parametrize("text", ["true", "TRUE", " True ", "1", "yes", "on"])
++def test_converts_string_true_is_a_conversion(text):
++    assert converts({"is_converted": text}) is True
++
++
+ # ---------------------------------------------------------------- update_lead()
+ @pytest.mark.req("FR-08", "BR-03")
+ @pytest.mark.technique("ST")
 -- 
 2.55.0.windows.5
 

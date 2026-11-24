@@ -22,8 +22,8 @@ Workflow: `.github/workflows/pr-quality-gate.yml` (jobs `unit-coverage`, `sonarq
 Defect: `docs/team/defects/DEF-A1-001.md` (PATCH with `is_converted=false` as text converts the lead).
 
 Patches (`git format-patch` of local branch `ci-scenario/fix-def-a1-001`):
-* `fix_pr/0001-test-unit-DEF-A1-001-expected-behaviour-as-a-normal-.patch`: removes the two `xfail` markers, so the expected behaviour is asserted (red on the unfixed code).
-* `fix_pr/0002-fix-leads-is_converted-sent-as-text-false-no-longer-.patch`: the fix in `backend/leads/updates.py` (`converts()` parses text booleans).
+* `fix_pr/0001-test-unit-DEF-A1-001-expected-behaviour-as-normal-te.patch`: removes the two `xfail` markers and adds the text forms of true/false a form PATCH can carry, so the expected behaviour is asserted (red on the unfixed code).
+* `fix_pr/0002-fix-leads-is_converted-sent-as-text-false-no-longer-.patch`: the fix in `backend/leads/updates.py` (`converts()` parses text booleans) and custom operator CM-15 updated to the changed line.
 
 Steps:
 ```bash
@@ -33,12 +33,12 @@ git am docs/team/ci_scenarios/fix_pr/0001-*.patch
 git push -u origin fix/def-a1-001
 gh pr create --base main --title "Fix DEF-A1-001: is_converted='false' converts a lead" \
   --body "Step 1: regression tests only (expected RED). Defect: docs/team/defects/DEF-A1-001.md"
-# wait: unit-coverage FAILS (4 tests), merge-gate FAILS -> merge button blocked. Screenshot + run URL.
+# wait: unit-coverage FAILS (7 tests), merge-gate FAILS -> merge button blocked. Screenshot + run URL.
 git am docs/team/ci_scenarios/fix_pr/0002-*.patch
 git push
 # wait: all jobs GREEN, merge-gate passes -> merge. Screenshot + run URL.
 ```
-Expected (verified locally, `local_verification.txt`): after 0001 `4 failed, 221 passed, 2 xfailed`, exit 1; after 0002 `225 passed, 2 xfailed`, coverage 100 %, exit 0 (0002 also updates custom operator CM-15 to the new line, otherwise the mutation job would report an operator error). Then update DEF-A1-001 status to Closed with the PR link.
+Expected (verified locally 2026-11-25, `local_verification.txt`): after 0001 `7 failed, 248 passed, 2 xfailed`, exit 1; after 0002 `255 passed, 2 xfailed`, coverage 100 % (243 statements, 102 branches), exit 0; mutation gate on the fixed head: mutmut 600/609 = 98.52 % (>= 98), custom operators 17/17, `MUTATION GATE: PASS` (raw: `fix_pr/mutation_evidence/`). The Sonar job was not run on this branch locally. Then update DEF-A1-001 status to Closed with the PR link.
 
 ## 2. Pull request blocked by the gate
 

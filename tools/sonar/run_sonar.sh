@@ -58,9 +58,15 @@ AUTH="admin:${ADMIN_PW}"
 valid="$(curl -s -u "$AUTH" "$URL/api/authentication/validate" | "$PY" -c 'import sys,json; print(json.load(sys.stdin)["valid"])')"
 if [ "$valid" != "True" ]; then
   log "fresh server: changing the default admin password"
-  curl -sf -u admin:admin -X POST "$URL/api/users/change_password" \
+  # SonarQube 26.x answers this call with 401 although the change is applied
+  # (observed 2026-11-25), so the HTTP code is printed and the result is
+  # verified by validating the new credentials instead.
+  curl -s -o /dev/null -w "change_password HTTP %{http_code}\n" -u admin:admin -X POST \
+    "$URL/api/users/change_password" \
     --data-urlencode "login=admin" --data-urlencode "previousPassword=admin" \
     --data-urlencode "password=${ADMIN_PW}"
+  valid="$(curl -s -u "$AUTH" "$URL/api/authentication/validate" | "$PY" -c 'import sys,json; print(json.load(sys.stdin)["valid"])')"
+  if [ "$valid" != "True" ]; then echo "could not set the admin password"; exit 1; fi
 fi
 api() { curl -sf -u "$AUTH" "$@"; }
 TOKEN="$(api -X POST "$URL/api/user_tokens/generate" --data-urlencode "name=area1-$(date +%s)-$RANDOM" \

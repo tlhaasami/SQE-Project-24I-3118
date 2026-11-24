@@ -1,11 +1,12 @@
-From 93e0a619f02cf6ee61ba169de01e0483ced1414f Mon Sep 17 00:00:00 2001
+From a3d7c0eced9457ac494c436285d310084b44d172 Mon Sep 17 00:00:00 2001
 From: tlhaasami <tlhaasami@gmail.com>
-Date: Tue, 24 Nov 2026 23:48:44 +0500
+Date: Wed, 25 Nov 2026 00:41:24 +0500
 Subject: [PATCH 2/2] fix(leads): is_converted sent as text 'false' no longer
  converts a lead (DEF-A1-001)
 
 converts() used bool() on the raw value, so the string 'false' from a
-form/multipart PATCH took the irreversible conversion path.
+form/multipart PATCH took the irreversible conversion path. Custom mutation
+operator CM-15 follows the changed line.
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 ---

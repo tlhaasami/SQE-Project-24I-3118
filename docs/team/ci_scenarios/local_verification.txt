@@ -1,10 +1,8 @@
-# Local verification of the CI scenarios (same pytest/coverage command as the unit-coverage job)
-# Run in a throw-away container of the backend image (--tmpfs /app), worktrees of the scenario branches.
-# Command per ref: cd tests/team && python -m pytest unit -q -p no:randomly --cov --cov-config=unit/coverage_scope.cfg --cov-report=term-missing --cov-fail-under=100
-== wt-fix @ ef02e6c test(unit): DEF-A1-001 expected behaviour as a normal test (red until fixed) (2026-11-24T23:54:16+05:00)
-    mw_instance = middleware(adapted_handler)
-unit/test_def_a1_001_is_converted_text.py::test_multipart_patch_with_is_converted_false_does_not_convert
-================================ tests coverage ================================
+# Local verification of the CI scenarios (same commands as the workflow jobs)
+# Unit gate: throw-away container of the backend image (--tmpfs /app) on a worktree of each scenario ref:
+#   cd tests/team && python -m pytest unit -q -p no:randomly --cov --cov-config=unit/coverage_scope.cfg --cov-report=term-missing --cov-fail-under=100
+# Mutation gate on the fix PR head: tools/mutation/run_mutmut.sh fixpr + run_custom.sh fixpr + check_score.py --min 98 (raw: fix_pr/mutation_evidence/)
+== wt-fix @ ef4231a test(unit): DEF-A1-001 expected behaviour as normal tests (red until fixed) (2026-11-25T00:41:49+05:00)
 _______________ coverage: platform linux, python 3.12.16-final-0 _______________
 Name                               Stmts   Miss Branch BrPart    Cover   Missing
 --------------------------------------------------------------------------------
@@ -23,15 +21,18 @@ FAILED unit/test_def_a1_001_is_converted_text.py::test_multipart_patch_with_is_c
 FAILED unit/test_fr08_fr09_updates.py::test_converts_string_false_is_not_a_conversion[false]
 FAILED unit/test_fr08_fr09_updates.py::test_converts_string_false_is_not_a_conversion[False]
 FAILED unit/test_fr08_fr09_updates.py::test_converts_string_false_is_not_a_conversion[0]
-4 failed, 221 passed, 2 xfailed, 4 warnings in 49.51s
+FAILED unit/test_fr08_fr09_updates.py::test_converts_string_false_is_not_a_conversion[ false ]
+FAILED unit/test_fr08_fr09_updates.py::test_converts_string_false_is_not_a_conversion[no]
+FAILED unit/test_fr08_fr09_updates.py::test_converts_string_false_is_not_a_conversion[off]
+7 failed, 248 passed, 2 xfailed, 4 warnings in 37.20s
 EXIT=1
-== wt-fix @ 93e0a61 fix(leads): is_converted sent as text 'false' no longer converts a lead (DEF-A1-001) (2026-11-24T23:55:31+05:00)
-........................................................................ [ 95%]
-...........                                                              [100%]
+== wt-fix @ a3d7c0e fix(leads): is_converted sent as text 'false' no longer converts a lead (DEF-A1-001) (2026-11-25T00:42:46+05:00)
+........................................................................ [ 28%]
+.............................................................xx......... [ 56%]
+........................................................................ [ 84%]
+.........................................                                [100%]
 =============================== warnings summary ===============================
 unit/test_def_a1_001_is_converted_text.py::test_multipart_patch_with_is_converted_false_does_not_convert
-  /opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py:63: UserWarning: No directory at: /w/backend/staticfiles/
-    mw_instance = middleware(adapted_handler)
 unit/test_def_a1_001_is_converted_text.py::test_multipart_patch_with_is_converted_false_does_not_convert
 ================================ tests coverage ================================
 _______________ coverage: platform linux, python 3.12.16-final-0 _______________
@@ -47,15 +48,15 @@ Name                               Stmts   Miss Branch BrPart    Cover   Missing
 --------------------------------------------------------------------------------
 TOTAL                                243      0    102      0  100.00%
 Required test coverage of 100% reached. Total coverage: 100.00%
-225 passed, 2 xfailed, 4 warnings in 62.62s (0:01:02)
+255 passed, 2 xfailed, 4 warnings in 32.67s
 EXIT=0
-== wt-blocked @ 7740dae ci(area1): PR quality gate workflow, SonarQube compose/scan scripts, mutmut runner and score gate (2026-11-24T23:57:02+05:00)
-..........................xxx........................................... [ 95%]
-...........                                                              [100%]
+== wt-blocked @ f929f44 docs(area1): mutation analysis (87.93% -> 98.51%, 17/17 custom), coverage reports, req trace; gate 98% (2026-11-25T00:43:37+05:00)
+........................................................................ [ 29%]
+.............................................................xxx........ [ 58%]
+..........................xxx........................................... [ 87%]
+...............................                                          [100%]
 =============================== warnings summary ===============================
 unit/test_def_a1_001_is_converted_text.py::test_multipart_patch_with_is_converted_false_does_not_convert
-  /opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py:63: UserWarning: No directory at: /w/backend/staticfiles/
-    mw_instance = middleware(adapted_handler)
 unit/test_def_a1_001_is_converted_text.py::test_multipart_patch_with_is_converted_false_does_not_convert
 ================================ tests coverage ================================
 _______________ coverage: platform linux, python 3.12.16-final-0 _______________
@@ -71,15 +72,15 @@ Name                               Stmts   Miss Branch BrPart    Cover   Missing
 --------------------------------------------------------------------------------
 TOTAL                                239      0    100      0  100.00%
 Required test coverage of 100% reached. Total coverage: 100.00%
-221 passed, 6 xfailed, 4 warnings in 60.76s (0:01:00)
+241 passed, 6 xfailed, 4 warnings in 38.45s
 EXIT=0
-== wt-blocked @ 4f950b8 feat(leads): any member may delete sample leads (no tests: expected to be BLOCKED by the gate) (2026-11-24T23:58:37+05:00)
+== wt-blocked @ 1780b18 feat(leads): any member may delete sample leads (no tests: expected to be BLOCKED by the gate) (2026-11-25T00:44:35+05:00)
+..........................xxx........................................... [ 87%]
+...............................
 ERROR: Coverage failure: total of 99.42 is less than fail-under=100.00
                                                                          [100%]
 =============================== warnings summary ===============================
 unit/test_def_a1_001_is_converted_text.py::test_multipart_patch_with_is_converted_false_does_not_convert
-  /opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py:63: UserWarning: No directory at: /w/backend/staticfiles/
-    mw_instance = middleware(adapted_handler)
 unit/test_def_a1_001_is_converted_text.py::test_multipart_patch_with_is_converted_false_does_not_convert
 ================================ tests coverage ================================
 _______________ coverage: platform linux, python 3.12.16-final-0 _______________
@@ -95,5 +96,11 @@ Name                               Stmts   Miss Branch BrPart   Cover   Missing
 -------------------------------------------------------------------------------
 TOTAL                                241      1    102      1  99.42%
 FAIL Required test coverage of 100% not reached. Total coverage: 99.42%
-221 passed, 6 xfailed, 4 warnings in 63.80s (0:01:03)
+241 passed, 6 xfailed, 4 warnings in 59.17s
 EXIT=1
+== mutation gate on fix PR head a3d7c0e fix(leads): is_converted sent as text 'false' no longer converts a lead (DEF-A1-001) (2026-11-25T00:45:56+05:00)
+mutmut: {'killed': 600, 'survived': 9, 'not checked': 154}
+mutmut score = 600/609 = 98.52% (threshold 98.0%)
+custom operators: killed 17, survived 0, errors 0, score 100.0% (threshold 100.0%)
+MUTATION GATE: PASS
+GATE_EXIT=0
