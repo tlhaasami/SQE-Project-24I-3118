@@ -30,11 +30,11 @@ Generator unit tests: **56 passed** (`tools/datagen/tests/test_generate.py`). Bu
 
 ## 3. API test run (`bash scripts/team/run_api_tests.sh`)
 
-| Executed | Passed | Failed | Xfailed (strict, known defects) | Wall time |
+| Executed | Passed | Failed | Xfailed (known defects) | Wall time |
 |---|---|---|---|---|
-| 862 | 836 | 0 | 26 | 909.5 s (pytest), 912 s (script) |
+| 863 | 836 | 0 | 27 | 1132.2 s (pytest), 1134 s (script) |
 
-The 26 strict xfails are 8 generated BVA cases blocked by DEF-A2-001 (first/last name maxLength below/at, POST and PATCH) plus 18 weakness tests in `test_weaknesses.py` (18 functions, 20 tests; the other 2 are passing characterisation tests: `test_def001_patch_500_...` and `test_def007_...`). Per-function table: `area2_api_report.md`.
+Final run: 2026-11-25 00:24 (`area2_raw_output.txt`, commit 7196fa9). The 27 xfails are 8 generated BVA cases blocked by DEF-A2-001 (first/last name maxLength below/at, POST and PATCH) plus 19 weakness tests in `test_weaknesses.py` (19 functions, 21 tests; the other 2 are passing characterisation tests, `test_def001_patch_500_...` and `test_def007_...`). All are strict except the timing-dependent DEF-A2-016 race check. Earlier runs, kept as evidence: run 1 (2026-11-24 23:49): 862 tests, 836 passed, 26 xfailed. Run 2 (00:07): 1 failed, an XPASS(strict) of that race check, which is why it was made non-strict and a deterministic phone check was added (`area2_raw_output_run2_flaky.txt`). Per-function table: `area2_api_report.md`.
 
 | Technique / level part | Executed tests |
 |---|---|
@@ -46,7 +46,7 @@ The 26 strict xfails are 8 generated BVA cases blocked by DEF-A2-001 (first/last
 | Authentication (6 credential variants x 6 operations) | 36 |
 | Cross-workflow W1 <-> W2 | 7 |
 | Supporting read-back status codes | 3 |
-| Weakness evidence (`test_weaknesses.py`) | 20 |
+| Weakness evidence (`test_weaknesses.py`) | 21 |
 
 Status-code coverage: every documented code of all 9 operations was observed (200/400/403 list and create; 200/403/404 reads and delete; 200/400/403/404 PATCH/PUT). The 500s observed on create / PATCH / DELETE come only from the defect cases (DEF-A2-001, DEF-A2-014).
 

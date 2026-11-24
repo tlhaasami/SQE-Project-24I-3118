@@ -50,7 +50,7 @@ def main():
                  f"duration: {float(s0.get('time', 0)):.1f} s")
     lines.append("")
     tot = collections.Counter(r[2] for r in rows)
-    lines += ["## Totals", "", "| executed | passed | failed | xfailed (known defects, strict) | skipped |",
+    lines += ["## Totals", "", "| executed | passed | failed | xfailed (known defects; strict except the DEF-A2-016 race check) | skipped |",
               "|---|---|---|---|---|",
               f"| {len(rows)} | {tot['passed']} | {tot['failed']} | {tot['xfailed']} | {tot['skipped']} |", ""]
     if GEN_JUNIT.exists():

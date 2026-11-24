@@ -19,7 +19,7 @@ The test ids are pytest node ids under `tests/team/api/`. Generated ids follow `
 | C11 | Unauthenticated / malformed token | 6 credential variants x 6 operations | `test_auth.py::test_bad_credentials` (36) | yes |
 | C12 | Read-back of the shared record after every success and rejection | W1 accept: GET lead + field value + creator; W1 reject: ADMIN search by test token finds nothing; W2 accept: GET, sent field stored, other fields unchanged; W2 reject: whole `lead_obj` identical; conversion: Account/Contact/Opportunity GET and opportunity count per account; auth / role refusals: lead unchanged | in every test function above | yes |
 | C13 | Cross-workflow checks | W1 create -> W2 update by ADMIN -> W1 read/list; W1 -> W2 convert -> list exclusion + Account/Contact/Opportunity from lead fields; e-mail uniqueness after conversion; close/recycle moves between lists; e-mail change frees the old address; e-mail needed before conversion; assignee edits / cannot delete | `test_cross_workflow.py::test_x1..x7` (7) | yes |
-| C14 | Endpoint weaknesses reported | 17 defect records `docs/team/defects/DEF-A2-001..017.md`; executable evidence | `test_weaknesses.py` (18 functions, 20 tests) + `a2lib.KNOWN_DEFECTS` (8 generated cases: first/last name maxLength below/at, POST and PATCH) | yes |
+| C14 | Endpoint weaknesses reported | 17 defect records `docs/team/defects/DEF-A2-001..017.md`; executable evidence | `test_weaknesses.py` (19 functions, 21 tests) + `a2lib.KNOWN_DEFECTS` (8 generated cases: first/last name maxLength below/at, POST and PATCH) | yes |
 
 ## 2. Traceability to FR / BR (pytest markers)
 
@@ -57,8 +57,8 @@ Markers: `-m FR_04`, `-m BR_01`, etc. Generated cases inherit the ids from `x-re
 | Authentication (FR-02) | `test_auth.py` | 36 |
 | Cross-workflow | `test_cross_workflow.py` | 7 |
 | Supporting read-back codes | `test_supporting_reads.py` | 3 |
-| Weakness evidence | `test_weaknesses.py` | 20 (18 strict xfail + 2 passing characterisation tests: DEF-A2-001 PATCH commit, DEF-A2-007 docs) |
-| **Total API level** | | **862** |
+| Weakness evidence | `test_weaknesses.py` | 21 (19 xfail + 2 passing characterisation tests: DEF-A2-001 PATCH commit, DEF-A2-007 docs) |
+| **Total API level** | | **863** |
 
 The generated data has 958 cases in total. The 233 that are not executed are the PUT cases of non-rule fields (same serializer and schema as POST, already executed for POST and PATCH). Generator unit tests (`tools/datagen/tests`, 56) are separate. They test the tool, not the API.
 

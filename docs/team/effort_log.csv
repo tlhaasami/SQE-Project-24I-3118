@@ -14,3 +14,4 @@ A3a,"axe + Lighthouse before audits (chrome-launcher port issue, cookie sign-in 
 A3a,"Accessibility fix in MIS frontend, second dev server on :5190, after audits, fix commit + patch",2026-11-24 23:51,2026-11-25 00:08,17,"commit 36e7a6a; stack frontend did not hot-reload on the Windows bind mount"
 A3a,"Defects DEF-A3A-001..006, no-JS repro tests, merge tool, run_e2e.sh",2026-11-24 23:58,2026-11-25 00:08,10,"overlaps previous row (worked while audits ran)"
 A3a,"Full run_e2e.sh x2 (fixed :5190, stack :5181), findings + summary docs",2026-11-25 00:08,2026-11-25 00:43,35,"23/23 expected in both runs (826 s, 792 s)"
+A2,"Final full run 3 (19 min) + report/summary finalisation",2026-11-25 00:24,2026-11-25 00:46,22,"run 3: 863 tests, 836 passed, 27 xfailed, 0 failed"
