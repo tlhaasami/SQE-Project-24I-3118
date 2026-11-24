@@ -8,7 +8,7 @@
 #   bash scripts/team/tool_versions.sh
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-cd "$ROOT"
+cd "$ROOT" || exit 1
 OUT="docs/team/results/tool_versions_raw.txt"
 export MSYS_NO_PATHCONV=1
 
