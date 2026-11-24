@@ -1,0 +1,2 @@
+# git am needs the patches byte-exact (LF): never convert line endings
+*.patch -text
