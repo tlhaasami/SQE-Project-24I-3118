@@ -42,9 +42,13 @@ Tests consume only generator output (`a2lib.params_from`). DEF-A1-001 on the rea
 
 ### G1d: full re-run (`bash scripts/team/run_api_tests.sh`)
 
-Run 2026-11-25 03:29:32-03:47:06 +0500, `bash scripts/team/run_api_tests.sh` (raw `area2_raw_output.txt`, junit `area2_api_junit.xml`, report `area2_api_report.md`). Machine load at the start: `area2_run_machine_load.txt` (another workstream's two `area1-mutmut` containers and an unrelated CI container were busy; the run could not be scheduled on an idle machine; no failure or timeout occurred).
+Two full runs of `bash scripts/team/run_api_tests.sh`, identical results:
+* run 1: 2026-11-25 03:29:32-03:47:06 +0500, working tree before the commit, 1051.9 s (`area2_raw_output_review_run1.txt`, `area2_api_junit_review_run1.xml`, `area2_api_report_review_run1.md`);
+* run 2 (**final**, current `area2_raw_output.txt`, `area2_api_junit.xml`, `area2_api_report.md`, `area2_observed_status_codes.json`): 2026-11-25 03:52:50-04:06 +0500 at HEAD `f6a7ec0` plus a `conftest.py` guard, 783.1 s. Run 2 was needed because the regeneration-demo subset run after run 1 overwrote `area2_observed_status_codes.json` with its subset; `conftest.py` now writes that file only when `A2_FULL_RUN=1` (set by `run_api_tests.sh`).
 
-| | Before review fixes (run 4, 2026-11-25 00:44) | After (review-fix run) |
+Machine load at the start of both runs: `area2_run_machine_load.txt` (another workstream's `area1-mutmut` container(s) and an unrelated CI container were busy; an idle machine could not be arranged; no failure or timeout occurred).
+
+| | Before review fixes (run 4, 2026-11-25 00:44) | After (review-fix runs 1 and 2) |
 |---|---|---|
 | Generated cases | 958 | **1041** |
 | Generated cases executed | 725 | **1041** (all; 1010 passed, 31 strict xfail) |
@@ -52,10 +56,10 @@ Run 2026-11-25 03:29:32-03:47:06 +0500, `bash scripts/team/run_api_tests.sh` (ra
 | Passed | 836 | **1129** |
 | Failed | 0 | **0** |
 | Xfailed | 27 (1 non-strict) | **52** (all strict, `raises=AssertionError`) |
-| pytest wall time | 946.1 s | 1051.9 s |
+| pytest wall time | 946.1 s | 1051.9 s / 783.1 s |
 | Generator unit tests | 56 passed | **60 passed** |
 
-Executed generated body cases: POST 305 (298 passed + 7 xfail), PATCH 333 (316 + 17), PUT 327 (320 + 7); query 60 and path 16 all passed. The 52 xfails: DEF-A2-001 12 generated (first/last name maxLength below/at x POST/PATCH/PUT), DEF-A1-001 10 generated (`is_converted`), DEF-A2-012 9 generated (`custom_fields`), and 21 weakness tests (`test_weaknesses.py`: 20 functions / 23 tests, 2 passing characterisation tests). Note: the junit/raw header shows HEAD `82f2c06`; the spec, generator and test changes of this fix were in the working tree during the run and are committed right after it.
+Executed generated body cases: POST 305 (298 passed + 7 xfail), PATCH 333 (316 + 17), PUT 327 (320 + 7); query 60 and path 16 all passed. The 52 xfails: DEF-A2-001 12 generated (first/last name maxLength below/at x POST/PATCH/PUT), DEF-A1-001 10 generated (`is_converted`), DEF-A2-012 9 generated (`custom_fields`), and 21 weakness tests (`test_weaknesses.py`: 20 functions / 23 tests, 2 passing characterisation tests).
 
 Coverage matrix: `area2_api_coverage_matrix.md` (C1, C3, C4, C5, C8, C14, section 3 updated; no exclusions). Summary: `area2_summary.md`.
 
@@ -92,10 +96,11 @@ From `area3b_raw/security/access_checks.json` (unchanged): 12 checks, all PASS =
 
 * `scripts/team/build_mgmt_artifacts.py` / `build_traceability.py` were not re-run: the run fails on `DEF-A1-004` (a record another workstream is adding, not yet in the script's `CATEGORY` map), and the traceability build would pick up that workstream's in-progress area-1 results. `DEF-A2-018` is already added to the script's maps. After both workstreams finish, re-run both scripts so the defect log, Pareto, metrics and the "35 defect records" counts in `mgmt/*.md` and `README_TEAM.md` become 37 (36 + DEF-A1-004).
 * The PDF report (`docs/team/report/build/`) was not rebuilt.
+* Commit hygiene: commit `82f2c06` (G3/G4) also contains four `.github/workflows/* -> .github/workflows-upstream-disabled/*` renames that another workstream had staged at that moment, and commit `f6a7ec0` (G1/G2) contains that workstream's concurrent edits to `docs/team/00_system_and_scope.md` (scope / MCC paragraphs) besides the BR-01 BVA line of this fix. Nothing was pushed; the content is that workstream's, only the commit boundary is shared.
 
 ## Evidence
 
 * Spec / generator: `openapi/leads_api.yaml`, `openapi/demo_changed_spec.yaml` (same 2 demo changes on the new spec), `tools/datagen/generate.py`, `tools/datagen/README.md`, `tools/datagen/tests/test_generate.py`, `tools/datagen/out*/`
 * Tests: `tests/team/api/a2lib.py`, `test_generated_body.py`, `test_weaknesses.py`, `test_state_transitions.py`, `make_report.py`, `review_probe.py`
-* Raw: `docs/team/results/area2_raw_output.txt`, `area2_api_junit.xml`, `area2_datagen_junit.xml`, `area2_api_report.md`, `area2_observed_status_codes.json`, `area2_review_probe_raw.txt`, `area2_run_machine_load.txt`; before review fixes: `area2_raw_output_before_review_fixes.txt`, `area2_api_junit_before_review_fixes.xml`
+* Raw: `docs/team/results/area2_raw_output.txt`, `area2_api_junit.xml`, `area2_datagen_junit.xml`, `area2_api_report.md`, `area2_observed_status_codes.json`, `area2_review_probe_raw.txt`, `area2_run_machine_load.txt`, review-fix run 1: `area2_*_review_run1.*`; before review fixes: `area2_raw_output_before_review_fixes.txt`, `area2_api_junit_before_review_fixes.xml`
 * Regeneration demo re-run: `openapi/demo_changed_spec.yaml` rebuilt from the new spec + the same 2 changes, `tools/datagen/out_demo/`, `area2_regeneration_diff.md` (30 of 1041 changed), `area2_regen_demo_output.txt` / `area2_regen_demo_junit.xml` (12 failed / 51 passed = 12/12 predicted), `area2_regeneration_demo.md`.

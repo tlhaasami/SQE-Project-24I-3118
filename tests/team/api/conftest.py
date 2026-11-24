@@ -132,6 +132,12 @@ def resolve(seed, make_lead, user):
 
 
 def pytest_sessionfinish(session, exitstatus):
+    # Only the full run (run_api_tests.sh sets A2_FULL_RUN=1) writes the
+    # status-code evidence; a partial run (e.g. the regeneration demo) must not
+    # overwrite it with a subset.
+    import os
+    if os.environ.get("A2_FULL_RUN") != "1":
+        return
     out = a2lib.REPO / "docs" / "team" / "results" / "area2_observed_status_codes.json"
     try:
         out.parent.mkdir(parents=True, exist_ok=True)

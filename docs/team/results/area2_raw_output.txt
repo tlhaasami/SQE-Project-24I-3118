@@ -1,5 +1,5 @@
-== area2 run 2026-11-25 03:29:32 +0500 on MINGW64_NT-10.0-26300 ==
-git: 82f2c06 docs(review G3,G4): like-for-like a11y re-run on :5181; exact access-decision co
+== area2 run 2026-11-25 03:52:50 +0500 on MINGW64_NT-10.0-26300 ==
+git: f6a7ec0 test(review G1,G2): run every generated PUT case; generate is_converted and cust
 python 3.14.7
 pytest 9.1.1
 requests 2.34.2
@@ -27,7 +27,7 @@ TOTAL cases=1041 EP=711 BVA=330 accept=626 reject=415
 written to B:\PersonalFolder\University\SQE-Project\solution\repo\tools\datagen\out
 == 4. generator unit tests ==
 ............................................................             [100%]
-60 passed in 0.78s
+60 passed in 0.79s
 == 5. API & integration tests ==
 ........................................................................ [  6%]
 ...........................xx.........xx................................ [ 12%]
@@ -46,8 +46,8 @@ written to B:\PersonalFolder\University\SQE-Project\solution\repo\tools\datagen\
 ..xxx................................................................... [ 91%]
 ........................................................................ [ 97%]
 ......x.xxxxx.xxxxxxxxxxxxxxx                                            [100%]
-1129 passed, 52 xfailed in 1051.91s (0:17:31)
-API tests wall time: 1054 s, exit code 0
+1129 passed, 52 xfailed in 783.08s (0:13:03)
+API tests wall time: 785 s, exit code 0
 == 6. report ==
 wrote docs\team\results\area2_api_report.md: 1181 tests, {'passed': 1129, 'xfailed': 52}
 generator unit tests exit=0, API tests exit=0
