@@ -189,7 +189,18 @@ def test_def015_blank_status_rejected(user, make_lead):
 
 
 @pytest.mark.w1
-@xfail("DEF-A2-016", "two different messages for the same duplicate-email rule")
+@xfail("DEF-A2-016", "a 26-char phone gets two messages for one cause")
+def test_def016_phone_one_message_per_cause(user, tracker):
+    r = user.post("/api/leads/", a2lib.base_body(a2lib.new_token(), "d16p", phone="1" * 26))
+    assert r.status == 400, r
+    assert len(r.json["errors"]["phone"]) == 1, r.json["errors"]["phone"]
+
+
+@pytest.mark.w1
+# NOT strict: the IntegrityError path only answers when two requests pass the
+# pre-check at the same moment, which depends on timing (seen in the probe and
+# in run 1 = XFAIL, not in run 2 = XPASS; area2_raw_output_run2_flaky.txt).
+@pytest.mark.xfail(strict=False, reason="DEF-A2-016: duplicate-email wording differs on the race path (timing dependent)")
 def test_def016_one_message_per_rule(seed, admin, tracker):
     import threading
     tok = a2lib.new_token()
