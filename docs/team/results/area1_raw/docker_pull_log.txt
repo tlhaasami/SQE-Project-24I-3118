@@ -1,0 +1,71 @@
+2026-11-24T23:26:41+05:00
+community: Pulling from library/sonarqube
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+0efc318c609d: Pulling fs layer
+885025ea8eb3: Pulling fs layer
+d4fb953c26d2: Pulling fs layer
+dd997aadd0c0: Pulling fs layer
+dc7d15801c3b: Pulling fs layer
+4f4fb700ef54: Already exists
+4f4fb700ef54: Pull complete
+dc7d15801c3b: Download complete
+d4fb953c26d2: Download complete
+885025ea8eb3: Download complete
+0efc318c609d: Download complete
+dc7d15801c3b: Pull complete
+0efc318c609d: Pull complete
+885025ea8eb3: Pull complete
+8ca08ff81b96: Download complete
+5066ed5bc3c5: Download complete
+dd997aadd0c0: Download complete
+dd997aadd0c0: Pull complete
+d4fb953c26d2: Pull complete
+Digest: sha256:7b2296713a92b8ea0dd7a083a25faadc59376c9a1e6daf2744a89711c54ea1ba
+Status: Downloaded newer image for sonarqube:community
+docker.io/library/sonarqube:community
+2026-11-25T00:46:57+05:00
+latest: Pulling from sonarsource/sonar-scanner-cli
+48c7a3aa33f8: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+9e3b37b567ba: Pulling fs layer
+a90054572227: Pulling fs layer
+289e4f4e5f22: Pulling fs layer
+4d70bf08597b: Pulling fs layer
+71cb89d1756d: Pulling fs layer
+4f4fb700ef54: Already exists
+4f4fb700ef54: Pull complete
+a90054572227: Download complete
+71cb89d1756d: Download complete
+4d70bf08597b: Download complete
+48c7a3aa33f8: Download complete
+48c7a3aa33f8: Pull complete
+9e3b37b567ba: Download complete
+9e3b37b567ba: Pull complete
+4d70bf08597b: Pull complete
+a90054572227: Pull complete
+289e4f4e5f22: Download complete
+289e4f4e5f22: Pull complete
+71cb89d1756d: Pull complete
+Digest: sha256:8bb84373f00346f9a579adb7ccb2999f8cd050ab7167fa9ae08a16069de03c84
+Status: Downloaded newer image for sonarsource/sonar-scanner-cli:latest
+docker.io/sonarsource/sonar-scanner-cli:latest
+2026-11-25T01:00:22+05:00
+latest: Pulling from rhysd/actionlint
+b6b4b7b0e257: Pulling fs layer
+589002ba0eae: Pulling fs layer
+c09af8888d6a: Pulling fs layer
+4ccd7d76ca98: Pulling fs layer
+4ccd7d76ca98: Download complete
+c09af8888d6a: Download complete
+589002ba0eae: Download complete
+589002ba0eae: Pull complete
+c09af8888d6a: Pull complete
+4ccd7d76ca98: Pull complete
+402b0b0a10fa: Download complete
+b6b4b7b0e257: Download complete
+b6b4b7b0e257: Pull complete
+Digest: sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+Status: Downloaded newer image for rhysd/actionlint:latest
+docker.io/rhysd/actionlint:latest
+2026-11-25T01:01:34+05:00

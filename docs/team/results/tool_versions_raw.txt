@@ -1,0 +1,118 @@
+# Tool versions collected 2026-11-25 02:11:10 +0500 on MINGW64_NT-10.0-26300 by scripts/team/tool_versions.sh
+# git HEAD 9c0ac49
+
+## host python (API tests, generator, mgmt scripts)
+$ python --version
+Python 3.14.7
+
+## host node
+$ node --version
+v24.18.1
+
+## host npm
+$ npm --version
+11.16.0
+
+## git
+$ git --version
+git version 2.55.0.windows.5
+
+## docker
+$ docker --version
+Docker version 29.7.2, build a7dcaa6
+
+## docker compose
+$ docker compose version
+Docker Compose version v5.5.1
+
+## backend container python (unit tests)
+$ docker compose exec -T backend python --version
+Python 3.12.16
+
+## pytest (backend container)
+$ docker compose exec -T backend python -m pytest --version
+pytest 9.1.1
+
+## coverage.py (backend container)
+$ docker compose exec -T backend python -m coverage --version
+Coverage.py, version 7.16.2 with C extension
+Full documentation is at https://coverage.readthedocs.io/en/7.16.2
+
+## django (backend container)
+$ docker compose exec -T backend python -c import django; print('Django', django.get_version())
+Django 6.1.2
+
+## uv (backend image)
+$ docker run --rm --entrypoint uv repo-backend:latest --version
+uv 0.11.33 (x86_64-unknown-linux-musl)
+
+## pip-audit (area3b_tools venv)
+$ docker run --rm -v area3b_tools:/tools --entrypoint /tools/pa/bin/pip-audit repo-backend:latest --version
+pip-audit 2.10.1
+
+## mutmut (area1-mutmut image)
+$ docker run --rm --entrypoint sh area1-mutmut:latest -c python -c "import importlib.metadata as m; print('mutmut', m.version('mutmut'))"; python --version
+mutmut 3.8.1
+Python 3.12.16
+
+## SonarQube server (recorded from the running server before shutdown)
+$ cat docs/team/results/area1_raw/sonar/server_version.txt
+26.11.0.134175
+
+## SonarScanner CLI
+$ docker run --rm --entrypoint sonar-scanner sonarsource/sonar-scanner-cli:latest --version
+21:11:26.622 INFO  Scanner configuration file: /opt/sonar-scanner/conf/sonar-scanner.properties
+21:11:26.627 INFO  Project root configuration file: NONE
+21:11:26.656 INFO  SonarScanner CLI 8.5.0.16571
+21:11:26.667 INFO  Linux 6.18.33.2-microsoft-standard-WSL2 amd64
+
+## OWASP ZAP
+$ docker run --rm zaproxy/zap-stable:latest sh -c ls /zap | grep -E '^zap-[0-9].*\.jar$'
+zap-2.17.0.jar
+
+## Grafana k6
+$ docker run --rm grafana/k6:1.4.2 version
+k6 v1.4.2+dirty (commit/5b725e8a6a-dirty, go1.25.3, linux/amd64)
+
+## actionlint
+$ docker run --rm rhysd/actionlint:latest -version
+1.7.12
+installed by building from source
+built with go1.26.1 compiler for linux/amd64
+
+## shellcheck
+$ docker run --rm --entrypoint shellcheck koalaman/shellcheck-alpine:stable --version
+ShellCheck - shell script analysis tool
+version: 0.11.0
+license: GNU General Public License, version 3
+website: https://www.shellcheck.net
+
+## Playwright
+$ bash -c cd tests/team/e2e && npx --no-install playwright --version
+Version 1.64.0
+
+## Lighthouse
+$ bash -c cd tests/team/e2e && npx --no-install lighthouse --version
+13.6.0
+
+## @axe-core/playwright + axe-core
+$ bash -c cd tests/team/e2e && node -e "console.log('@axe-core/playwright', JSON.parse(require('fs').readFileSync('node_modules/@axe-core/playwright/package.json')).version); console.log('axe-core', JSON.parse(require('fs').readFileSync('node_modules/axe-core/package.json')).version)"
+@axe-core/playwright 4.14.1
+axe-core 4.14.1
+
+## host python packages (API tests / mgmt / report build)
+$ python -c import importlib.metadata as m
+for p in ('pytest','requests','PyYAML','jsonschema','openapi-spec-validator','matplotlib','markdown','playwright','pypdf','PyMuPDF'):
+    try: print(p, m.version(p))
+    except Exception: print(p, 'not installed')
+pytest 9.1.1
+requests 2.34.2
+PyYAML 6.0.3
+jsonschema 4.26.0
+openapi-spec-validator 0.9.0
+matplotlib 3.11.2
+markdown not installed
+playwright not installed
+pypdf 6.18.1
+PyMuPDF 2.1
+
