@@ -1,0 +1,13 @@
+# actionlint after the team-suites stack-start fix (2026-11-25 02:05 +0500)
+1.7.12
+installed by building from source
+built with go1.26.1 compiler for linux/amd64
+verbose: Linting .github/workflows/pr-quality-gate.yml
+verbose: Using project at /repo
+verbose: Found 0 parse errors in 0 ms for .github/workflows/pr-quality-gate.yml
+verbose: Found total 0 errors in 40 ms for .github/workflows/pr-quality-gate.yml
+exit=0
+# shellcheck -S warning (koalaman/shellcheck-alpine:stable) on ci_api.sh seed_team_data.sh run_team_ci_suites.sh
+ShellCheck - shell script analysis tool
+version: 0.11.0
+exit=0

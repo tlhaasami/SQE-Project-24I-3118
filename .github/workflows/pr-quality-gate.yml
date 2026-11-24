@@ -163,13 +163,29 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      # Host-side test runner python (pytest + requests talk to the stack over
+      # HTTP). setup-python avoids the runner's externally-managed system pip.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
       - name: Run every team CI suite script that exists
         # Contract with the other areas: each suite that can run on a GitHub
         # runner provides scripts/team/ci_<suite>.sh, which starts what it
-        # needs (e.g. docker compose up + seed) and exits non-zero on any
-        # failure. Every script found is run and must pass. Finding none is
-        # reported as a notice, not hidden.
+        # needs and exits non-zero on any failure. scripts/team/ci_api.sh
+        # starts db + redis + backend (compose project "sqe-ci"), waits for
+        # /healthz/ with a hard timeout, seeds, regenerates the EP/BVA data
+        # and runs the full API suite (863 tests). Every script found is run
+        # and must pass. Finding none is reported as a notice, not hidden.
         run: bash scripts/team/run_team_ci_suites.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: team-suites-results
+          path: |
+            docs/team/results/area2_api_junit.xml
+            docs/team/results/area2_datagen_junit.xml
+            docs/team/results/area2_api_report.md
+          if-no-files-found: warn
 
   merge-gate:
     name: merge-gate
