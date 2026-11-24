@@ -1,7 +1,8 @@
 // UC-01 Create a lead (workflow W1). One test per use-case flow; ids match
 // docs/team/usecases/use_cases.md. Each test asserts what the UI shows AND the
 // postcondition read back through the REST API (and by reloading the page).
-import { expect, test, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test';
+import { expect, test } from '../lib/fixtures';
 import {
   cleanupCreated,
   createLeadApi,

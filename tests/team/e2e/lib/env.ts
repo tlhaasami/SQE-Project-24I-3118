@@ -12,7 +12,7 @@ import { spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { expect, type BrowserContext, type Page } from '@playwright/test';
+import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 
 export const E2E_DIR = path.resolve(__dirname, '..');
 export const REPO_ROOT = path.resolve(E2E_DIR, '../../..');
@@ -184,15 +184,31 @@ export async function cleanupCreated() {
 // Analytics), so readiness is proven behaviourally: a reactive hint must
 // react to typing.
 
+// If a page has not hydrated after 40 s (seen once in ~30 runs while other
+// workstreams loaded the shared dev server: the page never hydrated), it is
+// reloaded once and the retry is recorded as a 'hydration-retry' annotation.
+async function untilHydrated(page: Page, probe: () => Promise<void>) {
+  try {
+    await expect(probe).toPass({ timeout: 40_000 });
+  } catch {
+    test.info().annotations.push({ type: 'hydration-retry', description: `reloaded ${page.url()} after 40 s without hydration` });
+    await page.reload();
+    await expect(probe).toPass({ timeout: 60_000 });
+  }
+}
+
 /** New-lead / edit-lead form: the Estimated-value hint re-renders as you type. */
 export async function waitForLeadFormReady(page: Page) {
   const amount = page.locator('#f-amount');
   const original = await amount.inputValue();
+  const digit = original.includes('7') ? '3' : '7';
   const hint = page.locator('#f-amount ~ p.v2-hint');
-  await expect(async () => {
-    await amount.fill('7');
-    await expect(hint).not.toHaveText(/What the deal would be worth/, { timeout: 1_000 });
-  }).toPass({ timeout: 60_000 });
+  await untilHydrated(page, async () => {
+    await amount.fill(digit);
+    // SSR text is either the placeholder sentence or the original amount;
+    // only the hydrated component formats the newly typed digit.
+    await expect(hint).toContainText(digit, { timeout: 1_000 });
+  });
   await amount.fill(original);
 }
 
@@ -200,10 +216,10 @@ export async function waitForLeadFormReady(page: Page) {
 export async function waitForLeadPageReady(page: Page) {
   const note = page.locator('textarea[name=comment]');
   const add = page.getByRole('button', { name: 'Add note' });
-  await expect(async () => {
+  await untilHydrated(page, async () => {
     await note.fill('x');
     await expect(add).toBeEnabled({ timeout: 1_000 });
-  }).toPass({ timeout: 60_000 });
+  });
   await note.fill('');
 }
 

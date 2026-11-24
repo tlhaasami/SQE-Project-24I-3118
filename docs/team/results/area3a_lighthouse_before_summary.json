@@ -1,0 +1,64 @@
+{
+  "label": "before",
+  "chromePath": "C:\\Users\\Talha Sami\\AppData\\Local\\ms-playwright\\chromium-1248\\chrome-win64\\chrome.exe",
+  "run_at": "2026-11-24T18:47:47.251Z",
+  "screens": [
+    {
+      "key": "create",
+      "requested": "http://localhost:5181/leads/new",
+      "final": "http://localhost:5181/leads/new",
+      "lighthouse": "13.6.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "scores": {
+        "accessibility": 93,
+        "best-practices": 100,
+        "seo": 50
+      },
+      "failed_audits": [
+        "color-contrast",
+        "landmark-one-main",
+        "meta-description",
+        "is-crawlable"
+      ],
+      "runtimeError": null
+    },
+    {
+      "key": "detail",
+      "requested": "http://localhost:5181/leads/64cfb390-9b6b-482a-ba19-a1f22df48b31",
+      "final": "http://localhost:5181/leads/64cfb390-9b6b-482a-ba19-a1f22df48b31",
+      "lighthouse": "13.6.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "scores": {
+        "accessibility": 94,
+        "best-practices": 100,
+        "seo": 50
+      },
+      "failed_audits": [
+        "color-contrast",
+        "landmark-one-main",
+        "meta-description",
+        "is-crawlable"
+      ],
+      "runtimeError": null
+    },
+    {
+      "key": "edit",
+      "requested": "http://localhost:5181/leads/64cfb390-9b6b-482a-ba19-a1f22df48b31/edit",
+      "final": "http://localhost:5181/leads/64cfb390-9b6b-482a-ba19-a1f22df48b31/edit",
+      "lighthouse": "13.6.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "scores": {
+        "accessibility": 93,
+        "best-practices": 100,
+        "seo": 50
+      },
+      "failed_audits": [
+        "color-contrast",
+        "landmark-one-main",
+        "meta-description",
+        "is-crawlable"
+      ],
+      "runtimeError": null
+    }
+  ]
+}
