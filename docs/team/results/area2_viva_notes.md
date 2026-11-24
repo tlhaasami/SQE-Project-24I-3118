@@ -36,8 +36,9 @@ EP classes: `valid`, `null`, `empty_string`, `wrong_type`, `too_long`, `out_of_e
 
 ## Why counts look the way they do
 * Every case is counted once within the API level. A generated EP `empty_string` and the BVA `minLength.below` (length 0) of `first_name` are different techniques and have different ids. Both are executed and both are counted, each once.
-* PUT runs the generated cases of the business-rule fields only (email, status, probability, opportunity_amount, company_name). The other PUT fields share POST's serializer and already ran through POST and PATCH.
-* `custom_fields` and `is_converted` are excluded from generation (`x-datagen: skip`). Reasons: no custom fields are defined in the org (DEF-A2-012); `is_converted` is covered by the state-transition tests.
+* PUT runs **all** its generated body cases (327) since the review fixes: each sends a full valid base body plus the one mutated field. Before review fixes it ran only the business-rule fields (61 of 298); that gap was a review finding (G1a) and running the rest found DEF-A2-018 and the PUT side of DEF-A2-001.
+* `custom_fields` and `is_converted` are generated since the review fixes (before: excluded with `x-datagen: skip`). `is_converted` is exactly the input of Major DEF-A1-001: the generated PATCH cases "false" / "0" (JSON, form, multipart), "abc", [1], -1 and 2 convert the lead on the real API and are strict xfail; PUT ignores the flag (generated with `x-ignored`). See `area2_review_fixes.md`.
+* Every xfail is `strict=True, raises=AssertionError`: an exception other than a failed assertion (crash, ConnectionError, timeout) is a real failure, never an expected one.
 
 ## Defects to know (details in docs/team/defects/DEF-A2-*.md)
 * **001 (major)**: first + last name > 255 characters gives 500 (`common/signals.py` activity name). The PATCH is committed anyway and the lead cannot be deleted.

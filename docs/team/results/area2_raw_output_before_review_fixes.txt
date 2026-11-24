@@ -1,0 +1,48 @@
+== area2 run 2026-11-25 00:44:13 +0500 on MINGW64_NT-10.0-26300 ==
+git: 1b0e32b docs(area2): final run (863 tests: 836 passed, 27 xfailed), report, summary, cov
+python 3.14.7
+pytest 9.1.1
+requests 2.34.2
+PyYAML 6.0.3
+jsonschema 4.26.0
+openapi-spec-validator 0.9.0
+== 1. validate spec ==
+openapi/leads_api.yaml: valid OpenAPI 3.0.3 - 5 paths
+== 2. fresh tokens ==
+Wrote /b/PersonalFolder/University/SQE-Project/solution/repo/tests/team/.auth/team_seed.json
+org f3d0101b-66c1-4cff-806d-6de8ad428684 SQE Team Org
+user2 sqe.user2@example.com USER
+user sqe.user@example.com USER
+admin sqe.admin@example.com ADMIN
+leads {'lead_admin': '980f824a-27f2-4d91-868c-fd07c45f7ec5', 'lead_user': '2d09a157-8c1f-4514-b4e8-aee5cdb066c6', 'lead_user_noemail': 'e5c847e3-492e-4efd-9adc-06df0444c1a2'}
+== 3. generate EP/BVA data from the spec ==
+spec openapi/leads_api.yaml sha256[:16]=5a9d5064b006de27
+  leads_list               GET    /api/leads/            inputs= 10 EP=  33 BVA=  27 cases=  60
+  leads_create             POST   /api/leads/            inputs= 33 EP= 195 BVA=  99 cases= 294
+  leads_retrieve           GET    /api/leads/{id}/       inputs=  1 EP=   4 BVA=   0 cases=   4
+  leads_update             PUT    /api/leads/{id}/       inputs= 34 EP= 199 BVA=  99 cases= 298
+  leads_partial_update     PATCH  /api/leads/{id}/       inputs= 34 EP= 199 BVA=  99 cases= 298
+  leads_destroy            DELETE /api/leads/{id}/       inputs=  1 EP=   4 BVA=   0 cases=   4
+TOTAL cases=958 EP=634 BVA=324 accept=565 reject=393
+written to B:\PersonalFolder\University\SQE-Project\solution\repo\tools\datagen\out
+== 4. generator unit tests ==
+........................................................                 [100%]
+56 passed in 0.58s
+== 5. API & integration tests ==
+........................................................................ [  8%]
+...........................xx.........xx................................ [ 16%]
+........................................................................ [ 25%]
+........................................................................ [ 33%]
+........................................................................ [ 41%]
+.................................xx.........xx.......................... [ 50%]
+........................................................................ [ 58%]
+........................................................................ [ 66%]
+........................................................................ [ 75%]
+........................................................................ [ 83%]
+........................................................................ [ 91%]
+..................................................x.xxxxx.xxxxxxxxxxxxx  [100%]
+836 passed, 27 xfailed in 946.06s (0:15:46)
+API tests wall time: 948 s, exit code 0
+== 6. report ==
+wrote docs\team\results\area2_api_report.md: 863 tests, {'passed': 836, 'xfailed': 27}
+generator unit tests exit=0, API tests exit=0

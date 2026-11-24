@@ -1,6 +1,6 @@
 {
   "generated_from": "openapi/demo_changed_spec.yaml",
-  "spec_sha256_16": "5c10c6cedf29a437",
+  "spec_sha256_16": "694f9bdbeefaeb0a",
   "operation": "leads_retrieve",
   "method": "GET",
   "path": "/api/leads/{id}/",

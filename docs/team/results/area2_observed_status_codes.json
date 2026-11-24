@@ -1,77 +1,17 @@
 [
  [
-  "accounts_create",
-  200
- ],
- [
-  "accounts_retrieve",
-  200
- ],
- [
-  "accounts_retrieve",
-  403
- ],
- [
-  "accounts_retrieve",
-  404
- ],
- [
-  "contacts_retrieve",
-  200
- ],
- [
-  "contacts_retrieve",
-  403
- ],
- [
-  "contacts_retrieve",
-  404
- ],
- [
   "leads_create",
   200
  ],
  [
   "leads_create",
   400
- ],
- [
-  "leads_create",
-  403
- ],
- [
-  "leads_create",
-  500
- ],
- [
-  "leads_destroy",
-  200
- ],
- [
-  "leads_destroy",
-  403
- ],
- [
-  "leads_destroy",
-  404
- ],
- [
-  "leads_destroy",
-  500
  ],
  [
   "leads_list",
   200
  ],
  [
-  "leads_list",
-  400
- ],
- [
-  "leads_list",
-  403
- ],
- [
   "leads_partial_update",
   200
  ],
@@ -80,28 +20,8 @@
   400
  ],
  [
-  "leads_partial_update",
-  403
- ],
- [
-  "leads_partial_update",
-  404
- ],
- [
-  "leads_partial_update",
-  500
- ],
- [
   "leads_retrieve",
   200
- ],
- [
-  "leads_retrieve",
-  403
- ],
- [
-  "leads_retrieve",
-  404
  ],
  [
   "leads_update",
@@ -110,25 +30,5 @@
  [
   "leads_update",
   400
- ],
- [
-  "leads_update",
-  403
- ],
- [
-  "leads_update",
-  404
- ],
- [
-  "opportunities_retrieve",
-  200
- ],
- [
-  "opportunities_retrieve",
-  403
- ],
- [
-  "opportunities_retrieve",
-  404
  ]
 ]

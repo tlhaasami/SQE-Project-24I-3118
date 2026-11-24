@@ -12,7 +12,7 @@ Everything below refers to files in this repository; check each answer against t
 | CC | `validate_status`: hand 4, SonarQube 4 (cognitive 3) | `results/area1_cc_handcalc.md` |
 | SonarQube scope | 734 ncloc, complexity 131, dup 0 %, 0 bugs / 0 vulns, ratings A/A/A, gate OK | `results/area1_sonar_analysis.md` |
 | Mutation | 87.93 % -> 98.51 % (605 mutants, 9 equivalent survivors), custom 17/17, gate 98 % | `results/area1_mutation_analysis.md` |
-| API | 958 generated cases (634 EP, 324 BVA); 863 tests: 836 passed, 27 xfail, 0 failed, 946 s | `results/area2_summary.md` |
+| API | 1041 generated cases (711 EP, 330 BVA), all run; 1181 tests: 1129 passed, 52 strict xfail, 0 failed, 1052 s (review-fix run; before: 958 generated, 863 tests, 836 passed, 27 xfail) | `results/area2_summary.md` |
 | Regeneration | 2 constraints changed -> 30 cases changed, 12/12 predicted failures | `results/area2_regeneration_demo.md` |
 | e2e | 16 flows + 2 usability + 3 axe + 2 repro = 23/23 expected, twice | `results/area3a_summary.md` |
 | Accessibility | Lighthouse a11y 93/94/93 -> 100/100/100; axe 3/18, 3/12, 3/17 rules/nodes -> 0 | `results/area3a_summary.md` |

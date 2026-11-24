@@ -48,7 +48,7 @@ CATEGORY = {
                                                     "DEF-A2-011", "DEF-A2-016", "DEF-A3B-005"],
     "Accessibility & usability (UI)": ["DEF-A3A-001", "DEF-A3A-002", "DEF-A3A-003", "DEF-A3A-004", "DEF-A3A-006"],
     "Security configuration & privacy": ["DEF-A2-017", "DEF-A3A-005", "DEF-A3B-001", "DEF-A3B-002", "DEF-A3B-003"],
-    "Business rule / state / data mapping": ["DEF-A1-002", "DEF-A1-003", "DEF-A2-015"],
+    "Business rule / state / data mapping": ["DEF-A1-002", "DEF-A1-003", "DEF-A2-015", "DEF-A2-018"],
     "Transaction / data integrity": ["DEF-A3B-004", "DEF-A3B-006"],
     "Vulnerable dependency": ["DEF-A3B-007", "DEF-A3B-008"],
     "Documentation / spec mismatch": ["DEF-A2-007", "DEF-A2-013"],
@@ -60,7 +60,7 @@ CAT_OF = {d: c for c, ds in CATEGORY.items() for d in ds}
 IN_SCOPE_734 = {"DEF-A1-001", "DEF-A1-002", "DEF-A1-003", "DEF-A2-004", "DEF-A2-009", "DEF-A2-011",
                 "DEF-A2-014", "DEF-A2-015", "DEF-A2-016"}  # files of sqe-crm-leads-scope
 IN_LEADS_BACKEND = IN_SCOPE_734 | {"DEF-A2-003", "DEF-A2-005", "DEF-A2-008", "DEF-A2-012", "DEF-A3B-004",
-                                   "DEF-A3B-006"}  # backend/leads/**
+                                   "DEF-A3B-006", "DEF-A2-018"}  # backend/leads/**
 
 
 def level(score: int) -> str:

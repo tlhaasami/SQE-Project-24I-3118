@@ -1,0 +1,29 @@
+== machine load at the start of the review-fix API run
+2026-11-25 03:29:23 +0500
+awesome_merkle  area1-mutmut  Up 3 minutes
+eloquent_jones  qh-erp-ci:70cb131cbfc2  Up 9 minutes
+inspiring_hypatia  area1-mutmut  Up 16 minutes
+repo-frontend-1  repo-frontend  Up About an hour
+repo-db-1  postgres:16-alpine  Up 4 hours (healthy)
+repo-backend-1  repo-backend  Up 4 hours
+repo-redis-1  redis:7-alpine  Up 5 hours (healthy)
+supabase_storage_qh-erp  public.ecr.aws/supabase/storage-api:v1.90.1  Up 8 hours (healthy)
+supabase_rest_qh-erp  public.ecr.aws/supabase/postgrest:v16.5  Up 8 hours
+supabase_inbucket_qh-erp  public.ecr.aws/supabase/mailpit:v1.31.3  Up 8 hours (healthy)
+supabase_auth_qh-erp  public.ecr.aws/supabase/gotrue:v2.197.0  Up 8 hours (healthy)
+supabase_kong_qh-erp  public.ecr.aws/supabase/kong:2.8.1  Up 8 hours (healthy)
+supabase_db_qh-erp  public.ecr.aws/supabase/postgres:17.11.0.018  Up 8 hours (healthy)
+
+awesome_merkle  CPU 588.97%  MEM 458MiB / 15.44GiB
+eloquent_jones  CPU 98.25%  MEM 171.3MiB / 15.44GiB
+inspiring_hypatia  CPU 97.77%  MEM 97.89MiB / 15.44GiB
+repo-frontend-1  CPU 0.00%  MEM 797.2MiB / 15.44GiB
+repo-db-1  CPU 0.00%  MEM 62.22MiB / 15.44GiB
+repo-backend-1  CPU 13.87%  MEM 361.4MiB / 15.44GiB
+repo-redis-1  CPU 8.47%  MEM 12.48MiB / 15.44GiB
+supabase_storage_qh-erp  CPU 0.00%  MEM 83.45MiB / 15.44GiB
+supabase_rest_qh-erp  CPU 0.18%  MEM 122.4MiB / 15.44GiB
+supabase_inbucket_qh-erp  CPU 0.00%  MEM 27.04MiB / 15.44GiB
+supabase_auth_qh-erp  CPU 0.00%  MEM 17.85MiB / 15.44GiB
+supabase_kong_qh-erp  CPU 0.02%  MEM 150.2MiB / 15.44GiB
+supabase_db_qh-erp  CPU 0.04%  MEM 364MiB / 15.44GiB

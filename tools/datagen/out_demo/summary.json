@@ -83,10 +83,10 @@
     "leads_create": {
       "method": "POST",
       "path": "/api/leads/",
-      "cases": 294,
-      "EP": 195,
+      "cases": 305,
+      "EP": 206,
       "BVA": 99,
-      "inputs": 33,
+      "inputs": 34,
       "fields": {
         "title": {
           "location": "body",
@@ -318,6 +318,13 @@
           "BVA": 0,
           "EP_valid": 3,
           "EP_invalid": 1
+        },
+        "custom_fields": {
+          "location": "body",
+          "EP": 11,
+          "BVA": 0,
+          "EP_valid": 5,
+          "EP_invalid": 6
         }
       }
     },
@@ -341,10 +348,10 @@
     "leads_update": {
       "method": "PUT",
       "path": "/api/leads/{id}/",
-      "cases": 298,
-      "EP": 199,
+      "cases": 331,
+      "EP": 232,
       "BVA": 99,
-      "inputs": 34,
+      "inputs": 36,
       "fields": {
         "id": {
           "location": "path",
@@ -583,16 +590,30 @@
           "BVA": 0,
           "EP_valid": 3,
           "EP_invalid": 1
+        },
+        "custom_fields": {
+          "location": "body",
+          "EP": 11,
+          "BVA": 0,
+          "EP_valid": 5,
+          "EP_invalid": 6
+        },
+        "is_converted": {
+          "location": "body",
+          "EP": 22,
+          "BVA": 0,
+          "EP_valid": 22,
+          "EP_invalid": 0
         }
       }
     },
     "leads_partial_update": {
       "method": "PATCH",
       "path": "/api/leads/{id}/",
-      "cases": 298,
-      "EP": 199,
-      "BVA": 99,
-      "inputs": 34,
+      "cases": 337,
+      "EP": 232,
+      "BVA": 105,
+      "inputs": 36,
       "fields": {
         "id": {
           "location": "path",
@@ -831,6 +852,20 @@
           "BVA": 0,
           "EP_valid": 3,
           "EP_invalid": 1
+        },
+        "custom_fields": {
+          "location": "body",
+          "EP": 11,
+          "BVA": 0,
+          "EP_valid": 5,
+          "EP_invalid": 6
+        },
+        "is_converted": {
+          "location": "body",
+          "EP": 22,
+          "BVA": 6,
+          "EP_valid": 20,
+          "EP_invalid": 2
         }
       }
     },
@@ -853,12 +888,12 @@
     }
   },
   "totals": {
-    "EP": 634,
-    "BVA": 324,
-    "accept": 565,
-    "reject": 393,
-    "all": 958
+    "EP": 711,
+    "BVA": 330,
+    "accept": 626,
+    "reject": 415,
+    "all": 1041
   },
   "generated_from": "openapi/demo_changed_spec.yaml",
-  "spec_sha256_16": "5c10c6cedf29a437"
+  "spec_sha256_16": "694f9bdbeefaeb0a"
 }

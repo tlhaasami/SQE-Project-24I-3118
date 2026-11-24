@@ -82,6 +82,14 @@ class Resp:
         return f"<{self.raw.request.method} {self.raw.request.url} -> {self.status} {body}>"
 
 
+def _as_text(v):
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, (list, dict)):
+        return json.dumps(v)
+    return str(v)
+
+
 class Client:
     def __init__(self, name, access=None, headers=None):
         self.name = name
@@ -89,9 +97,15 @@ class Client:
         if access:
             self.headers["Authorization"] = f"Bearer {access}"
 
-    def call(self, method, path, body=None, params=None, op=None, raw_body=None):
+    def call(self, method, path, body=None, params=None, op=None, raw_body=None, encoding="json"):
         kw = {"headers": dict(self.headers), "params": params, "timeout": TIMEOUT}
-        if raw_body is not None:
+        if encoding == "form":
+            # application/x-www-form-urlencoded: every value travels as text.
+            kw["data"] = {k: _as_text(v) for k, v in (body or {}).items() if v is not None}
+        elif encoding == "multipart":
+            # multipart/form-data, one text part per field (no file).
+            kw["files"] = {k: (None, _as_text(v)) for k, v in (body or {}).items() if v is not None}
+        elif raw_body is not None:
             kw["data"] = raw_body
             kw["headers"]["Content-Type"] = "application/json"
         elif body is not None or method in ("POST", "PUT", "PATCH"):
@@ -193,6 +207,10 @@ def assert_stored(field, sent, stored_lead, case=None):
     if field in ("assigned_to", "teams", "tags", "contacts"):
         assert _ids(sent) <= _ids(stored), f"{field}: sent {sent}, stored {stored}"
         return
+    if field == "custom_fields" or (case and case.get("effect") == "stored_empty"):
+        # The team org has no custom-field definitions: every key is dropped.
+        assert stored in ({}, None), f"{field}: sent {sent!r}, stored {stored!r}"
+        return
     if sent in (None, ""):
         assert stored in (None, ""), f"{field}: sent {sent!r}, stored {stored!r}"
         return
@@ -221,28 +239,47 @@ def load_cases(op_id, where=None):
 
 
 # Generated cases whose SPEC-DERIVED expectation is broken by a recorded defect.
-# They run (strict xfail): if the defect is fixed they XPASS and the run fails,
-# which forces this table (and the defect status) to be updated.
+# They run as strict xfail with raises=AssertionError: only a failed assertion
+# (the defect) counts as the expected failure; a crash, ConnectionError or
+# timeout is reported as a real failure, and a fixed defect XPASSes and fails
+# the run, which forces this table (and the defect status) to be updated.
 KNOWN_DEFECTS = {
     # first_name / last_name of 245..255 chars are valid per field (maxLength 255),
     # but "first last" (> 255) is written to Activity.entity_name varchar(255)
     # by common/signals.py get_entity_name -> DataError -> HTTP 500.
-    r"^leads_(create|partial_update)\.(first_name|last_name)\.BVA\.maxLength\.(below|at)$": "DEF-A2-001",
+    r"^leads_(create|partial_update|update)\.(first_name|last_name)\.BVA\.maxLength\.(below|at)$":
+        ("DEF-A2-001", "spec says accept, API answers 500"),
+    # leads.updates.converts() uses bool(value): every non-empty string
+    # ("false", "0", "abc"), [1], -1 and 2 take the irreversible conversion branch.
+    r"^leads_partial_update\.is_converted\.(EP\.((form_|multipart_)?text_false\.(false|0)"
+    r"|wrong_type_(string_word|array))|BVA\.(minimum\.below|maximum\.above))$":
+        ("DEF-A1-001", "is_converted read with bool(): a 'false' / invalid value converts the lead"),
+    # validate_payload is called with `payload or {}` and a non-JSON string is
+    # turned into None: "not-an-object", [] and false are accepted silently.
+    r"^leads_(create|partial_update|update)\.custom_fields\.EP\.wrong_type_(string_not_json|empty_array|boolean_false)$":
+        ("DEF-A2-012", "custom_fields of the wrong type accepted silently (200)"),
 }
 
 
 def known_defect(case_id):
-    for pattern, defect in KNOWN_DEFECTS.items():
+    for pattern, (defect, _) in KNOWN_DEFECTS.items():
         if re.search(pattern, case_id):
             return defect
     return None
 
 
+def known_defect_reason(case_id):
+    for pattern, (defect, why) in KNOWN_DEFECTS.items():
+        if re.search(pattern, case_id):
+            return f"{defect}: {why}"
+    return None
+
+
 def case_marks(case, pytest):
     marks = [pytest.mark.api, getattr(pytest.mark, case["technique"].lower())]
-    defect = known_defect(case["id"])
-    if defect:
-        marks.append(pytest.mark.xfail(strict=True, reason=f"{defect}: spec says accept, API answers 500"))
+    reason = known_defect_reason(case["id"])
+    if reason:
+        marks.append(pytest.mark.xfail(strict=True, raises=AssertionError, reason=reason))
     for rid in case.get("rules", []) + case.get("requirements", []):
         marks.append(getattr(pytest.mark, rid.replace("-", "_")))
     return marks

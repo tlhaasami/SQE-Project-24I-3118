@@ -26,6 +26,12 @@ The inputs are the request-body properties (`allOf` merged, `$ref` resolved), th
 | `format: decimal` | `valid`, `non_numeric`, `not_finite` (NaN), `too_many_decimal_places`, `below_minimum`, `above_maximum` | min-step/min/min+step, max-step/max/max+step (step = 10^-places; max from `maximum` or `x-max-digits`), decimal places p-1/p/p+1 |
 | `format: date` | `valid`, `wrong_format`, `impossible_date` (30 Feb) | day 0/1/2, day 27/28/29 of Feb 2027, month 11/12/13 |
 | boolean | `true`, `false` | |
+| boolean + `x-boolean-text` | `text_true` ("true", "1"), `text_false` ("false", "0") with the effect from `x-effect-true` / `x-effect-false` | |
+| boolean + `x-int-coded` | `int_true` (1), `int_false` (0) | integer domain {0, 1}: -1/0/1 and 0/1/2 (-1 and 2 reject) |
+| boolean + `x-encodings: [form, multipart]` | `<enc>_text_true` / `<enc>_text_false` ("true", "1", "false", "0") and `<enc>_empty` sent in that body encoding (case key `encoding`) | |
+| any + `x-wrong-types: {name: value}` | one `wrong_type_<name>` class per entry (reject) | |
+| any + `x-ignored: reason` | every class above expected **accept** with effect `x-effect-false` (the operation ignores the property) | no BVA (no limit applies) |
+| object | `valid.empty` ({}), `valid.unknown_key` (`x-unknown-keys: drop`, effect `stored_empty`), `valid.json_text` (`x-string-encoded`) | none: no minProperties / maxProperties |
 | array of uuid | `valid` (runtime value `x-runtime-valid`), empty list, `malformed_item`, `unknown_id` (accepted, effect `ignored`) | |
 | `x-required-if` | `missing_conditionally_required` (field omitted, trigger set) or, with `evaluated: after-save`, `blank_conditionally_required` | |
 | `x-unique` | `duplicate` (`$dup_upper`: an existing value in upper case) | |
@@ -62,6 +68,11 @@ Runtime placeholders resolved by the tests (`tests/team/api/conftest.py::resolve
 | `x-weakness` | linked defect id |
 | `x-datagen: {skip: reason}` | exclude an operation, parameter or property |
 | `x-patch-overrides` | per-field overrides in a body schema built with `allOf` |
+| `x-wrong-types` | several named wrong-type classes for one field |
+| `x-boolean-text`, `x-int-coded`, `x-encodings` | boolean text forms, 0/1 integer coding (with BVA), form / multipart body encodings |
+| `x-effect-true`, `x-effect-false` | observable effect of a true / false value (e.g. `converts` / `no_conversion` for `is_converted`) |
+| `x-ignored` | the operation ignores the property (PUT `is_converted`) |
+| `x-unknown-keys: drop`, `x-string-encoded` | object keys without a definition are dropped; the object may be sent as JSON text (`custom_fields`) |
 
 ## Changing a constraint (viva)
 

@@ -50,7 +50,7 @@ def main():
                  f"duration: {float(s0.get('time', 0)):.1f} s")
     lines.append("")
     tot = collections.Counter(r[2] for r in rows)
-    lines += ["## Totals", "", "| executed | passed | failed | xfailed (known defects; strict except the DEF-A2-016 race check) | skipped |",
+    lines += ["## Totals", "", "| executed | passed | failed | xfailed (known defects; every xfail strict, raises=AssertionError) | skipped |",
               "|---|---|---|---|---|",
               f"| {len(rows)} | {tot['passed']} | {tot['failed']} | {tot['xfailed']} | {tot['skipped']} |", ""]
     if GEN_JUNIT.exists():
@@ -75,6 +75,8 @@ def main():
             tech[(m.group(1), m.group(2), oc)] += 1
     if tech:
         lines += ["## Executed generated cases (from tools/datagen/out)", "",
+                  "Every generated body case of POST, PATCH and PUT and every query / path case is executed "
+                  "(no field subset).", "",
                   "| operation | technique | passed | failed | xfailed |", "|---|---|---|---|---|"]
         for op in sorted({k[0] for k in tech}):
             for t in ("EP", "BVA"):

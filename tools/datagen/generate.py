@@ -168,7 +168,7 @@ class CaseBuilder:
 
     def add(self, technique, klass, value=None, expected="accept", note="",
             omit=False, extra=None, effect=None, limit=None, point=None,
-            expected_status=None, weakness=None):
+            expected_status=None, weakness=None, encoding=None):
         idx = len(self.cases) + 1
         case_id = f"{self.operation}.{self.field}.{technique}.{klass}"
         if point:
@@ -201,6 +201,9 @@ class CaseBuilder:
             "weakness": weakness or self.schema.get("x-weakness"),
             "note": note,
         }
+        if encoding and encoding != "json":
+            # Only written when not JSON, so every JSON case stays byte-identical.
+            case["encoding"] = encoding
         self.cases.append(case)
         return case
 
@@ -213,16 +216,26 @@ def gen_body_property(cb):
     nullable = bool(s.get("nullable"))
 
     # -- common EP classes -------------------------------------------------
+    ignored = s.get("x-ignored")
     if "x-wrong-type" in s:
         cb.add("EP", "wrong_type", s["x-wrong-type"], "reject",
                f"{typ} field given a {type(s['x-wrong-type']).__name__}")
-    cb.add("EP", "null", None, "accept" if nullable else "reject",
-           "nullable: true" if nullable else "not nullable")
+    for name, wrong in (s.get("x-wrong-types") or {}).items():
+        if ignored:
+            cb.add("EP", f"wrong_type_{name}", wrong, "accept",
+                   f"{typ} field given {json.dumps(wrong)}; ignored: {ignored}", effect=_falsy_effect(s))
+        else:
+            cb.add("EP", f"wrong_type_{name}", wrong, "reject",
+                   f"{typ} field given {json.dumps(wrong)} ({type(wrong).__name__})")
+    cb.add("EP", "null", None, "accept" if nullable or ignored else "reject",
+           "nullable: true" if nullable else "not nullable",
+           effect=_falsy_effect(s) if nullable or ignored else None)
     if typ in ("string",) or "x-blank" in s:
         blank = s.get("x-blank")
         if blank is None:  # default: refused only when a minimum length exists
             blank = "reject" if s.get("minLength", 0) >= 1 else "accept"
-        cb.add("EP", "empty_string", "", blank, f"x-blank: {blank}")
+        cb.add("EP", "empty_string", "", blank, f"x-blank: {blank}",
+               effect=_falsy_effect(s) if blank == "accept" and typ != "string" else None)
 
     # -- type specific -----------------------------------------------------
     if typ == "string" and fmt == "email":
@@ -242,10 +255,11 @@ def gen_body_property(cb):
     elif typ == "integer":
         gen_integer(cb)
     elif typ == "boolean":
-        cb.add("EP", "valid", True, "accept", "boolean true", point="true")
-        cb.add("EP", "valid", False, "accept", "boolean false", point="false")
+        gen_boolean(cb)
     elif typ == "array":
         gen_array(cb)
+    elif typ == "object":
+        gen_object(cb)
 
     # -- business-rule classes ----------------------------------------------
     req_if = s.get("x-required-if")
@@ -265,6 +279,72 @@ def gen_body_property(cb):
                "reject",
                f"value already used by another lead (scope {u.get('scope')}, "
                f"case-insensitive={u.get('case_insensitive')})")
+
+
+def _falsy_effect(s):
+    """Effect of a value meaning "false / no value" on this field (or None)."""
+    if s.get("type") == "object" and s.get("x-unknown-keys") == "drop":
+        return "stored_empty"
+    return s.get("x-effect-false")
+
+
+def _bool_case(cb, klass, value, truth, note, point=None, technique="EP", limit=None, encoding=None):
+    """A boolean case: truth True/False = valid meaning, None = invalid value."""
+    s = cb.schema
+    ignored = s.get("x-ignored")
+    if ignored:
+        cb.add(technique, klass, value, "accept", f"{note}; ignored: {ignored}",
+               effect=s.get("x-effect-false"), point=point, limit=limit, encoding=encoding)
+    elif truth is None:
+        cb.add(technique, klass, value, "reject", note, point=point, limit=limit, encoding=encoding)
+    else:
+        effect = s.get("x-effect-true") if truth else s.get("x-effect-false")
+        cb.add(technique, klass, value, "accept", note, effect=effect, point=point, limit=limit,
+               encoding=encoding)
+
+
+def gen_boolean(cb):
+    s = cb.schema
+    _bool_case(cb, "valid", True, True, "boolean true", point="true")
+    _bool_case(cb, "valid", False, False, "boolean false", point="false")
+    if s.get("x-boolean-text"):
+        # DRF BooleanField text forms (what form / multipart bodies carry).
+        for v, truth in (("true", True), ("1", True)):
+            _bool_case(cb, "text_true", v, truth, f"JSON string {v!r} means true", point=v)
+        for v, truth in (("false", False), ("0", False)):
+            _bool_case(cb, "text_false", v, truth, f"JSON string {v!r} means false", point=v)
+    if s.get("x-int-coded"):
+        _bool_case(cb, "int_true", 1, True, "integer 1 means true", point="1")
+        _bool_case(cb, "int_false", 0, False, "integer 0 means false", point="0")
+        if not s.get("x-ignored"):
+            # The integer coding has the domain {0, 1}: 3-point BVA on both limits.
+            for v, pt in ((-1, "below"), (0, "at"), (1, "above")):
+                _bool_case(cb, "minimum", v, None if v < 0 else bool(v),
+                           f"integer {v} vs boolean-integer minimum 0", point=pt, technique="BVA", limit=0)
+            for v, pt in ((0, "below"), (1, "at"), (2, "above")):
+                _bool_case(cb, "maximum", v, None if v > 1 else bool(v),
+                           f"integer {v} vs boolean-integer maximum 1", point=pt, technique="BVA", limit=1)
+    for enc in s.get("x-encodings") or []:
+        texts = [("true", True), ("1", True), ("false", False), ("0", False)]
+        for v, truth in texts:
+            klass = f"{enc}_text_{'true' if truth else 'false'}"
+            _bool_case(cb, klass, v, truth, f"{enc}-encoded body, text {v!r}", point=v, encoding=enc)
+        if s.get("x-blank") == "accept" or s.get("nullable"):
+            _bool_case(cb, f"{enc}_empty", "", False, f"{enc}-encoded body, empty text", encoding=enc)
+
+
+def gen_object(cb):
+    s = cb.schema
+    effect = _falsy_effect(s)
+    cb.add("EP", "valid", {}, "accept", "empty object", effect=effect, point="empty")
+    if s.get("x-unknown-keys") == "drop":
+        cb.add("EP", "valid", {"a2_unknown_key": "A2 " + UID}, "accept",
+               "object with a key that has no definition (dropped)", effect=effect, point="unknown_key")
+    if s.get("x-string-encoded"):
+        cb.add("EP", "valid", json.dumps({"a2_unknown_key": "A2 " + UID}), "accept",
+               "object sent as JSON text (parsed, then the unknown key is dropped)", effect=effect,
+               point="json_text")
+    # No BVA: an object schema without minProperties / maxProperties has no limit.
 
 
 def _length_bva(cb, lo_valid_make, minimum=None, maximum=None):

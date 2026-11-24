@@ -187,3 +187,66 @@ def test_real_spec_generates_and_writes(tmp_path):
     assert probs == {f"leads_create.probability.BVA.minimum.{p}": v for p, v in (("below", -1), ("at", 0), ("above", 1))} | \
         {f"leads_create.probability.BVA.maximum.{p}": v for p, v in (("below", 99), ("at", 100), ("above", 101))}
     assert summary["totals"]["all"] == sum(len(o["cases"]) for o in ops.values())
+
+
+# ---- review fixes (G1b): boolean text / integer coding / encodings, object, x-wrong-types, x-ignored
+FLAG = {"type": "boolean", "nullable": True, "x-blank": "accept", "x-boolean-text": True, "x-int-coded": True,
+        "x-encodings": ["form", "multipart"], "x-effect-true": "converts", "x-effect-false": "no_conversion",
+        "x-wrong-types": {"string_word": "abc", "array": [1]}}
+OBJ = {"type": "object", "nullable": True, "x-blank": "accept", "x-unknown-keys": "drop", "x-string-encoded": True,
+       "x-wrong-types": {"array": [1], "string_not_json": "not-an-object", "boolean_false": False}}
+
+
+def _field_cases(schema):
+    import copy
+    spec2 = copy.deepcopy(MINI)
+    spec2["components"]["schemas"]["Thing"]["properties"]["conv"] = schema
+    return _cases(g.generate(spec2), "things_create", "conv")
+
+
+def test_boolean_text_int_and_encodings():
+    c = _field_cases(FLAG)
+    assert c["EP.text_false.false"]["value"] == "false" and c["EP.text_false.false"]["expected"] == "accept"
+    assert c["EP.text_false.false"]["effect"] == "no_conversion"
+    assert c["EP.text_true.1"]["effect"] == "converts"
+    assert c["EP.null"]["effect"] == "no_conversion" and c["EP.empty_string"]["effect"] == "no_conversion"
+    assert [c[f"BVA.minimum.{p}"]["value"] for p in ("below", "at", "above")] == [-1, 0, 1]
+    assert [c[f"BVA.maximum.{p}"]["value"] for p in ("below", "at", "above")] == [0, 1, 2]
+    assert [c[f"BVA.maximum.{p}"]["expected"] for p in ("below", "at", "above")] == ["accept", "accept", "reject"]
+    assert c["BVA.minimum.below"]["expected"] == "reject"
+    assert c["EP.form_text_false.false"]["encoding"] == "form"
+    assert c["EP.multipart_text_false.0"]["encoding"] == "multipart"
+    assert c["EP.multipart_empty"]["effect"] == "no_conversion"
+    assert "encoding" not in c["EP.valid.true"]  # JSON cases carry no encoding key
+    assert c["EP.wrong_type_string_word"]["expected"] == "reject" and c["EP.wrong_type_array"]["value"] == [1]
+
+
+def test_ignored_boolean_accepts_everything_without_effect():
+    c = _field_cases(dict(FLAG, **{"x-ignored": "not read"}))
+    assert all(x["expected"] == "accept" and x["effect"] == "no_conversion" for x in c.values())
+    assert not any(x["technique"] == "BVA" for x in c.values())
+    assert "EP.wrong_type_string_word" in c and "EP.form_text_true.true" in c
+
+
+def test_object_classes_and_wrong_types():
+    c = _field_cases(OBJ)
+    assert c["EP.valid.empty"]["value"] == {} and c["EP.valid.empty"]["effect"] == "stored_empty"
+    assert c["EP.valid.unknown_key"]["value"] == {"a2_unknown_key": "A2 " + g.UID}
+    assert json.loads(c["EP.valid.json_text"]["value"]) == {"a2_unknown_key": "A2 " + g.UID}
+    assert c["EP.null"]["expected"] == "accept" and c["EP.empty_string"]["effect"] == "stored_empty"
+    assert {k: v["expected"] for k, v in c.items() if "wrong_type" in k} == {
+        "EP.wrong_type_array": "reject", "EP.wrong_type_string_not_json": "reject",
+        "EP.wrong_type_boolean_false": "reject"}
+    assert not any(x["technique"] == "BVA" for x in c.values())  # no size limit -> no BVA
+
+
+def test_real_spec_covers_is_converted_and_custom_fields():
+    ops = g.generate(g.load_spec(g.DEFAULT_SPEC))
+    patch = _cases(ops, "leads_partial_update", "is_converted")
+    assert patch["EP.text_false.false"]["expected"] == "accept" and patch["EP.text_false.false"]["effect"] == "no_conversion"
+    assert patch["EP.form_text_false.false"]["encoding"] == "form"
+    put = _cases(ops, "leads_update", "is_converted")
+    assert put and all(x["effect"] == "no_conversion" for x in put.values())
+    assert not _cases(ops, "leads_create", "is_converted")  # POST body has no is_converted
+    for op in ("leads_create", "leads_partial_update", "leads_update"):
+        assert _cases(ops, op, "custom_fields")["EP.wrong_type_integer"]["expected"] == "reject"

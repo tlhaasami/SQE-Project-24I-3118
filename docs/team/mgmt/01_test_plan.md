@@ -49,7 +49,7 @@ Solo project: one person holds every role; AI assistants were used as tools unde
 | Area | Owner | Scope | Key artefacts to explain in the viva |
 |---|---|---|---|
 | (1) Static analysis, white-box, mutation, CI | 24I-3118 | SonarQube, CC hand calculation, unit tests, MCC/MC-DC, mutmut + 17 custom operators, PR quality gate | `results/area1_summary.md`, `results/area1_cc_handcalc.md`, `mcc/mcc_tables.md`, `results/area1_mutation_analysis.md`, `.github/workflows/pr-quality-gate.yml`, `ci_scenarios/README.md` |
-| (2) API testing and data generation | 24I-3118 | OpenAPI spec, EP/BVA generator, 863 API tests, regeneration demo | `openapi/leads_api.yaml`, `tools/datagen/generate.py`, `results/area2_summary.md`, `results/area2_api_coverage_matrix.md`, `results/area2_regeneration_demo.md`, `results/area2_rca.md` |
+| (2) API testing and data generation | 24I-3118 | OpenAPI spec, EP/BVA generator, 1181 API tests (863 before review fixes), regeneration demo | `openapi/leads_api.yaml`, `tools/datagen/generate.py`, `results/area2_summary.md`, `results/area2_api_coverage_matrix.md`, `results/area2_regeneration_demo.md`, `results/area2_rca.md` |
 | (3a) Use cases, usability, accessibility | 24I-3118 | UC-01/UC-02, 16 Playwright flows, USAB-W1/W2, axe + Lighthouse before/after, a11y fix | `usecases/use_cases.md`, `results/area3a_summary.md`, `results/area3a_a11y_compare.md`, commit `36e7a6a` |
 | (3b) Security, performance, recovery | 24I-3118 | access matrix (12), ZAP passive, dependency audit, k6 (4 runs), recovery tests | `results/area3b_summary.md`, `results/area3b_security.md`, `results/area3b_perf_targets.md`, `results/area3b_performance.md` |
 | Test management (shared) | 24I-3118 | this folder | `docs/team/mgmt/01..10`, `03_risk_register.csv`, scripts `build_traceability.py`, `build_mgmt_artifacts.py` |
@@ -69,7 +69,7 @@ Solo project: one person holds every role; AI assistants were used as tools unde
 | Data | Source | Reset |
 |---|---|---|
 | Org "SQE Team Org", users `sqe.admin@` (ADMIN), `sqe.user@`, `sqe.user2@` (USER), 3 seed leads | `scripts/team/seed_team_data.py` (synthetic only) | `bash scripts/team/reset_db.sh` (~10 s; `--hard` drops the volume, measured 4 m 40 s) |
-| API EP/BVA data: 958 cases (634 EP, 324 BVA) | generated from `openapi/leads_api.yaml` by `tools/datagen/generate.py` -> `tools/datagen/out/*.json` | regenerated every run |
+| API EP/BVA data: 1041 cases (711 EP, 330 BVA; 958 before review fixes) | generated from `openapi/leads_api.yaml` by `tools/datagen/generate.py` -> `tools/datagen/out/*.json` | regenerated every run |
 | e2e / security / perf records | unique synthetic e-mails per test (`e2e.<uuid>@`, `perf.<vu>.<iter>.<uuid>@`) | deleted in teardown (`tracker` safety net, `cleanup_perf_leads.py`) |
 | JWTs | upstream `OrgAwareRefreshToken.for_user_and_org` via the seed; real magic link in UC-01-MF | `seed_team_data.sh --tokens` (1 h lifetime) |
 

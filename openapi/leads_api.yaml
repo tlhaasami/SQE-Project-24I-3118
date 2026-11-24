@@ -29,6 +29,14 @@ info:
       x-business-rules / x-requirements  traceability to BR-xx / FR-xx
       x-weakness       defect id of a recorded weakness for this element
       x-datagen        {skip: reason} to exclude an element from generation
+      x-wrong-types    {class: value} several wrong-type classes for one field
+      x-boolean-text   boolean also given as the text forms "true"/"false"/"1"/"0"
+      x-int-coded      boolean also given as integers: EP 0/1, 3-point BVA on 0 and 1
+      x-encodings      [form, multipart] text classes repeated in those body encodings
+      x-effect-true / x-effect-false  observable effect of a true / false value
+      x-ignored        reason: the operation ignores the property (accept, no effect)
+      x-unknown-keys   drop: object keys without a definition are dropped (stored {})
+      x-string-encoded object may also be sent as JSON text
 servers:
   - url: http://localhost:8000
     description: local Docker stack (docker compose up -d db redis backend frontend)
@@ -145,6 +153,10 @@ paths:
         content:
           application/json:
             schema: {$ref: '#/components/schemas/LeadPatch'}
+          application/x-www-form-urlencoded:
+            schema: {$ref: '#/components/schemas/LeadPatch'}
+          multipart/form-data:
+            schema: {$ref: '#/components/schemas/LeadPatch'}
       responses:
         '200':
           description: Updated, or converted
@@ -175,7 +187,11 @@ paths:
         required: true
         content:
           application/json:
-            schema: {$ref: '#/components/schemas/LeadWrite'}
+            schema: {$ref: '#/components/schemas/LeadPut'}
+          application/x-www-form-urlencoded:
+            schema: {$ref: '#/components/schemas/LeadPut'}
+          multipart/form-data:
+            schema: {$ref: '#/components/schemas/LeadPut'}
       responses:
         '200':
           description: Updated, or converted
@@ -405,13 +421,16 @@ components:
         Field validation / business-rule rejection. Serializer and BR errors use the
         {error: true, errors: {field: [messages]}} envelope; id-list errors
         (assigned_to, teams, tags, contacts) use a bare {field: [messages]} object;
-        a JSON parse error uses {detail}. Three envelopes for one status code
+        a JSON parse error uses {detail}; a custom_fields type error nests an object
+        instead of a message list ({errors: {custom_fields: {custom_fields: "must be an
+        object"}}}, found by the review-fix run). Four shapes for one status code
         (x-weakness DEF-A2-005).
       content:
         application/json:
           schema:
             oneOf:
               - $ref: '#/components/schemas/ValidationError'
+              - $ref: '#/components/schemas/CustomFieldsError'
               - $ref: '#/components/schemas/BareFieldErrors'
               - $ref: '#/components/schemas/Detail'
     NoOrgContext:
@@ -678,8 +697,28 @@ components:
           x-runtime-valid: empty
         custom_fields:
           type: object
-          x-datagen: {skip: "the team org defines no custom fields; any value is accepted and dropped (DEF-A2-012 records the silent acceptance)"}
+          nullable: true
+          x-blank: accept
+          x-unknown-keys: drop
+          x-string-encoded: true
+          x-wrong-types:
+            array: [1]
+            integer: 5
+            boolean_true: true
+            string_not_json: not-an-object
+            empty_array: []
+            boolean_false: false
           x-weakness: DEF-A2-012
+          description: |
+            Object of the org's custom-field values (common/custom_fields.py validate_payload).
+            The team org defines no custom-field definitions, so every key is unknown and
+            dropped: an accepted body stores {} (x-unknown-keys: drop). A JSON object encoded
+            as text ('{"k": 1}') is parsed first (multipart / form clients; x-string-encoded).
+            null and "" mean "no values". Any other type is not an object and must be refused
+            with 400 on `custom_fields`. Observed: [1], 5 and true are refused, but a
+            non-JSON string, [] and false are accepted silently because the view does
+            `payload or {}` before the type check (x-weakness DEF-A2-012). No BVA: the spec
+            sets no size limit (no minProperties / maxProperties).
     LeadPatch:
       description: PATCH body. Every LeadWrite property (all optional) plus is_converted.
       allOf:
@@ -688,11 +727,56 @@ components:
           properties:
             is_converted:
               type: boolean
-              description: truthy -> conversion branch (same rules as status = converted).
-              x-datagen: {skip: "covered by the state-transition / decision-table tests (converts the lead)"}
+              nullable: true
+              x-blank: accept
+              x-boolean-text: true
+              x-int-coded: true
+              x-encodings: [form, multipart]
+              x-effect-true: converts
+              x-effect-false: no_conversion
+              x-wrong-types:
+                string_word: abc
+                array: [1]
+              x-business-rules: [BR-03, BR-02]
+              x-requirements: [FR-08, FR-10]
+              x-weakness: DEF-A1-001
+              description: |
+                Boolean conversion flag with DRF BooleanField semantics: true, "true", "1", 1
+                -> conversion branch (same rules as status = converted, BR-02b / BR-03);
+                false, "false", "0", 0, null, "" -> an ordinary edit, no conversion. The text
+                forms are what form-encoded (application/x-www-form-urlencoded) and
+                multipart bodies carry (x-encodings). Integers other than 0 / 1 (BVA -1, 2)
+                and other types must be refused with 400 on `is_converted`.
+                Observed: leads.updates.converts() uses bool(value), so every non-empty
+                string ("false", "0", "abc"), [1], 2 and -1 CONVERT the lead (x-weakness
+                DEF-A1-001, Major: irreversible).
       x-patch-overrides:
         email:
           x-required-if: {field: status, equals: converted, evaluated: after-save}
+    LeadPut:
+      description: |
+        PUT body. LeadWrite plus `is_converted`, which PUT does NOT read (it is not a field
+        of LeadCreateSerializer and the PUT view converts only on status = converted), so
+        every value is accepted and ignored: no conversion, status unchanged (x-ignored).
+      allOf:
+        - $ref: '#/components/schemas/LeadWrite'
+        - type: object
+          properties:
+            is_converted:
+              type: boolean
+              nullable: true
+              x-blank: accept
+              x-boolean-text: true
+              x-int-coded: true
+              x-encodings: [form, multipart]
+              x-effect-true: converts
+              x-effect-false: no_conversion
+              x-wrong-types:
+                string_word: abc
+                array: [1]
+              x-ignored: "PUT ignores is_converted (not a serializer field; conversion only via status)"
+              x-business-rules: [BR-03]
+              x-requirements: [FR-08, FR-10]
     ValidationError:
       type: object
       required: [error, errors]
@@ -703,6 +787,19 @@ components:
           additionalProperties:
             type: array
             items: {type: string}
+    CustomFieldsError:
+      type: object
+      description: 400 for a custom_fields value that is not an object (x-weakness DEF-A2-005)
+      required: [error, errors]
+      properties:
+        error: {type: boolean, enum: [true]}
+        errors:
+          type: object
+          required: [custom_fields]
+          properties:
+            custom_fields:
+              type: object
+              additionalProperties: {type: string}
     BareFieldErrors:
       type: object
       additionalProperties:

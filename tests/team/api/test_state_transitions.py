@@ -2,9 +2,15 @@
 
 States: assigned, in process, recycled, closed, converted (terminal).
   * every allowed change: 4 x 3 among the open states + 4 x (-> converted)
-  * at least one disallowed change from EACH state: from the open states the
-    only refused move is to a status outside the machine ("won"); from
-    converted: re-convert (status / is_converted / PUT) and every move back.
+  * disallowed transitions: only OUT OF converted (as at unit level, where
+    converted is the only state with disallowed transitions): re-convert
+    (status / is_converted / PUT), converted -> each open state, -> "" (PATCH)
+    and -> assigned (PUT) = 9 tests.
+  * NOT a transition: open state -> "won" is an enum-validation EP case (the
+    target value is outside the status enum, so there is no target state);
+    it is kept here because it reads the lead back like the transition tests.
+  * blank / null status from an open state is ACCEPTED (DEF-A2-015 /
+    DEF-A1-002, test_weaknesses.py::test_def015_blank_status_rejected).
 After every request the lead (and for conversions the Account / Contact /
 Opportunity) is read back.
 """
@@ -65,8 +71,10 @@ def test_allowed_open_to_converted(src, user, admin, make_lead, tracker):
 
 
 @pytest.mark.FR_09
+@pytest.mark.ep
 @pytest.mark.parametrize("src", OPEN, ids=lambda s: s.replace(" ", "_"))
-def test_disallowed_open_to_undefined_state(src, user, make_lead):
+def test_enum_validation_open_status_to_unknown_value(src, user, make_lead):
+    """EP (invalid enum value), not a disallowed transition: "won" is no state."""
     lead_id, _, _ = make_lead(user, tag="su", status=src)
     _, before = lead_detail(user, lead_id)
     r = user.patch(f"/api/leads/{lead_id}/", {"status": "won"})

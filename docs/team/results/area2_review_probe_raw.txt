@@ -1,0 +1,89 @@
+== review probe 2026-11-25T03:12:02+05:00 API http://localhost:8000
+== 1. is_converted on PATCH / PUT (lead status before: assigned)
+PATCH json      is_converted=true     -> 200 {"error": false, "message": "Lead Converted Successfully", "account_id": "3aa7ce6a-c8c8-43f7-816a-575d88287f81", "contac | status after='converted'
+PATCH json      is_converted=false    -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PATCH json      is_converted="false"  -> 200 {"error": false, "message": "Lead Converted Successfully", "account_id": "3aad8f0d-3383-40d9-b961-37bfd11bab79", "contac | status after='converted'
+PATCH json      is_converted="true"   -> 200 {"error": false, "message": "Lead Converted Successfully", "account_id": "63e21c8c-f185-4e25-b701-264643b90c4c", "contac | status after='converted'
+PATCH json      is_converted="0"      -> 200 {"error": false, "message": "Lead Converted Successfully", "account_id": "a32d1a06-e161-4569-b052-a19f0e2c19c9", "contac | status after='converted'
+PATCH json      is_converted="1"      -> 200 {"error": false, "message": "Lead Converted Successfully", "account_id": "40dbcf4d-9f42-48d2-aff2-2b0e67754915", "contac | status after='converted'
+PATCH json      is_converted=null     -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PATCH json      is_converted=0        -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PATCH json      is_converted=1        -> 200 {"error": false, "message": "Lead Converted Successfully", "account_id": "a91139c2-26ec-4719-958f-c176ce277599", "contac | status after='converted'
+PATCH json      is_converted=2        -> 200 {"error": false, "message": "Lead Converted Successfully", "account_id": "48bd7036-e022-445d-a75b-4b3684ead25a", "contac | status after='converted'
+PATCH json      is_converted=-1       -> 200 {"error": false, "message": "Lead Converted Successfully", "account_id": "dbc72fee-de1f-4675-98dd-983b309d951a", "contac | status after='converted'
+PATCH json      is_converted=""       -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PATCH json      is_converted="abc"    -> 200 {"error": false, "message": "Lead Converted Successfully", "account_id": "ef3233b1-7bcf-4fcf-a714-638da70b0687", "contac | status after='converted'
+PATCH json      is_converted=[1]      -> 200 {"error": false, "message": "Lead Converted Successfully", "account_id": "4facd423-3a7b-4805-81c6-f09f2a6f4c3f", "contac | status after='converted'
+PATCH form      is_converted="false"  -> 200 {"error": false, "message": "Lead Converted Successfully", "account_id": "6df5aac0-ac1e-4acc-9f82-1a9166845953", "contac | status after='converted'
+PATCH form      is_converted="true"   -> 200 {"error": false, "message": "Lead Converted Successfully", "account_id": "dbdc72e1-73e8-4ee3-9d12-60600f18c3a4", "contac | status after='converted'
+PATCH form      is_converted="0"      -> 200 {"error": false, "message": "Lead Converted Successfully", "account_id": "999c8696-45ab-4a21-9e81-4e188eb27857", "contac | status after='converted'
+PATCH form      is_converted="1"      -> 200 {"error": false, "message": "Lead Converted Successfully", "account_id": "7e709ef3-761d-4e19-8b0f-05ee61055696", "contac | status after='converted'
+PATCH form      is_converted=""       -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PATCH multipart is_converted="false"  -> 200 {"error": false, "message": "Lead Converted Successfully", "account_id": "85c64fed-0d86-410a-98a1-f5b53ecc5d96", "contac | status after='converted'
+PATCH multipart is_converted="0"      -> 200 {"error": false, "message": "Lead Converted Successfully", "account_id": "d46127bb-6837-4bb5-b3b9-b9d1d14bb63d", "contac | status after='converted'
+PATCH multipart is_converted="true"   -> 200 {"error": false, "message": "Lead Converted Successfully", "account_id": "d3720446-a11d-41ce-be62-ec2b7eeeeb00", "contac | status after='converted'
+PUT   json      is_converted=true     -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   json      is_converted=false    -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   json      is_converted="false"  -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   json      is_converted="true"   -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   json      is_converted="0"      -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   json      is_converted="1"      -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   json      is_converted=null     -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   json      is_converted=0        -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   json      is_converted=1        -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   json      is_converted=2        -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   json      is_converted=-1       -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   json      is_converted=""       -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   json      is_converted="abc"    -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   json      is_converted=[1]      -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   form      is_converted="false"  -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   form      is_converted="true"   -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   form      is_converted="0"      -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   form      is_converted="1"      -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   form      is_converted=""       -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   multipart is_converted="false"  -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   multipart is_converted="0"      -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+PUT   multipart is_converted="true"   -> 200 {"error": false, "message": "Lead updated Successfully"} | status after='assigned'
+== 2. custom_fields (JSON body)
+POST  custom_fields={}           -> 200 {"error":false,"message":"Lead Created Successfully","id":"b657e558-9a96-44ad-803a-9c00c325f538"} | stored={}
+PATCH custom_fields={}           -> 200 {"error":false,"message":"Lead updated Successfully"} | stored={}
+PUT   custom_fields={}           -> 200 {"error":false,"message":"Lead updated Successfully"} | stored={}
+POST  custom_fields={"x": 1}     -> 200 {"error":false,"message":"Lead Created Successfully","id":"d5297480-5eaf-43ea-9108-a286dbe5ac8a"} | stored={}
+PATCH custom_fields={"x": 1}     -> 200 {"error":false,"message":"Lead updated Successfully"} | stored={}
+PUT   custom_fields={"x": 1}     -> 200 {"error":false,"message":"Lead updated Successfully"} | stored={}
+POST  custom_fields=[]           -> 200 {"error":false,"message":"Lead Created Successfully","id":"4d532d12-f0a7-4787-a27d-aacd8e9a08ce"} | stored={}
+PATCH custom_fields=[]           -> 200 {"error":false,"message":"Lead updated Successfully"} | stored={}
+PUT   custom_fields=[]           -> 200 {"error":false,"message":"Lead updated Successfully"} | stored={}
+POST  custom_fields=[1]          -> 400 {"error":true,"errors":{"custom_fields":{"custom_fields":"must be an object"}}} | stored="-"
+PATCH custom_fields=[1]          -> 400 {"error":true,"errors":{"custom_fields":{"custom_fields":"must be an object"}}} | stored={}
+PUT   custom_fields=[1]          -> 400 {"error":true,"errors":{"custom_fields":{"custom_fields":"must be an object"}}} | stored={}
+POST  custom_fields="not-json"   -> 200 {"error":false,"message":"Lead Created Successfully","id":"b4dc79dc-1b2d-40e4-b87d-7d495d8270aa"} | stored={}
+PATCH custom_fields="not-json"   -> 200 {"error":false,"message":"Lead updated Successfully"} | stored={}
+PUT   custom_fields="not-json"   -> 200 {"error":false,"message":"Lead updated Successfully"} | stored={}
+POST  custom_fields="{\"a\": 1}" -> 200 {"error":false,"message":"Lead Created Successfully","id":"17e24ae3-83f1-4b7e-8020-26853d7293d6"} | stored={}
+PATCH custom_fields="{\"a\": 1}" -> 200 {"error":false,"message":"Lead updated Successfully"} | stored={}
+PUT   custom_fields="{\"a\": 1}" -> 200 {"error":false,"message":"Lead updated Successfully"} | stored={}
+POST  custom_fields=5            -> 400 {"error":true,"errors":{"custom_fields":{"custom_fields":"must be an object"}}} | stored="-"
+PATCH custom_fields=5            -> 400 {"error":true,"errors":{"custom_fields":{"custom_fields":"must be an object"}}} | stored={}
+PUT   custom_fields=5            -> 400 {"error":true,"errors":{"custom_fields":{"custom_fields":"must be an object"}}} | stored={}
+POST  custom_fields=true         -> 400 {"error":true,"errors":{"custom_fields":{"custom_fields":"must be an object"}}} | stored="-"
+PATCH custom_fields=true         -> 400 {"error":true,"errors":{"custom_fields":{"custom_fields":"must be an object"}}} | stored={}
+PUT   custom_fields=true         -> 400 {"error":true,"errors":{"custom_fields":{"custom_fields":"must be an object"}}} | stored={}
+POST  custom_fields=false        -> 200 {"error":false,"message":"Lead Created Successfully","id":"db58dc6b-f403-4a67-b964-4f391cd9877a"} | stored={}
+PATCH custom_fields=false        -> 200 {"error":false,"message":"Lead updated Successfully"} | stored={}
+PUT   custom_fields=false        -> 200 {"error":false,"message":"Lead updated Successfully"} | stored={}
+POST  custom_fields=null         -> 200 {"error":false,"message":"Lead Created Successfully","id":"d4c090f8-65b5-4234-897e-24070175a9d3"} | stored={}
+PATCH custom_fields=null         -> 200 {"error":false,"message":"Lead updated Successfully"} | stored={}
+PUT   custom_fields=null         -> 200 {"error":false,"message":"Lead updated Successfully"} | stored={}
+POST  custom_fields=""           -> 200 {"error":false,"message":"Lead Created Successfully","id":"cf921a64-2311-4ea6-bf5f-a1086f06b201"} | stored={}
+PATCH custom_fields=""           -> 200 {"error":false,"message":"Lead updated Successfully"} | stored={}
+PUT   custom_fields=""           -> 200 {"error":false,"message":"Lead updated Successfully"} | stored={}
+== 3. PUT without is_active: JSON vs form vs multipart (is_active before: true)
+PUT   json      body without is_active -> 200 {"error": false, "message": "Lead updated Successfully"} | is_active after=True
+PUT   form      body without is_active -> 200 {"error": false, "message": "Lead updated Successfully"} | is_active after=False
+PUT   multipart body without is_active -> 200 {"error": false, "message": "Lead updated Successfully"} | is_active after=False
+== 4. duplicate e-mail: pre-check path vs DB-constraint path (Kelvin sign U+212A)
+create  k.<tok>@example.com       -> 200 {"error":false,"message":"Lead Created Successfully","id":"ce0f1858-4644-4c3c-93c1-fe568f769302"}
+same    k.<tok>@example.com       -> 400 {"error":true,"errors":{"email":["Another lead in this organisation already uses that email address."]}}
+kelvin  U+212A.<tok>@example.com -> 400 {"error":true,"errors":{"email":["A lead with this email already exists in your organization."]}}
+== cleanup: 78/78 leads, 51 related records deleted

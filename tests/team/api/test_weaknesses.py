@@ -6,21 +6,20 @@ the test XPASS -> the run fails until the defect record is updated. Where the
 behaviour is a documentation mismatch the test asserts the observed fact.
 """
 
-import json
-from pathlib import Path
-
 import pytest
-import requests
 import yaml
 
 import a2lib
-from a2lib import API, Client, lead_detail
+from a2lib import lead_detail
 
 pytestmark = [pytest.mark.api, pytest.mark.weakness]
 
 
 def xfail(defect, why):
-    return pytest.mark.xfail(strict=True, reason=f"{defect}: {why}")
+    # strict: a fixed defect XPASSes and fails the run. raises=AssertionError:
+    # only the asserted defect counts as the expected failure; a crash,
+    # ConnectionError or timeout is reported as a real failure.
+    return pytest.mark.xfail(strict=True, raises=AssertionError, reason=f"{defect}: {why}")
 
 
 @pytest.mark.w1
@@ -197,30 +196,44 @@ def test_def016_phone_one_message_per_cause(user, tracker):
 
 
 @pytest.mark.w1
-# NOT strict: the IntegrityError path only answers when two requests pass the
-# pre-check at the same moment, which depends on timing (seen in the probe and
-# in run 1 = XFAIL, not in run 2 = XPASS; area2_raw_output_run2_flaky.txt).
-@pytest.mark.xfail(strict=False, reason="DEF-A2-016: duplicate-email wording differs on the race path (timing dependent)")
-def test_def016_one_message_per_rule(seed, admin, tracker):
-    import threading
+@pytest.mark.BR_04
+@xfail("DEF-A2-016", "duplicate e-mail: DB-constraint path answers a different message than the pre-check")
+def test_def016_one_message_per_rule(user, tracker):
+    """Deterministic (replaces the timing-dependent 6-thread race check).
+
+    The pre-check (serializer, email__iexact = UPPER() compare) and the DB
+    constraint (Lower(email)) disagree on the Kelvin sign U+212A: upper("K")
+    is itself, lower("K") is "k". So "K.<tok>@example.com" passes the
+    pre-check and reaches the IntegrityError handler, the same handler a
+    concurrent duplicate reaches, every time (no race needed). The duplicate
+    is refused either way (no second lead); only the wording differs.
+    """
     tok = a2lib.new_token()
-    body = a2lib.base_body(tok, "d16")
-    hdr = {"Authorization": f"Bearer {seed['users']['user']['access']}"}
-    msgs = []
+    body = a2lib.base_body(tok, "d16", email=f"k.{tok}@example.com")
+    first = user.post("/api/leads/", body)
+    assert first.status == 200, first
+    tracker.lead(first.json["id"])
+    seq = user.post("/api/leads/", dict(body, first_name="dup"))          # pre-check path
+    db = user.post("/api/leads/", dict(body, email=f"K.{tok}@example.com"))  # constraint path
+    if db.status == 200:
+        tracker.lead(db.json["id"])
+    assert seq.status == 400 and db.status == 400, (seq, db)
+    assert seq.json["errors"]["email"] == db.json["errors"]["email"], (seq.json, db.json)
 
-    def go():
-        r = requests.post(f"{API}/api/leads/", json=body, headers=hdr, timeout=60)
-        if r.status_code == 200:
-            tracker.lead(r.json()["id"])
-        else:
-            msgs.append(json.dumps(r.json().get("errors", {}).get("email")))
 
-    ts = [threading.Thread(target=go) for _ in range(6)]
-    [t.start() for t in ts]
-    [t.join() for t in ts]
-    seq = admin.post("/api/leads/", body)  # sequential duplicate -> pre-check message
-    msgs.append(json.dumps(seq.json["errors"]["email"]))
-    assert len(set(msgs)) == 1, set(msgs)
+@pytest.mark.w2
+@pytest.mark.FR_09
+@pytest.mark.parametrize("encoding", ["form", "multipart"])
+@xfail("DEF-A2-018", "a form / multipart PUT that omits is_active sets it to False")
+def test_def018_form_put_keeps_unsent_is_active(encoding, user, make_lead):
+    lead_id, body, _ = make_lead(user, tag="d18", status="assigned")
+    _, before = lead_detail(user, lead_id)
+    assert before["is_active"] is True
+    r = user.call("PUT", f"/api/leads/{lead_id}/", dict(body, title="edited"), op="leads_update",
+                  encoding=encoding)
+    assert r.status == 200, r
+    _, after = lead_detail(user, lead_id)
+    assert after["is_active"] is True, after["is_active"]
 
 
 @xfail("DEF-A2-017", "500 responses are Django debug HTML pages with stack traces")
