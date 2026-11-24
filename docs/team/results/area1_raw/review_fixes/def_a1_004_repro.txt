@@ -1,0 +1,14 @@
+﻿F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_put_conversion_with_blank_email_is_refused ________________
+unit/test_w2_mcc_request_path.py:327: in test_put_conversion_with_blank_email_is_refused
+    assert resp.status_code == 400, resp.content
+E   AssertionError: b'{"error":false,"message":"Lead Converted Successfully","account_id":"603e0cd2-9518-4b08-8321-79cfddf7726a","contact_id":null,"opportunity_id":"57f2e7e0-c552-49fd-a183-382df19a5bb5"}'
+E   assert 200 == 400
+E    +  where 200 = <Response status_code=200, "application/json">.status_code
+------------------------------ Captured log call -------------------------------
+WARNING  common.middleware.rls_context:rls_context.py:245 Failed to set RLS context: no such function: set_config
+unit/test_w2_mcc_request_path.py::test_put_conversion_with_blank_email_is_refused
+
+=========================== short test summary info ============================
+FAILED unit/test_w2_mcc_request_path.py::test_put_conversion_with_blank_email_is_refused
