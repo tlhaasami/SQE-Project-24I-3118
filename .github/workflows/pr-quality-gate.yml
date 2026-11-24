@@ -3,14 +3,21 @@
 # below succeeds: branch protection requires the single status check
 # "merge-gate" (see docs/team/ci_scenarios/README.md). There are no escape
 # hatches: no continue-on-error, no "|| true"; a failing command fails its job.
+# The upstream Django-CRM workflows are disabled for the team pipeline
+# (.github/workflows-upstream-disabled/README.md).
 #
 # Thresholds (justified from measured evidence in
-# docs/team/results/area1_summary.md):
+# docs/team/results/area1_summary.md and area1_review_fixes.md):
 #   unit coverage of the business-logic scope   = 100 % statements AND branches
 #   mutation score (mutmut, in-scope functions)  >= MUTATION_MIN (see env)
-#   custom business-rule mutants                 = 100 % killed
-#   SonarQube "Area1 Leads Gate" on the scope    = OK (no bugs / vulns / hotspots,
-#                                                  ratings A, dup <= 3 %, coverage floor)
+#   targeted business-rule mutants (17)          = 100 % killed
+#   parametric rule operators (5, AST)           >= OPERATORS_MIN (see env)
+#   SonarQube "Area1 Leads Gate" on the scope    = OK, plus an explicit API check
+#                                                  of bugs / vulns / hotspots = 0,
+#                                                  ratings A, dup <= 3 %, coverage
+#                                                  >= SCOPE_COVERAGE_MIN
+# Jobs after unit-coverage run in PARALLEL: sonarqube, mutation, and the four
+# team suites (matrix). Measured local durations: docs/team/ci_scenarios/README.md.
 name: PR quality gate
 
 on:
@@ -28,16 +35,23 @@ permissions:
   contents: read
 
 env:
-  PYTHON_VERSION: "3.12"
+  # Exact interpreter versions measured locally (backend image: Python
+  # 3.12.16; host: Node v24.18.1), pinned rather than floating minors.
+  PYTHON_VERSION: "3.12.16"
+  NODE_VERSION: "24.18.1"
   DJANGO_SETTINGS_MODULE: crm.test_settings
   SECRET_KEY: ci-only-not-a-secret
   ADMIN_EMAIL: admin@test.com
-  # Measured mutmut score on the in-scope functions after test strengthening:
-  # 596/605 = 98.51 %, and all 9 survivors are argued equivalent, so 98.51 % is
-  # the ceiling for this code. 98 % (rounded down) tolerates no killable
-  # survivor today and at most ~3 new undetected mutants per ~600
-  # (docs/team/results/area1_mutation_analysis.md section 5).
+  # Mutation thresholds from the re-run on the expanded scope (review fixes,
+  # docs/team/results/area1_mutation_analysis.md section 6.6): mutmut measured
+  # 1483/1506 = 98.47 % (23 survivors, each argued equivalent) -> floor 98;
+  # parametric operators measured 108/109 = 99.08 % (1 equivalent) -> 99, i.e.
+  # no new surviving operator mutant. Floors of measured values, not ceilings.
   MUTATION_MIN: "98"
+  OPERATORS_MIN: "99"
+  # Sonar overall coverage floor of the scope project (whole files), measured
+  # value rounded down (docs/team/results/area1_sonar_analysis.md s.5).
+  SCOPE_COVERAGE_MIN: "85"
 
 jobs:
   unit-coverage:
@@ -59,6 +73,7 @@ jobs:
         working-directory: backend
         run: uv sync --frozen
       - name: Unit tests with branch coverage, fail under 100 %
+        # unit/coverage_scope.cfg is the single source of truth of the scope.
         working-directory: tests/team
         run: |
           ../../backend/.venv/bin/python -m pytest unit -p no:randomly \
@@ -79,7 +94,7 @@ jobs:
             tests/team/junit-unit.xml
 
   sonarqube:
-    name: SonarQube analysis + quality gate
+    name: SonarQube analysis + quality gate + metric check
     runs-on: ubuntu-24.04
     needs: unit-coverage
     timeout-minutes: 30
@@ -93,10 +108,14 @@ jobs:
           path: cov
       - name: Place coverage where sonar-project.properties expects it
         run: cp cov/coverage-all.xml docs/team/results/area1_coverage_all.xml
-      - name: Ephemeral SonarQube server, scan, gate (tools/sonar/run_sonar.sh)
-        # The server lives only inside this job, so no SONAR_TOKEN secret is
-        # needed (a token is minted at run time and dies with the job). The
-        # script exits 1 unless the "Area1 Leads Gate" status is OK.
+      - name: Ephemeral SonarQube server, scan, gate, explicit metric check
+        # The server (image pinned by digest in docker-compose.sonar.yml) lives
+        # only inside this job, so no SONAR_TOKEN secret is needed. Because it
+        # is ephemeral every analysis is a FIRST analysis and the gate's
+        # new-code conditions cannot apply; run_sonar.sh therefore also runs
+        # tools/sonar/check_scope_metrics.py, which fails the job unless
+        # bugs = vulnerabilities = hotspots = 0, ratings A, duplication <= 3 %
+        # and coverage >= SCOPE_COVERAGE_MIN, read directly from the API.
         env:
           GATE_ONLY: "1"
           SONAR_ADMIN_PASSWORD: Ci-Ephemeral-Sonar-2026!
@@ -110,10 +129,10 @@ jobs:
             docs/team/results/area1_raw/sonar/
 
   mutation:
-    name: mutation testing gate (mutmut + custom operators)
+    name: mutation testing gate (mutmut + targeted mutants + rule operators)
     runs-on: ubuntu-24.04
     needs: unit-coverage
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -130,7 +149,7 @@ jobs:
         run: |
           uv sync --frozen
           uv pip install --python .venv/bin/python "mutmut==3.8.1"
-      - name: mutmut on the in-scope functions
+      - name: mutmut on the in-scope functions (incl. the W1/W2 view methods)
         env:
           IN_CONTAINER: "1"
           SRC: ${{ github.workspace }}
@@ -140,16 +159,21 @@ jobs:
           mkdir -p "$OUT"
           export PATH="$GITHUB_WORKSPACE/backend/.venv/bin:$PATH"
           bash tools/mutation/run_mutmut.sh ci
-      - name: Custom business-rule mutation operators
+      - name: Targeted business-rule mutants (17)
         run: |
           backend/.venv/bin/python tools/mutation/custom_mutants.py --src backend \
             --tests tests/team --out mutation-out/custom_ci.json
+      - name: Parametric rule operators (AST, 5 operators)
+        run: |
+          backend/.venv/bin/python tools/mutation/rule_operators.py --src backend \
+            --tests tests/team --out mutation-out/operators_ci.json --workers 4
       - name: Mutation score gate
         run: |
           backend/.venv/bin/python tools/mutation/check_score.py \
             --mutmut mutation-out/mutmut_ci_results.txt \
             --custom mutation-out/custom_ci.json \
-            --min "$MUTATION_MIN" --custom-min 100
+            --operators mutation-out/operators_ci.json \
+            --min "$MUTATION_MIN" --custom-min 100 --operators-min "$OPERATORS_MIN"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -157,34 +181,45 @@ jobs:
           path: mutation-out/
 
   team-suites:
-    name: API / e2e / security suites (scripts/team/ci_*.sh)
+    name: team suite ${{ matrix.suite }} (scripts/team/ci_${{ matrix.suite }}.sh)
     runs-on: ubuntu-24.04
     needs: unit-coverage
     timeout-minutes: 60
+    strategy:
+      # Every family of tests runs on each PR, in parallel, each on its own
+      # runner with its own compose project. One failing suite does not cancel
+      # the others (all results are visible), but any failure fails merge-gate.
+      fail-fast: false
+      matrix:
+        suite: [api, e2e, security, recovery]
     steps:
       - uses: actions/checkout@v4
-      # Host-side test runner python (pytest + requests talk to the stack over
-      # HTTP). setup-python avoids the runner's externally-managed system pip.
+      # Host-side test runners: pytest + requests (API, datagen) and
+      # Playwright (e2e, security).
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-      - name: Run every team CI suite script that exists
-        # Contract with the other areas: each suite that can run on a GitHub
-        # runner provides scripts/team/ci_<suite>.sh, which starts what it
-        # needs and exits non-zero on any failure. scripts/team/ci_api.sh
-        # starts db + redis + backend (compose project "sqe-ci"), waits for
-        # /healthz/ with a hard timeout, seeds, regenerates the EP/BVA data
-        # and runs the full API suite (863 tests). Every script found is run
-        # and must pass. Finding none is reported as a notice, not hidden.
-        run: bash scripts/team/run_team_ci_suites.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Run the suite (fails if any REQUIRED suite script is missing)
+        # run_team_ci_suites.sh checks the explicit REQUIRED list
+        # (api e2e security recovery) before running the selected one; each
+        # ci_*.sh starts its own stack (distinct compose project), fails on a
+        # health or suite timeout, and exits non-zero on any failing test.
+        run: bash scripts/team/run_team_ci_suites.sh ${{ matrix.suite }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: team-suites-results
+          name: team-suite-${{ matrix.suite }}
           path: |
             docs/team/results/area2_api_junit.xml
             docs/team/results/area2_datagen_junit.xml
             docs/team/results/area2_api_report.md
+            docs/team/results/ci_e2e/
+            docs/team/results/area3b_raw/security/playwright_results.json
+            docs/team/results/ci_recovery_junit.xml
+            docs/team/results/ci_datagen_junit.xml
           if-no-files-found: warn
 
   merge-gate:

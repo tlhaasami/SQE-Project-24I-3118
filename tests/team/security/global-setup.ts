@@ -11,7 +11,10 @@ import { REPO_ROOT, TOKENS_FILE, RAW_DIR } from './lib';
 
 export default async function globalSetup() {
   const script = fs.readFileSync(path.join(REPO_ROOT, 'scripts/team/mint_tokens.py'));
-  const r = spawnSync('docker', ['compose', 'exec', '-T', 'backend', 'python', 'manage.py', 'shell'], {
+  // CI suites run their own compose project and export TEAM_COMPOSE
+  // (scripts/team/lib_ci_stack.sh); locally it is the developer stack.
+  const dc = (process.env.TEAM_COMPOSE ?? 'docker compose').split(/\s+/).filter(Boolean);
+  const r = spawnSync(dc[0], [...dc.slice(1), 'exec', '-T', 'backend', 'python', 'manage.py', 'shell'], {
     cwd: REPO_ROOT,
     input: script,
     encoding: 'utf8',

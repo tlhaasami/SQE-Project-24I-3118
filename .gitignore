@@ -89,3 +89,8 @@ tests/team/**/node_modules/
 .venv-report/
 docs/team/report/build/
 tests/team/reports/
+# Django file-log handlers write these when tests run from tests/team (review fix F5 vi);
+# already covered by *.log, listed explicitly so they can never be re-added by path.
+tests/team/server.log
+tests/team/security_audit.log
+tests/team/.coverage

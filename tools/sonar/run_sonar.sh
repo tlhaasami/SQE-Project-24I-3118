@@ -35,9 +35,10 @@ OUT="docs/team/results"
 RAW="$OUT/area1_raw/sonar"
 mkdir -p "$RAW"
 PY="${PY:-$(command -v python3 || command -v python)}"   # on Windows: PY=python
-SCANNER_IMAGE="${SCANNER_IMAGE:-sonarsource/sonar-scanner-cli:latest}"
+# Pinned by digest (review fix F5 iii): SonarScanner CLI 8.5.0.16571, the image measured on 2026-11-25.
+SCANNER_IMAGE="${SCANNER_IMAGE:-sonarsource/sonar-scanner-cli@sha256:8bb84373f00346f9a579adb7ccb2999f8cd050ab7167fa9ae08a16069de03c84}"
 GATE="Area1 Leads Gate"
-SCOPE_FILES="backend/leads/workflow.py,backend/leads/access.py,backend/leads/updates.py,backend/leads/services.py,backend/leads/source_rules.py,backend/leads/serializer.py,backend/common/permissions.py"
+SCOPE_FILES="backend/leads/workflow.py,backend/leads/access.py,backend/leads/updates.py,backend/leads/services.py,backend/leads/source_rules.py,backend/leads/serializer.py,backend/common/permissions.py,backend/leads/views/lead_views.py"
 
 log() { echo "[$(date -u +%H:%M:%S)] $*"; }
 
@@ -98,7 +99,7 @@ scan() { # $1 = log name, rest = extra -D properties. The scanner's exit code
   tail -n 5 "$RAW/scanner_${name}.log"
 }
 wait_ce() { # $1 = project key: wait until its background task is processed
-  for i in $(seq 1 120); do
+  for _ in $(seq 1 120); do
     st="$(api "$URL/api/ce/component?component=$1" | "$PY" -c 'import sys,json; d=json.load(sys.stdin); print("PENDING" if d["queue"] else d.get("current",{}).get("status","NONE"))')"
     if [ "$st" != "PENDING" ] && [ "$st" != "NONE" ]; then echo "$st"; return 0; fi
     sleep 3
@@ -135,7 +136,7 @@ if [ "${GATE_ONLY:-0}" != "1" ]; then
       --data-urlencode "qualityProfile=area1-cc-probe" --data-urlencode "project=area1-cc-probe" > /dev/null
   fi
   scan ccprobe -Dsonar.projectKey=area1-cc-probe -Dsonar.projectName=area1-cc-probe \
-    -Dsonar.inclusions="backend/leads/serializer.py,backend/leads/access.py,backend/leads/source_rules.py,backend/leads/updates.py,backend/leads/services.py,backend/common/permissions.py" \
+    -Dsonar.inclusions="backend/leads/serializer.py,backend/leads/access.py,backend/leads/source_rules.py,backend/leads/updates.py,backend/leads/services.py,backend/common/permissions.py,backend/leads/views/lead_views.py" \
     -Dsonar.python.coverage.reportPaths=
   log "cc probe task: $(wait_ce area1-cc-probe)"
   api "$URL/api/issues/search?componentKeys=area1-cc-probe&rules=python:FunctionComplexity,python:S3776&ps=500" | "$PY" -c "import sys,json; s=lambda o: {k: s(v) for k, v in o.items() if k not in ('author', 'assignee')} if isinstance(o, dict) else ([s(v) for v in o] if isinstance(o, list) else o); json.dump(s(json.load(sys.stdin)), sys.stdout, indent=1)" > "$RAW/cc_probe_issues.json"
@@ -155,3 +156,10 @@ if [ "$scope_gate" != "OK" ]; then
   exit 1
 fi
 echo "Quality gate passed for sqe-crm-leads-scope"
+
+# ---------------------------------------------------------------- 8. explicit metric check
+# Compensating control for the ephemeral CI server (every CI analysis is a
+# first analysis, so the gate's new-code conditions are not applied there):
+# read the scope measures from the API and fail unless every threshold holds.
+"$PY" tools/sonar/check_scope_metrics.py "$URL" "$AUTH" sqe-crm-leads-scope \
+  "${SCOPE_COVERAGE_MIN:-85}" "$RAW/scope_metrics_check.json"

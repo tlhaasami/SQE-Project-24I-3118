@@ -13,5 +13,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
 EMAIL="${1:?usage: magic_link_token.sh <email>}"
-docker compose exec -T db psql -U postgres -d crm_db -At -c \
+# CI suites export TEAM_COMPOSE for their own compose project (lib_ci_stack.sh).
+read -r -a DC <<< "${TEAM_COMPOSE:-docker compose}"
+"${DC[@]}" exec -T db psql -U postgres -d crm_db -At -c \
   "SELECT token FROM magic_link_token WHERE lower(email)=lower('${EMAIL//\'/}') AND is_used=false AND delivery='link' AND expires_at > now() ORDER BY created_at DESC LIMIT 1;"

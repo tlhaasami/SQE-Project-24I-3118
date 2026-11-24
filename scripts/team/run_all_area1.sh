@@ -9,8 +9,9 @@
 #   STEPS="unit sonar" bash scripts/team/run_all_area1.sh
 #
 # Steps: unit (tests + coverage reports), sonar (SonarQube scan, metrics,
-# gate), mutation (mutmut + custom operators + score gate), lint (actionlint on
-# the workflow), suites (scripts/team/ci_*.sh of the other areas).
+# gate), mutation (mutmut + 17 targeted mutants + 5 parametric rule operators +
+# score gate), lint (actionlint on the workflow), suites (the REQUIRED
+# scripts/team/ci_*.sh: api, e2e, security, recovery).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 export MSYS_NO_PATHCONV=1
@@ -20,6 +21,7 @@ RAW=$RES/area1_raw
 mkdir -p "$RAW/mutation" "$RAW/sonar"
 PY="${PY:-$(command -v python3 || command -v python)}"
 MUTATION_MIN="${MUTATION_MIN:-$(grep -E '^  MUTATION_MIN:' .github/workflows/pr-quality-gate.yml | grep -oE '[0-9]+')}"
+OPERATORS_MIN="${OPERATORS_MIN:-$(grep -E '^  OPERATORS_MIN:' .github/workflows/pr-quality-gate.yml | grep -oE '[0-9]+')}"
 has() { case " $STEPS " in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
 
 if has unit; then
@@ -34,14 +36,15 @@ if has unit; then
       --cov-report=html:/tests/team/reports/area1_htmlcov --cov-fail-under=100 \
       --junitxml=/tests/team/reports/area1_junit.xml
   " | tee "$RES/area1_pytest_full.txt"
-  # the same run measured with the shared whole-file config (no scope exclusions)
-  docker compose exec -T backend bash -c "cd /tests/team && pytest unit -q -p no:randomly \
-      --cov --cov-config=/tests/team/.coveragerc --cov-report=term-missing" \
-    | grep -E -A12 '^Name ' > "$RES/area1_coverage_wholefile_term.txt"
+  # transparency: the SAME coverage data (.coverage of the run above) reported
+  # per whole file, without the scope exclusions (no second config file)
+  docker compose exec -T backend bash -c "cd /tests/team && coverage report --rcfile=/dev/null --show-missing \
+      --include='*/leads/workflow.py,*/leads/access.py,*/leads/updates.py,*/leads/services.py,*/leads/source_rules.py,*/leads/serializer.py,*/common/permissions.py,*/leads/views/lead_views.py'" \
+    > "$RES/area1_coverage_wholefile_term.txt"
   # whole-backend coverage XML for SonarQube
   docker compose exec -T backend bash -c "cd /tests/team && pytest unit -q -p no:randomly \
       --cov=/app --cov-branch --cov-report=xml:/tests/team/reports/area1_coverage_all.xml" > /dev/null
-  grep -E -A12 '^Name ' "$RES/area1_pytest_full.txt" > "$RES/area1_coverage_scope_term.txt"
+  grep -E -A13 '^Name ' "$RES/area1_pytest_full.txt" > "$RES/area1_coverage_scope_term.txt"
   cp tests/team/reports/area1_coverage_scope.xml "$RES/area1_coverage_scope.xml"
   cp tests/team/reports/area1_coverage_all.xml "$RES/area1_coverage_all.xml"
   cp tests/team/reports/area1_junit.xml "$RES/area1_junit.xml"
@@ -59,15 +62,17 @@ if has mutation; then
   docker build -q -t area1-mutmut -f tools/mutation/Dockerfile tools/mutation
   bash tools/mutation/run_mutmut.sh local
   MUTATION_IMAGE=area1-mutmut bash tools/mutation/run_custom.sh local
+  MUTATION_IMAGE=area1-mutmut bash tools/mutation/run_operators.sh local
   "$PY" tools/mutation/check_score.py --mutmut "$RAW/mutation/mutmut_local_results.txt" \
-    --custom "$RAW/mutation/custom_local.json" --min "$MUTATION_MIN" --custom-min 100 \
+    --custom "$RAW/mutation/custom_local.json" --operators "$RAW/mutation/operators_local.json" \
+    --min "$MUTATION_MIN" --custom-min 100 --operators-min "$OPERATORS_MIN" \
     | tee "$RAW/mutation/gate_local.txt"
 fi
 
 if has lint; then
   echo "== actionlint"
   docker run --rm --mount "type=bind,source=$( (pwd -W 2>/dev/null) || pwd),target=/repo,readonly" -w /repo \
-    rhysd/actionlint:latest -no-color .github/workflows/pr-quality-gate.yml | tee "$RAW/actionlint.txt"
+    rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -no-color .github/workflows/pr-quality-gate.yml | tee "$RAW/actionlint.txt"
 fi
 
 if has suites; then
