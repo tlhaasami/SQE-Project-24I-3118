@@ -1,0 +1,325 @@
+backend-1  |   Applying invoices.0004_estimate_estimatelineitem_invoicetemplate_payment_and_more... OK
+backend-1  |   Applying opportunity.0006_add_opportunity_line_item... OK
+backend-1  |   Applying common.0009_add_org_company_profile... OK
+backend-1  |   Applying common.0010_enable_rls_invoice_models...  Enabled RLS on invoice_template
+backend-1  |   Enabled RLS on payment
+backend-1  |   Enabled RLS on estimate
+backend-1  |   Enabled RLS on estimate_line_item
+backend-1  |   Enabled RLS on recurring_invoice
+backend-1  |   Enabled RLS on recurring_invoice_line_item
+backend-1  |  OK
+backend-1  |   Applying common.0011_enable_rls_opportunity_line_item...  Enabled RLS on opportunity_line_item
+backend-1  |  OK
+backend-1  |   Applying common.0012_add_tag_color_description_isactive... OK
+backend-1  |   Applying tasks.0009_task_kanban... OK
+backend-1  |   Applying leads.0003_add_full_conversion_fields... OK
+backend-1  |   Applying leads.0004_remove_company_model... OK
+backend-1  |   Applying leads.0005_rename_title_to_salutation... OK
+backend-1  |   Applying leads.0006_add_tags_related_name... OK
+backend-1  |   Applying leads.0007_add_title_field... OK
+backend-1  |   Applying leads.0008_remove_unused_fields... OK
+backend-1  |   Applying leads.0009_change_phone_to_charfield... OK
+backend-1  |   Applying leads.0010_add_currency_fields... OK
+backend-1  |   Applying leads.0011_add_enterprise_constraints... OK
+backend-1  |   Applying leads.0012_lead_kanban_pipeline... OK
+backend-1  |   Applying invoices.0005_add_billing_period_po_number_and_lineitem_name... OK
+backend-1  |   Applying invoices.0006_remove_legacy_invoice_fields... OK
+backend-1  |   Applying invoices.0007_add_cancelled_at_field... OK
+backend-1  |   Applying invoices.0008_invoice_custom_fields... OK
+backend-1  |   Applying invoices.0009_estimate_recurring_custom_fields... OK
+backend-1  |   Applying invoices.0010_estimate_accepted_by_email_estimate_accepted_by_name_and_more... OK
+backend-1  |   Applying opportunity.0007_rename_opportunity__opportu_5e4c7e_idx_opportunity_opportu_456e8f_idx_and_more... OK
+backend-1  |   Applying opportunity.0008_add_stage_aging... OK
+backend-1  |   Applying opportunity.0009_salesgoal... OK
+backend-1  |   Applying orders.0001_initial... OK
+backend-1  |   Applying common.0013_enable_rls_orders_salesforce...  Enabled RLS on orders
+backend-1  |   Enabled RLS on order_line_item
+backend-1  |  OK
+backend-1  |   Applying common.0014_magic_link_token... OK
+backend-1  |   Applying common.0015_activity_metadata_alter_activity_action... OK
+backend-1  |   Applying common.0016_add_comment_is_internal... OK
+backend-1  |   Applying common.0017_customfielddefinition... OK
+backend-1  |   Applying common.0018_add_notification... OK
+backend-1  |   Applying common.0019_activity_analytics_idx... OK
+backend-1  |   Applying common.0020_org_csat_enabled... OK
+backend-1  |   Applying common.0021_org_auto_close_children... OK
+backend-1  |   Applying common.0022_alter_activity_action... OK
+backend-1  |   Applying common.0023_alter_customfielddefinition_target_model... OK
+backend-1  |   Applying common.0024_alter_customfielddefinition_target_model... OK
+backend-1  |   Applying common.0025_magic_link_token_otp... OK
+backend-1  |   Applying common.0026_add_user_name... OK
+backend-1  |   Applying common.0027_personalaccesstoken... OK
+backend-1  |   Applying common.0028_restamp_rls_policies...  Skipping opportunity_pipeline (table does not exist)
+backend-1  |   Skipping opportunity_pipeline_stage (table does not exist)
+backend-1  |   Skipping reopen_policy (table does not exist)
+backend-1  |   Skipping escalation_policy (table does not exist)
+backend-1  |   Skipping inbound_mailbox (table does not exist)
+backend-1  |   Skipping email_message (table does not exist)
+backend-1  |   Skipping routing_rule (table does not exist)
+backend-1  |   Skipping routing_rule_state (table does not exist)
+backend-1  |   Skipping case_pipeline (table does not exist)
+backend-1  |   Skipping case_stage (table does not exist)
+backend-1  |   Skipping pack_application (table does not exist)
+backend-1  |   Skipping installed_app (table does not exist)
+backend-1  |   Skipping device_token (table does not exist)
+backend-1  |   Skipping case_watcher (table does not exist)
+backend-1  |   Skipping business_calendar (table does not exist)
+backend-1  |   Skipping business_holiday (table does not exist)
+backend-1  |   Skipping macro (table does not exist)
+backend-1  |   Skipping csat_survey (table does not exist)
+backend-1  |   Skipping time_entry (table does not exist)
+backend-1  |   Skipping project (table does not exist)
+backend-1  |   Skipping project_rate (table does not exist)
+backend-1  |   Skipping approval_rule (table does not exist)
+backend-1  |   Skipping approval (table does not exist)
+backend-1  |   Skipping web_form (table does not exist)
+backend-1  |   Skipping web_form_field (table does not exist)
+backend-1  |   Skipping web_form_submission (table does not exist)
+backend-1  |   Skipping web_form_daily_stat (table does not exist)
+backend-1  |   Skipping lead_source (table does not exist)
+backend-1  |   Skipping lead_intake (table does not exist)
+backend-1  |   Skipping lead_intake_event (table does not exist)
+backend-1  |   Skipping interaction (table does not exist)
+backend-1  |   Skipping webhook_endpoint (table does not exist)
+backend-1  |   Skipping webhook_delivery (table does not exist)
+backend-1  |   Skipping automation_rule (table does not exist)
+backend-1  |   Skipping automation_run (table does not exist)
+backend-1  |   Skipping automation_rotation (table does not exist)
+backend-1  |   Skipping saved_view (table does not exist)
+backend-1  |   Re-stamped RLS policies on 42 table(s)
+backend-1  |  OK
+backend-1  |   Applying common.0029_delete_sessiontoken... OK
+backend-1  |   Applying common.0030_portalaccesstoken... OK
+backend-1  |   Applying cases.0003_fix_contacts_related_name... OK
+backend-1  |   Applying cases.0004_add_tags_field... OK
+backend-1  |   Applying cases.0005_add_tags_related_name... OK
+backend-1  |   Applying cases.0006_fix_case_type_default... OK
+backend-1  |   Applying cases.0007_alter_case_created_by_alter_case_updated_by_and_more... OK
+backend-1  |   Applying cases.0008_add_enterprise_constraints... OK
+backend-1  |   Applying cases.0009_case_kanban... OK
+backend-1  |   Applying cases.0010_reopen_policy... OK
+backend-1  |   Applying cases.0011_case_custom_fields... OK
+backend-1  |   Applying cases.0012_escalation... OK
+backend-1  |   Applying cases.0013_inbound_email... OK
+backend-1  |   Applying cases.0014_routing... OK
+backend-1  |   Applying cases.0015_merge... OK
+backend-1  |   Applying cases.0016_watchers... OK
+backend-1  |   Applying cases.0017_sla_pause... OK
+backend-1  |   Applying cases.0018_case_resolved_idx... OK
+backend-1  |   Applying cases.0019_csatsurvey... OK
+backend-1  |   Applying cases.0020_case_parent_is_problem... OK
+backend-1  |   Applying cases.0021_timeentry... OK
+backend-1  |   Applying cases.0022_approvalrule_approval_and_more... OK
+backend-1  |   Applying cases.0023_case_merge_record... OK
+backend-1  |   Applying cases.0024_emailmessage_mailbox... OK
+backend-1  |   Applying common.0031_backfill_portal_tokens... OK
+backend-1  |   Applying common.0032_vertical_packs... OK
+backend-1  |   Applying common.0033_alter_securityauditlog_event_type... OK
+backend-1  |   Applying common.0034_rls_pipeline_tables...  Stamped RLS policies on 6 pipeline table(s)
+backend-1  |  OK
+backend-1  |   Applying common.0035_sync_is_organization_admin_with_role... OK
+backend-1  |   Applying common.0036_unscope_security_audit_log...  Dropped RLS policies on security_audit_log
+backend-1  |  OK
+backend-1  |   Applying common.0037_org_timezone... OK
+backend-1  |   Applying common.0038_comment_body_and_contact_author... OK
+backend-1  |   Applying common.0039_portal_login_token... OK
+backend-1  |   Applying common.0040_comment_max_length... OK
+backend-1  |   Applying common.0041_clear_stale_rls_force_flags...  No stale force flags found
+backend-1  |  OK
+backend-1  |   Applying common.0042_recompute_tag_slugs... OK
+backend-1  |   Applying common.0043_org_help_center... OK
+backend-1  |   Applying common.0044_saved_view... OK
+backend-1  |   Applying common.0045_securityauditlog_webhook_events... OK
+backend-1  |   Applying common.0046_securityauditlog_record_merged... OK
+backend-1  |   Applying common.0047_calendar_feed_token... OK
+backend-1  |   Applying common.0048_securityauditlog_credential_events... OK
+backend-1  |   Applying cases.0025_inboundmailbox_topic_arn_and_more... OK
+backend-1  |   Applying cases.0026_case_is_sample... OK
+backend-1  |   Applying cases.0027_alter_casepipeline_is_default... OK
+backend-1  |   Applying cases.0028_inboundmailbox_webhook_secret_help_text... OK
+backend-1  |   Applying cases.0029_solution_tags... OK
+backend-1  |   Applying cases.0030_escalationpolicy_first_response_hours_and_more... OK
+backend-1  |   Applying cases.0031_escalationpolicy_next_response_hours... OK
+backend-1  |   Applying common.0049_portal_token_inbound_mailbox... OK
+backend-1  |   Applying common.0050_add_zar_currency... OK
+backend-1  |   Applying common.0051_invoice_numbering... OK
+backend-1  |   Applying common.0052_canonical_org_timezones... OK
+backend-1  |   Applying common.0053_alter_customfielddefinition_target_model... OK
+backend-1  |   Applying common.0054_alter_securityauditlog_event_type... OK
+backend-1  |   Applying common.0055_org_modules... OK
+backend-1  |   Applying common.0056_org_signup_source... OK
+backend-1  |   Applying common.0057_portalaccesstoken_lead_intake... OK
+backend-1  |   Applying contacts.0015_backfill_contact_phone_e164... OK
+backend-1  |   Applying tasks.0010_rename_task_status_kanban_idx_task_status_e6f973_idx_and_more... OK
+backend-1  |   Applying tasks.0011_task_custom_fields... OK
+backend-1  |   Applying tasks.0012_task_is_sample... OK
+backend-1  |   Applying tasks.0013_alter_taskpipeline_is_default... OK
+backend-1  |   Applying tasks.0014_unassign_non_members_from_board_cards... OK
+backend-1  |   Applying leads.0013_lead_custom_fields... OK
+backend-1  |   Applying leads.0014_lead_is_sample... OK
+backend-1  |   Applying leads.0015_alter_lead_is_sample... OK
+backend-1  |   Applying leads.0016_alter_leadpipeline_is_default... OK
+backend-1  |   Applying leads.0017_leadstage_win_probability_range... OK
+backend-1  |   Applying leads.0018_add_zar_currency... OK
+backend-1  |   Applying leads.0019_lead_sources_and_intakes... OK
+backend-1  |   Applying leads.0020_enable_rls_lead_source_and_intake... OK
+backend-1  |   Applying leads.0021_lead_source_campaign_and_phone_e164... OK
+backend-1  |   Applying common.0058_saved_view_lead_source_keys... OK
+backend-1  |   Applying common.0059_org_lead_response_since... OK
+backend-1  |   Applying leads.0022_lead_response_fields... OK
+backend-1  |   Applying invoices.0011_document_number_unique_per_org... OK
+backend-1  |   Applying invoices.0012_tax_rate_and_shipping_validators... OK
+backend-1  |   Applying invoices.0013_org_day_date_defaults... OK
+backend-1  |   Applying invoices.0014_add_zar_currency... OK
+backend-1  |   Applying common.0060_installed_app... OK
+backend-1  |   Applying common.0061_enable_rls_installed_app... OK
+backend-1  |   Applying cases.0032_inboundmailbox_topic_arn_help_text... OK
+backend-1  |   Applying cases.0033_add_zar_currency... OK
+backend-1  |   Applying cases.0034_inboundmailbox_lead_fields... OK
+backend-1  |   Applying common.0062_backfill_installed_apps... OK
+backend-1  |   Applying common.0063_saved_view_module_any_list... OK
+backend-1  |   Applying common.0064_activity_entity_type_custom_record... OK
+backend-1  |   Applying common.0065_lead_alerts_and_device_tokens... OK
+backend-1  |   Applying common.0066_enable_rls_device_token... OK
+backend-1  |   Applying common.0067_org_lead_outcomes_since... OK
+backend-1  |   Applying accounts.0007_account_custom_fields... OK
+backend-1  |   Applying accounts.0008_account_is_sample... OK
+backend-1  |   Applying accounts.0009_add_zar_currency... OK
+backend-1  |   Applying accounts.0010_account_accounts_org_upd_idx... OK
+backend-1  |   Applying admin.0001_initial... OK
+backend-1  |   Applying admin.0002_logentry_remove_auto_add... OK
+backend-1  |   Applying admin.0003_logentry_add_action_flag_choices... OK
+backend-1  |   Applying opportunity.0010_opportunity_custom_fields... OK
+backend-1  |   Applying opportunity.0011_opportunity_kanban_order... OK
+backend-1  |   Applying opportunity.0012_enable_rls_sales_goal... OK
+backend-1  |   Applying opportunity.0013_enable_rls_stage_aging_config... OK
+backend-1  |   Applying opportunity.0014_opportunity_is_sample... OK
+backend-1  |   Applying opportunity.0015_drop_orphan_deal_pipeline_tables... OK
+backend-1  |   Applying opportunity.0016_salesgoal_type_weights_alter_salesgoal_goal_type... OK
+backend-1  |   Applying opportunity.0017_salesgoal_currency... OK
+backend-1  |   Applying opportunity.0018_deal_pipelines... OK
+backend-1  |   Applying opportunity.0019_enable_rls_deal_pipelines... OK
+backend-1  |   Applying opportunity.0020_default_deal_pipelines... OK
+backend-1  |   Applying opportunity.0021_pipeline_required_drop_stage_aging... OK
+backend-1  |   Applying opportunity.0022_add_zar_currency... OK
+backend-1  |   Applying opportunity.0023_opportunity_lead_source_keys... OK
+backend-1  |   Applying opportunity.0024_map_deal_lead_sources... OK
+backend-1  |   Applying automation.0001_initial... OK
+backend-1  |   Applying automation.0002_rule_lead_source_keys... OK
+backend-1  |   Applying business_hours.0001_initial... OK
+backend-1  |   Applying projects.0001_initial... OK
+backend-1  |   Applying tasks.0015_task_project... OK
+backend-1  |   Applying invoices.0015_invoice_project... OK
+backend-1  |   Applying cases.0035_email_message_mailbox_created_index... OK
+backend-1  |   Applying cases.0036_time_entry_project_and_task... OK
+backend-1  |   Applying cases.0037_time_entry_is_sample... OK
+backend-1  |   Applying cases.0038_case_case_org_upd_idx... OK
+backend-1  |   Applying common.0068_profile_is_app... OK
+backend-1  |   Applying contacts.0016_contact_contacts_org_upd_idx... OK
+backend-1  |   Applying django_ses.0001_initial... OK
+backend-1  |   Applying django_ses.0002_blacklistedemail... OK
+backend-1  |   Applying leads.0023_lead_waiting_reminded_at... OK
+backend-1  |   Applying leads.0024_lead_won_at_lost_at... OK
+backend-1  |   Applying interactions.0001_initial... OK
+backend-1  |   Applying interactions.0002_enable_rls... OK
+backend-1  |   Applying interactions.0003_interaction_interaction_org_upd_idx... OK
+backend-1  |   Applying projects.0002_enable_rls... OK
+backend-1  |   Applying projects.0003_project_is_sample... OK
+backend-1  |   Applying projects.0004_retainer... OK
+backend-1  |   Applying invoices.0016_estimate_proposal... OK
+backend-1  |   Applying invoices.0017_invoice_invoice_org_upd_idx... OK
+backend-1  |   Applying leads.0025_lead_lead_org_upd_idx... OK
+backend-1  |   Applying macros.0001_initial... OK
+backend-1  |   Applying macros.0002_macro_actions... OK
+backend-1  |   Applying opportunity.0025_opportunity_opportunity_org_upd_idx... OK
+backend-1  |   Applying orders.0002_replace_null_with_default_empty_on_char_fields... OK
+backend-1  |   Applying orders.0003_remove_order_orders_org_id_9026a7_idx_and_more... OK
+backend-1  |   Applying orders.0004_order_orders_org_id_9026a7_idx_and_more... OK
+backend-1  |   Applying sessions.0001_initial... OK
+backend-1  |   Applying tasks.0016_task_task_org_upd_idx... OK
+backend-1  |   Applying token_blacklist.0001_initial... OK
+backend-1  |   Applying token_blacklist.0002_outstandingtoken_jti_hex... OK
+backend-1  |   Applying token_blacklist.0003_auto_20171017_2007... OK
+backend-1  |   Applying token_blacklist.0004_auto_20171017_2013... OK
+backend-1  |   Applying token_blacklist.0005_remove_outstandingtoken_jti... OK
+backend-1  |   Applying token_blacklist.0006_auto_20171017_2113... OK
+backend-1  |   Applying token_blacklist.0007_auto_20171017_2214... OK
+backend-1  |   Applying token_blacklist.0008_migrate_to_bigautofield... OK
+backend-1  |   Applying token_blacklist.0010_fix_migrate_to_bigautofield... OK
+backend-1  |   Applying token_blacklist.0011_linearizes_history... OK
+backend-1  |   Applying token_blacklist.0012_alter_outstandingtoken_user... OK
+backend-1  |   Applying token_blacklist.0013_alter_blacklistedtoken_options_and_more... OK
+backend-1  |   Applying webforms.0001_initial... OK
+backend-1  |   Applying webforms.0002_backfill_legacy_api_settings... OK
+backend-1  |   Applying webforms.0003_ticket_target... OK
+backend-1  |   Applying webforms.0004_rotation_assignment... OK
+backend-1  |   Applying webforms.0005_webform_lead_source_key... OK
+backend-1  |   Applying webhooks.0001_initial... OK
+backend-1  |   Applying webhooks.0002_teams_format... OK
+backend-1  |   Applying webhooks.0003_webhookendpoint_app... OK
+backend-1  | Creating default admin user (if needed)...
+backend-1  | Created default superuser: admin@localhost
+backend-1  | Collecting static files...
+backend-1  | 
+backend-1  | 0 static files copied to '/app/staticfiles', 157 unmodified.
+backend-1  | Starting development server...
+backend-1  | Watching for file changes with StatReloader
+backend-1  | Performing system checks...
+backend-1  | 
+backend-1  | System check identified no issues (0 silenced).
+backend-1  | November 24, 2026 - 18:34:19
+backend-1  | Django version 6.1.2, using settings 'crm.settings'
+backend-1  | Starting WSGI development server at http://0.0.0.0:8000/
+backend-1  | Quit the server with CONTROL-C.
+backend-1  | 
+backend-1  | WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+backend-1  | For more information on production servers see: https://docs.djangoproject.com/en/6.1/howto/deployment/
+backend-1  | [24/Nov/2026 18:34:19] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:36:11] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | JWT validation failed: failed to resolve host 'db': [Errno -3] Temporary failure in name resolution
+backend-1  | Forbidden: /api/leads/
+backend-1  | [24/Nov/2026 18:36:46] "POST /api/leads/ HTTP/1.1" 403 67
+backend-1  | JWT validation failed: failed to resolve host 'db': [Errno -3] Temporary failure in name resolution
+backend-1  | Forbidden: /api/leads/
+backend-1  | [24/Nov/2026 18:36:55] "POST /api/leads/ HTTP/1.1" 403 67
+backend-1  | [24/Nov/2026 18:37:04] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:37:10] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:37:16] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:37:22] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:37:28] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:37:34] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:37:40] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:37:46] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:37:52] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:37:58] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:38:04] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:38:10] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:38:16] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:38:22] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:38:28] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:38:34] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:38:40] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:38:52] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:38:58] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:39:04] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:39:10] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:39:16] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:39:22] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:39:34] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:39:40] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:39:46] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:39:52] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:39:58] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:40:07] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:41:07] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | JWT validation failed: failed to resolve host 'db': [Errno -3] Temporary failure in name resolution
+backend-1  | Forbidden: /api/leads/
+backend-1  | [24/Nov/2026 18:41:50] "POST /api/leads/ HTTP/1.1" 403 67
+backend-1  | [24/Nov/2026 18:41:51] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:41:53] "POST /api/leads/ HTTP/1.1" 200 97
+backend-1  | Bad Request: /api/leads/
+backend-1  | [24/Nov/2026 18:41:54] "POST /api/leads/ HTTP/1.1" 400 104
+backend-1  | [24/Nov/2026 18:41:55] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | [24/Nov/2026 18:43:27] "GET /healthz/ HTTP/1.1" 200 697
+backend-1  | Bad Request: /api/leads/
+backend-1  | [24/Nov/2026 18:43:28] "POST /api/leads/ HTTP/1.1" 400 104

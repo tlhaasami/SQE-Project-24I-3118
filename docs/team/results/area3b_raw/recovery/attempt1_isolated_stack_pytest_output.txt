@@ -1,0 +1,33 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\python.exe
+rootdir: B:\PersonalFolder\University\SQE-Project\solution\repo\tests\team\perf\isolated
+configfile: pytest.ini
+plugins: anyio-4.14.2, asyncio-1.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 2 items
+
+tests\team\perf\isolated\recovery_isolated_stack.py::test_create_lead_postgres_unavailable_then_retry [recovery] dependency stopped {"service": "db", "rc": 0}
+[recovery] request during outage {"status": 403, "seconds": 8.13, "body": "{\"detail\": \"Organization context is required. Please login again.\"}"}
+FAILED
+tests\team\perf\isolated\recovery_isolated_stack.py::test_create_lead_broker_unavailable_then_retry [recovery] dependency stopped {"service": "redis", "rc": 0}
+[recovery] request during outage {"status": 403, "seconds": 8.03, "body": "{\"detail\": \"Organization context is required. Please login again.\"}"}
+FAILED
+
+================================== FAILURES ===================================
+______________ test_create_lead_postgres_unavailable_then_retry _______________
+tests\team\perf\isolated\recovery_isolated_stack.py:119: in test_create_lead_postgres_unavailable_then_retry
+    assert status is None or status >= 500, "a write was accepted while the DB was down"
+E   AssertionError: a write was accepted while the DB was down
+E   assert (403 is None or 403 >= 500)
+_______________ test_create_lead_broker_unavailable_then_retry ________________
+tests\team\perf\isolated\recovery_isolated_stack.py:151: in test_create_lead_broker_unavailable_then_retry
+    r = compose("stop", "redis")
+                                 
+tests\team\perf\isolated\recovery_isolated_stack.py:68: in wait_api
+    raise AssertionError("isolated API did not come back")
+E   AssertionError: isolated API did not come back
+- generated xml file: B:\b\PersonalFolder\University\SQE-Project\solution\repo\docs\team\results\area3b_raw\recovery\isolated_stack_junit.xml -
+=========================== short test summary info ===========================
+FAILED tests\team\perf\isolated\recovery_isolated_stack.py::test_create_lead_postgres_unavailable_then_retry
+FAILED tests\team\perf\isolated\recovery_isolated_stack.py::test_create_lead_broker_unavailable_then_retry
+======================== 2 failed in 212.31s (0:03:32) ========================

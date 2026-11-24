@@ -1,0 +1,322 @@
+{
+  "advisories": {
+    "1242604": {
+      "findings": [
+        {
+          "version": "1.16.0",
+          "paths": [
+            ".>axios>follow-redirects"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242604,
+      "title": "follow-redirects array-form headers bypass cross-origin credential stripping",
+      "module_name": "follow-redirects",
+      "vulnerable_versions": ">=1.16.0 <1.16.1",
+      "patched_versions": ">=1.16.1",
+      "severity": "high",
+      "cwe": "CWE-200, CWE-212",
+      "github_advisory_id": "GHSA-q3jh-wrc6-jgq8",
+      "url": "https://github.com/advisories/GHSA-q3jh-wrc6-jgq8"
+    },
+    "1242605": {
+      "findings": [
+        {
+          "version": "1.16.0",
+          "paths": [
+            ".>axios>follow-redirects"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242605,
+      "title": "follow-redirects sensitiveHeaders regex escaping can expose credential headers",
+      "module_name": "follow-redirects",
+      "vulnerable_versions": ">=1.16.0 <1.16.1",
+      "patched_versions": ">=1.16.1",
+      "severity": "high",
+      "cwe": "CWE-185, CWE-200",
+      "github_advisory_id": "GHSA-8r9p-f939-6h3c",
+      "url": "https://github.com/advisories/GHSA-8r9p-f939-6h3c"
+    },
+    "1244003": {
+      "findings": [
+        {
+          "version": "1.16.0",
+          "paths": [
+            ".>axios>follow-redirects"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244003,
+      "title": "follow-redirects: Cross-realm sensitiveHeaders arrays are discarded and custom credentials can follow redirects",
+      "module_name": "follow-redirects",
+      "vulnerable_versions": ">=1.16.0 <=1.16.1",
+      "patched_versions": ">=1.16.2",
+      "severity": "high",
+      "cwe": "CWE-201",
+      "github_advisory_id": "GHSA-mrwp-f3q8-3g9p",
+      "url": "https://github.com/advisories/GHSA-mrwp-f3q8-3g9p"
+    },
+    "1244013": {
+      "findings": [
+        {
+          "version": "13.0.6",
+          "paths": [
+            ".>@sentry/sveltekit>@sentry/bundler-plugins>glob",
+            ".>@sentry/sveltekit>@sentry/node>@sentry/bundler-plugins>glob"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244013,
+      "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+      "module_name": "glob",
+      "vulnerable_versions": ">=9.0.0 <=14.0.1",
+      "patched_versions": ">=14.0.2",
+      "severity": "moderate",
+      "cwe": "CWE-400",
+      "github_advisory_id": "GHSA-3g3m-2fjr-6pw4",
+      "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4"
+    },
+    "1244623": {
+      "findings": [
+        {
+          "version": "10.2.6",
+          "paths": [
+            ".>@sentry/sveltekit>@sentry/bundler-plugins>glob>minimatch",
+            ".>@sentry/sveltekit>@sentry/node>@sentry/bundler-plugins>glob>minimatch",
+            ".>@eslint/compat>eslint>@eslint/config-array>minimatch",
+            ".>@eslint/compat>eslint>minimatch",
+            ".>@eslint/js>eslint>@eslint/config-array>minimatch",
+            ".>@eslint/js>eslint>minimatch",
+            ".>eslint>@eslint/config-array>minimatch",
+            ".>eslint>minimatch",
+            ".>eslint-config-prettier>eslint>@eslint/config-array>minimatch",
+            ".>eslint-config-prettier>eslint>minimatch",
+            ".>eslint-plugin-svelte>@eslint-community/eslint-utils>eslint>@eslint/config-array>minimatch",
+            ".>eslint-plugin-svelte>@eslint-community/eslint-utils>eslint>minimatch",
+            ".>eslint-plugin-svelte>eslint>@eslint/config-array>minimatch",
+            ".>eslint-plugin-svelte>eslint>minimatch",
+            ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/parser>@typescript-eslint/typescript-estree>minimatch",
+            ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/parser>eslint>@eslint/config-array>minimatch",
+            ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/parser>eslint>minimatch",
+            ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/type-utils>@typescript-eslint/typescript-estree>minimatch",
+            ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/type-utils>@typescript-eslint/utils>@eslint-community/eslint-utils>eslint>@eslint/config-array>minimatch",
+            ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/type-utils>@typescript-eslint/utils>@eslint-community/eslint-utils>eslint>minimatch",
+            ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/type-utils>@typescript-eslint/utils>@typescript-eslint/typescript-estree>minimatch",
+            ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/type-utils>@typescript-eslint/utils>eslint>@eslint/config-array>minimatch",
+            ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/type-utils>@typescript-eslint/utils>eslint>minimatch",
+            ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/type-utils>eslint>@eslint/config-array>minimatch",
+            ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/type-utils>eslint>minimatch",
+            ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/utils>@eslint-community/eslint-utils>eslint>@eslint/config-array>minimatch",
+            ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/utils>@eslint-community/eslint-utils>eslint>minimatch",
+            ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/utils>@typescript-eslint/typescript-estree>minimatch",
+            ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/utils>eslint>@eslint/config-array>minimatch",
+            ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/utils>eslint>minimatch",
+            ".>typescript-eslint>@typescript-eslint/eslint-plugin>eslint>@eslint/config-array>minimatch",
+            ".>typescript-eslint>@typescript-eslint/eslint-plugin>eslint>minimatch",
+            ".>typescript-eslint>@typescript-eslint/parser>@typescript-eslint/typescript-estree>minimatch",
+            ".>typescript-eslint>@typescript-eslint/parser>eslint>@eslint/config-array>minimatch",
+            ".>typescript-eslint>@typescript-eslint/parser>eslint>minimatch",
+            ".>typescript-eslint>@typescript-eslint/typescript-estree>minimatch",
+            ".>typescript-eslint>@typescript-eslint/utils>@eslint-community/eslint-utils>eslint>@eslint/config-array>minimatch",
+            ".>typescript-eslint>@typescript-eslint/utils>@eslint-community/eslint-utils>eslint>minimatch",
+            ".>typescript-eslint>@typescript-eslint/utils>@typescript-eslint/typescript-estree>minimatch",
+            ".>typescript-eslint>@typescript-eslint/utils>eslint>@eslint/config-array>minimatch",
+            ".>typescript-eslint>@typescript-eslint/utils>eslint>minimatch",
+            ".>typescript-eslint>eslint>@eslint/config-array>minimatch",
+            ".>typescript-eslint>eslint>minimatch"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244623,
+      "title": "minimatch has potential denial of service via globparts amplification",
+      "module_name": "minimatch",
+      "vulnerable_versions": ">=7.0.0 <11.0.1",
+      "patched_versions": ">=11.0.1",
+      "severity": "moderate",
+      "cwe": "CWE-405",
+      "github_advisory_id": "GHSA-g3hv-75wg-m249",
+      "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249"
+    },
+    "1246791": {
+      "findings": [
+        {
+          "version": "3.0.1",
+          "paths": [
+            ".>@sentry/sveltekit>@sveltejs/kit",
+            ".>@sveltejs/adapter-node>@sveltejs/kit",
+            ".>@sveltejs/kit",
+            ".>bits-ui>runed>@sveltejs/kit",
+            ".>bits-ui>svelte-toolbelt>runed>@sveltejs/kit"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246791,
+      "title": "SvelteKit: adapter-node crashes with an unhandled URIError when `reroute` rewrites malformed pathnames",
+      "module_name": "@sveltejs/kit",
+      "vulnerable_versions": ">=3.0.0 <3.1.1",
+      "patched_versions": ">=3.1.1",
+      "severity": "moderate",
+      "cwe": "CWE-248",
+      "github_advisory_id": "GHSA-mw6w-2fmv-pvw3",
+      "url": "https://github.com/advisories/GHSA-mw6w-2fmv-pvw3"
+    },
+    "1246872": {
+      "findings": [
+        {
+          "version": "6.0.0",
+          "paths": [
+            ".>@sveltejs/adapter-node"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246872,
+      "title": "SvelteKit: `@sveltejs/adapter-node` crashes when proxying certain requests via `fetch`",
+      "module_name": "@sveltejs/adapter-node",
+      "vulnerable_versions": ">=6.0.0-next.0 <6.0.1",
+      "patched_versions": ">=6.0.1",
+      "severity": "moderate",
+      "cwe": "CWE-248",
+      "github_advisory_id": "GHSA-rqw3-x7hx-mm3p",
+      "url": "https://github.com/advisories/GHSA-rqw3-x7hx-mm3p"
+    },
+    "1247437": {
+      "findings": [
+        {
+          "version": "3.0.1",
+          "paths": [
+            ".>@sentry/sveltekit>@sveltejs/kit",
+            ".>@sveltejs/adapter-node>@sveltejs/kit",
+            ".>@sveltejs/kit",
+            ".>bits-ui>runed>@sveltejs/kit",
+            ".>bits-ui>svelte-toolbelt>runed>@sveltejs/kit"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1247437,
+      "title": "SvelteKit: Build-time server-only module import guard could fail, resulting in server secrets being statically replaced in client bundle",
+      "module_name": "@sveltejs/kit",
+      "vulnerable_versions": ">=3.0.0 <=3.1.0",
+      "patched_versions": ">=3.1.1",
+      "severity": "high",
+      "cwe": "CWE-200, CWE-668",
+      "github_advisory_id": "GHSA-m9j8-jcmv-hp69",
+      "url": "https://github.com/advisories/GHSA-m9j8-jcmv-hp69"
+    },
+    "1247438": {
+      "findings": [
+        {
+          "version": "3.0.1",
+          "paths": [
+            ".>@sentry/sveltekit>@sveltejs/kit",
+            ".>@sveltejs/adapter-node>@sveltejs/kit",
+            ".>@sveltejs/kit",
+            ".>bits-ui>runed>@sveltejs/kit",
+            ".>bits-ui>svelte-toolbelt>runed>@sveltejs/kit"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1247438,
+      "title": "SvelteKit: DoS while parsing form data from a remote functions `form`",
+      "module_name": "@sveltejs/kit",
+      "vulnerable_versions": ">=2.42.0 <=3.1.0",
+      "patched_versions": ">=3.1.1",
+      "severity": "high",
+      "cwe": "CWE-407",
+      "github_advisory_id": "GHSA-3r8g-jcqq-3p5j",
+      "url": "https://github.com/advisories/GHSA-3r8g-jcqq-3p5j"
+    },
+    "1247439": {
+      "findings": [
+        {
+          "version": "3.0.1",
+          "paths": [
+            ".>@sentry/sveltekit>@sveltejs/kit",
+            ".>@sveltejs/adapter-node>@sveltejs/kit",
+            ".>@sveltejs/kit",
+            ".>bits-ui>runed>@sveltejs/kit",
+            ".>bits-ui>svelte-toolbelt>runed>@sveltejs/kit"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1247439,
+      "title": "SvelteKit: Private `query.batch` functions could collide, producing unexpected parameter / function combinations",
+      "module_name": "@sveltejs/kit",
+      "vulnerable_versions": ">=2.60.1 <=3.1.0",
+      "patched_versions": ">=3.1.1",
+      "severity": "moderate",
+      "cwe": "CWE-863",
+      "github_advisory_id": "GHSA-6cf5-gc4q-fm3x",
+      "url": "https://github.com/advisories/GHSA-6cf5-gc4q-fm3x"
+    },
+    "1247441": {
+      "findings": [
+        {
+          "version": "3.0.1",
+          "paths": [
+            ".>@sentry/sveltekit>@sveltejs/kit",
+            ".>@sveltejs/adapter-node>@sveltejs/kit",
+            ".>@sveltejs/kit",
+            ".>bits-ui>runed>@sveltejs/kit",
+            ".>bits-ui>svelte-toolbelt>runed>@sveltejs/kit"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1247441,
+      "title": "SvelteKit: Protocol-relative module import during server-side route resolution allows cross-origin script execution",
+      "module_name": "@sveltejs/kit",
+      "vulnerable_versions": ">=3.0.0 <3.1.1",
+      "patched_versions": ">=3.1.1",
+      "severity": "moderate",
+      "cwe": "CWE-79",
+      "github_advisory_id": "GHSA-rqp5-r3wg-vg35",
+      "url": "https://github.com/advisories/GHSA-rqp5-r3wg-vg35"
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 6,
+      "high": 5,
+      "critical": 0
+    },
+    "dependencies": 121,
+    "devDependencies": 197,
+    "optionalDependencies": 124,
+    "totalDependencies": 419
+  }
+}

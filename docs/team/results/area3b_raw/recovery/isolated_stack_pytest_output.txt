@@ -1,0 +1,30 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\python.exe
+rootdir: B:\PersonalFolder\University\SQE-Project\solution\repo\tests\team\perf\isolated
+configfile: pytest.ini
+plugins: anyio-4.14.2, asyncio-1.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 2 items
+
+tests\team\perf\isolated\recovery_isolated_stack.py::test_create_lead_postgres_unavailable_then_retry [recovery] dependency stopped {"service": "db", "rc": 0}
+[recovery] request during outage {"status": 403, "seconds": 8.04, "body": "{\"detail\": \"Organization context is required. Please login again.\"}"}
+[recovery] dependency restored {"service": "db", "db_ready_after_s": 0.5, "api_ready_after_s": 0.1}
+[recovery] persisted after failure {"rows": []}
+[recovery] retry {"status": 200, "seconds": 1.56, "body": "{\"error\":false,\"message\":\"Lead Created Successfully\",\"id\":\"8132d81d-3a9a-466d-bec6-9f2c72a55aa5\"}"}
+[recovery] final state {"rows": [["8132d81d-3a9a-466d-bec6-9f2c72a55aa5", "assigned", "1"]]}
+[recovery] second retry (same payload) {"status": 400, "body": "{\"error\":true,\"errors\":{\"email\":[\"Another lead in this organisation already uses that email address.\"]}}"}
+PASSED
+tests\team\perf\isolated\recovery_isolated_stack.py::test_create_lead_broker_unavailable_then_retry [recovery] dependency stopped {"service": "redis", "rc": 0}
+[recovery] request during outage {"status": null, "seconds": 90.01, "body": "ReadTimeout: HTTPConnectionPool(host='localhost', port=18000): Read timed out. (read timeout=90)"}
+[recovery] dependency restored {"service": "redis", "api_ready_after_s": 0.0}
+[recovery] persisted after failure {"rows": [["44bf0686-8845-4b27-8174-ff4ba55ec222", "assigned", "1"]], "consistent_with_response": false}
+[recovery] retry {"status": 400, "seconds": 0.12, "body": "{\"error\":true,\"errors\":{\"email\":[\"Another lead in this organisation already uses that email address.\"]}}"}
+[recovery] final state {"rows": [["44bf0686-8845-4b27-8174-ff4ba55ec222", "assigned", "1"]]}
+PASSED
+
+=================================== PASSES ====================================
+- generated xml file: B:\b\PersonalFolder\University\SQE-Project\solution\repo\docs\team\results\area3b_raw\recovery\isolated_stack_junit.xml -
+=========================== short test summary info ===========================
+PASSED tests\team\perf\isolated\recovery_isolated_stack.py::test_create_lead_postgres_unavailable_then_retry
+PASSED tests\team\perf\isolated\recovery_isolated_stack.py::test_create_lead_broker_unavailable_then_retry
+======================== 2 passed in 123.76s (0:02:03) ========================

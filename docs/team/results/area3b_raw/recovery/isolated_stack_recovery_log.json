@@ -1,0 +1,100 @@
+[
+  {
+    "t": "2026-11-24T23:41:42",
+    "step": "dependency stopped",
+    "service": "db",
+    "rc": 0
+  },
+  {
+    "t": "2026-11-24T23:41:50",
+    "step": "request during outage",
+    "status": 403,
+    "seconds": 8.04,
+    "body": "{\"detail\": \"Organization context is required. Please login again.\"}"
+  },
+  {
+    "t": "2026-11-24T23:41:51",
+    "step": "dependency restored",
+    "service": "db",
+    "db_ready_after_s": 0.5,
+    "api_ready_after_s": 0.1
+  },
+  {
+    "t": "2026-11-24T23:41:52",
+    "step": "persisted after failure",
+    "rows": []
+  },
+  {
+    "t": "2026-11-24T23:41:53",
+    "step": "retry",
+    "status": 200,
+    "seconds": 1.56,
+    "body": "{\"error\":false,\"message\":\"Lead Created Successfully\",\"id\":\"8132d81d-3a9a-466d-bec6-9f2c72a55aa5\"}"
+  },
+  {
+    "t": "2026-11-24T23:41:54",
+    "step": "final state",
+    "rows": [
+      [
+        "8132d81d-3a9a-466d-bec6-9f2c72a55aa5",
+        "assigned",
+        "1"
+      ]
+    ]
+  },
+  {
+    "t": "2026-11-24T23:41:54",
+    "step": "second retry (same payload)",
+    "status": 400,
+    "body": "{\"error\":true,\"errors\":{\"email\":[\"Another lead in this organisation already uses that email address.\"]}}"
+  },
+  {
+    "t": "2026-11-24T23:41:56",
+    "step": "dependency stopped",
+    "service": "redis",
+    "rc": 0
+  },
+  {
+    "t": "2026-11-24T23:43:26",
+    "step": "request during outage",
+    "status": null,
+    "seconds": 90.01,
+    "body": "ReadTimeout: HTTPConnectionPool(host='localhost', port=18000): Read timed out. (read timeout=90)"
+  },
+  {
+    "t": "2026-11-24T23:43:27",
+    "step": "dependency restored",
+    "service": "redis",
+    "api_ready_after_s": 0.0
+  },
+  {
+    "t": "2026-11-24T23:43:27",
+    "step": "persisted after failure",
+    "rows": [
+      [
+        "44bf0686-8845-4b27-8174-ff4ba55ec222",
+        "assigned",
+        "1"
+      ]
+    ],
+    "consistent_with_response": false
+  },
+  {
+    "t": "2026-11-24T23:43:28",
+    "step": "retry",
+    "status": 400,
+    "seconds": 0.12,
+    "body": "{\"error\":true,\"errors\":{\"email\":[\"Another lead in this organisation already uses that email address.\"]}}"
+  },
+  {
+    "t": "2026-11-24T23:43:28",
+    "step": "final state",
+    "rows": [
+      [
+        "44bf0686-8845-4b27-8174-ff4ba55ec222",
+        "assigned",
+        "1"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+[2026-11-24 23:35:19] part 1: test-double recovery tests (backend container, SQLite test DB); git d24dc2d
+RECOVERY convert[before_contact_write]: before={'leads': [{'id': UUID('0b6ade0b-1f33-4eb1-9297-2ca3c10139da'), 'status': 'in process'}], 'accounts': 0, 'contacts': 0, 'opportunities': 0} after_failure={'leads': [{'id': UUID('0b6ade0b-1f33-4eb1-9297-2ca3c10139da'), 'status': 'in process'}], 'accounts': 0, 'contacts': 0, 'opportunities': 0} final={'leads': [{'id': UUID('0b6ade0b-1f33-4eb1-9297-2ca3c10139da'), 'status': 'converted'}], 'accounts': 1, 'contacts': 1, 'opportunities': 1} retry2=400
+PASSED
+RECOVERY convert[before_opportunity_write]: before={'leads': [{'id': UUID('ef949194-22fd-4aa7-8fd1-69392ad48861'), 'status': 'in process'}], 'accounts': 0, 'contacts': 0, 'opportunities': 0} after_failure={'leads': [{'id': UUID('ef949194-22fd-4aa7-8fd1-69392ad48861'), 'status': 'in process'}], 'accounts': 0, 'contacts': 0, 'opportunities': 0} final={'leads': [{'id': UUID('ef949194-22fd-4aa7-8fd1-69392ad48861'), 'status': 'converted'}], 'accounts': 1, 'contacts': 1, 'opportunities': 1} retry2=400
+PASSED
+RECOVERY convert[before_lead_status_write]: before={'leads': [{'id': UUID('ab0523b1-5e67-4ab2-b316-ff3fe41476a5'), 'status': 'in process'}], 'accounts': 0, 'contacts': 0, 'opportunities': 0} after_failure={'leads': [{'id': UUID('ab0523b1-5e67-4ab2-b316-ff3fe41476a5'), 'status': 'in process'}], 'accounts': 0, 'contacts': 0, 'opportunities': 0} final={'leads': [{'id': UUID('ab0523b1-5e67-4ab2-b316-ff3fe41476a5'), 'status': 'converted'}], 'accounts': 1, 'contacts': 1, 'opportunities': 1} retry2=400
+PASSED
+RECOVERY create[insert]: failed=500 retry=200 dup=400 final_leads=1
+PASSED
+RECOVERY create[after_insert]: failed=500 persisted_after_failure=[{'id': UUID('a34183c0-383c-4010-896d-e17769ce161c'), 'status': 'assigned'}]
+RECOVERY create[after_insert]: retry=400 b'{"error":true,"errors":{"email":["Another lead in this organisation already uses that email address."]}}'
+RECOVERY create[after_insert]: final leads=1 assignees=[[]]
+XFAILDestroying test database for alias 'default'...
+ERROR    django.request:log.py:283 Internal Server Error: /api/leads/0b6ade0b-1f33-4eb1-9297-2ca3c10139da/
+ERROR    django.request:log.py:283 Internal Server Error: /api/leads/ef949194-22fd-4aa7-8fd1-69392ad48861/
+ERROR    django.request:log.py:283 Internal Server Error: /api/leads/ab0523b1-5e67-4ab2-b316-ff3fe41476a5/
+ERROR    django.request:log.py:283 Internal Server Error: /api/leads/
+PASSED perf/recovery/test_recovery_test_double.py::test_convert_lead_db_failure_then_retry[before_contact_write]
+PASSED perf/recovery/test_recovery_test_double.py::test_convert_lead_db_failure_then_retry[before_opportunity_write]
+PASSED perf/recovery/test_recovery_test_double.py::test_convert_lead_db_failure_then_retry[before_lead_status_write]
+PASSED perf/recovery/test_recovery_test_double.py::test_create_lead_db_down_before_insert_then_retry
+XFAIL perf/recovery/test_recovery_test_double.py::test_create_lead_db_down_after_insert_leaves_no_partial_record - DEF-A3B-004: lead create is not atomic; a failure after the INSERT leaves a committed lead without its assignees and the retry is refused as a duplicate
+=================== 4 passed, 1 xfailed, 1 warning in 29.70s ===================
+[2026-11-24 23:36:09] part 1 exit 0
+[2026-11-24 23:36:09] part 2: real outage on the isolated stack (area3b)
+tests\team\perf\isolated\recovery_isolated_stack.py::test_create_lead_postgres_unavailable_then_retry [recovery] dependency stopped {"service": "db", "rc": 0}
+[recovery] request during outage {"status": 403, "seconds": 8.13, "body": "{\"detail\": \"Organization context is required. Please login again.\"}"}
+FAILED
+tests\team\perf\isolated\recovery_isolated_stack.py::test_create_lead_broker_unavailable_then_retry [recovery] dependency stopped {"service": "redis", "rc": 0}
+[recovery] request during outage {"status": 403, "seconds": 8.03, "body": "{\"detail\": \"Organization context is required. Please login again.\"}"}
+FAILED
+FAILED tests\team\perf\isolated\recovery_isolated_stack.py::test_create_lead_postgres_unavailable_then_retry
+FAILED tests\team\perf\isolated\recovery_isolated_stack.py::test_create_lead_broker_unavailable_then_retry
+======================== 2 failed in 212.31s (0:03:32) ========================
+[2026-11-24 23:39:57] part 2 exit 1
+AREA3B_DB_STATE {"org": "SQE Team Org", "leads_total_before": 3, "area3b_leads_before": 0, "rows_deleted_incl_cascade": 0, "leads_total_after": 3, "area3b_leads_after": 0}

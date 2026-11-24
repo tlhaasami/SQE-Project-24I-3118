@@ -1,0 +1,28 @@
+[
+  {
+    "t": "2026-11-24T23:36:37",
+    "step": "dependency stopped",
+    "service": "db",
+    "rc": 0
+  },
+  {
+    "t": "2026-11-24T23:36:46",
+    "step": "request during outage",
+    "status": 403,
+    "seconds": 8.13,
+    "body": "{\"detail\": \"Organization context is required. Please login again.\"}"
+  },
+  {
+    "t": "2026-11-24T23:36:47",
+    "step": "dependency stopped",
+    "service": "redis",
+    "rc": 0
+  },
+  {
+    "t": "2026-11-24T23:36:55",
+    "step": "request during outage",
+    "status": 403,
+    "seconds": 8.03,
+    "body": "{\"detail\": \"Organization context is required. Please login again.\"}"
+  }
+]
