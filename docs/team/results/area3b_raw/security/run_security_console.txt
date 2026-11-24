@@ -1,0 +1,7 @@
+[2026-11-25 01:01:53] start; git 9dd221f; stack health: 200 / UI 200
+[2026-11-25 01:02:08] ZAP up: {"version":"2.17.0"} (image zaproxy/zap-stable:latest)
+[2026-11-25 01:02:09] through-proxy check: UI 200 API 200
+[2026-11-25 01:05:04] playwright exit 0 in 175 s
+[2026-11-25 01:05:59] passive scan queue empty (recordsToScan=0); spider/ascan never started: spider={"scans":[]} ascan={"scans":[]}
+[2026-11-25 01:06:16] ZAP exported: {  "exported_at": "2026-11-25T01:06:14",  "zap_version": "2.17.0",  "image": "zaproxy/zap-stable:latest",  "mode": "passive only (proxy); spider and active scan not used",  "messages_proxied": "14315",  "alert_instances": 4734}
+[2026-11-25 01:06:16] done (playwright rc=0)

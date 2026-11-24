@@ -1,0 +1,68 @@
+{
+  "run_at": "2026-11-24T20:05:03.584Z",
+  "ui": "http://localhost:5181",
+  "api": "http://localhost:8000",
+  "zap_proxy": "http://localhost:8090",
+  "checks": [
+    {
+      "id": "SC-01",
+      "role": "USER (sqe.user2, real sign-in)",
+      "action": "Cookie jwt_access attributes",
+      "channel": "UI",
+      "requirement": "Session control",
+      "expected": "HttpOnly=true, SameSite=Lax|Strict, Secure=true on HTTPS deployments (dev over http: false by design)",
+      "observed": "HttpOnly=true, SameSite=Lax, Secure=false, lifetime=1.0 d",
+      "result": "PASS",
+      "evidence": "session_set_cookie_headers.json",
+      "at": "2026-11-24T20:05:01.753Z"
+    },
+    {
+      "id": "SC-02",
+      "role": "USER (sqe.user2, real sign-in)",
+      "action": "Cookie jwt_refresh attributes",
+      "channel": "UI",
+      "requirement": "Session control",
+      "expected": "HttpOnly=true, SameSite=Lax|Strict, Secure=true on HTTPS deployments (dev over http: false by design)",
+      "observed": "HttpOnly=true, SameSite=Lax, Secure=false, lifetime=365.0 d",
+      "result": "PASS",
+      "evidence": "session_set_cookie_headers.json",
+      "at": "2026-11-24T20:05:01.753Z"
+    },
+    {
+      "id": "SC-03",
+      "role": "USER (sqe.user2)",
+      "action": "Cookie org attributes",
+      "channel": "UI",
+      "requirement": "Session control",
+      "expected": "SameSite=Strict; holds only the org id (not a credential); HttpOnly not required",
+      "observed": "HttpOnly=true, SameSite=Strict, Secure=false, lifetime=365.0 d",
+      "result": "PASS",
+      "evidence": "session_set_cookie_headers.json",
+      "at": "2026-11-24T20:05:01.753Z"
+    },
+    {
+      "id": "SC-04",
+      "role": "USER",
+      "action": "UI page /leads security headers",
+      "channel": "UI",
+      "requirement": "Security headers",
+      "expected": "CSP, X-Frame-Options (or frame-ancestors), X-Content-Type-Options, Referrer-Policy present",
+      "observed": "missing: content-security-policy, x-frame-options, x-content-type-options, referrer-policy",
+      "result": "FAIL",
+      "evidence": "security_headers.json",
+      "at": "2026-11-24T20:05:03.564Z"
+    },
+    {
+      "id": "SC-05",
+      "role": "any",
+      "action": "API CORS pre-flight from a foreign origin (OPTIONS /api/leads/)",
+      "channel": "API",
+      "requirement": "CORS",
+      "expected": "foreign origin not allowed (no Access-Control-Allow-Origin for http://evil.example)",
+      "observed": "HTTP 200, Access-Control-Allow-Origin=*, Allow-Credentials=absent; API X-Frame-Options=DENY, X-Content-Type-Options=nosniff",
+      "result": "FAIL",
+      "evidence": "security_headers.json",
+      "at": "2026-11-24T20:05:03.564Z"
+    }
+  ]
+}

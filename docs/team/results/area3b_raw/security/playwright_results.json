@@ -1,0 +1,903 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\playwright.config.ts",
+    "rootDir": "B:/PersonalFolder/University/SQE-Project/solution/repo/tests/team/security",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "B:/PersonalFolder/University/SQE-Project/solution/repo/docs/team/results/area3b_raw/security/test-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "B:/PersonalFolder/University/SQE-Project/solution/repo/tests/team/security",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\docs\\team\\results\\area3b_raw\\security\\test-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security",
+        "snapshotDir": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security",
+        "testIgnore": [],
+        "testMatch": "*.spec.ts",
+        "timeout": 90000,
+        "use": {
+          "proxy": {
+            "server": "http://localhost:8090"
+          },
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../../../docs/team/results/area3b_raw/security/playwright_results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "../../../docs/team/results/area3b_raw/security/playwright-report",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "access_matrix.spec.ts",
+      "file": "access_matrix.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC-01 USER creates a lead through the UI (W1) - allowed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5240,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "AC-01 USER Create lead (W1) via /leads/new: expected allowed: redirect to /leads/<id>, lead stored with created_by = USER | observed redirect /leads/f1ba9d58-9026-48ea-b31a-025088aab213; API read-back email match=true, created_by=\"sqe.user@example.com\" -> PASS\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-24T20:02:21.612Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21a4ee6be6b59e04c642-d3af167c5175c77312a8",
+          "file": "access_matrix.spec.ts",
+          "line": 80,
+          "column": 1
+        },
+        {
+          "title": "AC-02 ADMIN opens the USER's lead in the UI - allowed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1894,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "AC-02 ADMIN Read another member's lead (/leads/<id>): expected allowed: HTTP 200, lead shown | observed HTTP 200, lead name visible=true -> PASS\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-24T20:02:27.638Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21a4ee6be6b59e04c642-b47d66abe1399a04ebba",
+          "file": "access_matrix.spec.ts",
+          "line": 108,
+          "column": 1
+        },
+        {
+          "title": "AC-03 USER opens the ADMIN's private lead in the UI - denied (404)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1648,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "AC-03 USER Read ADMIN's lead (not creator/assignee) (/leads/<id>): expected denied: HTTP 404, no lead data | observed HTTP 404, lead data visible=false -> PASS\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-24T20:02:29.562Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21a4ee6be6b59e04c642-581c20cd27ebfad35acf",
+          "file": "access_matrix.spec.ts",
+          "line": 125,
+          "column": 1
+        },
+        {
+          "title": "AC-04 USER changes the status of their own lead in the UI (W2) - allowed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 43612,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "AC-04 USER Update status of own lead assigned -> in process (/leads/<id>/edit): expected allowed: status persisted as 'in process' | observed API read-back status='in process' (HTTP 200) -> PASS\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-24T20:02:31.241Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21a4ee6be6b59e04c642-d1f708f31eec496f261d",
+          "file": "access_matrix.spec.ts",
+          "line": 141,
+          "column": 1
+        },
+        {
+          "title": "AC-05 second USER changes the status of the USER's lead via API - denied (404)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 350,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "AC-05 USER (sqe.user2, not creator/assignee) PATCH /api/leads/<id>/ {status: closed} on another USER's lead: expected denied: 404, status unchanged ('in process') | observed HTTP 404 {\"detail\":\"No Lead matches the given query.\"}; status after='in process' -> PASS\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-24T20:03:14.884Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21a4ee6be6b59e04c642-1319f718e77d06e39ec3",
+          "file": "access_matrix.spec.ts",
+          "line": 162,
+          "column": 1
+        },
+        {
+          "title": "AC-06 second USER converts the USER's lead via API - denied (404)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 371,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "AC-06 USER (sqe.user2) Convert another USER's lead (PATCH status=converted): expected denied: 404, lead not converted, nothing created | observed HTTP 404; status after='in process' -> PASS\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-24T20:03:15.264Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21a4ee6be6b59e04c642-08d4ebb4f97275bd35d6",
+          "file": "access_matrix.spec.ts",
+          "line": 176,
+          "column": 1
+        },
+        {
+          "title": "AC-07 USER converts their own lead in the UI (W2) - allowed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4544,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "AC-07 USER Convert own lead (\"Convert lead\" on /leads/<id>): expected allowed: 'Converted' panel, status 'converted' | observed panel shown=true; status after='converted' -> PASS\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-24T20:03:15.663Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21a4ee6be6b59e04c642-1cd928ca6c7283da22d2",
+          "file": "access_matrix.spec.ts",
+          "line": 189,
+          "column": 1
+        },
+        {
+          "title": "AC-08 USER lists leads via API - only own/assigned leads",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 743,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "AC-08 USER vs ADMIN List leads (GET /api/leads/): expected USER list excludes ADMIN's private lead, includes the lead assigned to USER; ADMIN list includes both | observed USER: private=false, assigned=true (12 rows); ADMIN: private=true, assigned=true (14 rows) -> PASS\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-24T20:03:20.230Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21a4ee6be6b59e04c642-511b71bf086e43604a0e",
+          "file": "access_matrix.spec.ts",
+          "line": 215,
+          "column": 1
+        },
+        {
+          "title": "AC-09 USER (assignee, not creator) deletes the ADMIN's lead - denied (403)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 374,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "AC-09 USER (assignee) DELETE /api/leads/<id>/ of a lead ADMIN created and assigned to USER: expected denied: 403, lead still exists | observed HTTP 403 {\"error\":true,\"errors\":\"you don't have permission to delete this lead\"}; lead still readable=true -> PASS\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-24T20:03:20.999Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21a4ee6be6b59e04c642-bdc70b3f10cf3bfaa514",
+          "file": "access_matrix.spec.ts",
+          "line": 232,
+          "column": 1
+        },
+        {
+          "title": "AC-10 ADMIN deletes a lead created by someone else - allowed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 511,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "AC-10 ADMIN DELETE /api/leads/<id>/ of a USER's lead: expected allowed: 200, lead gone (404 afterwards) | observed HTTP 200; GET afterwards 404 -> PASS\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-24T20:03:21.399Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21a4ee6be6b59e04c642-3278a625f413f3e5c699",
+          "file": "access_matrix.spec.ts",
+          "line": 245,
+          "column": 1
+        },
+        {
+          "title": "AC-11 anonymous client creates a lead via API - denied",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 389,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "AC-11 anonymous (no JWT) POST /api/leads/: expected denied: 401/403, nothing stored | observed HTTP 403 {\"detail\": \"Organization context is required. Please login again.\"}; stored=false -> PASS\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-24T20:03:21.943Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21a4ee6be6b59e04c642-a630d6eb2b54f8ff7921",
+          "file": "access_matrix.spec.ts",
+          "line": 260,
+          "column": 1
+        },
+        {
+          "title": "AC-12 anonymous browser opens /leads - redirected to sign-in",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 39016,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "AC-12 anonymous (no cookies) Open /leads: expected denied: redirect to /login | observed final URL /login -> PASS\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-24T20:03:22.358Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\access_matrix.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21a4ee6be6b59e04c642-6b5fe70f3a2ed7ef8788",
+          "file": "access_matrix.spec.ts",
+          "line": 276,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "session_controls.spec.ts",
+      "file": "session_controls.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "SC-01..03 cookies issued by the real magic-link sign-in",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\session_controls.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 58345,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-24T20:04:03.400Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\session_controls.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2f43ee8afde8a1687cea-6ae62fa904dee2b98b2e",
+          "file": "session_controls.spec.ts",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "SC-04..05 security response headers of the UI and the API",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\session_controls.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1789,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-24T20:05:01.766Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\security\\session_controls.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2f43ee8afde8a1687cea-004da35e96ece2122b47",
+          "file": "session_controls.spec.ts",
+          "line": 74,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-24T20:02:12.280Z",
+    "duration": 171591.462,
+    "expected": 14,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

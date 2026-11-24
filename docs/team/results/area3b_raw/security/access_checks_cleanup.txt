@@ -1,0 +1,6 @@
+DELETE /api/opportunities/be942744-3b94-4a88-ac38-01613ca27c4b/ -> 200
+DELETE /api/contacts/eee513c9-1963-4323-805b-bb1ec573e165/ -> 200
+DELETE /api/accounts/942e74ed-317e-4c16-bce4-60b88e432c3d/ -> 200
+DELETE /api/leads/0faa2dd2-6da5-4d1e-a80a-4e813b36824a/ -> 200
+DELETE /api/leads/843f9ee9-4541-4676-8c6e-bfcfcc2920a1/ -> 200
+DELETE /api/leads/f1ba9d58-9026-48ea-b31a-025088aab213/ -> 200

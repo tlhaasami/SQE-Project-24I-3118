@@ -1,0 +1,32 @@
+[area3b global-setup] tokens minted for org SQE Team Org (f3d0101b-66c1-4cff-806d-6de8ad428684)
+
+Running 14 tests using 1 worker
+
+AC-01 USER Create lead (W1) via /leads/new: expected allowed: redirect to /leads/<id>, lead stored with created_by = USER | observed redirect /leads/f1ba9d58-9026-48ea-b31a-025088aab213; API read-back email match=true, created_by="sqe.user@example.com" -> PASS
+  ok  1 access_matrix.spec.ts:80:1 › AC-01 USER creates a lead through the UI (W1) - allowed (5.2s)
+AC-02 ADMIN Read another member's lead (/leads/<id>): expected allowed: HTTP 200, lead shown | observed HTTP 200, lead name visible=true -> PASS
+  ok  2 access_matrix.spec.ts:108:1 › AC-02 ADMIN opens the USER's lead in the UI - allowed (1.9s)
+AC-03 USER Read ADMIN's lead (not creator/assignee) (/leads/<id>): expected denied: HTTP 404, no lead data | observed HTTP 404, lead data visible=false -> PASS
+  ok  3 access_matrix.spec.ts:125:1 › AC-03 USER opens the ADMIN's private lead in the UI - denied (404) (1.6s)
+AC-04 USER Update status of own lead assigned -> in process (/leads/<id>/edit): expected allowed: status persisted as 'in process' | observed API read-back status='in process' (HTTP 200) -> PASS
+  ok  4 access_matrix.spec.ts:141:1 › AC-04 USER changes the status of their own lead in the UI (W2) - allowed (43.6s)
+AC-05 USER (sqe.user2, not creator/assignee) PATCH /api/leads/<id>/ {status: closed} on another USER's lead: expected denied: 404, status unchanged ('in process') | observed HTTP 404 {"detail":"No Lead matches the given query."}; status after='in process' -> PASS
+  ok  5 access_matrix.spec.ts:162:1 › AC-05 second USER changes the status of the USER's lead via API - denied (404) (350ms)
+AC-06 USER (sqe.user2) Convert another USER's lead (PATCH status=converted): expected denied: 404, lead not converted, nothing created | observed HTTP 404; status after='in process' -> PASS
+  ok  6 access_matrix.spec.ts:176:1 › AC-06 second USER converts the USER's lead via API - denied (404) (371ms)
+AC-07 USER Convert own lead ("Convert lead" on /leads/<id>): expected allowed: 'Converted' panel, status 'converted' | observed panel shown=true; status after='converted' -> PASS
+  ok  7 access_matrix.spec.ts:189:1 › AC-07 USER converts their own lead in the UI (W2) - allowed (4.5s)
+AC-08 USER vs ADMIN List leads (GET /api/leads/): expected USER list excludes ADMIN's private lead, includes the lead assigned to USER; ADMIN list includes both | observed USER: private=false, assigned=true (12 rows); ADMIN: private=true, assigned=true (14 rows) -> PASS
+  ok  8 access_matrix.spec.ts:215:1 › AC-08 USER lists leads via API - only own/assigned leads (743ms)
+AC-09 USER (assignee) DELETE /api/leads/<id>/ of a lead ADMIN created and assigned to USER: expected denied: 403, lead still exists | observed HTTP 403 {"error":true,"errors":"you don't have permission to delete this lead"}; lead still readable=true -> PASS
+  ok  9 access_matrix.spec.ts:232:1 › AC-09 USER (assignee, not creator) deletes the ADMIN's lead - denied (403) (374ms)
+AC-10 ADMIN DELETE /api/leads/<id>/ of a USER's lead: expected allowed: 200, lead gone (404 afterwards) | observed HTTP 200; GET afterwards 404 -> PASS
+  ok 10 access_matrix.spec.ts:245:1 › AC-10 ADMIN deletes a lead created by someone else - allowed (511ms)
+AC-11 anonymous (no JWT) POST /api/leads/: expected denied: 401/403, nothing stored | observed HTTP 403 {"detail": "Organization context is required. Please login again."}; stored=false -> PASS
+  ok 11 access_matrix.spec.ts:260:1 › AC-11 anonymous client creates a lead via API - denied (389ms)
+AC-12 anonymous (no cookies) Open /leads: expected denied: redirect to /login | observed final URL /login -> PASS
+  ok 12 access_matrix.spec.ts:276:1 › AC-12 anonymous browser opens /leads - redirected to sign-in (39.0s)
+  ok 13 session_controls.spec.ts:22:1 › SC-01..03 cookies issued by the real magic-link sign-in (58.3s)
+  ok 14 session_controls.spec.ts:74:1 › SC-04..05 security response headers of the UI and the API (1.8s)
+
+  14 passed (2.9m)

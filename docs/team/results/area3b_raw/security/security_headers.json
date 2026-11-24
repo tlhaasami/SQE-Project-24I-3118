@@ -1,0 +1,51 @@
+{
+  "run_at": "2026-11-24T20:05:03.563Z",
+  "ui_GET_leads": {
+    "status": 200,
+    "headers": {
+      "content-security-policy": null,
+      "x-frame-options": null,
+      "x-content-type-options": null,
+      "referrer-policy": null,
+      "strict-transport-security": null,
+      "cross-origin-opener-policy": null,
+      "permissions-policy": null,
+      "access-control-allow-origin": null,
+      "access-control-allow-credentials": null,
+      "server": null,
+      "vary": "Origin, Sec-Fetch-Dest"
+    }
+  },
+  "api_GET_leads": {
+    "status": 200,
+    "headers": {
+      "content-security-policy": null,
+      "x-frame-options": "DENY",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "same-origin",
+      "strict-transport-security": null,
+      "cross-origin-opener-policy": "same-origin",
+      "permissions-policy": null,
+      "access-control-allow-origin": null,
+      "access-control-allow-credentials": null,
+      "server": "WSGIServer/0.2 CPython/3.12.16",
+      "vary": "Accept, origin"
+    }
+  },
+  "api_OPTIONS_foreign_origin": {
+    "status": 200,
+    "headers": {
+      "content-security-policy": null,
+      "x-frame-options": "DENY",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "same-origin",
+      "strict-transport-security": null,
+      "cross-origin-opener-policy": "same-origin",
+      "permissions-policy": null,
+      "access-control-allow-origin": "*",
+      "access-control-allow-credentials": null,
+      "server": "WSGIServer/0.2 CPython/3.12.16",
+      "vary": "origin"
+    }
+  }
+}

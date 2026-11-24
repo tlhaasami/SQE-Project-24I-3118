@@ -1,0 +1,102 @@
+{
+  "run_at": "2026-11-24T20:05:01.752Z",
+  "note": "cookie values redacted",
+  "set_cookie": [
+    {
+      "url": "/login",
+      "status": 200,
+      "setCookie": [
+        "signup_source=<redacted>; Max-Age=2592000; Path=/; HttpOnly; SameSite=Lax",
+        "oauth_code_verifier=<redacted>; Max-Age=600; Path=/; HttpOnly; SameSite=Lax",
+        "oauth_state=<redacted>; Max-Age=600; Path=/; HttpOnly; SameSite=Lax"
+      ]
+    },
+    {
+      "url": "/login",
+      "status": 200,
+      "setCookie": [
+        "oauth_code_verifier=<redacted>; Max-Age=600; Path=/; HttpOnly; SameSite=Lax",
+        "oauth_state=<redacted>; Max-Age=600; Path=/; HttpOnly; SameSite=Lax"
+      ]
+    },
+    {
+      "url": "/login/verify?token=<redacted>",
+      "status": 303,
+      "setCookie": [
+        "jwt_access=<redacted>; Max-Age=86400; Path=/; HttpOnly; SameSite=Lax",
+        "jwt_refresh=<redacted>; Max-Age=31536000; Path=/; HttpOnly; SameSite=Lax"
+      ]
+    },
+    {
+      "url": "/org?/selectOrg",
+      "status": 303,
+      "setCookie": [
+        "jwt_access=<redacted>; Max-Age=86400; Path=/; HttpOnly; SameSite=Lax",
+        "jwt_refresh=<redacted>; Max-Age=31536000; Path=/; HttpOnly; SameSite=Lax",
+        "org=<redacted>; Max-Age=31536000; Path=/; HttpOnly; SameSite=Strict"
+      ]
+    }
+  ],
+  "jar": [
+    {
+      "name": "signup_source",
+      "value": "<redacted>",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1798142643.76938,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "oauth_code_verifier",
+      "value": "<redacted>",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1795551244.565335,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "oauth_state",
+      "value": "<redacted>",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1795551244.565546,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "jwt_access",
+      "value": "<redacted>",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1795637050.080306,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "jwt_refresh",
+      "value": "<redacted>",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1827086650.080539,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "org",
+      "value": "<redacted>",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1827086650.080657,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Strict"
+    }
+  ]
+}

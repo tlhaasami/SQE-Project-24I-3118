@@ -1,0 +1,2537 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.0",
+	"@generated": "Tue, 24 Nov 2026 20:06:11",
+	"created": "2026-11-24T20:06:11.900462345Z",
+	"insights":[
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.error",
+			"description": "ZAP errors logged - see the zap.log file for details",
+			"statistic": "1"
+		},
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.warn",
+			"description": "ZAP warnings logged - see the zap.log file for details",
+			"statistic": "82"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:5181",
+			"key": "insight.code.1xx",
+			"description": "Percentage of responses with status code 1xx",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:5181",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "99"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:5181",
+			"key": "insight.code.3xx",
+			"description": "Percentage of responses with status code 3xx",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:5181",
+			"key": "insight.endpoint.ctype.text/html",
+			"description": "Percentage of endpoints with content type text/html",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:5181",
+			"key": "insight.endpoint.ctype.text/javascript",
+			"description": "Percentage of endpoints with content type text/javascript",
+			"statistic": "99"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:5181",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "99"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:5181",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "4498"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:5181",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "2"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8000",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "81"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8000",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "18"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8000",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "88"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8000",
+			"key": "insight.endpoint.ctype.text/html",
+			"description": "Percentage of endpoints with content type text/html",
+			"statistic": "11"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8000",
+			"key": "insight.endpoint.method.DELETE",
+			"description": "Percentage of endpoints with method DELETE",
+			"statistic": "38"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8000",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "27"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8000",
+			"key": "insight.endpoint.method.OPTIONS",
+			"description": "Percentage of endpoints with method OPTIONS",
+			"statistic": "5"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8000",
+			"key": "insight.endpoint.method.PATCH",
+			"description": "Percentage of endpoints with method PATCH",
+			"statistic": "5"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8000",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "22"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8000",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "18"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8000",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "70"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://localhost:8000",
+			"@host": "localhost",
+			"@port": "8000",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "10038",
+					"alertRef": "10038-1",
+					"alert": "Content Security Policy (CSP) Header Not Set",
+					"name": "Content Security Policy (CSP) Header Not Set",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "1",
+							"uri": "http://localhost:8000/healthz/",
+							"nodeName": "http:\/\/localhost:8000\/healthz\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "14722",
+							"uri": "http://localhost:8000/api/leads/",
+							"nodeName": "http:\/\/localhost:8000\/api\/leads\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "2",
+					"systemic": true,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP</p><p>https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</p><p>https://www.w3.org/TR/CSP/</p><p>https://w3c.github.io/webappsec-csp/</p><p>https://web.dev/articles/csp</p><p>https://caniuse.com/#feat=contentsecuritypolicy</p><p>https://content-security-policy.com/</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "3"
+				},
+				{
+					"pluginid": "10098",
+					"alertRef": "10098",
+					"alert": "Cross-Domain Misconfiguration",
+					"name": "Cross-Domain Misconfiguration",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.</p>",
+					"instances":[ 
+						{
+							"id": "14723",
+							"uri": "http://localhost:8000/api/leads/",
+							"nodeName": "http:\/\/localhost:8000\/api\/leads\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "access-control-allow-origin: *",
+							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Ensure that sensitive data is not available in an unauthenticated manner (using IP address white-listing, for instance).</p><p>Configure the \"Access-Control-Allow-Origin\" HTTP header to a more restrictive set of domains, or remove all CORS headers entirely, to allow the web browser to enforce the Same Origin Policy (SOP) in a more restrictive manner.</p>",
+					"otherinfo": "<p>The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing.</p>",
+					"reference": "<p>https://vulncat.fortify.com/en/detail?category=HTML5&subcategory=Overly%20Permissive%20CORS%20Policy</p>",
+					"cweid": "264",
+					"wascid": "14",
+					"sourceid": "14319"
+				},
+				{
+					"pluginid": "10036",
+					"alertRef": "10036-2",
+					"alert": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+					"name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Low (High)",
+					"desc": "<p>The web/application server is leaking version information via the \"Server\" HTTP response header. Access to such information may facilitate attackers identifying other vulnerabilities your web/application server is subject to.</p>",
+					"instances":[ 
+						{
+							"id": "216",
+							"uri": "http://localhost:8000/api/leads/f1ba9d58-9026-48ea-b31a-025088aab213/",
+							"nodeName": "http:\/\/localhost:8000\/api\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "WSGIServer/0.2 CPython/3.12.16",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://localhost:8000/healthz/",
+							"nodeName": "http:\/\/localhost:8000\/healthz\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "WSGIServer/0.2 CPython/3.12.16",
+							"otherinfo": ""
+						},
+						{
+							"id": "4930",
+							"uri": "http://localhost:8000/api/leads/f1ba9d58-9026-48ea-b31a-025088aab213/",
+							"nodeName": "http:\/\/localhost:8000\/api\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213\/ ()({status})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "WSGIServer/0.2 CPython/3.12.16",
+							"otherinfo": ""
+						},
+						{
+							"id": "11",
+							"uri": "http://localhost:8000/api/leads/",
+							"nodeName": "http:\/\/localhost:8000\/api\/leads\/ ()({first_name,last_name,email,company_name,status,assigned_to:[]})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "WSGIServer/0.2 CPython/3.12.16",
+							"otherinfo": ""
+						},
+						{
+							"id": "10",
+							"uri": "http://localhost:8000/api/leads/",
+							"nodeName": "http:\/\/localhost:8000\/api\/leads\/ ()({first_name,last_name,email,company_name,status})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "WSGIServer/0.2 CPython/3.12.16",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to suppress the \"Server\" header or provide generic details.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://httpd.apache.org/docs/current/mod/core.html#servertokens</p><p>https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10)</p><p>https://www.troyhunt.com/shhh-dont-let-your-response-headers/</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "275"
+				}
+			]
+		},
+		{
+			"@name": "http://localhost:5181",
+			"@host": "localhost",
+			"@port": "5181",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "10202",
+					"alertRef": "10202",
+					"alert": "Absence of Anti-CSRF Tokens",
+					"name": "Absence of Anti-CSRF Tokens",
+					"riskcode": "2",
+					"confidence": "1",
+					"riskdesc": "Medium (Low)",
+					"desc": "<p>No Anti-CSRF tokens were found in a HTML submission form.</p><p>A cross-site request forgery is an attack that involves forcing a victim to send an HTTP request to a target destination without their knowledge or intent in order to perform an action as the victim. The underlying cause is application functionality using predictable URL/form actions in a repeatable way. The nature of the attack is that CSRF exploits the trust that a web site has for a user. By contrast, cross-site scripting (XSS) exploits the trust that a user has for a web site. Like XSS, CSRF attacks are not necessarily cross-site, but they can be. Cross-site request forgery is also known as CSRF, XSRF, one-click attack, session riding, confused deputy, and sea surf.</p><p></p><p>CSRF attacks are effective in a number of situations, including:</p><p>    * The victim has an active session on the target site.</p><p>    * The victim is authenticated via HTTP auth on the target site.</p><p>    * The victim is on the same local network as the target site.</p><p></p><p>CSRF has primarily been used to perform an action against a target site using the victim's privileges, but recent techniques have been discovered to disclose information by gaining access to the response. The risk of information disclosure is dramatically increased when the target site is vulnerable to XSS, because XSS can be used as a platform for CSRF, allowing the attack to operate within the bounds of the same-origin policy.</p>",
+					"instances":[ 
+						{
+							"id": "210",
+							"uri": "http://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213",
+							"nodeName": "http:\/\/localhost:5181\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form method=\"POST\" action=\"?/convert\" class=\"svelte-7rdy29\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 1: \"\" ]."
+						},
+						{
+							"id": "211",
+							"uri": "http://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213",
+							"nodeName": "http:\/\/localhost:5181\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form method=\"POST\" action=\"?/note\" enctype=\"multipart/form-data\" class=\"note-form svelte-7rdy29\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 2: \"attachment\" ]."
+						},
+						{
+							"id": "331",
+							"uri": "http://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit",
+							"nodeName": "http:\/\/localhost:5181\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213\/edit",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form class=\"v2-form svelte-ssb9g2\" method=\"POST\" action=\"?/save\" novalidate=\"\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 1: \"assigned_to_original\" \"cf__rendered\" \"f-amount\" \"f-company\" \"f-email\" \"f-first\" \"f-jobtitle\" \"f-last\" \"f-phone\" \"f-source-detail\" \"f-source-ref\" \"f-website\" ]."
+						},
+						{
+							"id": "15",
+							"uri": "http://localhost:5181/leads/new",
+							"nodeName": "http:\/\/localhost:5181\/leads\/new",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form class=\"v2-form svelte-1l9ofd4\" method=\"POST\" action=\"?/create\" novalidate=\"\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 1: \"cf__rendered\" \"f-amount\" \"f-company\" \"f-email\" \"f-first\" \"f-jobtitle\" \"f-last\" \"f-phone\" \"f-source-detail\" \"f-source-ref\" \"f-website\" ]."
+						},
+						{
+							"id": "6",
+							"uri": "http://localhost:5181/login",
+							"nodeName": "http:\/\/localhost:5181\/login",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form method=\"POST\" style=\"display:flex;flex-direction:column;gap:9px\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 1: \"email\" ]."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Phase: Architecture and Design</p><p>Use a vetted library or framework that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid.</p><p>For example, use anti-CSRF packages such as the OWASP CSRFGuard.</p><p></p><p>Phase: Implementation</p><p>Ensure that your application is free of cross-site scripting issues, because most CSRF defenses can be bypassed using attacker-controlled script.</p><p></p><p>Phase: Architecture and Design</p><p>Generate a unique nonce for each form, place the nonce into the form, and verify the nonce upon receipt of the form. Be sure that the nonce is not predictable (CWE-330).</p><p>Note that this can be bypassed using XSS.</p><p></p><p>Identify especially dangerous operations. When the user performs a dangerous operation, send a separate confirmation request to ensure that the user intended to perform that operation.</p><p>Note that this can be bypassed using XSS.</p><p></p><p>Use the ESAPI Session Management control.</p><p>This control includes a component for CSRF.</p><p></p><p>Do not use the GET method for any request that triggers a state change.</p><p></p><p>Phase: Implementation</p><p>Check the HTTP Referer header to see if the request originated from an expected page. This could break legitimate functionality, because users or proxies may have disabled sending the Referer for privacy reasons.</p>",
+					"otherinfo": "<p>No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 1: \"\" ].</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html</p><p>https://cwe.mitre.org/data/definitions/352.html</p>",
+					"cweid": "352",
+					"wascid": "9",
+					"sourceid": "217"
+				},
+				{
+					"pluginid": "10038",
+					"alertRef": "10038-1",
+					"alert": "Content Security Policy (CSP) Header Not Set",
+					"name": "Content Security Policy (CSP) Header Not Set",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "306",
+							"uri": "http://localhost:5181/leads/0faa2dd2-6da5-4d1e-a80a-4e813b36824a",
+							"nodeName": "http:\/\/localhost:5181\/leads\/0faa2dd2-6da5-4d1e-a80a-4e813b36824a",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "208",
+							"uri": "http://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213",
+							"nodeName": "http:\/\/localhost:5181\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "327",
+							"uri": "http://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit",
+							"nodeName": "http:\/\/localhost:5181\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213\/edit",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "13",
+							"uri": "http://localhost:5181/leads/new",
+							"nodeName": "http:\/\/localhost:5181\/leads\/new",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "4",
+							"uri": "http://localhost:5181/login",
+							"nodeName": "http:\/\/localhost:5181\/login",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP</p><p>https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</p><p>https://www.w3.org/TR/CSP/</p><p>https://w3c.github.io/webappsec-csp/</p><p>https://web.dev/articles/csp</p><p>https://caniuse.com/#feat=contentsecuritypolicy</p><p>https://content-security-policy.com/</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "307"
+				},
+				{
+					"pluginid": "10020",
+					"alertRef": "10020-1",
+					"alert": "Missing Anti-clickjacking Header",
+					"name": "Missing Anti-clickjacking Header",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>The response does not protect against 'ClickJacking' attacks. It should include either Content-Security-Policy with 'frame-ancestors' directive or X-Frame-Options.</p>",
+					"instances":[ 
+						{
+							"id": "207",
+							"uri": "http://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213",
+							"nodeName": "http:\/\/localhost:5181\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "318",
+							"uri": "http://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit",
+							"nodeName": "http:\/\/localhost:5181\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213\/edit",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "12",
+							"uri": "http://localhost:5181/leads/new",
+							"nodeName": "http:\/\/localhost:5181\/leads\/new",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "2",
+							"uri": "http://localhost:5181/login",
+							"nodeName": "http:\/\/localhost:5181\/login",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "434",
+							"uri": "http://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit?/save",
+							"nodeName": "http:\/\/localhost:5181\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213\/edit (\/save)(assigned_to,assigned_to_original,cf__rendered,company_name,description,email,first_name,industry,job_title,last_name,opportunity_amount,phone,source,source_detail,source_ref,status,website)",
+							"method": "POST",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Modern Web browsers support the Content-Security-Policy and X-Frame-Options HTTP headers. Ensure one of them is set on all web pages returned by your site/app.</p><p>If you expect the page to be framed only by pages on your server (e.g. it's part of a FRAMESET) then you'll want to use SAMEORIGIN, otherwise if you never expect the page to be framed, you should use DENY. Alternatively consider implementing Content Security Policy's \"frame-ancestors\" directive.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options</p>",
+					"cweid": "1021",
+					"wascid": "15",
+					"sourceid": "217"
+				},
+				{
+					"pluginid": "90003",
+					"alertRef": "90003",
+					"alert": "Sub Resource Integrity Attribute Missing",
+					"name": "Sub Resource Integrity Attribute Missing",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>The integrity attribute is missing on a script or link tag served by an external server. The integrity tag prevents an attacker who have gained access to this server from injecting a malicious content.</p>",
+					"instances":[ 
+						{
+							"id": "212",
+							"uri": "http://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213",
+							"nodeName": "http:\/\/localhost:5181\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<link\r\n      href=\"https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap\"\r\n      rel=\"stylesheet\"\r\n    />",
+							"otherinfo": ""
+						},
+						{
+							"id": "16",
+							"uri": "http://localhost:5181/leads/new",
+							"nodeName": "http:\/\/localhost:5181\/leads\/new",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<link\r\n      href=\"https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap\"\r\n      rel=\"stylesheet\"\r\n    />",
+							"otherinfo": ""
+						},
+						{
+							"id": "17",
+							"uri": "http://localhost:5181/leads/new",
+							"nodeName": "http:\/\/localhost:5181\/leads\/new",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-JNWHD22PPN\"></script>",
+							"otherinfo": ""
+						},
+						{
+							"id": "7",
+							"uri": "http://localhost:5181/login",
+							"nodeName": "http:\/\/localhost:5181\/login",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<link\r\n      href=\"https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap\"\r\n      rel=\"stylesheet\"\r\n    />",
+							"otherinfo": ""
+						},
+						{
+							"id": "8",
+							"uri": "http://localhost:5181/login",
+							"nodeName": "http:\/\/localhost:5181\/login",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-JNWHD22PPN\"></script>",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Provide a valid integrity attribute to the tag.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity</p>",
+					"cweid": "345",
+					"wascid": "15",
+					"sourceid": "217"
+				},
+				{
+					"pluginid": "10017",
+					"alertRef": "10017",
+					"alert": "Cross-Domain JavaScript Source File Inclusion",
+					"name": "Cross-Domain JavaScript Source File Inclusion",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The page includes one or more script files from a third-party domain.</p>",
+					"instances":[ 
+						{
+							"id": "308",
+							"uri": "http://localhost:5181/leads/0faa2dd2-6da5-4d1e-a80a-4e813b36824a",
+							"nodeName": "http:\/\/localhost:5181\/leads\/0faa2dd2-6da5-4d1e-a80a-4e813b36824a",
+							"method": "GET",
+							"param": "https://www.googletagmanager.com/gtag/js?id=G-JNWHD22PPN",
+							"attack": "",
+							"evidence": "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-JNWHD22PPN\"></script>",
+							"otherinfo": ""
+						},
+						{
+							"id": "209",
+							"uri": "http://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213",
+							"nodeName": "http:\/\/localhost:5181\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213",
+							"method": "GET",
+							"param": "https://www.googletagmanager.com/gtag/js?id=G-JNWHD22PPN",
+							"attack": "",
+							"evidence": "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-JNWHD22PPN\"></script>",
+							"otherinfo": ""
+						},
+						{
+							"id": "328",
+							"uri": "http://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit",
+							"nodeName": "http:\/\/localhost:5181\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213\/edit",
+							"method": "GET",
+							"param": "https://www.googletagmanager.com/gtag/js?id=G-JNWHD22PPN",
+							"attack": "",
+							"evidence": "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-JNWHD22PPN\"></script>",
+							"otherinfo": ""
+						},
+						{
+							"id": "14",
+							"uri": "http://localhost:5181/leads/new",
+							"nodeName": "http:\/\/localhost:5181\/leads\/new",
+							"method": "GET",
+							"param": "https://www.googletagmanager.com/gtag/js?id=G-JNWHD22PPN",
+							"attack": "",
+							"evidence": "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-JNWHD22PPN\"></script>",
+							"otherinfo": ""
+						},
+						{
+							"id": "5",
+							"uri": "http://localhost:5181/login",
+							"nodeName": "http:\/\/localhost:5181\/login",
+							"method": "GET",
+							"param": "https://www.googletagmanager.com/gtag/js?id=G-JNWHD22PPN",
+							"attack": "",
+							"evidence": "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-JNWHD22PPN\"></script>",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure JavaScript source files are loaded from only trusted sources, and the sources can't be controlled by end users of the application.</p>",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "829",
+					"wascid": "15",
+					"sourceid": "307"
+				},
+				{
+					"pluginid": "2",
+					"alertRef": "2",
+					"alert": "Private IP Disclosure",
+					"name": "Private IP Disclosure",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>A private IP (such as 10.x.x.x, 172.x.x.x, 192.168.x.x) or an Amazon EC2 private hostname (for example, ip-10-0-56-78) has been found in the HTTP response body. This information might be helpful for further attacks targeting internal systems.</p>",
+					"instances":[ 
+						{
+							"id": "302",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+conventions@0.27.0/node_modules/@sentry/conventions/dist/attributes.mjs?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry conventions@0.27.0\/node_modules\/@sentry\/conventions\/dist\/attributes.mjs (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "10.1.2.80",
+							"otherinfo": "10.1.2.80\n10.1.2.80\n10.1.2.80\n192.168.0.1\n192.168.0.1\n192.168.0.1\n192.168.1.1\n"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Remove the private IP address from the HTTP response body. For comments, use JSP/ASP/PHP comment instead of HTML/JavaScript comment which can be seen by client browsers.</p>",
+					"otherinfo": "<p>10.1.2.80</p><p>10.1.2.80</p><p>10.1.2.80</p><p>192.168.0.1</p><p>192.168.0.1</p><p>192.168.0.1</p><p>192.168.1.1</p><p></p>",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc1918</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "200"
+				},
+				{
+					"pluginid": "10096",
+					"alertRef": "10096",
+					"alert": "Timestamp Disclosure - Unix",
+					"name": "Timestamp Disclosure - Unix",
+					"riskcode": "1",
+					"confidence": "1",
+					"riskdesc": "Low (Low)",
+					"desc": "<p>A timestamp was disclosed by the application/web server. - Unix</p>",
+					"instances":[ 
+						{
+							"id": "828",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+conventions@0.27.0/node_modules/@sentry/conventions/dist/attributes.mjs?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry conventions@0.27.0\/node_modules\/@sentry\/conventions\/dist\/attributes.mjs (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1732847252",
+							"otherinfo": "1732847252, which evaluates to: 2024-11-29 02:27:32."
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Manually confirm that the timestamp data is not sensitive, and that the data cannot be aggregated to disclose exploitable patterns.</p>",
+					"otherinfo": "<p>1732847252, which evaluates to: 2024-11-29 02:27:32.</p>",
+					"reference": "<p>https://cwe.mitre.org/data/definitions/200.html</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "200"
+				},
+				{
+					"pluginid": "10021",
+					"alertRef": "10021",
+					"alert": "X-Content-Type-Options Header Missing",
+					"name": "X-Content-Type-Options Header Missing",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</p>",
+					"instances":[ 
+						{
+							"id": "18",
+							"uri": "http://localhost:5181/leads/new",
+							"nodeName": "http:\/\/localhost:5181\/leads\/new",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "9",
+							"uri": "http://localhost:5181/login",
+							"nodeName": "http:\/\/localhost:5181\/login",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "19",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/entry.js",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/entry.js",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "21",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/payload.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/payload.js (v)",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "22",
+							"uri": "http://localhost:5181/node_modules/.pnpm/vite@8.3.4_@types+node@26.6.5_jiti@2.7.0/node_modules/vite/dist/client/env.mjs",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/vite@8.3.4_@types node@26.6.5_jiti@2.7.0\/node_modules\/vite\/dist\/client\/env.mjs",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.</p>",
+					"otherinfo": "<p>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</p><p>At \"High\" threshold this scan rule will not alert on client or server error responses.</p>",
+					"reference": "<p>https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</p><p>https://owasp.org/www-community/Security_Headers</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "10"
+				},
+				{
+					"pluginid": "10029",
+					"alertRef": "10029",
+					"alert": "Cookie Poisoning",
+					"name": "Cookie Poisoning",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>This check looks at user-supplied input in query string parameters and POST data to identify where cookie parameters might be controlled. This is called a cookie poisoning attack, and becomes exploitable when an attacker can manipulate the cookie in various ways. In some cases this will not be exploitable, however, allowing URL parameters to set cookie values is generally considered a bug.</p>",
+					"instances":[ 
+						{
+							"id": "10262",
+							"uri": "http://localhost:5181/org?/selectOrg",
+							"nodeName": "http:\/\/localhost:5181\/org (\/selectOrg)(org_id,org_name)",
+							"method": "POST",
+							"param": "org_id",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "An attacker may be able to poison cookie values through POST parameters. To test if this is a more serious issue, you should try resending that request as a GET, with the POST parameter included as a query string parameter. For example: https://nottrusted.com/page?value=maliciousInput.\n\nThis was identified at:\n\nhttp://localhost:5181/org?/selectOrg\n\nUser-input was found in the following cookie:\norg=f3d0101b-66c1-4cff-806d-6de8ad428684; Max-Age=31536000; Path=/; HttpOnly; SameSite=Strict\n\nThe user input was:\norg_id=f3d0101b-66c1-4cff-806d-6de8ad428684"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Do not allow user input to control cookie names and values. If some query string parameters must be set in cookie values, be sure to filter out semicolon's that can serve as name/value pair delimiters.</p>",
+					"otherinfo": "<p>An attacker may be able to poison cookie values through POST parameters. To test if this is a more serious issue, you should try resending that request as a GET, with the POST parameter included as a query string parameter. For example: https://nottrusted.com/page?value=maliciousInput.</p><p></p><p>This was identified at:</p><p></p><p>http://localhost:5181/org?/selectOrg</p><p></p><p>User-input was found in the following cookie:</p><p>org=f3d0101b-66c1-4cff-806d-6de8ad428684; Max-Age=31536000; Path=/; HttpOnly; SameSite=Strict</p><p></p><p>The user input was:</p><p>org_id=f3d0101b-66c1-4cff-806d-6de8ad428684</p>",
+					"reference": "<p>https://en.wikipedia.org/wiki/HTTP_cookie</p><p>https://cwe.mitre.org/data/definitions/565.html</p>",
+					"cweid": "565",
+					"wascid": "20",
+					"sourceid": "9849"
+				},
+				{
+					"pluginid": "10024",
+					"alertRef": "10024",
+					"alert": "Information Disclosure - Sensitive Information in URL",
+					"name": "Information Disclosure - Sensitive Information in URL",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The request appeared to contain sensitive information leaked in the URL. This can violate PCI and most organizational compliance policies. You can configure the list of strings for this check to add or remove values specific to your environment.</p>",
+					"instances":[ 
+						{
+							"id": "49",
+							"uri": "http://localhost:5181/?token=4lwWvaD-4GPT",
+							"nodeName": "http:\/\/localhost:5181\/ (token)",
+							"method": "GET",
+							"param": "token",
+							"attack": "",
+							"evidence": "token",
+							"otherinfo": "The URL contains potentially sensitive information. The following string was found via the pattern: token\ntoken"
+						},
+						{
+							"id": "10172",
+							"uri": "http://localhost:5181/login/verify?token=d5bf89b4ee1193066418424b252036a277845aa379070e05130b080277f0a99c",
+							"nodeName": "http:\/\/localhost:5181\/login\/verify (token)",
+							"method": "GET",
+							"param": "token",
+							"attack": "",
+							"evidence": "token",
+							"otherinfo": "The URL contains potentially sensitive information. The following string was found via the pattern: token\ntoken"
+						},
+						{
+							"id": "10199",
+							"uri": "http://localhost:5181/login/verify?token=d5bf89b4ee1193066418424b252036a277845aa379070e05130b080277f0a99c",
+							"nodeName": "http:\/\/localhost:5181\/login\/verify (token)",
+							"method": "POST",
+							"param": "token",
+							"attack": "",
+							"evidence": "token",
+							"otherinfo": "The URL contains potentially sensitive information. The following string was found via the pattern: token\ntoken"
+						}
+					],
+					"count": "3",
+					"systemic": false,
+					"solution": "<p>Do not pass sensitive information in URIs.</p>",
+					"otherinfo": "<p>The URL contains potentially sensitive information. The following string was found via the pattern: token</p><p>token</p>",
+					"reference": "",
+					"cweid": "598",
+					"wascid": "13",
+					"sourceid": "32"
+				},
+				{
+					"pluginid": "10027",
+					"alertRef": "10027",
+					"alert": "Information Disclosure - Suspicious Comments",
+					"name": "Information Disclosure - Suspicious Comments",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response appears to contain suspicious comments which may help an attacker.</p>",
+					"instances":[ 
+						{
+							"id": "91",
+							"uri": "http://localhost:5181/@vite/client",
+							"nodeName": "http:\/\/localhost:5181\/@vite\/client",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": " `\\0`, a convention from the rollup ecosyste",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/**\n* Plugins that use 'virtual modules' (e.g. for helper functions), prefix the\n* module ID with `\\0`, a convention from the ro\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "814",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@lucide+svelte@1.57.0_svelte@5.57.2_@typescript-eslint+types@8.72.0_/node_modules/@lucide/svelte/dist/Icon.svelte?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@lucide svelte@1.57.0_svelte@5.57.2_@typescript-eslint types@8.72.0_\/node_modules\/@lucide\/svelte\/dist\/Icon.svelte (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// @TODO: maybe drop the ext",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"// @TODO: maybe drop the extra `lucide-icon` class altogether.\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "1613",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@lucide+svelte@1.57.0_svelte@5.57.2_@typescript-eslint+types@8.72.0_/node_modules/@lucide/svelte/dist/aliases/prefixed.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@lucide svelte@1.57.0_svelte@5.57.2_@typescript-eslint types@8.72.0_\/node_modules\/@lucide\/svelte\/dist\/aliases\/prefixed.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// Bug aliases",
+							"otherinfo": "The following pattern was used: \\bBUG\\b and was detected in likely comment: \"// Bug aliases\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "1614",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@lucide+svelte@1.57.0_svelte@5.57.2_@typescript-eslint+types@8.72.0_/node_modules/@lucide/svelte/dist/aliases/prefixed.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@lucide svelte@1.57.0_svelte@5.57.2_@typescript-eslint types@8.72.0_\/node_modules\/@lucide\/svelte\/dist\/aliases\/prefixed.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// User aliases",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"// User aliases\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "1579",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@lucide+svelte@1.57.0_svelte@5.57.2_@typescript-eslint+types@8.72.0_/node_modules/@lucide/svelte/dist/aliases/suffixed.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@lucide svelte@1.57.0_svelte@5.57.2_@typescript-eslint types@8.72.0_\/node_modules\/@lucide\/svelte\/dist\/aliases\/suffixed.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// Bug aliases",
+							"otherinfo": "The following pattern was used: \\bBUG\\b and was detected in likely comment: \"// Bug aliases\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "1583",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@lucide+svelte@1.57.0_svelte@5.57.2_@typescript-eslint+types@8.72.0_/node_modules/@lucide/svelte/dist/aliases/suffixed.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@lucide svelte@1.57.0_svelte@5.57.2_@typescript-eslint types@8.72.0_\/node_modules\/@lucide\/svelte\/dist\/aliases\/suffixed.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// User aliases",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"// User aliases\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "824",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@lucide+svelte@1.57.0_svelte@5.57.2_@typescript-eslint+types@8.72.0_/node_modules/@lucide/svelte/dist/utils/buildLucideIconNode.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@lucide svelte@1.57.0_svelte@5.57.2_@typescript-eslint types@8.72.0_\/node_modules\/@lucide\/svelte\/dist\/utils\/buildLucideIconNode.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "svgson-like format) from a Lucide icon objec",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/**\n * Creates a Lucide icon node (an svgson-like format) from a Lucide icon object.\n *\n * @param icon The icon to build.\n * @pa\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "738",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+browser-utils@11.7.0/node_modules/@sentry/browser-utils/build/esm/performance/entries.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry browser-utils@11.7.0\/node_modules\/@sentry\/browser-utils\/build\/esm\/performance\/entries.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO: Investigate why th",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"// TODO: Investigate why this happens and how to properly mitigate. For now, this is a workaround to prevent transactions being \", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "737",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+browser-utils@11.7.0/node_modules/@sentry/browser-utils/build/esm/performance/entries.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry browser-utils@11.7.0\/node_modules\/@sentry\/browser-utils\/build\/esm\/performance\/entries.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ves the description from.",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// document URL. `url.full` keeps it, and is what Relay derives the description from.\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "741",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+browser-utils@11.7.0/node_modules/@sentry/browser-utils/build/esm/performance/resourceTiming.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry browser-utils@11.7.0\/node_modules\/@sentry\/browser-utils\/build\/esm\/performance\/resourceTiming.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "rved so that we can later on drop undefined v",
+							"otherinfo": "The following pattern was used: \\bLATER\\b and was detected in likely comment: \"// falsy values should be preserved so that we can later on drop undefined values and\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "742",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+browser-utils@11.7.0/node_modules/@sentry/browser-utils/build/esm/performance/resourceTiming.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry browser-utils@11.7.0\/node_modules\/@sentry\/browser-utils\/build\/esm\/performance\/resourceTiming.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "t the relative time from timeOrigin to respo",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// For TTFB we actually want the relative time from timeOrigin to responseStart\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "794",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+browser-utils@11.7.0/node_modules/@sentry/browser-utils/build/esm/web-vitals/emitSpan.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry browser-utils@11.7.0\/node_modules\/@sentry\/browser-utils\/build\/esm\/web-vitals\/emitSpan.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ation relies on the user agent",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"// Web vital score calculation relies on the user agent\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "795",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+browser-utils@11.7.0/node_modules/@sentry/browser-utils/build/esm/web-vitals/emitSpan.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry browser-utils@11.7.0\/node_modules\/@sentry\/browser-utils\/build\/esm\/web-vitals\/emitSpan.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "transition; see the TODO(standalone) above",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"// oxlint-disable-next-line typescript/no-deprecated -- intentional during the v1/v2 transition; see the TODO(standalone) above\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "162",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+browser@11.7.0/node_modules/@sentry/browser/build/npm/esm/dev/client.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry browser@11.7.0\/node_modules\/@sentry\/browser\/build\/npm\/esm\/dev\/client.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// Pages restored from the back/forward ca",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Pages restored from the back/forward cache were paused while they were cached.\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "160",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+browser@11.7.0/node_modules/@sentry/browser/build/npm/esm/dev/client.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry browser@11.7.0\/node_modules\/@sentry\/browser\/build\/npm\/esm\/dev\/client.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ral by Relay if the user opted in via dataCo",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"// Only allow IP inferral by Relay if the user opted in via dataCollection\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "175",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+browser@11.7.0/node_modules/@sentry/browser/build/npm/esm/dev/integrations/browserapierrors.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry browser@11.7.0\/node_modules\/@sentry\/browser\/build\/npm\/esm\/dev\/integrations\/browserapierrors.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO: This currently onl",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"// TODO: This currently only works for the first client this is setup\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "186",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+browser@11.7.0/node_modules/@sentry/browser/build/npm/esm/dev/integrations/httpclient.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry browser@11.7.0\/node_modules\/@sentry\/browser\/build\/npm\/esm\/dev\/integrations\/httpclient.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ess request cookies from XHR",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Can't access request cookies from XHR\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "170",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+browser@11.7.0/node_modules/@sentry/browser/build/npm/esm/dev/integrations/httpcontext.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry browser@11.7.0\/node_modules\/@sentry\/browser\/build\/npm\/esm\/dev\/integrations\/httpcontext.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": " \"Filter out events from legacy browsers and",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// This attribute is used by the \"Filter out events from legacy browsers and crawlers\" features on the Sentry backend.\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "165",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+browser@11.7.0/node_modules/@sentry/browser/build/npm/esm/dev/integrations/linkederrors.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry browser@11.7.0\/node_modules\/@sentry\/browser\/build\/npm\/esm\/dev\/integrations\/linkederrors.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// This differs from the LinkedErrors in",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// This differs from the LinkedErrors integration in core by using a different exceptionFromError function\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "769",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+browser@11.7.0/node_modules/@sentry/browser/build/npm/esm/dev/profiling/UIProfiler.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry browser@11.7.0\/node_modules\/@sentry\/browser\/build\/npm\/esm\/dev\/profiling\/UIProfiler.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ofiling information from scope and resets ru",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/**\n   * Resets profiling information from scope and resets running state (used on failure)\n   */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "203",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+browser@11.7.0/node_modules/@sentry/browser/build/npm/esm/dev/tracing/browserTracingIntegration.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry browser@11.7.0\/node_modules\/@sentry\/browser\/build\/npm\/esm\/dev\/tracing\/browserTracingIntegration.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO(routing): resolve t",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"// TODO(routing): resolve the parameterized route via the route provider (#23551) and set\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "202",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+browser@11.7.0/node_modules/@sentry/browser/build/npm/esm/dev/tracing/browserTracingIntegration.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry browser@11.7.0\/node_modules\/@sentry\/browser\/build\/npm\/esm\/dev\/tracing\/browserTracingIntegration.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// the source from it. No router event",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 2 times, the first in likely comment: \"// the source from it. No router event fires on a restore, so in a framework app this is\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "195",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+browser@11.7.0/node_modules/@sentry/browser/build/npm/esm/dev/tracing/request.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry browser@11.7.0\/node_modules\/@sentry\/browser\/build\/npm\/esm\/dev\/tracing\/request.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "s will be generated from the scope and the s",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// which means that the headers will be generated from the scope and the sampling decision is deferred\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "155",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+browser@11.7.0/node_modules/@sentry/browser/build/npm/esm/dev/transports/fetch.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry browser@11.7.0\/node_modules\/@sentry\/browser\/build\/npm\/esm\/dev\/transports\/fetch.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ts right before the user is switching pages ",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"// frequently sending events right before the user is switching pages (eg. when finishing navigation transactions).\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "764",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+core@11.7.0/node_modules/@sentry/core/build/esm/asyncContext/stackStrategy.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry core@11.7.0\/node_modules\/@sentry\/core\/build\/esm\/asyncContext\/stackStrategy.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "**\n   * Pop a scope from the stack.\n   */",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/**\n   * Pop a scope from the stack.\n   */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "633",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+core@11.7.0/node_modules/@sentry/core/build/esm/client.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry core@11.7.0\/node_modules\/@sentry\/core\/build\/esm\/client.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Exception` exported from every SDK, this met",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 3 times, the first in likely comment: \"/**\n   * Captures an exception event and sends it to Sentry.\n   *\n   * Unlike `captureException` exported from every SDK, this m\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "632",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+core@11.7.0/node_modules/@sentry/core/build/esm/client.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry core@11.7.0\/node_modules\/@sentry\/core\/build\/esm\/client.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "xt (extra, tags and user) from the scope.\n  ",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected 2 times, the first in likely comment: \"/**\n   * Adds common information to events.\n   *\n   * The information includes release and environment from `options`,\n   * brea\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "665",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+core@11.7.0/node_modules/@sentry/core/build/esm/fetch.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry core@11.7.0\/node_modules\/@sentry\/core\/build\/esm\/fetch.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "s will be generated from the scope and the s",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// which means that the headers will be generated from the scope and the sampling decision is deferred\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "667",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+core@11.7.0/node_modules/@sentry/core/build/esm/integrations/consola.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry core@11.7.0\/node_modules\/@sentry\/core\/build\/esm\/integrations\/consola.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// Debug logs",
+							"otherinfo": "The following pattern was used: \\bDEBUG\\b and was detected in likely comment: \"// Debug logs\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "668",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+core@11.7.0/node_modules/@sentry/core/build/esm/integrations/consola.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry core@11.7.0\/node_modules\/@sentry\/core\/build\/esm\/integrations\/consola.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// Object content from first arg is added ",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Object content from first arg is added as attributes\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "638",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+core@11.7.0/node_modules/@sentry/core/build/esm/integrations/eventFilters.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry core@11.7.0\/node_modules\/@sentry\/core\/build\/esm\/integrations\/eventFilters.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// Error from Google Search App h",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 4 times, the first in likely comment: \"// Error from Google Search App https://issuetracker.google.com/issues/396043331\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "651",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+core@11.7.0/node_modules/@sentry/core/build/esm/integrations/supabase.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry core@11.7.0\/node_modules\/@sentry\/core\/build\/esm\/integrations\/supabase.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "-conventions/names/#db-queries",
+							"otherinfo": "The following pattern was used: \\bDB\\b and was detected in likely comment: \"// see: https://getsentry.github.io/sentry-conventions/names/#db-queries\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "652",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+core@11.7.0/node_modules/@sentry/core/build/esm/integrations/supabase.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry core@11.7.0\/node_modules\/@sentry\/core\/build\/esm\/integrations\/supabase.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "rpret this as a \"db.query.summary\"-esque span",
+							"otherinfo": "The following pattern was used: \\bQUERY\\b and was detected in likely comment: \"// So I think we can interpret this as a \"db.query.summary\"-esque span name.\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "588",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+core@11.7.0/node_modules/@sentry/core/build/esm/scope.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry core@11.7.0\/node_modules\/@sentry\/core\/build\/esm\/scope.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "   * Clone all data from this scope into a n",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 7 times, the first in likely comment: \"/**\n   * Clone all data from this scope into a new scope.\n   */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "587",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+core@11.7.0/node_modules/@sentry/core/build/esm/scope.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry core@11.7.0\/node_modules\/@sentry\/core\/build\/esm\/scope.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "/**\n   * Set the user for this scope.\n   ",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected 2 times, the first in likely comment: \"/**\n   * Set the user for this scope.\n   * Set to `null` to unset the user.\n   */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "556",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+core@11.7.0/node_modules/@sentry/core/build/esm/tracing/dynamicSamplingContext.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry core@11.7.0\/node_modules\/@sentry\/core\/build\/esm\/tracing\/dynamicSamplingContext.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ally get the scopes from a root span (we use",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// On all other platforms we can actually get the scopes from a root span (we use this as a fallback)\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "563",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+core@11.7.0/node_modules/@sentry/core/build/esm/tracing/sentrySpan.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry core@11.7.0\/node_modules\/@sentry\/core\/build\/esm\/tracing\/sentrySpan.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "for browser tracing where we want to adjust t",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"/**\n   * This should generally not be used,\n   * but we need it for browser tracing where we want to adjust the start time after\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "554",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+core@11.7.0/node_modules/@sentry/core/build/esm/tracing/trace.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry core@11.7.0\/node_modules\/@sentry\/core\/build\/esm\/tracing\/trace.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO(standalone): remove",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"// TODO(standalone): remove once the static (transaction) trace lifecycle is dropped.\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "748",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+core@11.7.0/node_modules/@sentry/core/build/esm/types/spanStatus.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry core@11.7.0\/node_modules\/@sentry\/core\/build\/esm\/types\/spanStatus.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "d (typically by the user). */",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"/** The operation was cancelled (typically by the user). */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "630",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+core@11.7.0/node_modules/@sentry/core/build/esm/utils/request.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry core@11.7.0\/node_modules\/@sentry\/core\/build\/esm\/utils\/request.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO: Can we extract bod",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"// TODO: Can we extract body data from the request?\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "252",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+replay-canvas@11.7.0/node_modules/@sentry/replay-canvas/build/npm/esm/index.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry replay-canvas@11.7.0\/node_modules\/@sentry\/replay-canvas\/build\/npm\/esm\/index.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// removes the node from idNodeMap",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 2 times, the first in likely comment: \"// removes the node from idNodeMap\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "623",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+replay@11.7.0/node_modules/@sentry/replay/build/npm/esm/index.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry replay@11.7.0\/node_modules\/@sentry\/replay\/build\/npm\/esm\/index.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO: Currently we only ",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected 6 times, the first in likely comment: \"// TODO: Currently we only try to get dynamic stylesheet when it is an empty style element\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "622",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+replay@11.7.0/node_modules/@sentry/replay/build/npm/esm/index.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry replay@11.7.0\/node_modules\/@sentry\/replay\/build\/npm\/esm\/index.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// removes the node from idNodeMap",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 10 times, the first in likely comment: \"// removes the node from idNodeMap\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "620",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+replay@11.7.0/node_modules/@sentry/replay/build/npm/esm/index.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry replay@11.7.0\/node_modules\/@sentry\/replay\/build\/npm\/esm\/index.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "been exceeded (i.e. user has",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected 6 times, the first in likely comment: \"// check that the idle timeout has not been exceeded (i.e. user has\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "621",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+replay@11.7.0/node_modules/@sentry/replay/build/npm/esm/index.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry replay@11.7.0\/node_modules\/@sentry\/replay\/build\/npm\/esm\/index.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "electedIndex to set select value",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"// Some UI library use selectedIndex to set select value\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "533",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+svelte@11.7.0_svelte@5.57.2_@typescript-eslint+types@8.72.0_/node_modules/@sentry/svelte/build/esm/preprocessors.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry svelte@11.7.0_svelte@5.57.2_@typescript-eslint types@8.72.0_\/node_modules\/@sentry\/svelte\/build\/esm\/preprocessors.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// code later on, when the `scrip",
+							"otherinfo": "The following pattern was used: \\bLATER\\b and was detected in likely comment: \"// code later on, when the `script` hook is executed.\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "116",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sentry+sveltekit@11.7.0_@babel+core@7.29.7_supports-color@10.2.2__@sveltejs+kit@3.0.1__5dba4631e593b8bfb88bdb23580dc523/node_modules/@sentry/sveltekit/build/esm/client/load.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sentry sveltekit@11.7.0_@babel core@7.29.7_supports-color@10.2.2__@sveltejs kit@3.0.1__5dba4631e593b8bfb88bdb23580dc523\/node_modules\/@sentry\/sveltekit\/build\/esm\/client\/load.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ers the description from `code.function.name",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Relay infers the description from `code.function.name`, which would drop the route.\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "120",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/exports/internal/shared.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/exports\/internal\/shared.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": " StandardSchemaV1 } from '@standard-schema/s",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 2 times, the first in likely comment: \"/** @import { StandardSchemaV1 } from '@standard-schema/spec' */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "119",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/exports/internal/shared.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/exports\/internal\/shared.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ready in its final, user-facing form \u2014 eithe",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"/**\n * An `HttpError` whose body is already in its final, user-facing form \u2014 either produced by the\n * `handleError` hook on the\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "78",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/messages/client-errors.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/messages\/client-errors.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "lled multiple times from the same call site.",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 2 times, the first in likely comment: \"/**\n * `snapshot()` was called multiple times from the same call site. Pass a unique `id` to distinguish the instances.\n * @para\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "77",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/messages/client-errors.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/messages\/client-errors.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "rrides for the same query are not allowed in ",
+							"otherinfo": "The following pattern was used: \\bQUERY\\b and was detected 3 times, the first in likely comment: \"/**\n * Multiple overrides for the same query are not allowed in a single `updates()` invocation\n * @param {void} _values\n * @ret\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "92",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/messages/client-warnings.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/messages\/client-warnings.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "entWarningOptions } from './internal/shared.",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 4 times, the first in likely comment: \"/** @import { ClientWarningOptions } from './internal/shared.js' */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "125",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/messages/internal/server.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/messages\/internal\/server.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": " `handleError` or a later `console.error`) ra",
+							"otherinfo": "The following pattern was used: \\bLATER\\b and was detected in likely comment: \"/**\n * Returns the error thrown by `fn`, for the few places that pass an error on (for example to\n * `handleError` or a later `c\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "126",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/messages/internal/server.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/messages\/internal\/server.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "r, which is omitted from the stack along wit",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/**\n * Throws the full diagnostic. Unlike shared errors, server-only errors keep their full text in production\n * @param {string\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "80",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/messages/internal/shared.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/messages\/internal\/shared.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "nd the message text from production browser ",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/**\n * Throws the full diagnostic. Generated helpers throw their URL-only production error inline, so\n * bundlers can remove bot\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "101",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/messages/server-errors.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/messages\/server-errors.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "(`%name%`) inside a query or prerender functi",
+							"otherinfo": "The following pattern was used: \\bQUERY\\b and was detected 7 times, the first in likely comment: \"/**\n * Cannot call a command (`%name%`) inside a query or prerender function\n * @param {{ \"name\": string }} _values\n * @param {S\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "102",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/messages/server-errors.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/messages\/server-errors.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "erverThrowOptions } from './internal/server.",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 13 times, the first in likely comment: \"/** @import { ServerThrowOptions } from './internal/server.js' */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "4940",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/app/forms/client.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/app\/forms\/client.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "rowser: navigate to where the submission land",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"// emulate the browser: navigate to where the submission lands, rendering that\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "4938",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/app/forms/client.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/app\/forms\/client.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "t, SubmitFunction } from './types.js' */",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 4 times, the first in likely comment: \"/** @import { ActionResult, SubmitFunction } from './types.js' */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "4920",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/app/forms/shared.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/app\/forms\/shared.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "rt { ActionResult } from './types.js' */",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 2 times, the first in likely comment: \"/** @import { ActionResult } from './types.js' */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "74",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/app/internal/transport.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/app\/internal\/transport.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "mport { Transport } from '@sveltejs/kit/hook",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/** @import { Transport } from '@sveltejs/kit/hooks' */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "106",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/app/paths/client.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/app\/paths\/client.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO 4.0 remove this",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"// TODO 4.0 remove this\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "105",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/app/paths/client.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/app\/paths\/client.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "name, RouteParams } from '$app/types' */",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 5 times, the first in likely comment: \"/** @import { AssetPath, RouteId, RouteIdWithSearchOrHash, PathnameWithSearchOrHash, ResolvedPathname, RouteParams } from '$app/\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "37",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/app/paths/internal/client.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/app\/paths\/internal\/client.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO get rid of this mod",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"// TODO get rid of this module \u2014 merge the contents into `../client.js`, and expose it to the\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "35",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/app/paths/internal/client.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/app\/paths\/internal\/client.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "@import { RouteId } from '$app/types' */",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/** @import { RouteId } from '$app/types' */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "69",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/app/state/client.svelte.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/app\/state\/client.svelte.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": " * \timport { page } from '$app/state';\n * </",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 2 times, the first in likely comment: \"/**\n * A read-only reactive object with information about the current page, serving several use cases:\n * - retrieving the combi\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "70",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/app/state/client.svelte.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/app\/state\/client.svelte.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// @ts-expect-error TODO not entirely sure w",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"// @ts-expect-error TODO not entirely sure what's going on here\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "72",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/app/state/client.svelte.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/app\/state\/client.svelte.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "nt skew protection, where `x-sveltekit-versio",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"/**\n * Mark `updated.current` as `true` if the given version differs from the one\n * the app was hydrated with. Called from the \", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "198",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/client.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/client.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": ", NavigationEvent } from '@sveltejs/kit' */",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 27 times, the first in likely comment: \"/** @import { LoadEvent, NavigationEvent } from '@sveltejs/kit' */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "196",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/client.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/client.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "/** @import { Query } from './remote-fu",
+							"otherinfo": "The following pattern was used: \\bQUERY\\b and was detected 8 times, the first in likely comment: \"/** @import { Query } from './remote-functions/query/instance.svelte.js' */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "197",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/client.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/client.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// abort if user navigated during up",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected 8 times, the first in likely comment: \"// abort if user navigated during update\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "193",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/client.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/client.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Superseeded by both later invalidate(All)s an",
+							"otherinfo": "The following pattern was used: \\bLATER\\b and was detected 4 times, the first in likely comment: \"/**\n * @type {{}}\n * The latest invalidate(All) token. Superseeded by both later invalidate(All)s and navigations.\n * This is se\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "199",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/client.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/client.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "[]>}\n * @deprecated TODO 4.0 get rid of this",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected 11 times, the first in likely comment: \"/**\n * navigation index -> any\n * @type {Record<string, any[]>}\n * @deprecated TODO 4.0 get rid of this\n */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "194",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/client.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/client.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "en-parse to prevent bugs",
+							"otherinfo": "The following pattern was used: \\bBUGS\\b and was detected in likely comment: \"// as above, serialize-then-parse to prevent bugs\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "200",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/client.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/client.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "warn` and the place where `warn` was called",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected 7 times, the first in likely comment: \"// skip over `warn` and the place where `warn` was called\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "33",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/fetcher.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/fetcher.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// where at some point clien",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"// where at some point client.js will show up, leading to false positives.\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "32",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/fetcher.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/fetcher.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ly if it was called from `load`.",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 3 times, the first in likely comment: \"// same time, but not necessarily if it was called from `load`.\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "44",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/focus.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/focus.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "hromium and a frame later elsewhere",
+							"otherinfo": "The following pattern was used: \\bLATER\\b and was detected in likely comment: \"// removing `tabindex` blurs it again, synchronously in Chromium and a frame later elsewhere\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "45",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/focus.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/focus.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "mmediately cycle up from the end of the page",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// shift-tabbing won't immediately cycle up from the end of the page on Chromium\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "53",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/ndjson.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/ndjson.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "parsed JSON objects from a ReadableStream of",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/**\n * Yields parsed JSON objects from a ReadableStream of newline-delimited JSON.\n * Each yielded value is the raw `JSON.parse`\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "20",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/payload.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/payload.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": " {SvelteKitPayload} from 'types'; */",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/** @import {SvelteKitPayload} from 'types'; */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "29",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/session-storage.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/session-storage.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "/**\n * Read a value from `sessionStorage`\n *",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/**\n * Read a value from `sessionStorage`\n * @param {string} key\n * @param {(value: string) => any} parse\n */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "51",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/snapshots.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/snapshots.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "-mounting, and Vite query strings (stripped h",
+							"otherinfo": "The following pattern was used: \\bQUERY\\b and was detected in likely comment: \"// re-mounting, and Vite query strings (stripped here) change on module invalidation\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "52",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/snapshots.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/snapshots.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "runs on navigations where there is no capture",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"/**\n * A lifecycle function that captures state before navigating and restores it when traversing history.\n *\n * By default, the\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "93",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/stream.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/stream.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "/**\n * Reads from a stream, decoding ",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/**\n * Reads from a stream, decoding it as text and yielding each block of content\n * separated by `delimiter`. The trailing blo\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "61",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/client/utils.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/client\/utils.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO replace the try/cat",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"// TODO replace the try/catch with `URL.parse` when browser support allows (Chrome 126, Firefox 126, Safari 18)\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "67",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/error-chain.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/error-chain.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "mport { Component } from 'svelte'; */",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 2 times, the first in likely comment: \"/** @import { Component } from 'svelte'; */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "59",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/pathname.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/pathname.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "xtract the route ID from a decoded, base-str",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/**\n * Extract the route ID from a decoded, base-stripped, suffix-stripped pathname,\n * e.g. `/_app/routes/blog/[slug]` -> `/blo\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "65",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/shared.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/shared.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO replace with `bytes",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected 2 times, the first in likely comment: \"// TODO replace with `bytes.toBase64({ alphabet: 'base64url', omitPadding: true })` when we require Node >= 25\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "64",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/shared.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/shared.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "pages can be served from any origin\n * @para",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 2 times, the first in likely comment: \"/**\n * Same-origin urls are keyed by path, so prerendered pages can be served from any origin\n * @param {URL} url\n * @param {{ o\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "88",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/utils.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/utils.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "\n * `ReadableStream.from`, for runtimes that",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/**\n * `ReadableStream.from`, for runtimes that don't support it (as of writing, every Bun release)\n * @template T\n * @param {As\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "89",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/runtime/utils.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/runtime\/utils.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO remove the casts on",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected 3 times, the first in likely comment: \"// TODO remove the casts once TypeScript's lib includes `ReadableStream.from`\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "56",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/telemetry.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/telemetry.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Span, SpanContext } from '@opentelemetry/api",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/** @import { Span, SpanContext } from '@opentelemetry/api' */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "133",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/utils/regex.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/utils\/regex.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO replace with `RegEx",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"// TODO replace with `RegExp.escape(str)` when we require Node >= 24\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "103",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/utils/routing.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/utils\/routing.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "tcher, ParamValue } from '@sveltejs/kit/para",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/** @import { ParamMatcher, ParamValue } from '@sveltejs/kit/params' */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "40",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/utils/url.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/utils\/url.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": " Relative reference from `from` to `to`, whi",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 3 times, the first in likely comment: \"/**\n * Relative reference from `from` to `to`, which must differ only by a trailing slash\n * @param {string} from\n * @param {str\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "41",
+							"uri": "http://localhost:5181/node_modules/.pnpm/@sveltejs+kit@3.0.1_@opentelemetry+api@1.9.1_@sveltejs+vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27/node_modules/@sveltejs/kit/src/utils/url.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/@sveltejs kit@3.0.1_@opentelemetry api@1.9.1_@sveltejs vite-plugin-svelte@7.3.1_svelte@_4100c4c88536c3798fe2fdf0393a5d27\/node_modules\/@sveltejs\/kit\/src\/utils\/url.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO replace the try/cat",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"// TODO replace the try/catch with `URL.parse` when browser support allows (Chrome 126, Firefox 126, Safari 18)\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "864",
+							"uri": "http://localhost:5181/node_modules/.pnpm/magic-string@0.30.21/node_modules/magic-string/dist/magic-string.es.mjs?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/magic-string@0.30.21\/node_modules\/magic-string\/dist\/magic-string.es.mjs (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": ". via empty chunks, where start === end)",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"// Prevent infinite loop (e.g. via empty chunks, where start === end)\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "862",
+							"uri": "http://localhost:5181/node_modules/.pnpm/magic-string@0.30.21/node_modules/magic-string/dist/magic-string.es.mjs?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.pnpm\/magic-string@0.30.21\/node_modules\/magic-string\/dist\/magic-string.es.mjs (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO is this block neces",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected 4 times, the first in likely comment: \"// TODO is this block necessary?...\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "123",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/create-subscriber-AI66YQnh.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/create-subscriber-AI66YQnh.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ss MediaQuery {\n* \t#query;\n* \t#subscribe;\n*\n*",
+							"otherinfo": "The following pattern was used: \\bQUERY\\b and was detected in likely comment: \"/**\n* Returns a `subscribe` function that integrates external event-based systems with Svelte's reactivity.\n* It's particularly \", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "158",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/devalue-DaXSCSsk.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/devalue-DaXSCSsk.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "eys\n* in hand, e.g. from a foreign runtime \u2014",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 3 times, the first in likely comment: \"/**\n* Given the own enumerable string keys of an array-like value, in property\n* order, returns the leading run of them that are\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "143",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/events-BJzkEDn6.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/events-BJzkEDn6.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": ", as it means the\n* user probably called the",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"/**\n* In dev, warn if an event handler is not a function, as it means the\n* user probably called the handler or forgot to add a \", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "233",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/index-client-COOEPr3i.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/index-client-COOEPr3i.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "a Safari <18 bug\n\t* TODO 6.0 remove this, if",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected 3 times, the first in likely comment: \"/**\n\t* The default overflow style, stashed so we can revert changes during the transition\n\t* that are necessary to work around a\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "229",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/index-client-COOEPr3i.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/index-client-COOEPr3i.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "he current effect \u2014 later, inside `pause_effe",
+							"otherinfo": "The following pattern was used: \\bLATER\\b and was detected in likely comment: \"/**\n* Called inside block effects as `$.transition(...)`. This creates a transition manager and\n* attaches it to the current eff\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "232",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/index-client-COOEPr3i.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/index-client-COOEPr3i.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ion, ActionReturn } from '../action/public' ",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 36 times, the first in likely comment: \"/** @import { Action, ActionReturn } from '../action/public' */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "231",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/index-client-COOEPr3i.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/index-client-COOEPr3i.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "m/elements/bindings/select.js",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected 8 times, the first in likely comment: \"//#region node_modules/.pnpm/svelte@5.57.2_@typescript-eslint+types@8.72.0/node_modules/svelte/src/internal/client/dom/elements/\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "230",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/index-client-COOEPr3i.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/index-client-COOEPr3i.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ydration to avoid a bug when someone resets",
+							"otherinfo": "The following pattern was used: \\bBUG\\b and was detected in likely comment: \"/**\n* The value/checked attribute in the template actually corresponds to the defaultValue property, so we need\n* to remove it u\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "137",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/legacy-client-OsvNNMpM.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/legacy-client-OsvNNMpM.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "des, TemplateNode } from '#client' */",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 11 times, the first in likely comment: \"/** @import { Effect, EffectNodes, TemplateNode } from '#client' */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "221",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/runtime-77Em84YD.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/runtime-77Em84YD.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "/**\n* TODO replace with Promis",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected 3 times, the first in likely comment: \"/**\n* TODO replace with Promise.withResolvers once supported widely enough\n* @template [T=void]\n*/\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "220",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/runtime-77Em84YD.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/runtime-77Em84YD.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "`, and `c` derive\n* from, in case it's an it",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 30 times, the first in likely comment: \"/**\n* When encountering a situation like `let [a, b, c] = $derived(blah())`,\n* we need to stash an intermediate value that `a`, \", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "218",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/runtime-77Em84YD.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/runtime-77Em84YD.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "e flawed. This is a bug in Svelte, not your",
+							"otherinfo": "The following pattern was used: \\bBUG\\b and was detected 2 times, the first in likely comment: \"/**\n* An invariant violation occurred, meaning Svelte's internal assumptions were flawed. This is a bug in Svelte, not your app \", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "219",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/runtime-77Em84YD.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/runtime-77Em84YD.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "shaken out\n* if the user doesn't use the `hy",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected 2 times, the first in likely comment: \"/**\n* Use this variable to guard everything related to hydration code so it can be treeshaken out\n* if the user doesn't use the \", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "217",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/runtime-77Em84YD.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/runtime-77Em84YD.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "tashing\n\t* them for later execution as approp",
+							"otherinfo": "The following pattern was used: \\bLATER\\b and was detected 3 times, the first in likely comment: \"/**\n\t* Traverse the effect tree, executing effects or stashing\n\t* them for later execution as appropriate\n\t* @param {Effect} roo\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "222",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/runtime-77Em84YD.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/runtime-77Em84YD.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "tive) dependencies (where always creating a S",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected 2 times, the first in likely comment: \"/**\n* A set of signals we have already seen while traversing in mark_reactions.\n* Not always set to balance the common case of s\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "135",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/shared-D9FG1Rmb.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/shared-D9FG1Rmb.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "import { Readable } from './public' */",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 5 times, the first in likely comment: \"/** @import { Readable } from './public' */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "994",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/tailwind-merge.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/tailwind-merge.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "/**\n\t\t\t* User Select\n\t\t\t* @see ht",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"/**\n\t\t\t* User Select\n\t\t\t* @see https://tailwindcss.com/docs/user-select\n\t\t\t*/\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "997",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/tailwind-merge.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/tailwind-merge.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "m baseConfig Config where other config will b",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"/**\n* @param baseConfig Config where other config will be merged into. This object will be mutated.\n* @param configExtension Par\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "996",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/tailwind-merge.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/tailwind-merge.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "t-bottom-left\n\t\t\t* @todo class group will be",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected 2 times, the first in likely comment: \"/**\n\t\t\t* Inset Inline Start\n\t\t\t* @see https://tailwindcss.com/docs/top-right-bottom-left\n\t\t\t* @todo class group will be renamed \", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "995",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/tailwind-merge.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/tailwind-merge.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "this file is copied from https://github.com/",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 3 times, the first in likely comment: \"/**\n* The code in this file is copied from https://github.com/lukeed/clsx and modified to suit the needs of tailwind-merge bette\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "1075",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/tailwind-variants.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/tailwind-variants.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "/**\n\t\t\t* User Select\n\t\t\t* @see ht",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"/**\n\t\t\t* User Select\n\t\t\t* @see https://tailwindcss.com/docs/user-select\n\t\t\t*/\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "1078",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/tailwind-variants.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/tailwind-variants.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "radient Color Stops From Position\n\t\t\t* @see ",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 2 times, the first in likely comment: \"/**\n\t\t\t* Gradient Color Stops From Position\n\t\t\t* @see https://tailwindcss.com/docs/gradient-color-stops\n\t\t\t*/\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "1079",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/tailwind-variants.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/tailwind-variants.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "t-bottom-left\n\t\t\t* @todo class group will be",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected 2 times, the first in likely comment: \"/**\n\t\t\t* Inset Inline Start\n\t\t\t* @see https://tailwindcss.com/docs/top-right-bottom-left\n\t\t\t* @todo class group will be renamed \", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "130",
+							"uri": "http://localhost:5181/node_modules/.vite/deps/warnings-CYrwIoaM.js?v=07d62b93",
+							"nodeName": "http:\/\/localhost:5181\/node_modules\/.vite\/deps\/warnings-CYrwIoaM.js (v)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ue` property of a `<select multiple>` element ",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"/**\n* The `value` property of a `<select multiple>` element should be an array, but it received a non-array value. The selection\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "4898",
+							"uri": "http://localhost:5181/src/lib/admin.ts",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/admin.ts",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": ".is_org_admin` (the ADMIN role,\n* or a Django",
+							"otherinfo": "The following pattern was used: \\bADMIN\\b and was detected in likely comment: \"/**\n* Whether the signed-in user administers the current org.\n*\n* The one place the web app decides this. It reads `is_organizat\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "812",
+							"uri": "http://localhost:5181/src/lib/components/ErrorPage.svelte",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/components\/ErrorPage.svelte",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "/** Error message from the server (optiona",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/** Error message from the server (optional) */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "802",
+							"uri": "http://localhost:5181/src/lib/utils/paths.ts",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/utils\/paths.ts",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": " form\n* `resolve()` from `$app/paths` takes ",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/**\n* Mark a dynamically assembled string as an internal pathname, in the form\n* `resolve()` from `$app/paths` takes one.\n*\n* Sv\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "4901",
+							"uri": "http://localhost:5181/src/lib/v2/billing.ts",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/v2\/billing.ts",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "/**\n* Where an admin goes to lift a plan",
+							"otherinfo": "The following pattern was used: \\bADMIN\\b and was detected 2 times, the first in likely comment: \"/**\n* Where an admin goes to lift a plan limit, or null for a member and on an\n* install without billing, where a refusal shows \", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "4902",
+							"uri": "http://localhost:5181/src/lib/v2/billing.ts",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/v2\/billing.ts",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "y check here starts from it.\n*/",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 2 times, the first in likely comment: \"/**\n* Billing on screen, browser-safe. `data.billing` is the shell's probe of\n* `GET /api/billing/` (`#lib/server/v2/billing.js`\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "4928",
+							"uri": "http://localhost:5181/src/lib/v2/components/CommandPalette.svelte",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/v2\/components\/CommandPalette.svelte",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ce.\r\n\t *\r\n\t * Empty query shows actions rathe",
+							"otherinfo": "The following pattern was used: \\bQUERY\\b and was detected 2 times, the first in likely comment: \"/**\r\n\t * One search across every record type, opened with \u2318K.\r\n\t *\r\n\t * v1 had a search box per list, each scoped to that list, \", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "14702",
+							"uri": "http://localhost:5181/src/lib/v2/components/DuplicateNotice.svelte",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/v2\/components\/DuplicateNotice.svelte",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": " cannot overwrite a later one (the portal's a",
+							"otherinfo": "The following pattern was used: \\bLATER\\b and was detected in likely comment: \"/**\r\n\t * \"Possible duplicates\" beside a create form, while it is being typed.\r\n\t *\r\n\t * Debounced so a normal typing speed asks \", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "14703",
+							"uri": "http://localhost:5181/src/lib/v2/components/DuplicateNotice.svelte",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/v2\/components\/DuplicateNotice.svelte",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// A body, not a query string: what is bei",
+							"otherinfo": "The following pattern was used: \\bQUERY\\b and was detected in likely comment: \"// A body, not a query string: what is being typed is an email address\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "4925",
+							"uri": "http://localhost:5181/src/lib/v2/components/Sidebar.svelte",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/v2\/components\/Sidebar.svelte",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": " the server-derived admin fact (`isOrgAdmin` ",
+							"otherinfo": "The following pattern was used: \\bADMIN\\b and was detected 2 times, the first in likely comment: \"/**\r\n\t * One flat tree, grouped by what the person is doing rather than by which\r\n\t * Django app owns the model. Every label mat\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "4903",
+							"uri": "http://localhost:5181/src/lib/v2/custom-objects.ts",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/v2\/custom-objects.ts",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "s the org may have, from the `/objects/` ans",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/**\n* The most objects the org may have, from the `/objects/` answer's `limit`.\n* An older or community API sends none, so today\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "4950",
+							"uri": "http://localhost:5181/src/lib/v2/enums.ts",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/v2\/enums.ts",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": " labels are derived where they differ.\n*\n* CA",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"/**\n* Option lists for the list-page filters. Values are what goes on the wire;\n* labels are derived where they differ.\n*\n* CASE\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "4947",
+							"uri": "http://localhost:5181/src/lib/v2/enums.ts",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/v2\/enums.ts",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "etail page's status select.\n*/",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected 2 times, the first in likely comment: \"/**\n* The statuses the leads LIST can display. `LeadListView` excludes `converted`\n* outright and splits `closed` into a `close_\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "4949",
+							"uri": "http://localhost:5181/src/lib/v2/enums.ts",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/v2\/enums.ts",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ges read the stages from the API. What a sta",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 4 times, the first in likely comment: \"/**\n* Deal stages are configured per org and per pipeline (`DealStage`), so there\n* is no stage list here: pages read the stages\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "4944",
+							"uri": "http://localhost:5181/src/lib/v2/enums.ts",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/v2\/enums.ts",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "t is the whole set. ADMIN and USER.\n* Role is",
+							"otherinfo": "The following pattern was used: \\bADMIN\\b and was detected in likely comment: \"/**\n* common.Profile.role. Two values, and that is the whole set. ADMIN and USER.\n* Role is server-derived from the profile; not\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "4932",
+							"uri": "http://localhost:5181/src/lib/v2/format.ts",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/v2\/format.ts",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "es a page\n* derives from rows it holds; tota",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 2 times, the first in likely comment: \"/**\n* Rows that each carry a currency, added up per currency in the shape\n* `moneyEach` prints: ordered by code, zeros dropped. \", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "14673",
+							"uri": "http://localhost:5181/src/lib/v2/interactions.ts",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/v2\/interactions.ts",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "/** Seconds from `iso` to `now`, or ",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/** Seconds from `iso` to `now`, or null when `iso` is not a date. */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "4912",
+							"uri": "http://localhost:5181/src/lib/v2/lead-sources.ts",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/v2\/lead-sources.ts",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "* A record's source select: the active sources",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"/**\n* A record's source select: the active sources in order, plus the record's\n* current value when it is retired or unknown, so\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "4913",
+							"uri": "http://localhost:5181/src/lib/v2/lead-sources.ts",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/v2\/lead-sources.ts",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "t. The list comes\n* from `GET /api/leads/sou",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/**\n* The org's lead sources as pickers, filters and labels read them.\n*\n* Browser-safe, so `.svelte` files and tests can import\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "4917",
+							"uri": "http://localhost:5181/src/lib/v2/pickers.ts",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/v2\/pickers.ts",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": " into `null`. So an admin who opens an edit f",
+							"otherinfo": "The following pattern was used: \\bADMIN\\b and was detected 2 times, the first in likely comment: \"/**\n* Keeping a stored target that the picker list cannot offer.\n*\n* Every people picker on the settings pages is built from\n* `\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "4918",
+							"uri": "http://localhost:5181/src/lib/v2/pickers.ts",
+							"nodeName": "http:\/\/localhost:5181\/src\/lib\/v2\/pickers.ts",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": " keeps what it has. Where\n* the server re-add",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"/**\n* Whether two id lists hold the same ids, ignoring order and repeats.\n*\n* For forms whose many-to-many picker cannot show ev\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "14692",
+							"uri": "http://localhost:5181/src/routes/(app)/+page.svelte",
+							"nodeName": "http:\/\/localhost:5181\/src\/routes\/(app)\/ page.svelte",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "which was generated from a count",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 2 times, the first in likely comment: \"// It used to close with \"Those are first\", which was generated from a count\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "5007",
+							"uri": "http://localhost:5181/src/routes/(app)/leads/%5Bid%5D/edit/+page.svelte",
+							"nodeName": "http:\/\/localhost:5181\/src\/routes\/(app)\/leads\/[id]\/edit\/ page.svelte",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ction of the status select, and this form mirr",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"/**\r\n\t * Editing a lead.\r\n\t *\r\n\t * The create form's job is to ask for as little as possible. An edit form's\r\n\t * job is differe\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "14737",
+							"uri": "http://localhost:5181/src/routes/(app)/leads/new/+page.svelte",
+							"nodeName": "http:\/\/localhost:5181\/src\/routes\/(app)\/leads\/new\/ page.svelte",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// Seeded from the load once, on p",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 2 times, the first in likely comment: \"// Seeded from the load once, on purpose: a half-typed form must not be\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "14736",
+							"uri": "http://localhost:5181/src/routes/(app)/leads/new/+page.svelte",
+							"nodeName": "http:\/\/localhost:5181\/src\/routes\/(app)\/leads\/new\/ page.svelte",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "n the list a moment later.",
+							"otherinfo": "The following pattern was used: \\bLATER\\b and was detected in likely comment: \"// and be unfindable in the list a moment later.\", see evidence field for the suspicious comment/snippet."
+						}
+					],
+					"count": "147",
+					"systemic": false,
+					"solution": "<p>Remove all comments that return information that may help an attacker and fix any underlying problems they refer to.</p>",
+					"otherinfo": "<p>The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/**</p><p>* Plugins that use 'virtual modules' (e.g. for helper functions), prefix the</p><p>* module ID with `\\0`, a convention from the ro\", see evidence field for the suspicious comment/snippet.</p>",
+					"reference": "",
+					"cweid": "615",
+					"wascid": "13",
+					"sourceid": "23"
+				},
+				{
+					"pluginid": "10112",
+					"alertRef": "10112",
+					"alert": "Session Management Response Identified",
+					"name": "Session Management Response Identified",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
+					"instances":[ 
+						{
+							"id": "0",
+							"uri": "http://localhost:5181/login",
+							"nodeName": "http:\/\/localhost:5181\/login",
+							"method": "GET",
+							"param": "oauth_code_verifier",
+							"attack": "",
+							"evidence": "oauth_code_verifier",
+							"otherinfo": "cookie:oauth_code_verifier\ncookie:oauth_state"
+						},
+						{
+							"id": "9781",
+							"uri": "http://localhost:5181/login",
+							"nodeName": "http:\/\/localhost:5181\/login ()(email)",
+							"method": "POST",
+							"param": "oauth_code_verifier",
+							"attack": "",
+							"evidence": "oauth_code_verifier",
+							"otherinfo": "cookie:oauth_code_verifier\ncookie:oauth_state"
+						},
+						{
+							"id": "10197",
+							"uri": "http://localhost:5181/login/verify?token=d5bf89b4ee1193066418424b252036a277845aa379070e05130b080277f0a99c",
+							"nodeName": "http:\/\/localhost:5181\/login\/verify (token)",
+							"method": "POST",
+							"param": "jwt_access",
+							"attack": "",
+							"evidence": "jwt_access",
+							"otherinfo": "cookie:jwt_access\ncookie:jwt_refresh"
+						},
+						{
+							"id": "10259",
+							"uri": "http://localhost:5181/org?/selectOrg",
+							"nodeName": "http:\/\/localhost:5181\/org (\/selectOrg)(org_id,org_name)",
+							"method": "POST",
+							"param": "jwt_access",
+							"attack": "",
+							"evidence": "jwt_access",
+							"otherinfo": "cookie:jwt_access\ncookie:jwt_refresh\ncookie:org"
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>cookie:oauth_code_verifier</p><p>cookie:oauth_state</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10031",
+					"alertRef": "10031",
+					"alert": "User Controllable HTML Element Attribute (Potential XSS)",
+					"name": "User Controllable HTML Element Attribute (Potential XSS)",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.</p>",
+					"instances":[ 
+						{
+							"id": "460",
+							"uri": "http://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit?/save",
+							"nodeName": "http:\/\/localhost:5181\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213\/edit (\/save)(assigned_to,assigned_to_original,cf__rendered,company_name,description,email,first_name,industry,job_title,last_name,opportunity_amount,phone,source,source_detail,source_ref,status,website)",
+							"method": "POST",
+							"param": "assigned_to",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit?/save\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nassigned_to=0f9bea8b-ae24-4c8e-8c4a-bd497cf524bb\n\nThe user-controlled value was:\n0f9bea8b-ae24-4c8e-8c4a-bd497cf524bb"
+						},
+						{
+							"id": "461",
+							"uri": "http://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit?/save",
+							"nodeName": "http:\/\/localhost:5181\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213\/edit (\/save)(assigned_to,assigned_to_original,cf__rendered,company_name,description,email,first_name,industry,job_title,last_name,opportunity_amount,phone,source,source_detail,source_ref,status,website)",
+							"method": "POST",
+							"param": "assigned_to_original",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit?/save\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nassigned_to_original=0f9bea8b-ae24-4c8e-8c4a-bd497cf524bb\n\nThe user-controlled value was:\n0f9bea8b-ae24-4c8e-8c4a-bd497cf524bb"
+						},
+						{
+							"id": "457",
+							"uri": "http://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit?/save",
+							"nodeName": "http:\/\/localhost:5181\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213\/edit (\/save)(assigned_to,assigned_to_original,cf__rendered,company_name,description,email,first_name,industry,job_title,last_name,opportunity_amount,phone,source,source_detail,source_ref,status,website)",
+							"method": "POST",
+							"param": "company_name",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit?/save\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\ncompany_name=Sec User Co mwv4fksu\n\nThe user-controlled value was:\nsec user co mwv4fksu"
+						},
+						{
+							"id": "455",
+							"uri": "http://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit?/save",
+							"nodeName": "http:\/\/localhost:5181\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213\/edit (\/save)(assigned_to,assigned_to_original,cf__rendered,company_name,description,email,first_name,industry,job_title,last_name,opportunity_amount,phone,source,source_detail,source_ref,status,website)",
+							"method": "POST",
+							"param": "email",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit?/save\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nemail=sec.2a5df64b-0663-4c30-ad8c-10a9c3cf792a@example.com\n\nThe user-controlled value was:\nsec.2a5df64b-0663-4c30-ad8c-10a9c3cf792a@example.com"
+						},
+						{
+							"id": "453",
+							"uri": "http://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit?/save",
+							"nodeName": "http:\/\/localhost:5181\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213\/edit (\/save)(assigned_to,assigned_to_original,cf__rendered,company_name,description,email,first_name,industry,job_title,last_name,opportunity_amount,phone,source,source_detail,source_ref,status,website)",
+							"method": "POST",
+							"param": "first_name",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit?/save\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nfirst_name=Sec\n\nThe user-controlled value was:\nsec"
+						},
+						{
+							"id": "454",
+							"uri": "http://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit?/save",
+							"nodeName": "http:\/\/localhost:5181\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213\/edit (\/save)(assigned_to,assigned_to_original,cf__rendered,company_name,description,email,first_name,industry,job_title,last_name,opportunity_amount,phone,source,source_detail,source_ref,status,website)",
+							"method": "POST",
+							"param": "last_name",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit?/save\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nlast_name=UserOwned mwv4fksu\n\nThe user-controlled value was:\nuserowned mwv4fksu"
+						},
+						{
+							"id": "459",
+							"uri": "http://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit?/save",
+							"nodeName": "http:\/\/localhost:5181\/leads\/f1ba9d58-9026-48ea-b31a-025088aab213\/edit (\/save)(assigned_to,assigned_to_original,cf__rendered,company_name,description,email,first_name,industry,job_title,last_name,opportunity_amount,phone,source,source_detail,source_ref,status,website)",
+							"method": "POST",
+							"param": "status",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit?/save\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nstatus=in process\n\nThe user-controlled value was:\nin process"
+						}
+					],
+					"count": "7",
+					"systemic": false,
+					"solution": "<p>Validate all input and sanitize output it before writing to any HTML attributes.</p>",
+					"otherinfo": "<p>User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:</p><p></p><p>http://localhost:5181/leads/f1ba9d58-9026-48ea-b31a-025088aab213/edit?/save</p><p></p><p>appears to include user input in:</p><p>a(n) [input] tag [value] attribute</p><p></p><p>The user input found was:</p><p>assigned_to=0f9bea8b-ae24-4c8e-8c4a-bd497cf524bb</p><p></p><p>The user-controlled value was:</p><p>0f9bea8b-ae24-4c8e-8c4a-bd497cf524bb</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</p>",
+					"cweid": "20",
+					"wascid": "20",
+					"sourceid": "400"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

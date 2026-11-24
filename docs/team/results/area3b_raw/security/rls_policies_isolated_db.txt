@@ -1,0 +1,27 @@
+     relname      | relrowsecurity | relforcerowsecurity 
+------------------+----------------+---------------------
+ accounts         | t              | t
+ contacts         | t              | t
+ opportunity      | t              | t
+ lead_assigned_to | f              | f
+ lead             | t              | t
+(5 rows)
+
+  tablename  |    policyname    |  cmd   |  roles   |                                                   qual                                                    
+-------------+------------------+--------+----------+-----------------------------------------------------------------------------------------------------------
+ lead        | org_isolation    | ALL    | {public} | ((org_id)::text = ( SELECT NULLIF(current_setting('app.current_org'::text, true), ''::text) AS "nullif"))
+ lead        | org_insert_check | INSERT | {public} | 
+ accounts    | org_isolation    | ALL    | {public} | ((org_id)::text = ( SELECT NULLIF(current_setting('app.current_org'::text, true), ''::text) AS "nullif"))
+ accounts    | org_insert_check | INSERT | {public} | 
+ contacts    | org_isolation    | ALL    | {public} | ((org_id)::text = ( SELECT NULLIF(current_setting('app.current_org'::text, true), ''::text) AS "nullif"))
+ contacts    | org_insert_check | INSERT | {public} | 
+ opportunity | org_isolation    | ALL    | {public} | ((org_id)::text = ( SELECT NULLIF(current_setting('app.current_org'::text, true), ''::text) AS "nullif"))
+ opportunity | org_insert_check | INSERT | {public} | 
+(8 rows)
+
+ rolname  | rolsuper | rolbypassrls 
+----------+----------+--------------
+ postgres | t        | t
+ crm_user | f        | f
+(2 rows)
+
