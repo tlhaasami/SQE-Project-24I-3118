@@ -64,4 +64,4 @@ Paths are relative to the repository root.
 
 ## 4. Pending human steps
 
-H1 push to a public GitHub repository; H2 fix the `team-suites` stack start before the first PR; H3 branch protection + run the fix PR and blocked PR, record URLs; H4 create the GitHub issues; H5 verify every artefact and rehearse (`09_ai_use_record.md` s.5); H6 optional restart of the stack frontend. Details: `08_test_completion_report.md` s.8.
+H1 push to a public GitHub repository; H2 (done 2026-11-25) `team-suites` stack start fixed and dry-run locally; H3 branch protection + run the fix PR and blocked PR, record URLs; H4 create the GitHub issues; H5 verify every artefact and rehearse (`09_ai_use_record.md` s.5); H6 (done 2026-11-25) frontend restarted, :5181 serves the a11y fix. Remaining human steps with commands: `11_submission_checklist.md`. Details: `08_test_completion_report.md` s.8.

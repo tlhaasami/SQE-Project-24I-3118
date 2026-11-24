@@ -29,7 +29,7 @@
 #   CI_PROJECT         compose project name                 (sqe-ci)
 #   CI_COMPOSE_FILES   space-separated compose files        (docker-compose.yml docker-compose.override.yml)
 #   A2_API             API base URL seen from the host      (http://localhost:8000)
-#   CI_HEALTH_TIMEOUT  seconds to wait for /healthz/        (420)
+#   CI_HEALTH_TIMEOUT  seconds to wait for /healthz/        (600)
 #   CI_NO_BUILD=1      reuse an already built image (local dry runs)
 #   CI_TEARDOWN=1      `down -v` the project at the end (local dry runs)
 # A local dry run that does not touch the developer stack is documented in
@@ -48,7 +48,7 @@ export A2_API="${A2_API:-http://localhost:8000}"
 # seed_team_data.sh (and the token re-mint inside the API tests) must exec into
 # the SAME project, so pass the exact compose command down.
 export TEAM_COMPOSE="${COMPOSE[*]}"
-HEALTH_TIMEOUT="${CI_HEALTH_TIMEOUT:-420}"
+HEALTH_TIMEOUT="${CI_HEALTH_TIMEOUT:-600}"
 
 on_exit() {
   local rc=$?

@@ -78,7 +78,7 @@
 | R-14 Test basis (project) | 12 High | 6 Medium | basis verified against the API, own spec |
 | R-15 Solo / compressed (project) | 20 Critical | 15 High | until the student has verified and rehearsed every artefact |
 | R-16 Environment (project) | 15 High | 6 Medium | worked around, documented |
-| R-17 CI not proven (project) | 16 Critical | 16 Critical | not run on GitHub; stack-start gap in the team-suites job (s.8) |
+| R-17 CI not proven (project) | 16 Critical | 16 Critical | not run on GitHub (H1, H3); the team-suites stack-start gap was closed and dry-run locally on 2026-11-25 (s.8 H2) |
 | R-18 Flaky evidence (project) | 9 Medium | 6 Medium | final runs stable, 0 flaky |
 
 ## 6. Inconsistencies found and corrected by test management
@@ -109,8 +109,8 @@
 | # | Step | Why it matters |
 |---|---|---|
 | H1 | Create the public GitHub repository, add it as `origin`, push `main` and the two `ci-scenario/*` branches; put the public link in the PDF | brief s.6; CI and issues depend on it |
-| H2 | **Before the first PR run**, close the CI gap: the `team-suites` job runs `scripts/team/ci_api.sh`, whose header says the workflow starts the stack, but the job does not (`.github/workflows/pr-quality-gate.yml`, job `team-suites`, only `run_team_ci_suites.sh`). `seed_team_data.sh` calls `docker compose exec backend`, so the job would fail and `merge-gate` would block every PR, including the fix PR. Fix: add `docker compose up -d --build db redis backend` before the health-check loop in `ci_api.sh` (or a step in the job), and let the loop fail after its timeout | R-17; otherwise the "passes after" half of the fix PR cannot go green |
+| H2 | ~~Close the CI gap in the `team-suites` job~~ **Done 2026-11-25 (packaging)**: `scripts/team/ci_api.sh` now starts `db redis backend` itself (compose project `sqe-ci`), fails after a 600 s health timeout, seeds, and runs the full API suite; dry-run from a clean worktree passed (836 passed, 27 xfailed, 0 failed; `docs/team/ci_scenarios/README.md` s.4). Still to prove on GitHub (H3) | R-17 |
 | H3 | Configure branch protection (`merge-gate` required, no bypass) and the `production` environment; run the fix PR (step 1 red, step 2 green) and the blocked PR; record run URLs and screenshots in `ci_scenarios/README.md` s.3 | EC-12, rubric "correctly blocked pull request" |
 | H4 | Run `bash scripts/team/create_github_issues.sh` (after `gh auth login`); paste `github_issue_urls.tsv` into the PDF; close DEF-A1-001 after the fix PR merges | brief s.2 "Defects: GitHub Issues" |
 | H5 | Verify every artefact and rehearse the viva (`09_ai_use_record.md` s.5, `10_viva_prep.md`); log that effort in `effort_log.csv` (area `HUMAN`) | brief s.7; R-15 |
-| H6 | Restart the stack frontend so :5181 serves the a11y fix, if a live demo of the fixed screen is wanted | deviation 2 |
+| H6 | ~~Restart the stack frontend~~ **Done 2026-11-25 (packaging)**: only the `frontend` service was recreated; :5181 now serves the a11y fix, axe 0 violations on 3/3 screens, `<main>` present (`results/area3a_axe_after_frontend_restart_5181/`) | deviation 2 |

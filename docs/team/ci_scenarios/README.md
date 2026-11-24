@@ -59,3 +59,28 @@ Expected: `unit-coverage` fails at `--cov-fail-under=100` (the new `if lead.is_s
 | Fix PR, step 1 (tests only) | | | | |
 | Fix PR, step 2 (fix) | | | | |
 | Blocked PR | | | | |
+
+## 4. `team-suites` job: stack start fixed and dry-run locally (2026-11-25)
+
+Before: `scripts/team/ci_api.sh` assumed a running stack, but the job never started one, and its health loop fell through on timeout, so the first PR run would have failed in `seed_team_data.sh` (pending step H2 of `docs/team/mgmt/08_test_completion_report.md`).
+
+Fix (commit "ci(team-suites): ..."): `ci_api.sh` now (1) starts `db redis backend` with `--build` under its own compose project `sqe-ci` (base file + `docker-compose.override.yml`), (2) waits for `/healthz/` and **exits 1 after 600 s** (prints `compose ps` and the backend log tail first), (3) validates the spec, (4) seeds the empty database with `seed_team_data.sh` (which now honours `TEAM_COMPOSE` / `A2_API` and also fails after 180 s), (5) regenerates the EP/BVA data + generator unit tests, (6) runs the **full** API suite, (7) writes the report. The job gets `actions/setup-python` (3.12) and uploads the junit/report as the `team-suites-results` artifact. No `continue-on-error`, no `|| true` (the trap that prints diagnostics uses `set +e` only after the failure and re-exits with the original code).
+
+Full suite rather than a subset: the brief requires all tests on every PR; the job runs in parallel with `sonarqube` and `mutation`, and the measured time (below) fits the 60-minute job timeout. A subset would leave the generated EP/BVA cases unguarded, which are exactly the cases a changed spec breaks in the live task.
+
+Checks:
+
+| Check | Result | Evidence |
+|---|---|---|
+| actionlint 1.7.12 on the workflow | 0 errors | `docs/team/results/area1_raw/actionlint_after_ci_fix.txt` |
+| shellcheck 0.11.0 `-S warning` on `ci_api.sh`, `seed_team_data.sh`, `run_team_ci_suites.sh` | clean | same file |
+| `fix_pr/0001`, `0002` (after 0001) and `blocked_pr/0001` still apply (`git apply --check`) | yes | (the CI change touches no file the patches touch) |
+| **Local dry run of `ci_api.sh` from a clean checkout** (git worktree of `9c0ac49`, compose project `sqe-ci-dry`, no host ports except the API on 18100, `CI_TEARDOWN=1`; the developer stack was not touched) | image built, backend healthy after 259 s on a fresh database, seed OK, spec valid, 56 generator tests passed, **863 API tests: 836 passed, 27 xfailed, 0 failed in 539.6 s**, exit 0, project torn down | `ci_api_dryrun_log.txt`, `ci_api_dryrun_junit.xml`, `ci_api_dryrun_report.md` |
+
+Dry-run command (Git Bash, from a worktree; `ci-dryrun.override.yml` only remapped ports with `ports: !reset []` / `!override ["18100:8000"]` and was not committed):
+
+```bash
+CI_PROJECT=sqe-ci-dry CI_COMPOSE_FILES="docker-compose.yml docker-compose.override.yml ci-dryrun.override.yml"   A2_API=http://localhost:18100 CI_TEARDOWN=1 bash scripts/team/ci_api.sh
+```
+
+Limits of this evidence: it ran on Windows + Docker Desktop with host Python 3.14.7, not on an `ubuntu-24.04` runner with Python 3.12; the health timeout was raised from 420 s to 600 s after the dry run (the fresh-database start took 259 s here). **The job has not run on GitHub yet (PENDING, H3).**

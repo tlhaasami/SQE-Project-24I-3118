@@ -1,0 +1,247 @@
+== 1. start stack (project sqe-ci-dry, files: docker-compose.yml docker-compose.override.yml ci-dryrun.override.yml) ==
+ Image sqe-ci-dry-backend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 593B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.15kB 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.11
+#3 ...
+
+#4 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+#4 DONE 3.6s
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.11
+#3 DONE 5.7s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 513B 0.0s done
+#5 DONE 0.1s
+
+#6 [internal] load build context
+#6 ...
+
+#7 FROM ghcr.io/astral-sh/uv:0.11@sha256:77280f2f771df71f90786c314fe1bbc1e023feac652969bbf139c280babf2eb7
+#7 resolve ghcr.io/astral-sh/uv:0.11@sha256:77280f2f771df71f90786c314fe1bbc1e023feac652969bbf139c280babf2eb7 0.1s done
+#7 DONE 0.1s
+
+#8 [stage-0 1/7] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#8 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.1s done
+#8 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 10.93MB 0.8s done
+#6 DONE 0.9s
+
+#9 [stage-0 2/7] RUN apt-get update && apt-get install -y --no-install-recommends     libpq-dev     libcairo2     libpango-1.0-0     libpangocairo-1.0-0     libgdk-pixbuf2.0-0     libffi-dev     shared-mime-info     && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [stage-0 3/7] WORKDIR /app
+#10 CACHED
+
+#11 [stage-0 4/7] COPY --from=ghcr.io/astral-sh/uv:0.11 /uv /usr/local/bin/uv
+#11 CACHED
+
+#12 [stage-0 5/7] COPY backend/pyproject.toml backend/uv.lock backend/.python-version ./
+#12 CACHED
+
+#13 [stage-0 6/7] RUN uv sync --frozen --no-install-project
+#13 CACHED
+
+#14 [stage-0 7/7] COPY backend/ .
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:4dad166e390686fc212d554af2d6791de77e22b8f08b5a6c1bdc717a17f914f6 0.0s done
+#15 exporting config sha256:8ef9fa36651c936657d1a296050b0d607f32e801041ab2bb4d839da36f76277e 0.0s done
+#15 exporting attestation manifest sha256:a741c7afb74bd8ebff346a5c89150eba17f238105ed1d1bb2fef3efb400ea5e3
+#15 exporting attestation manifest sha256:a741c7afb74bd8ebff346a5c89150eba17f238105ed1d1bb2fef3efb400ea5e3 0.0s done
+#15 exporting manifest list sha256:33477c2345b7c0e98af8641cd52611e984a11b8c9c29efeb2fdad6c202755e75 0.0s done
+#15 naming to docker.io/library/sqe-ci-dry-backend:latest done
+#15 unpacking to docker.io/library/sqe-ci-dry-backend:latest 0.0s done
+#15 DONE 0.3s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image sqe-ci-dry-backend Built 
+ Network sqe-ci-dry_default Creating 
+ Volume sqe-ci-dry_postgres_data Creating 
+ Network sqe-ci-dry_default Creating 
+ Volume sqe-ci-dry_postgres_data Creating 
+ Volume sqe-ci-dry_postgres_data Created 
+ Volume sqe-ci-dry_postgres_data Created 
+ Network sqe-ci-dry_default Created 
+ Network sqe-ci-dry_default Created 
+ Container sqe-ci-dry-redis-1 Creating 
+ Container sqe-ci-dry-db-1 Creating 
+ Container sqe-ci-dry-redis-1 Created 
+ Container sqe-ci-dry-db-1 Created 
+ Container sqe-ci-dry-backend-1 Creating 
+ Container sqe-ci-dry-backend-1 Created 
+ Container sqe-ci-dry-db-1 Starting 
+ Container sqe-ci-dry-redis-1 Starting 
+ Container sqe-ci-dry-db-1 Started 
+ Container sqe-ci-dry-redis-1 Started 
+ Container sqe-ci-dry-redis-1 Waiting 
+ Container sqe-ci-dry-db-1 Waiting 
+ Container sqe-ci-dry-db-1 Healthy 
+ Container sqe-ci-dry-redis-1 Healthy 
+ Container sqe-ci-dry-backend-1 Starting 
+ Container sqe-ci-dry-backend-1 Started 
+== 2. wait for http://localhost:18100/healthz/ (timeout 420s) ==
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (56) Recv failure: Connection was aborted
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (56) Recv failure: Connection was aborted
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (56) Recv failure: Connection was aborted
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (56) Recv failure: Connection was aborted
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (56) Recv failure: Connection was aborted
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (56) Recv failure: Connection was aborted
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+backend healthy after 259s
+== 3. python deps + validate spec ==
+  WARNING: The script openapi-spec-validator.exe is installed in 'C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3
+[notice] To update, run: C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\python.exe -m pip install --upgrade pip
+python 3.14.7
+pytest 9.1.1
+requests 2.34.2
+PyYAML 6.0.3
+jsonschema 4.26.0
+openapi-spec-validator 0.9.0
+openapi/leads_api.yaml valid
+== 4. seed (fresh CI DB: org, users, tokens, sample leads) ==
+Wrote /b/PersonalFolder/University/SQE-Project/solution/_ci_dryrun/tests/team/.auth/team_seed.json
+org d39dbf42-8a2c-4052-8117-5d6b84c968de SQE Team Org
+admin sqe.admin@example.com ADMIN
+user sqe.user@example.com USER
+user2 sqe.user2@example.com USER
+leads {'lead_admin': '7375c042-a77c-4cce-8317-04de6e0bcf50', 'lead_user': '2bc0b609-cd9b-4a78-8a4b-54ac21bf50e6', 'lead_user_noemail': '9d9e8353-1fe3-4d25-af53-0fae3df4f8ca'}
+== 5. generate EP/BVA data + generator unit tests ==
+spec openapi/leads_api.yaml sha256[:16]=551d5bd7958b2b99
+  leads_list               GET    /api/leads/            inputs= 10 EP=  33 BVA=  27 cases=  60
+  leads_create             POST   /api/leads/            inputs= 33 EP= 195 BVA=  99 cases= 294
+  leads_retrieve           GET    /api/leads/{id}/       inputs=  1 EP=   4 BVA=   0 cases=   4
+  leads_update             PUT    /api/leads/{id}/       inputs= 34 EP= 199 BVA=  99 cases= 298
+  leads_partial_update     PATCH  /api/leads/{id}/       inputs= 34 EP= 199 BVA=  99 cases= 298
+  leads_destroy            DELETE /api/leads/{id}/       inputs=  1 EP=   4 BVA=   0 cases=   4
+TOTAL cases=958 EP=634 BVA=324 accept=565 reject=393
+written to B:\PersonalFolder\University\SQE-Project\solution\_ci_dryrun\tools\datagen\out
+........................................................                 [100%]
+56 passed in 0.67s
+== 6. API & integration tests (full suite) ==
+........................................................................ [  8%]
+...........................xx.........xx................................ [ 16%]
+........................................................................ [ 25%]
+........................................................................ [ 33%]
+........................................................................ [ 41%]
+.................................xx.........xx.......................... [ 50%]
+........................................................................ [ 58%]
+........................................................................ [ 66%]
+........................................................................ [ 75%]
+........................................................................ [ 83%]
+........................................................................ [ 91%]
+..................................................x.xxxxx.xxxxxxxxxxxxx  [100%]
+836 passed, 27 xfailed in 539.60s (0:08:59)
+API tests wall time: 542 s
+== 7. report ==
+wrote docs\team\results\area2_api_report.md: 863 tests, {'passed': 836, 'xfailed': 27}
+ci_api.sh: all API checks passed
+ Container sqe-ci-dry-backend-1 Stopping 
+ Container sqe-ci-dry-backend-1 Stopped 
+ Container sqe-ci-dry-backend-1 Removing 
+ Container sqe-ci-dry-backend-1 Removed 
+ Container sqe-ci-dry-db-1 Stopping 
+ Container sqe-ci-dry-redis-1 Stopping 
+ Container sqe-ci-dry-redis-1 Stopped 
+ Container sqe-ci-dry-redis-1 Removing 
+ Container sqe-ci-dry-redis-1 Removed 
+ Container sqe-ci-dry-db-1 Stopped 
+ Container sqe-ci-dry-db-1 Removing 
+ Container sqe-ci-dry-db-1 Removed 
+ Volume sqe-ci-dry_postgres_data Removing 
+ Network sqe-ci-dry_default Removing 
+ Volume sqe-ci-dry_postgres_data Removed 
+ Network sqe-ci-dry_default Removed 
+START=Wed Nov 25 02:06:12 PST 2026 END=Wed Nov 25 02:20:19 PST 2026 EXIT=0
