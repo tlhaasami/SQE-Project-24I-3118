@@ -1,0 +1,106 @@
+$ cd tests/team/api && A2_SPEC=openapi/demo_changed_spec.yaml A2_DATAGEN_OUT=tools/datagen/out_demo python -m pytest test_generated_body.py -k 'probability or company_name' -q -rfE --junitxml=docs/team/results/area2_regen_demo_junit.xml
+# run 2026-11-24 23:49:41 +0500
+.........F..F....F..F.........F..F....F..F.........F..F....F..F          [100%]
+================================== FAILURES ===================================
+________ test_create_ep_bva[leads_create.probability.EP.above_maximum] ________
+test_generated_body.py:64: in test_create_ep_bva
+    assert r.status == case["expected_status"] == 400, r
+E   AssertionError: <POST http://localhost:8000/api/leads/ -> 200 {"error": false, "message": "Lead Created Successfully", "id": "4bf7f3a8-69ca-4a88-9fac-187cb56332ce"}>
+E   assert 200 == 400
+E    +  where 200 = <POST http://localhost:8000/api/leads/ -> 200 {"error": false, "message": "Lead Created Successfully", "id": "4bf7f3a8-69ca-4a88-9fac-187cb56332ce"}>.status
+_______ test_create_ep_bva[leads_create.probability.BVA.maximum.above] ________
+test_generated_body.py:64: in test_create_ep_bva
+    assert r.status == case["expected_status"] == 400, r
+E   AssertionError: <POST http://localhost:8000/api/leads/ -> 200 {"error": false, "message": "Lead Created Successfully", "id": "3f46e2b1-fad3-4572-a4f3-e2aa4a6c70aa"}>
+E   assert 200 == 400
+E    +  where 200 = <POST http://localhost:8000/api/leads/ -> 200 {"error": false, "message": "Lead Created Successfully", "id": "3f46e2b1-fad3-4572-a4f3-e2aa4a6c70aa"}>.status
+__________ test_create_ep_bva[leads_create.company_name.EP.too_long] __________
+test_generated_body.py:64: in test_create_ep_bva
+    assert r.status == case["expected_status"] == 400, r
+E   AssertionError: <POST http://localhost:8000/api/leads/ -> 200 {"error": false, "message": "Lead Created Successfully", "id": "5e1c9a7e-d293-497e-bb17-70f57b18a88f"}>
+E   assert 200 == 400
+E    +  where 200 = <POST http://localhost:8000/api/leads/ -> 200 {"error": false, "message": "Lead Created Successfully", "id": "5e1c9a7e-d293-497e-bb17-70f57b18a88f"}>.status
+______ test_create_ep_bva[leads_create.company_name.BVA.maxLength.above] ______
+test_generated_body.py:64: in test_create_ep_bva
+    assert r.status == case["expected_status"] == 400, r
+E   AssertionError: <POST http://localhost:8000/api/leads/ -> 200 {"error": false, "message": "Lead Created Successfully", "id": "0f4c5a2f-ef8b-4d36-8a60-d6930c1fcd36"}>
+E   assert 200 == 400
+E    +  where 200 = <POST http://localhost:8000/api/leads/ -> 200 {"error": false, "message": "Lead Created Successfully", "id": "0f4c5a2f-ef8b-4d36-8a60-d6930c1fcd36"}>.status
+____ test_patch_ep_bva[leads_partial_update.probability.EP.above_maximum] _____
+test_generated_body.py:112: in test_patch_ep_bva
+    _run_update(case, "PATCH", w2_lead, user, admin, tracker, resolve)
+test_generated_body.py:103: in _run_update
+    assert r.status == 400, r
+E   AssertionError: <PATCH http://localhost:8000/api/leads/0d1a6487-7f22-4ded-8639-602824be15ee/ -> 200 {"error": false, "message": "Lead updated Successfully"}>
+E   assert 200 == 400
+E    +  where 200 = <PATCH http://localhost:8000/api/leads/0d1a6487-7f22-4ded-8639-602824be15ee/ -> 200 {"error": false, "message": "Lead updated Successfully"}>.status
+____ test_patch_ep_bva[leads_partial_update.probability.BVA.maximum.above] ____
+test_generated_body.py:112: in test_patch_ep_bva
+    _run_update(case, "PATCH", w2_lead, user, admin, tracker, resolve)
+test_generated_body.py:103: in _run_update
+    assert r.status == 400, r
+E   AssertionError: <PATCH http://localhost:8000/api/leads/19ceac6a-772a-4fc2-a130-cd5550f6dccc/ -> 200 {"error": false, "message": "Lead updated Successfully"}>
+E   assert 200 == 400
+E    +  where 200 = <PATCH http://localhost:8000/api/leads/19ceac6a-772a-4fc2-a130-cd5550f6dccc/ -> 200 {"error": false, "message": "Lead updated Successfully"}>.status
+______ test_patch_ep_bva[leads_partial_update.company_name.EP.too_long] _______
+test_generated_body.py:112: in test_patch_ep_bva
+    _run_update(case, "PATCH", w2_lead, user, admin, tracker, resolve)
+test_generated_body.py:103: in _run_update
+    assert r.status == 400, r
+E   AssertionError: <PATCH http://localhost:8000/api/leads/bb0dd279-8bca-4a20-b785-6bbae09b5ba5/ -> 200 {"error": false, "message": "Lead updated Successfully"}>
+E   assert 200 == 400
+E    +  where 200 = <PATCH http://localhost:8000/api/leads/bb0dd279-8bca-4a20-b785-6bbae09b5ba5/ -> 200 {"error": false, "message": "Lead updated Successfully"}>.status
+__ test_patch_ep_bva[leads_partial_update.company_name.BVA.maxLength.above] ___
+test_generated_body.py:112: in test_patch_ep_bva
+    _run_update(case, "PATCH", w2_lead, user, admin, tracker, resolve)
+test_generated_body.py:103: in _run_update
+    assert r.status == 400, r
+E   AssertionError: <PATCH http://localhost:8000/api/leads/35283489-0cda-4438-90d9-ab0e02d4818d/ -> 200 {"error": false, "message": "Lead updated Successfully"}>
+E   assert 200 == 400
+E    +  where 200 = <PATCH http://localhost:8000/api/leads/35283489-0cda-4438-90d9-ab0e02d4818d/ -> 200 {"error": false, "message": "Lead updated Successfully"}>.status
+_________ test_put_ep_bva[leads_update.probability.EP.above_maximum] __________
+test_generated_body.py:119: in test_put_ep_bva
+    _run_update(case, "PUT", w2_lead, user, admin, tracker, resolve)
+test_generated_body.py:103: in _run_update
+    assert r.status == 400, r
+E   AssertionError: <PUT http://localhost:8000/api/leads/f9690ea1-32ee-490b-b2c4-829355c9b14c/ -> 200 {"error": false, "message": "Lead updated Successfully"}>
+E   assert 200 == 400
+E    +  where 200 = <PUT http://localhost:8000/api/leads/f9690ea1-32ee-490b-b2c4-829355c9b14c/ -> 200 {"error": false, "message": "Lead updated Successfully"}>.status
+_________ test_put_ep_bva[leads_update.probability.BVA.maximum.above] _________
+test_generated_body.py:119: in test_put_ep_bva
+    _run_update(case, "PUT", w2_lead, user, admin, tracker, resolve)
+test_generated_body.py:103: in _run_update
+    assert r.status == 400, r
+E   AssertionError: <PUT http://localhost:8000/api/leads/aec875d3-9c0d-45ba-914e-9adbe0b7d2fe/ -> 200 {"error": false, "message": "Lead updated Successfully"}>
+E   assert 200 == 400
+E    +  where 200 = <PUT http://localhost:8000/api/leads/aec875d3-9c0d-45ba-914e-9adbe0b7d2fe/ -> 200 {"error": false, "message": "Lead updated Successfully"}>.status
+___________ test_put_ep_bva[leads_update.company_name.EP.too_long] ____________
+test_generated_body.py:119: in test_put_ep_bva
+    _run_update(case, "PUT", w2_lead, user, admin, tracker, resolve)
+test_generated_body.py:103: in _run_update
+    assert r.status == 400, r
+E   AssertionError: <PUT http://localhost:8000/api/leads/7dd04f10-c438-46cf-9ae0-8abf13ffd506/ -> 200 {"error": false, "message": "Lead updated Successfully"}>
+E   assert 200 == 400
+E    +  where 200 = <PUT http://localhost:8000/api/leads/7dd04f10-c438-46cf-9ae0-8abf13ffd506/ -> 200 {"error": false, "message": "Lead updated Successfully"}>.status
+_______ test_put_ep_bva[leads_update.company_name.BVA.maxLength.above] ________
+test_generated_body.py:119: in test_put_ep_bva
+    _run_update(case, "PUT", w2_lead, user, admin, tracker, resolve)
+test_generated_body.py:103: in _run_update
+    assert r.status == 400, r
+E   AssertionError: <PUT http://localhost:8000/api/leads/b97e934b-9ac8-474c-88fa-32ea1e7da146/ -> 200 {"error": false, "message": "Lead updated Successfully"}>
+E   assert 200 == 400
+E    +  where 200 = <PUT http://localhost:8000/api/leads/b97e934b-9ac8-474c-88fa-32ea1e7da146/ -> 200 {"error": false, "message": "Lead updated Successfully"}>.status
+=========================== short test summary info ===========================
+FAILED test_generated_body.py::test_create_ep_bva[leads_create.probability.EP.above_maximum]
+FAILED test_generated_body.py::test_create_ep_bva[leads_create.probability.BVA.maximum.above]
+FAILED test_generated_body.py::test_create_ep_bva[leads_create.company_name.EP.too_long]
+FAILED test_generated_body.py::test_create_ep_bva[leads_create.company_name.BVA.maxLength.above]
+FAILED test_generated_body.py::test_patch_ep_bva[leads_partial_update.probability.EP.above_maximum]
+FAILED test_generated_body.py::test_patch_ep_bva[leads_partial_update.probability.BVA.maximum.above]
+FAILED test_generated_body.py::test_patch_ep_bva[leads_partial_update.company_name.EP.too_long]
+FAILED test_generated_body.py::test_patch_ep_bva[leads_partial_update.company_name.BVA.maxLength.above]
+FAILED test_generated_body.py::test_put_ep_bva[leads_update.probability.EP.above_maximum]
+FAILED test_generated_body.py::test_put_ep_bva[leads_update.probability.BVA.maximum.above]
+FAILED test_generated_body.py::test_put_ep_bva[leads_update.company_name.EP.too_long]
+FAILED test_generated_body.py::test_put_ep_bva[leads_update.company_name.BVA.maxLength.above]
+12 failed, 51 passed, 586 deselected in 63.10s (0:01:03)

@@ -35,12 +35,12 @@ def _rows(body):
 def test_list_query_param(case, user, seed, list_set, resolve):
     tok, ids = list_set
     field = case["field"]
-    value = resolve(case["value"], tok[:8], user)
-    if value == "$token":
-        value = tok
+    value = tok if case["value"] == "$token" else resolve(case["value"], tok[:8], user)
     params = {field: value}
     if field not in ("search", "email"):
         params["search"] = tok  # confine the result to this test's three leads
+    if field not in ("limit", "offset"):
+        params["limit"] = 1000  # a blank filter must still show all three on one page
     r = user.get("/api/leads/", params=params, op="leads_list")
     check_contract("leads_list", r)
     if case["expected"] == "reject":

@@ -1,0 +1,113 @@
+{
+  "generated_from": "openapi/demo_changed_spec.yaml",
+  "spec_sha256_16": "5c10c6cedf29a437",
+  "operation": "leads_retrieve",
+  "method": "GET",
+  "path": "/api/leads/{id}/",
+  "requirements": [
+    "FR-01",
+    "FR-03",
+    "FR-12"
+  ],
+  "business_rules": [
+    "BR-02"
+  ],
+  "cases": [
+    {
+      "id": "leads_retrieve.id.EP.valid",
+      "operation": "leads_retrieve",
+      "method": "GET",
+      "path": "/api/leads/{id}/",
+      "location": "path",
+      "field": "id",
+      "technique": "EP",
+      "class": "valid",
+      "value": "$own_lead",
+      "omit": false,
+      "extra": {},
+      "expected": "accept",
+      "expected_status": 200,
+      "effect": null,
+      "limit": null,
+      "point": null,
+      "rules": [
+        "BR-02"
+      ],
+      "requirements": [],
+      "weakness": null,
+      "note": "visible lead of the caller"
+    },
+    {
+      "id": "leads_retrieve.id.EP.malformed",
+      "operation": "leads_retrieve",
+      "method": "GET",
+      "path": "/api/leads/{id}/",
+      "location": "path",
+      "field": "id",
+      "technique": "EP",
+      "class": "malformed",
+      "value": "not-a-uuid",
+      "omit": false,
+      "extra": {},
+      "expected": "reject",
+      "expected_status": 404,
+      "effect": null,
+      "limit": null,
+      "point": null,
+      "rules": [
+        "BR-02"
+      ],
+      "requirements": [],
+      "weakness": null,
+      "note": "not a UUID (URL pattern does not match)"
+    },
+    {
+      "id": "leads_retrieve.id.EP.unknown_id",
+      "operation": "leads_retrieve",
+      "method": "GET",
+      "path": "/api/leads/{id}/",
+      "location": "path",
+      "field": "id",
+      "technique": "EP",
+      "class": "unknown_id",
+      "value": "$random_uuid",
+      "omit": false,
+      "extra": {},
+      "expected": "reject",
+      "expected_status": 404,
+      "effect": null,
+      "limit": null,
+      "point": null,
+      "rules": [
+        "BR-02"
+      ],
+      "requirements": [],
+      "weakness": null,
+      "note": "well-formed UUID, no such lead"
+    },
+    {
+      "id": "leads_retrieve.id.EP.foreign_lead",
+      "operation": "leads_retrieve",
+      "method": "GET",
+      "path": "/api/leads/{id}/",
+      "location": "path",
+      "field": "id",
+      "technique": "EP",
+      "class": "foreign_lead",
+      "value": "$foreign_lead",
+      "omit": false,
+      "extra": {},
+      "expected": "reject",
+      "expected_status": 404,
+      "effect": null,
+      "limit": null,
+      "point": null,
+      "rules": [
+        "BR-02"
+      ],
+      "requirements": [],
+      "weakness": null,
+      "note": "lead of the same org the caller may not open (BR-02a)"
+    }
+  ]
+}

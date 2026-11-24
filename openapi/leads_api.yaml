@@ -300,7 +300,11 @@ paths:
                           id: {type: string, format: uuid}
                           name: {type: string}
         '403': {$ref: '#/components/responses/NoOrgContext'}
-        '404': {$ref: '#/components/responses/LeadNotFound'}
+        '404':
+          description: 'Unknown / hidden deal. Observed envelope {"error": true, "errors": "Opportunity not found."}, unlike the {"detail"} 404 of leads, accounts and contacts (x-weakness DEF-A2-005).'
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DeleteForbidden'}
 components:
   securitySchemes:
     jwtAuth:

@@ -1,0 +1,864 @@
+{
+  "operations": {
+    "leads_list": {
+      "method": "GET",
+      "path": "/api/leads/",
+      "cases": 60,
+      "EP": 33,
+      "BVA": 27,
+      "inputs": 10,
+      "fields": {
+        "limit": {
+          "location": "query",
+          "EP": 2,
+          "BVA": 6,
+          "EP_valid": 2,
+          "EP_invalid": 0
+        },
+        "offset": {
+          "location": "query",
+          "EP": 2,
+          "BVA": 3,
+          "EP_valid": 2,
+          "EP_invalid": 0
+        },
+        "status": {
+          "location": "query",
+          "EP": 5,
+          "BVA": 0,
+          "EP_valid": 5,
+          "EP_invalid": 0
+        },
+        "source": {
+          "location": "query",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 4,
+          "EP_invalid": 0
+        },
+        "email": {
+          "location": "query",
+          "EP": 3,
+          "BVA": 0,
+          "EP_valid": 3,
+          "EP_invalid": 0
+        },
+        "search": {
+          "location": "query",
+          "EP": 3,
+          "BVA": 0,
+          "EP_valid": 3,
+          "EP_invalid": 0
+        },
+        "assigned_to": {
+          "location": "query",
+          "EP": 3,
+          "BVA": 0,
+          "EP_valid": 2,
+          "EP_invalid": 1
+        },
+        "tags": {
+          "location": "query",
+          "EP": 3,
+          "BVA": 0,
+          "EP_valid": 2,
+          "EP_invalid": 1
+        },
+        "created_at__gte": {
+          "location": "query",
+          "EP": 4,
+          "BVA": 9,
+          "EP_valid": 2,
+          "EP_invalid": 2
+        },
+        "created_at__lte": {
+          "location": "query",
+          "EP": 4,
+          "BVA": 9,
+          "EP_valid": 2,
+          "EP_invalid": 2
+        }
+      }
+    },
+    "leads_create": {
+      "method": "POST",
+      "path": "/api/leads/",
+      "cases": 294,
+      "EP": 195,
+      "BVA": 99,
+      "inputs": 33,
+      "fields": {
+        "title": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "salutation": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "first_name": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 6,
+          "EP_valid": 2,
+          "EP_invalid": 3
+        },
+        "last_name": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 6,
+          "EP_valid": 2,
+          "EP_invalid": 3
+        },
+        "email": {
+          "location": "body",
+          "EP": 9,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 6
+        },
+        "phone": {
+          "location": "body",
+          "EP": 6,
+          "BVA": 6,
+          "EP_valid": 3,
+          "EP_invalid": 3
+        },
+        "job_title": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "website": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "linkedin_url": {
+          "location": "body",
+          "EP": 6,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 3
+        },
+        "status": {
+          "location": "body",
+          "EP": 10,
+          "BVA": 0,
+          "EP_valid": 7,
+          "EP_invalid": 3
+        },
+        "source": {
+          "location": "body",
+          "EP": 8,
+          "BVA": 0,
+          "EP_valid": 5,
+          "EP_invalid": 3
+        },
+        "source_detail": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 2,
+          "EP_invalid": 3
+        },
+        "source_ref": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 2,
+          "EP_invalid": 3
+        },
+        "industry": {
+          "location": "body",
+          "EP": 8,
+          "BVA": 0,
+          "EP_valid": 5,
+          "EP_invalid": 3
+        },
+        "rating": {
+          "location": "body",
+          "EP": 8,
+          "BVA": 0,
+          "EP_valid": 5,
+          "EP_invalid": 3
+        },
+        "opportunity_amount": {
+          "location": "body",
+          "EP": 9,
+          "BVA": 9,
+          "EP_valid": 3,
+          "EP_invalid": 6
+        },
+        "currency": {
+          "location": "body",
+          "EP": 8,
+          "BVA": 0,
+          "EP_valid": 5,
+          "EP_invalid": 3
+        },
+        "probability": {
+          "location": "body",
+          "EP": 7,
+          "BVA": 6,
+          "EP_valid": 2,
+          "EP_invalid": 5
+        },
+        "close_date": {
+          "location": "body",
+          "EP": 6,
+          "BVA": 9,
+          "EP_valid": 2,
+          "EP_invalid": 4
+        },
+        "last_contacted": {
+          "location": "body",
+          "EP": 6,
+          "BVA": 9,
+          "EP_valid": 2,
+          "EP_invalid": 4
+        },
+        "next_follow_up": {
+          "location": "body",
+          "EP": 6,
+          "BVA": 9,
+          "EP_valid": 2,
+          "EP_invalid": 4
+        },
+        "address_line": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "city": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "state": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "postcode": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "country": {
+          "location": "body",
+          "EP": 8,
+          "BVA": 0,
+          "EP_valid": 5,
+          "EP_invalid": 3
+        },
+        "description": {
+          "location": "body",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 3,
+          "EP_invalid": 1
+        },
+        "company_name": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "is_active": {
+          "location": "body",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 2,
+          "EP_invalid": 2
+        },
+        "assigned_to": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 0,
+          "EP_valid": 4,
+          "EP_invalid": 1
+        },
+        "teams": {
+          "location": "body",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 3,
+          "EP_invalid": 1
+        },
+        "tags": {
+          "location": "body",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 3,
+          "EP_invalid": 1
+        },
+        "contacts": {
+          "location": "body",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 3,
+          "EP_invalid": 1
+        }
+      }
+    },
+    "leads_retrieve": {
+      "method": "GET",
+      "path": "/api/leads/{id}/",
+      "cases": 4,
+      "EP": 4,
+      "BVA": 0,
+      "inputs": 1,
+      "fields": {
+        "id": {
+          "location": "path",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 1,
+          "EP_invalid": 3
+        }
+      }
+    },
+    "leads_update": {
+      "method": "PUT",
+      "path": "/api/leads/{id}/",
+      "cases": 298,
+      "EP": 199,
+      "BVA": 99,
+      "inputs": 34,
+      "fields": {
+        "id": {
+          "location": "path",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 1,
+          "EP_invalid": 3
+        },
+        "title": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "salutation": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "first_name": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 6,
+          "EP_valid": 2,
+          "EP_invalid": 3
+        },
+        "last_name": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 6,
+          "EP_valid": 2,
+          "EP_invalid": 3
+        },
+        "email": {
+          "location": "body",
+          "EP": 9,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 6
+        },
+        "phone": {
+          "location": "body",
+          "EP": 6,
+          "BVA": 6,
+          "EP_valid": 3,
+          "EP_invalid": 3
+        },
+        "job_title": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "website": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "linkedin_url": {
+          "location": "body",
+          "EP": 6,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 3
+        },
+        "status": {
+          "location": "body",
+          "EP": 10,
+          "BVA": 0,
+          "EP_valid": 7,
+          "EP_invalid": 3
+        },
+        "source": {
+          "location": "body",
+          "EP": 8,
+          "BVA": 0,
+          "EP_valid": 5,
+          "EP_invalid": 3
+        },
+        "source_detail": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 2,
+          "EP_invalid": 3
+        },
+        "source_ref": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 2,
+          "EP_invalid": 3
+        },
+        "industry": {
+          "location": "body",
+          "EP": 8,
+          "BVA": 0,
+          "EP_valid": 5,
+          "EP_invalid": 3
+        },
+        "rating": {
+          "location": "body",
+          "EP": 8,
+          "BVA": 0,
+          "EP_valid": 5,
+          "EP_invalid": 3
+        },
+        "opportunity_amount": {
+          "location": "body",
+          "EP": 9,
+          "BVA": 9,
+          "EP_valid": 3,
+          "EP_invalid": 6
+        },
+        "currency": {
+          "location": "body",
+          "EP": 8,
+          "BVA": 0,
+          "EP_valid": 5,
+          "EP_invalid": 3
+        },
+        "probability": {
+          "location": "body",
+          "EP": 7,
+          "BVA": 6,
+          "EP_valid": 2,
+          "EP_invalid": 5
+        },
+        "close_date": {
+          "location": "body",
+          "EP": 6,
+          "BVA": 9,
+          "EP_valid": 2,
+          "EP_invalid": 4
+        },
+        "last_contacted": {
+          "location": "body",
+          "EP": 6,
+          "BVA": 9,
+          "EP_valid": 2,
+          "EP_invalid": 4
+        },
+        "next_follow_up": {
+          "location": "body",
+          "EP": 6,
+          "BVA": 9,
+          "EP_valid": 2,
+          "EP_invalid": 4
+        },
+        "address_line": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "city": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "state": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "postcode": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "country": {
+          "location": "body",
+          "EP": 8,
+          "BVA": 0,
+          "EP_valid": 5,
+          "EP_invalid": 3
+        },
+        "description": {
+          "location": "body",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 3,
+          "EP_invalid": 1
+        },
+        "company_name": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "is_active": {
+          "location": "body",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 2,
+          "EP_invalid": 2
+        },
+        "assigned_to": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 0,
+          "EP_valid": 4,
+          "EP_invalid": 1
+        },
+        "teams": {
+          "location": "body",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 3,
+          "EP_invalid": 1
+        },
+        "tags": {
+          "location": "body",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 3,
+          "EP_invalid": 1
+        },
+        "contacts": {
+          "location": "body",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 3,
+          "EP_invalid": 1
+        }
+      }
+    },
+    "leads_partial_update": {
+      "method": "PATCH",
+      "path": "/api/leads/{id}/",
+      "cases": 298,
+      "EP": 199,
+      "BVA": 99,
+      "inputs": 34,
+      "fields": {
+        "id": {
+          "location": "path",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 1,
+          "EP_invalid": 3
+        },
+        "title": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "salutation": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "first_name": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 6,
+          "EP_valid": 2,
+          "EP_invalid": 3
+        },
+        "last_name": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 6,
+          "EP_valid": 2,
+          "EP_invalid": 3
+        },
+        "email": {
+          "location": "body",
+          "EP": 9,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 6
+        },
+        "phone": {
+          "location": "body",
+          "EP": 6,
+          "BVA": 6,
+          "EP_valid": 3,
+          "EP_invalid": 3
+        },
+        "job_title": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "website": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "linkedin_url": {
+          "location": "body",
+          "EP": 6,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 3
+        },
+        "status": {
+          "location": "body",
+          "EP": 10,
+          "BVA": 0,
+          "EP_valid": 7,
+          "EP_invalid": 3
+        },
+        "source": {
+          "location": "body",
+          "EP": 8,
+          "BVA": 0,
+          "EP_valid": 5,
+          "EP_invalid": 3
+        },
+        "source_detail": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 2,
+          "EP_invalid": 3
+        },
+        "source_ref": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 2,
+          "EP_invalid": 3
+        },
+        "industry": {
+          "location": "body",
+          "EP": 8,
+          "BVA": 0,
+          "EP_valid": 5,
+          "EP_invalid": 3
+        },
+        "rating": {
+          "location": "body",
+          "EP": 8,
+          "BVA": 0,
+          "EP_valid": 5,
+          "EP_invalid": 3
+        },
+        "opportunity_amount": {
+          "location": "body",
+          "EP": 9,
+          "BVA": 9,
+          "EP_valid": 3,
+          "EP_invalid": 6
+        },
+        "currency": {
+          "location": "body",
+          "EP": 8,
+          "BVA": 0,
+          "EP_valid": 5,
+          "EP_invalid": 3
+        },
+        "probability": {
+          "location": "body",
+          "EP": 7,
+          "BVA": 6,
+          "EP_valid": 2,
+          "EP_invalid": 5
+        },
+        "close_date": {
+          "location": "body",
+          "EP": 6,
+          "BVA": 9,
+          "EP_valid": 2,
+          "EP_invalid": 4
+        },
+        "last_contacted": {
+          "location": "body",
+          "EP": 6,
+          "BVA": 9,
+          "EP_valid": 2,
+          "EP_invalid": 4
+        },
+        "next_follow_up": {
+          "location": "body",
+          "EP": 6,
+          "BVA": 9,
+          "EP_valid": 2,
+          "EP_invalid": 4
+        },
+        "address_line": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "city": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "state": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "postcode": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "country": {
+          "location": "body",
+          "EP": 8,
+          "BVA": 0,
+          "EP_valid": 5,
+          "EP_invalid": 3
+        },
+        "description": {
+          "location": "body",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 3,
+          "EP_invalid": 1
+        },
+        "company_name": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 3,
+          "EP_valid": 3,
+          "EP_invalid": 2
+        },
+        "is_active": {
+          "location": "body",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 2,
+          "EP_invalid": 2
+        },
+        "assigned_to": {
+          "location": "body",
+          "EP": 5,
+          "BVA": 0,
+          "EP_valid": 4,
+          "EP_invalid": 1
+        },
+        "teams": {
+          "location": "body",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 3,
+          "EP_invalid": 1
+        },
+        "tags": {
+          "location": "body",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 3,
+          "EP_invalid": 1
+        },
+        "contacts": {
+          "location": "body",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 3,
+          "EP_invalid": 1
+        }
+      }
+    },
+    "leads_destroy": {
+      "method": "DELETE",
+      "path": "/api/leads/{id}/",
+      "cases": 4,
+      "EP": 4,
+      "BVA": 0,
+      "inputs": 1,
+      "fields": {
+        "id": {
+          "location": "path",
+          "EP": 4,
+          "BVA": 0,
+          "EP_valid": 1,
+          "EP_invalid": 3
+        }
+      }
+    }
+  },
+  "totals": {
+    "EP": 634,
+    "BVA": 324,
+    "accept": 565,
+    "reject": 393,
+    "all": 958
+  },
+  "generated_from": "openapi/demo_changed_spec.yaml",
+  "spec_sha256_16": "5c10c6cedf29a437"
+}
