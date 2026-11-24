@@ -32,9 +32,9 @@ Generator unit tests: **56 passed** (`tools/datagen/tests/test_generate.py`). Bu
 
 | Executed | Passed | Failed | Xfailed (known defects) | Wall time |
 |---|---|---|---|---|
-| 863 | 836 | 0 | 27 | 1132.2 s (pytest), 1134 s (script) |
+| 863 | 836 | 0 | 27 | 946.1 s (pytest), 948 s (script) |
 
-Final run: 2026-11-25 00:24 (`area2_raw_output.txt`, commit 7196fa9). The 27 xfails are 8 generated BVA cases blocked by DEF-A2-001 (first/last name maxLength below/at, POST and PATCH) plus 19 weakness tests in `test_weaknesses.py` (19 functions, 21 tests; the other 2 are passing characterisation tests, `test_def001_patch_500_...` and `test_def007_...`). All are strict except the timing-dependent DEF-A2-016 race check. Earlier runs, kept as evidence: run 1 (2026-11-24 23:49): 862 tests, 836 passed, 26 xfailed. Run 2 (00:07): 1 failed, an XPASS(strict) of that race check, which is why it was made non-strict and a deterministic phone check was added (`area2_raw_output_run2_flaky.txt`). Per-function table: `area2_api_report.md`.
+Final run: 2026-11-25 00:44 (`area2_raw_output.txt`, HEAD 1b0e32b, same test code as 7196fa9). The 27 xfails are 8 generated BVA cases blocked by DEF-A2-001 (first/last name maxLength below/at, POST and PATCH) plus 19 weakness tests in `test_weaknesses.py` (19 functions, 21 tests; the other 2 are passing characterisation tests, `test_def001_patch_500_...` and `test_def007_...`). All are strict except the timing-dependent DEF-A2-016 race check. Earlier runs, kept as evidence: run 1 (2026-11-24 23:49): 862 tests, 836 passed, 26 xfailed. Run 2 (00:07): 1 failed, an XPASS(strict) of that race check, which is why it was made non-strict and a deterministic phone check was added (`area2_raw_output_run2_flaky.txt`). Run 3 (00:24) is discarded: by mistake two copies of the script ran at the same time and wrote into the same output files. One copy reported 836 passed / 27 xfailed, the other 835 passed / 1 failed (`ConnectionResetError 10054` on `test_dt1_access[GET-R8]` under the doubled load). The clean run 4 above replaced both. Per-function table: `area2_api_report.md`.
 
 | Technique / level part | Executed tests |
 |---|---|

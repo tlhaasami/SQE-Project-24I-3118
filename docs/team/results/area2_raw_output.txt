@@ -1,5 +1,5 @@
-== area2 run 2026-11-25 00:24:36 +0500 on MINGW64_NT-10.0-26300 ==
-git: 7196fa9 test(area2): split DEF-A2-016 evidence into deterministic phone check and timing
+== area2 run 2026-11-25 00:44:13 +0500 on MINGW64_NT-10.0-26300 ==
+git: 1b0e32b docs(area2): final run (863 tests: 836 passed, 27 xfailed), report, summary, cov
 python 3.14.7
 pytest 9.1.1
 requests 2.34.2
@@ -27,9 +27,9 @@ TOTAL cases=958 EP=634 BVA=324 accept=565 reject=393
 written to B:\PersonalFolder\University\SQE-Project\solution\repo\tools\datagen\out
 == 4. generator unit tests ==
 ........................................................                 [100%]
-56 passed in 0.65s
+56 passed in 0.58s
 == 5. API & integration tests ==
-..................................................F..................... [  8%]
+........................................................................ [  8%]
 ...........................xx.........xx................................ [ 16%]
 ........................................................................ [ 25%]
 ........................................................................ [ 33%]
@@ -41,87 +41,8 @@ written to B:\PersonalFolder\University\SQE-Project\solution\repo\tools\datagen\
 ........................................................................ [ 83%]
 ........................................................................ [ 91%]
 ..................................................x.xxxxx.xxxxxxxxxxxxx  [100%]
-================================== FAILURES ===================================
-___________________________ test_dt1_access[GET-R8] ___________________________
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\connectionpool.py:788: in urlopen
-    response = self._make_request(
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\connectionpool.py:534: in _make_request
-    response = conn.getresponse()
-               ^^^^^^^^^^^^^^^^^^
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\connection.py:571: in getresponse
-    httplib_response = super().getresponse()
-                       ^^^^^^^^^^^^^^^^^^^^^
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1478: in getresponse
-    response.begin()
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:343: in begin
-    version, status, reason = self._read_status()
-                              ^^^^^^^^^^^^^^^^^^^
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:304: in _read_status
-    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:729: in readinto
-    return self._sock.recv_into(b)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-E   ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
-
-During handling of the above exception, another exception occurred:
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\adapters.py:696: in send
-    resp = conn.urlopen(
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\connectionpool.py:842: in urlopen
-    retries = retries.increment(
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\util\retry.py:498: in increment
-    raise reraise(type(error), error, _stacktrace)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\util\util.py:38: in reraise
-    raise value.with_traceback(tb)
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\connectionpool.py:788: in urlopen
-    response = self._make_request(
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\connectionpool.py:534: in _make_request
-    response = conn.getresponse()
-               ^^^^^^^^^^^^^^^^^^
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\connection.py:571: in getresponse
-    httplib_response = super().getresponse()
-                       ^^^^^^^^^^^^^^^^^^^^^
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1478: in getresponse
-    response.begin()
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:343: in begin
-    version, status, reason = self._read_status()
-                              ^^^^^^^^^^^^^^^^^^^
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:304: in _read_status
-    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:729: in readinto
-    return self._sock.recv_into(b)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-E   urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))
-
-During handling of the above exception, another exception occurred:
-test_decision_tables.py:63: in test_dt1_access
-    rb, after = lead_detail(admin, lead_id)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-a2lib.py:151: in lead_detail
-    r = client.get(f"/api/leads/{lead_id}/", op="leads_retrieve")
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-a2lib.py:113: in get
-    return self.call("GET", path, params=params, op=op)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-a2lib.py:99: in call
-    r = Resp(requests.request(method, API + path, **kw))
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\api.py:71: in request
-    return session.request(method=method, url=url, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\sessions.py:651: in request
-    resp = self.send(prep, **send_kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\sessions.py:784: in send
-    r = adapter.send(request, **kwargs)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-C:\Users\Talha Sami\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\adapters.py:711: in send
-    raise ConnectionError(err, request=request)
-E   requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))
-=========================== short test summary info ===========================
-FAILED test_decision_tables.py::test_dt1_access[GET-R8] - requests.exceptions...
-1 failed, 835 passed, 27 xfailed in 1119.12s (0:18:39)
-API tests wall time: 1121 s, exit code 1
+836 passed, 27 xfailed in 946.06s (0:15:46)
+API tests wall time: 948 s, exit code 0
 == 6. report ==
+wrote docs\team\results\area2_api_report.md: 863 tests, {'passed': 836, 'xfailed': 27}
+generator unit tests exit=0, API tests exit=0
