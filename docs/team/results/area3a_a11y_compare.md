@@ -2,6 +2,9 @@
 
 Generated: 2026-11-24T19:41:00.369Z. Raw inputs: `area3a_axe_{before,after}_<screen>.json` and `area3a_lighthouse_{before,after}_<screen>.report.json`.
 
+> **Review fix G3 (2026-11-25):** "after" in this table was measured on the separate dev server **:5190**, "before" on the stack's **:5181**. The like-for-like comparison (before on :5181 vs after on :5181, after the frontend restart that serves fix 36e7a6a) is in `area3a_a11y_compare_5181_like_for_like.md`; raw files in `area3a_after_restart_5181_review/`. Result is the same: accessibility 93/94/93 -> 100/100/100, best practices 100 -> 100, SEO 50 -> 50, axe 3 rules / 18, 12, 17 nodes -> 0 / 0.
+
+
 | Screen | Run | LH accessibility | LH best practices | LH SEO | axe rules / nodes | axe by impact | merged unique issues | both / axe only / LH only |
 |---|---|---|---|---|---|---|---|---|
 | create | before | 93 | 100 | 50 | 3 / 18 | serious:1,moderate:17 | 20 | 2 / 16 / 2 |

@@ -37,7 +37,7 @@ Expected results come from FR-01..FR-13 / BR-02 (`docs/team/00_system_and_scope.
 
 Suite: `tests/team/security/access_matrix.spec.ts` (12 checks) + `session_controls.spec.ts` (5 control observations), Playwright 1.64.0 / Chromium 1248, run through the ZAP proxy by `run_security.sh`. Each check writes role, action, expected, observed, result, evidence to `area3b_raw/security/access_checks.{json,md}` and `session_controls.{json,md}`; screenshots `AC-*.png`; HTML report `playwright-report/`.
 
-Final evidence run: 2026-11-25 01:02-01:06 +0500 (`run_security_console.txt`), every request through ZAP (`zap_proxy: http://localhost:8090` in the tables). Result: **12/12 access decisions as expected (6 allowed, 6 denied, across ADMIN and USER)**; Playwright `14 passed` (`playwright_console.txt`, `playwright_results.json`). The same 12/12 was observed in the first run without the proxy (2026-11-24 23:20) and in the intermediate proxied runs.
+Final evidence run: 2026-11-25 01:02-01:06 +0500 (`run_security_console.txt`), every request through ZAP (`zap_proxy: http://localhost:8090` in the tables). Result: **12/12 checks as expected: 5 allowed, 6 denied, 1 mixed list check (AC-08)**. Of these, 10 are role decisions for an authenticated ADMIN or USER (5 allowed, 4 denied, 1 mixed; 5 UI, 5 API) and 2 are anonymous checks (AC-11 API, AC-12 UI; both denied), which test authentication rather than a role. (Before review fixes this sentence said "6 allowed, 6 denied, across ADMIN and USER", which miscounted AC-08 and folded the anonymous checks into the role decisions; the raw `access_checks.json` is unchanged.) Playwright `14 passed` (`playwright_console.txt`, `playwright_results.json`). The same 12/12 was observed in the first run without the proxy (2026-11-24 23:20) and in the intermediate proxied runs.
 
 | ID | Role | Action | Channel | Req. | Expected | Observed | Result | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -78,7 +78,7 @@ Automated observations (`session_controls.spec.ts`, real magic-link sign-in as `
 
 ### 4.2 Role checks (authorisation): control verified
 
-* Observed: 12/12 access decisions match the matrix (section 3); hidden leads answer 404 to read and write verbs alike (AC-03, AC-05, AC-06), so other members' lead ids cannot be confirmed; delete is narrower than edit (AC-09 403).
+* Observed: all 10 role decisions (ADMIN/USER) and both anonymous checks match the matrix (section 3); hidden leads answer 404 to read and write verbs alike (AC-03, AC-05, AC-06), so other members' lead ids cannot be confirmed; delete is narrower than edit (AC-09 403).
 * Source: every Leads view requires `IsAuthenticated, HasOrgContext` (`backend/leads/views/lead_views.py:227,561`; `backend/common/permissions.py:95-125`); org and profile come from the **signed JWT claim**, never from a header (`backend/common/middleware/get_company.py:239-270`); object access goes through one rule, `visible_leads_qs` / `has_lead_access` / `may_delete_lead` (`backend/leads/access.py:16-59`), applied in `get_object` (`lead_views.py:563-580`) and `delete` (`lead_views.py:1168-1182`); admin = `role == "ADMIN"` or superuser (`common/permissions.py:11-53`).
 * Weakness found by the recovery test: infrastructure errors inside the JWT middleware are swallowed and reported as "Organization context is required" (403) -> **DEF-A3B-005** (fail-closed, Minor).
 

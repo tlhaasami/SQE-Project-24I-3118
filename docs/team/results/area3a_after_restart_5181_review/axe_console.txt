@@ -1,0 +1,11 @@
+2026-11-25 03:07:32 +0500
+[global-setup] tokens minted for org SQE Team Org (f3d0101b-66c1-4cff-806d-6de8ad428684) -> B:\PersonalFolder\University\SQE-Project\solution\repo\tests\team\e2e\.auth\tokens.json
+
+Running 3 tests using 1 worker
+
+  ok 1 [chromium] › specs\a11y_axe.spec.ts:49:9 › A11Y axe-core full scan › A11Y-AXE-create UC-01 key screen: New lead form (after_restart_5181) (33.2s)
+  ok 2 [chromium] › specs\a11y_axe.spec.ts:49:9 › A11Y axe-core full scan › A11Y-AXE-detail UC-02 key screen: Lead detail (status + Convert) (after_restart_5181) (24.6s)
+  ok 3 [chromium] › specs\a11y_axe.spec.ts:49:9 › A11Y axe-core full scan › A11Y-AXE-edit UC-02 secondary screen: Edit lead (status select) (after_restart_5181) (23.1s)
+
+  3 passed (1.5m)
+rc=0

@@ -65,7 +65,7 @@ Everything below refers to files in this repository; check each answer against t
 * **Alternative vs exception flow?** Alternative reaches the goal another way (UC-02-AF1 convert from the lead page); exception ends without the goal and leaves a defined state (UC-02-EF1 no e-mail -> refused, status unchanged).
 * **Postcondition checks?** Each flow reads the lead back through the REST API with the actor's token (and another role where visibility matters) and/or reloads the page.
 * **What did the a11y fix change and how was it verified?** `<div class="v2-main">` -> `<main>`, three contrast colours (3.05, 3.82, 4.39 -> >= 4.5:1), em dash for empty values; axe and Lighthouse rerun on :5190: 0 violations, 100.
-* **Access decisions?** 12 checks, 6 allowed / 6 denied, incl. USER opening ADMIN's lead -> 404, assignee delete -> 403, anonymous POST -> 403.
+* **Access decisions?** 12 checks: 5 allowed / 6 denied / 1 mixed list check (AC-08); 10 are ADMIN/USER role decisions, 2 are anonymous, incl. USER opening ADMIN's lead -> 404, assignee delete -> 403, anonymous POST -> 403.
 * **Why p95 and these limits?** p95 = 95 % of requests finished within the value; 500 ms for one interactive save, 1000 ms at 5 continuous writers on the dev server; failures < 1 %; fixed before the runs (`f612b3e`).
 * **Recovery result?** Conversion is atomic (failure -> nothing; retry -> exactly 1 account/contact/deal). Create is not (DEF-A3B-004: partial lead, retry refused as duplicate).
 

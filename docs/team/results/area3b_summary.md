@@ -19,14 +19,16 @@ System: BottleCRM / Django-CRM, Leads module (W1 create lead, W2 change status /
 | AC-11 | anonymous | POST /api/leads/ | denied, nothing stored | 403, nothing stored | PASS |
 | AC-12 | anonymous | Open `/leads` | redirect to login | `/login` | PASS |
 
-12/12 PASS (6 allowed, 6 denied). Evidence: `area3b_raw/security/access_checks.{md,json}`, `AC-*.png`, `playwright-report/`.
+12 checks, all PASS. Counted from `area3b_raw/security/access_checks.json` (raw evidence unchanged): **5 allowed** (AC-01, AC-02, AC-04, AC-07, AC-10), **6 denied** (AC-03, AC-05, AC-06, AC-09, AC-11, AC-12) and **1 mixed list check** (AC-08: the same list call is allowed for both roles but filtered differently). Role decisions (an authenticated ADMIN or USER) are 10 of the 12: 5 allowed, 4 denied (AC-03, AC-05, AC-06, AC-09), 1 mixed; 5 of them through the UI (AC-01..AC-04, AC-07) and 5 through the API (AC-05, AC-06, AC-08, AC-09, AC-10). The other 2 (AC-11 API, AC-12 UI) are anonymous checks with no role at all, both denied, so they test authentication, not role-based authorisation. By channel: 6 UI (AC-01, 02, 03, 04, 07, 12) and 6 API (AC-05, 06, 08, 09, 10, 11). Earlier wording "6 allowed, 6 denied" (before review fixes) counted the mixed AC-08 as allowed and mixed the anonymous checks into the role decisions; it was wrong.
+
+Evidence: `area3b_raw/security/access_checks.{md,json}`, `AC-*.png`, `playwright-report/`.
 
 ## B. Security controls reviewed
 
 | Control | Observation (automated) | Source corroboration | Verdict |
 |---|---|---|---|
 | Session cookies | `jwt_access`/`jwt_refresh`: HttpOnly, SameSite=Lax; `org`: HttpOnly, SameSite=Strict; no Secure on http; cookie Max-Age 1 d / 365 d | `login/verify/+page.server.ts:61-74`, `org/+page.server.ts:101-121`, `settings.py:645-654` (1 h / 14 d tokens) | Present; weakness DEF-A3B-009 |
-| Role checks | 12/12 decisions as specified; hidden = 404 | `leads/access.py:16-59`, `lead_views.py:227,561,563-580,1168-1182`, `permissions.py:11-53,95-125` | Verified |
+| Role checks | 10/10 role decisions (ADMIN/USER) + 2/2 anonymous checks as specified; hidden = 404 | `leads/access.py:16-59`, `lead_views.py:227,561,563-580,1168-1182`, `permissions.py:11-53,95-125` | Verified |
 | Tenant isolation (RLS) | RLS enabled + forced on lead/accounts/contacts/opportunity; app role not BYPASSRLS | `rls_context.py:190-251`; `rls_policies_isolated_db.txt` | Verified |
 | Security headers | API: XFO DENY, nosniff, Referrer-Policy; UI: none, no CSP | `settings.py:91-103,622`; `vite.config.js:20-29`, `hooks.server.ts:239` | Missing on UI: DEF-A3B-001 |
 | CORS | foreign origin gets `ACAO: *` (no credentials) | `.env.docker:34`, `settings.py:606-612` | DEF-A3B-002 |

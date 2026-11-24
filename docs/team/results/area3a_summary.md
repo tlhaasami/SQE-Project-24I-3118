@@ -50,6 +50,16 @@ Every flow test asserts the shown result (texts, pills, panels, focus, aria stat
 
 The 2 remaining issues per screen are Lighthouse SEO audits (`meta-description`, `is-crawlable` from an intentional `noindex`), triaged in DEF-A3A-006.
 
+**Like-for-like re-run (review fix G3, 2026-11-25).** The table above compares before on :5181 with after on the separate dev server :5190. Lighthouse and axe were re-run on **:5181** after the stack's frontend restart (which serves fix `36e7a6a`; `<main>` present: axe `landmark-one-main` + `region` pass, Lighthouse `landmark-one-main` = 1 on all three screens):
+
+| Screen | LH accessibility before (:5181) -> after (:5181) | Best practices | SEO | axe rules / nodes |
+|---|---|---|---|---|
+| create | 93 -> **100** | 100 -> 100 | 50 -> 50 | 3 / 18 -> **0 / 0** |
+| detail | 94 -> **100** | 100 -> 100 | 50 -> 50 | 3 / 12 -> **0 / 0** |
+| edit | 93 -> **100** | 100 -> 100 | 50 -> 50 | 3 / 17 -> **0 / 0** |
+
+Identical to the :5190 "after" numbers, so the conclusion does not depend on the port. Raw: `area3a_after_restart_5181_review/` (README, `area3a_lighthouse_after_restart_5181_*`, `area3a_axe_after_restart_5181_*`, consoles); merged: `area3a_a11y_compare_5181_like_for_like.{md,json}`.
+
 Merged findings (each counted once; details, user impact, fixes and prioritisation: `area3a_a11y_findings.md`):
 
 | # | Issue | Found by | Element | Severity | Priority | Status |
@@ -94,7 +104,7 @@ All paths relative to the repository root.
 * Playwright reports: `docs/team/results/area3a_playwright_{after_fix_5190,before_fix_5181}/` (`html/index.html`, `results.json`, `junit.xml`); raw consoles `area3a_e2e_{after_fix_5190,before_fix_5181}_console.txt`
 * axe: `area3a_axe_{before,after}_{create,detail,edit}.{json,html}`
 * Lighthouse: `area3a_lighthouse_{before,after}_{create,detail,edit}.report.{json,html}`, `area3a_lighthouse_{before,after}_summary.json`
-* Merge / comparison: `area3a_a11y_compare.{json,md}`, findings `area3a_a11y_findings.md`
+* Merge / comparison: `area3a_a11y_compare.{json,md}`, findings `area3a_a11y_findings.md`; like for like on :5181: `area3a_a11y_compare_5181_like_for_like.{json,md}`, raw `area3a_after_restart_5181_review/` (review fix G3)
 * Fix: commit `36e7a6a`, `area3a_a11y_fix.patch`
 * Defects: `docs/team/defects/DEF-A3A-001.md` .. `DEF-A3A-006.md`
 * Effort: `docs/team/effort_log.csv` (rows `area3a`)
