@@ -1,0 +1,131 @@
+From 36e7a6a00fdfc89f37be409c58e58a4cb79b950a Mon Sep 17 00:00:00 2001
+From: tlhaasami <tlhaasami@gmail.com>
+Date: Wed, 25 Nov 2026 00:07:04 +0500
+Subject: [PATCH] fix(a11y): main landmark, AA contrast and empty-value dash on
+ the lead detail screen
+
+Lead detail screen (UC-02 key screen) before: Lighthouse accessibility 94,
+axe-core 3 violations / 12 nodes (color-contrast x3, landmark-one-main,
+region x8). After: Lighthouse 100, axe 0 violations.
+
+- (app)/+layout.svelte: content column <div class=v2-main> -> <main>
+  (axe landmark-one-main + region, Lighthouse landmark-one-main; DEF-A3A-002).
+  Shared layout, so the create and edit screens get the landmark too.
+- v2.css: sidebar count and avatar initials use slate mixed 40% toward ink
+  (4.39:1 / 3.82:1 -> 7.5:1 / 6.5:1, WCAG 1.4.3; DEF-A3A-003).
+- NextAction.svelte: ember label mixed 30% toward ink (3.05:1 -> 4.99:1).
+- leads/[id]/+page.svelte: empty e-mail/phone rendered a stray ',' instead
+  of the em dash the component promises (DEF-A3A-001).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ frontend/src/lib/v2/components/NextAction.svelte  |  8 +++++++-
+ frontend/src/lib/v2/styles/v2.css                 |  8 ++++++--
+ frontend/src/routes/(app)/+layout.svelte          |  7 +++++--
+ frontend/src/routes/(app)/leads/[id]/+page.svelte | 10 ++++++----
+ 4 files changed, 24 insertions(+), 9 deletions(-)
+
+diff --git a/frontend/src/lib/v2/components/NextAction.svelte b/frontend/src/lib/v2/components/NextAction.svelte
+index 8b27ac8..0e6a4b2 100644
+--- a/frontend/src/lib/v2/components/NextAction.svelte
++++ b/frontend/src/lib/v2/components/NextAction.svelte
+@@ -27,6 +27,12 @@
+   } = $props();
+ 
+   let accent = $derived(tone === 'rust' ? 'var(--v2-rust)' : 'var(--v2-ember)');
++  // The 10px label as text: ember on its own 9% tint is 3.05:1, below the
++  // 4.5:1 WCAG 1.4.3 needs. Mixed 30% toward ink it is 4.99:1 and still reads
++  // as ember (DEF-A3A-003). Rust already passes and is left alone.
++  let labelColor = $derived(
++    tone === 'rust' ? 'var(--v2-rust)' : 'color-mix(in srgb, var(--v2-ember) 70%, var(--v2-ink))'
++  );
+ </script>
+ 
+ <div
+@@ -36,7 +42,7 @@
+     : ''}
+ >
+   <div class="v2-next-body">
+-    <div class="v2-label" style="color:{accent}">{label}</div>
++    <div class="v2-label" style="color:{labelColor}">{label}</div>
+     <div class="v2-next-text">{text}</div>
+   </div>
+   {#if action && href}
+diff --git a/frontend/src/lib/v2/styles/v2.css b/frontend/src/lib/v2/styles/v2.css
+index 14c6273..3500ff4 100644
+--- a/frontend/src/lib/v2/styles/v2.css
++++ b/frontend/src/lib/v2/styles/v2.css
+@@ -208,7 +208,9 @@
+   margin-left: auto;
+   font-family: var(--v2-mono);
+   font-size: 11px;
+-  color: var(--v2-slate);
++  /* Slate alone is 4.39:1 on the active row's stone-100 (WCAG 1.4.3 needs
++     4.5:1 for 11px text). Pulled 40% toward ink: 7.5:1 (DEF-A3A-003). */
++  color: color-mix(in srgb, var(--v2-slate) 60%, var(--v2-ink));
+ }
+ .v2-link:hover {
+   background: var(--v2-line-soft);
+@@ -800,7 +802,9 @@ a.v2-setting:hover {
+   font-weight: 650;
+   flex: none;
+   background: var(--v2-line);
+-  color: var(--v2-slate);
++  /* Slate on stone-200 is 3.82:1; the initials are visible text, so 1.4.3
++     applies even though the chip is aria-hidden. 6.5:1 (DEF-A3A-003). */
++  color: color-mix(in srgb, var(--v2-slate) 60%, var(--v2-ink));
+ }
+ 
+ /* ── right rail ───────────────────────────────────────────────────────── */
+diff --git a/frontend/src/routes/(app)/+layout.svelte b/frontend/src/routes/(app)/+layout.svelte
+index c12cfa3..949c684 100644
+--- a/frontend/src/routes/(app)/+layout.svelte
++++ b/frontend/src/routes/(app)/+layout.svelte
+@@ -87,7 +87,10 @@
+     objects={objectNavItems(data.customObjects)}
+     onsearch={() => (paletteOpen = true)}
+   />
+-  <div class="v2-main">
++  <!-- <main>, not <div>: the app shell had no main landmark, so screen-reader
++       users could not jump past the sidebar to the page content (axe
++       landmark-one-main + region, Lighthouse landmark-one-main; DEF-A3A-002). -->
++  <main class="v2-main">
+     <!-- Phone top bar. The sidebar is hidden below 768px; this replaces the
+          org mark and the search affordance it carried. -->
+     <div class="v2-mobile-top">
+@@ -133,7 +136,7 @@
+         </a>
+       {/each}
+     </nav>
+-  </div>
++  </main>
+ 
+   <!-- Both live inside .v2-root so they inherit the scoped tokens; both are
+        position:fixed, so the shell's overflow:hidden does not clip them. -->
+diff --git a/frontend/src/routes/(app)/leads/[id]/+page.svelte b/frontend/src/routes/(app)/leads/[id]/+page.svelte
+index abcfeff..0c4663d 100644
+--- a/frontend/src/routes/(app)/leads/[id]/+page.svelte
++++ b/frontend/src/routes/(app)/leads/[id]/+page.svelte
+@@ -551,13 +551,15 @@
+     <dl class="v2-kv">
+       <dt>Email</dt>
+       <dd style="font-size:12px">
+-        {#if lead.email}<a href="mailto:{lead.email}" style="color:inherit">{lead.email}</a>{:else},
+-        {/if}
++        <!-- Was a stray "," (read aloud as "comma"); the comment above promises
++             an em dash (DEF-A3A-001). -->
++        {#if lead.email}<a href="mailto:{lead.email}" style="color:inherit">{lead.email}</a
++          >{:else}—{/if}
+       </dd>
+       <dt>Phone</dt>
+       <dd class="v2-num" style="font-size:12px">
+-        {#if lead.phone}<a href="tel:{lead.phone}" style="color:inherit">{lead.phone}</a>{:else},
+-        {/if}
++        {#if lead.phone}<a href="tel:{lead.phone}" style="color:inherit">{lead.phone}</a
++          >{:else}—{/if}
+       </dd>
+       <dt>Website</dt>
+       <dd style="font-size:12px">
+-- 
+2.55.0.windows.5
+

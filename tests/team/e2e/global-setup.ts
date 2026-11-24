@@ -28,5 +28,6 @@ export default async function globalSetup() {
   doc.minted_at = new Date().toISOString();
   fs.mkdirSync(path.dirname(TOKENS_FILE), { recursive: true });
   fs.writeFileSync(TOKENS_FILE, JSON.stringify(doc, null, 2));
-  console.log(`[global-setup] tokens minted for org ${doc.org.name} (${doc.org.id}) -> ${TOKENS_FILE}`);
+  process.stderr.write(`[global-setup] tokens minted for org ${doc.org.name} (${doc.org.id}) -> ${TOKENS_FILE}
+`);
 }
