@@ -1,0 +1,2231 @@
+### common.permissions.x_is_org_admin__mutmut_24  [survived]
+# common.permissions.x_is_org_admin__mutmut_24: survived
+--- common/permissions.py
++++ common/permissions.py
+@@ -40,4 +40,4 @@
+     if getattr(profile, "role", None) == "ADMIN":
+         return True
+     user = getattr(profile, "user", None)
+-    return getattr(user, "is_superuser", False) is True
++    return getattr(user, "is_superuser", None) is True
+
+### leads.services.x_conversion_refusal__mutmut_2  [survived]
+# leads.services.x_conversion_refusal__mutmut_2: survived
+--- leads/services.py
++++ leads/services.py
+@@ -11,7 +11,7 @@
+     """
+     matches = Account.objects.filter(
+         name__iexact=conversion_account_name(lead), org=request.profile.org
+-    ).prefetch_related("assigned_to")
++    ).prefetch_related(None)
+     for account in matches:
+         if not has_account_access(request.profile, account):
+             return CONVERSION_REFUSED.format(name=account.name)
+
+### leads.updates.x_update_lead__mutmut_35  [survived]
+# leads.updates.x_update_lead__mutmut_35: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -33,7 +33,7 @@
+             try:
+                 cf_payload = json.loads(cf_payload)
+             except (TypeError, ValueError):
+-                cf_payload = None
++                cf_payload = ""
+         cleaned_cf, cf_errors = validate_custom_fields_payload(
+             "Lead",
+             cf_payload or {},
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_13  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_13: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -8,7 +8,7 @@
+             try:
+                 cf_payload = json.loads(cf_payload)
+             except (TypeError, ValueError):
+-                cf_payload = None
++                cf_payload = ""
+         cleaned_cf, cf_errors = validate_custom_fields_payload(
+             "Lead", cf_payload or {}, request.profile.org
+         )
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_29  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_29: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -14,7 +14,7 @@
+         )
+         if cf_errors:
+             return Response(
+-                {"error": True, "errors": {"custom_fields": cf_errors}},
++                {"XXerrorXX": True, "errors": {"custom_fields": cf_errors}},
+                 status=status.HTTP_400_BAD_REQUEST,
+             )
+         # Every id list, and the file, is checked before the first write,
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_30  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_30: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -14,7 +14,7 @@
+         )
+         if cf_errors:
+             return Response(
+-                {"error": True, "errors": {"custom_fields": cf_errors}},
++                {"ERROR": True, "errors": {"custom_fields": cf_errors}},
+                 status=status.HTTP_400_BAD_REQUEST,
+             )
+         # Every id list, and the file, is checked before the first write,
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_31  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_31: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -14,7 +14,7 @@
+         )
+         if cf_errors:
+             return Response(
+-                {"error": True, "errors": {"custom_fields": cf_errors}},
++                {"error": False, "errors": {"custom_fields": cf_errors}},
+                 status=status.HTTP_400_BAD_REQUEST,
+             )
+         # Every id list, and the file, is checked before the first write,
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_38  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_38: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -19,7 +19,7 @@
+             )
+         # Every id list, and the file, is checked before the first write,
+         # so a bad one is a 400 with no half-created lead behind it.
+-        tags = payload_id_list(data.get("tags"), "tags")
++        tags = payload_id_list(data.get("tags"), None)
+         contacts = payload_id_list(data.get("contacts"), "contacts")
+         team_ids = payload_id_list(data.get("teams"), "teams")
+         assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_44  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_44: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -19,7 +19,7 @@
+             )
+         # Every id list, and the file, is checked before the first write,
+         # so a bad one is a 400 with no half-created lead behind it.
+-        tags = payload_id_list(data.get("tags"), "tags")
++        tags = payload_id_list(data.get("tags"), "XXtagsXX")
+         contacts = payload_id_list(data.get("contacts"), "contacts")
+         team_ids = payload_id_list(data.get("teams"), "teams")
+         assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_45  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_45: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -19,7 +19,7 @@
+             )
+         # Every id list, and the file, is checked before the first write,
+         # so a bad one is a 400 with no half-created lead behind it.
+-        tags = payload_id_list(data.get("tags"), "tags")
++        tags = payload_id_list(data.get("tags"), "TAGS")
+         contacts = payload_id_list(data.get("contacts"), "contacts")
+         team_ids = payload_id_list(data.get("teams"), "teams")
+         assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_46  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_46: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -20,7 +20,7 @@
+         # Every id list, and the file, is checked before the first write,
+         # so a bad one is a 400 with no half-created lead behind it.
+         tags = payload_id_list(data.get("tags"), "tags")
+-        contacts = payload_id_list(data.get("contacts"), "contacts")
++        contacts = None
+         team_ids = payload_id_list(data.get("teams"), "teams")
+         assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_47  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_47: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -20,7 +20,7 @@
+         # Every id list, and the file, is checked before the first write,
+         # so a bad one is a 400 with no half-created lead behind it.
+         tags = payload_id_list(data.get("tags"), "tags")
+-        contacts = payload_id_list(data.get("contacts"), "contacts")
++        contacts = payload_id_list(None, "contacts")
+         team_ids = payload_id_list(data.get("teams"), "teams")
+         assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_48  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_48: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -20,7 +20,7 @@
+         # Every id list, and the file, is checked before the first write,
+         # so a bad one is a 400 with no half-created lead behind it.
+         tags = payload_id_list(data.get("tags"), "tags")
+-        contacts = payload_id_list(data.get("contacts"), "contacts")
++        contacts = payload_id_list(data.get("contacts"), None)
+         team_ids = payload_id_list(data.get("teams"), "teams")
+         assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_51  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_51: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -20,7 +20,7 @@
+         # Every id list, and the file, is checked before the first write,
+         # so a bad one is a 400 with no half-created lead behind it.
+         tags = payload_id_list(data.get("tags"), "tags")
+-        contacts = payload_id_list(data.get("contacts"), "contacts")
++        contacts = payload_id_list(data.get(None), "contacts")
+         team_ids = payload_id_list(data.get("teams"), "teams")
+         assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_52  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_52: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -20,7 +20,7 @@
+         # Every id list, and the file, is checked before the first write,
+         # so a bad one is a 400 with no half-created lead behind it.
+         tags = payload_id_list(data.get("tags"), "tags")
+-        contacts = payload_id_list(data.get("contacts"), "contacts")
++        contacts = payload_id_list(data.get("XXcontactsXX"), "contacts")
+         team_ids = payload_id_list(data.get("teams"), "teams")
+         assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_53  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_53: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -20,7 +20,7 @@
+         # Every id list, and the file, is checked before the first write,
+         # so a bad one is a 400 with no half-created lead behind it.
+         tags = payload_id_list(data.get("tags"), "tags")
+-        contacts = payload_id_list(data.get("contacts"), "contacts")
++        contacts = payload_id_list(data.get("CONTACTS"), "contacts")
+         team_ids = payload_id_list(data.get("teams"), "teams")
+         assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_54  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_54: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -20,7 +20,7 @@
+         # Every id list, and the file, is checked before the first write,
+         # so a bad one is a 400 with no half-created lead behind it.
+         tags = payload_id_list(data.get("tags"), "tags")
+-        contacts = payload_id_list(data.get("contacts"), "contacts")
++        contacts = payload_id_list(data.get("contacts"), "XXcontactsXX")
+         team_ids = payload_id_list(data.get("teams"), "teams")
+         assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_55  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_55: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -20,7 +20,7 @@
+         # Every id list, and the file, is checked before the first write,
+         # so a bad one is a 400 with no half-created lead behind it.
+         tags = payload_id_list(data.get("tags"), "tags")
+-        contacts = payload_id_list(data.get("contacts"), "contacts")
++        contacts = payload_id_list(data.get("contacts"), "CONTACTS")
+         team_ids = payload_id_list(data.get("teams"), "teams")
+         assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_58  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_58: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -21,7 +21,7 @@
+         # so a bad one is a 400 with no half-created lead behind it.
+         tags = payload_id_list(data.get("tags"), "tags")
+         contacts = payload_id_list(data.get("contacts"), "contacts")
+-        team_ids = payload_id_list(data.get("teams"), "teams")
++        team_ids = payload_id_list(data.get("teams"), None)
+         assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+         if data.get("status") == "converted":
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_64  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_64: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -21,7 +21,7 @@
+         # so a bad one is a 400 with no half-created lead behind it.
+         tags = payload_id_list(data.get("tags"), "tags")
+         contacts = payload_id_list(data.get("contacts"), "contacts")
+-        team_ids = payload_id_list(data.get("teams"), "teams")
++        team_ids = payload_id_list(data.get("teams"), "XXteamsXX")
+         assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+         if data.get("status") == "converted":
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_65  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_65: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -21,7 +21,7 @@
+         # so a bad one is a 400 with no half-created lead behind it.
+         tags = payload_id_list(data.get("tags"), "tags")
+         contacts = payload_id_list(data.get("contacts"), "contacts")
+-        team_ids = payload_id_list(data.get("teams"), "teams")
++        team_ids = payload_id_list(data.get("teams"), "TEAMS")
+         assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+         if data.get("status") == "converted":
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_68  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_68: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -22,7 +22,7 @@
+         tags = payload_id_list(data.get("tags"), "tags")
+         contacts = payload_id_list(data.get("contacts"), "contacts")
+         team_ids = payload_id_list(data.get("teams"), "teams")
+-        assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
++        assigned_ids = payload_id_list(data.get("assigned_to"), None)
+         validate_attachment(request.FILES.get("lead_attachment"))
+         if data.get("status") == "converted":
+             refused = _conversion_refused(request, serializer)
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_74  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_74: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -22,7 +22,7 @@
+         tags = payload_id_list(data.get("tags"), "tags")
+         contacts = payload_id_list(data.get("contacts"), "contacts")
+         team_ids = payload_id_list(data.get("teams"), "teams")
+-        assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
++        assigned_ids = payload_id_list(data.get("assigned_to"), "XXassigned_toXX")
+         validate_attachment(request.FILES.get("lead_attachment"))
+         if data.get("status") == "converted":
+             refused = _conversion_refused(request, serializer)
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_75  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_75: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -22,7 +22,7 @@
+         tags = payload_id_list(data.get("tags"), "tags")
+         contacts = payload_id_list(data.get("contacts"), "contacts")
+         team_ids = payload_id_list(data.get("teams"), "teams")
+-        assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
++        assigned_ids = payload_id_list(data.get("assigned_to"), "ASSIGNED_TO")
+         validate_attachment(request.FILES.get("lead_attachment"))
+         if data.get("status") == "converted":
+             refused = _conversion_refused(request, serializer)
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_76  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_76: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -23,7 +23,7 @@
+         contacts = payload_id_list(data.get("contacts"), "contacts")
+         team_ids = payload_id_list(data.get("teams"), "teams")
+         assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+-        validate_attachment(request.FILES.get("lead_attachment"))
++        validate_attachment(None)
+         if data.get("status") == "converted":
+             refused = _conversion_refused(request, serializer)
+             if refused:
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_77  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_77: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -23,7 +23,7 @@
+         contacts = payload_id_list(data.get("contacts"), "contacts")
+         team_ids = payload_id_list(data.get("teams"), "teams")
+         assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+-        validate_attachment(request.FILES.get("lead_attachment"))
++        validate_attachment(request.FILES.get(None))
+         if data.get("status") == "converted":
+             refused = _conversion_refused(request, serializer)
+             if refused:
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_78  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_78: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -23,7 +23,7 @@
+         contacts = payload_id_list(data.get("contacts"), "contacts")
+         team_ids = payload_id_list(data.get("teams"), "teams")
+         assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+-        validate_attachment(request.FILES.get("lead_attachment"))
++        validate_attachment(request.FILES.get("XXlead_attachmentXX"))
+         if data.get("status") == "converted":
+             refused = _conversion_refused(request, serializer)
+             if refused:
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_79  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_79: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -23,7 +23,7 @@
+         contacts = payload_id_list(data.get("contacts"), "contacts")
+         team_ids = payload_id_list(data.get("teams"), "teams")
+         assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+-        validate_attachment(request.FILES.get("lead_attachment"))
++        validate_attachment(request.FILES.get("LEAD_ATTACHMENT"))
+         if data.get("status") == "converted":
+             refused = _conversion_refused(request, serializer)
+             if refused:
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_92  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_92: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -33,7 +33,7 @@
+             # transaction leaves that transaction usable.
+             with transaction.atomic():
+                 lead_obj = serializer.save(
+-                    created_by=request.profile.user,
++                    created_by=None,
+                     org=request.profile.org,
+                     custom_fields=cleaned_cf,
+                 )
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_95  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_95: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -33,7 +33,6 @@
+             # transaction leaves that transaction usable.
+             with transaction.atomic():
+                 lead_obj = serializer.save(
+-                    created_by=request.profile.user,
+                     org=request.profile.org,
+                     custom_fields=cleaned_cf,
+                 )
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_133  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_133: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -59,7 +59,7 @@
+             )
+         if tags:
+             tag_objs = Tags.objects.filter(
+-                id__in=tags, org=request.profile.org, is_active=True
++                org=request.profile.org, is_active=True
+             )
+             lead_obj.tags.add(*tag_objs)
+ 
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_134  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_134: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -59,7 +59,7 @@
+             )
+         if tags:
+             tag_objs = Tags.objects.filter(
+-                id__in=tags, org=request.profile.org, is_active=True
++                id__in=tags, is_active=True
+             )
+             lead_obj.tags.add(*tag_objs)
+ 
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_135  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_135: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -59,8 +59,7 @@
+             )
+         if tags:
+             tag_objs = Tags.objects.filter(
+-                id__in=tags, org=request.profile.org, is_active=True
+-            )
++                id__in=tags, org=request.profile.org, )
+             lead_obj.tags.add(*tag_objs)
+ 
+         replace_visible_contacts(lead_obj.contacts, contacts, request.profile)
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_138  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_138: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -63,7 +63,7 @@
+             )
+             lead_obj.tags.add(*tag_objs)
+ 
+-        replace_visible_contacts(lead_obj.contacts, contacts, request.profile)
++        replace_visible_contacts(lead_obj.contacts, None, request.profile)
+ 
+         if request.FILES.get("lead_attachment"):
+             create_attachment(
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_158  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_158: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -73,7 +73,7 @@
+             )
+ 
+         if team_ids:
+-            teams = Teams.objects.filter(id__in=team_ids, org=request.profile.org)
++            teams = Teams.objects.filter(org=request.profile.org)
+             lead_obj.teams.add(*teams)
+ 
+         if assigned_ids:
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_159  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_159: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -73,7 +73,7 @@
+             )
+ 
+         if team_ids:
+-            teams = Teams.objects.filter(id__in=team_ids, org=request.profile.org)
++            teams = Teams.objects.filter(id__in=team_ids, )
+             lead_obj.teams.add(*teams)
+ 
+         if assigned_ids:
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_165  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_165: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -78,7 +78,7 @@
+ 
+         if assigned_ids:
+             profiles = Profile.objects.filter(
+-                id__in=assigned_ids, org=request.profile.org, is_active=True
++                id__in=assigned_ids, is_active=True
+             )
+             lead_obj.assigned_to.add(*profiles)
+ 
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_166  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_166: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -78,8 +78,7 @@
+ 
+         if assigned_ids:
+             profiles = Profile.objects.filter(
+-                id__in=assigned_ids, org=request.profile.org, is_active=True
+-            )
++                id__in=assigned_ids, org=request.profile.org, )
+             lead_obj.assigned_to.add(*profiles)
+ 
+         # Send email to assigned users (after assignees are set)
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_221  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_221: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -125,7 +125,7 @@
+                     "contact_id": str(contact.id) if contact else None,
+                     "opportunity_id": str(opportunity.id) if opportunity else None,
+                 },
+-                status=status.HTTP_200_OK,
++                status=None,
+             )
+         return Response(
+             {
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_223  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_223: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -125,8 +125,7 @@
+                     "contact_id": str(contact.id) if contact else None,
+                     "opportunity_id": str(opportunity.id) if opportunity else None,
+                 },
+-                status=status.HTTP_200_OK,
+-            )
++                )
+         return Response(
+             {
+                 "error": False,
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_224  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_224: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -118,7 +118,7 @@
+                 )
+             return Response(
+                 {
+-                    "error": False,
++                    "XXerrorXX": False,
+                     "message": "Lead Converted Successfully",
+                     "id": str(lead_obj.id),
+                     "account_id": str(account.id),
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_225  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_225: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -118,7 +118,7 @@
+                 )
+             return Response(
+                 {
+-                    "error": False,
++                    "ERROR": False,
+                     "message": "Lead Converted Successfully",
+                     "id": str(lead_obj.id),
+                     "account_id": str(account.id),
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_226  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_226: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -118,7 +118,7 @@
+                 )
+             return Response(
+                 {
+-                    "error": False,
++                    "error": True,
+                     "message": "Lead Converted Successfully",
+                     "id": str(lead_obj.id),
+                     "account_id": str(account.id),
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_241  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_241: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -122,7 +122,7 @@
+                     "message": "Lead Converted Successfully",
+                     "id": str(lead_obj.id),
+                     "account_id": str(account.id),
+-                    "contact_id": str(contact.id) if contact else None,
++                    "contact_id": str(contact.id) if (contact) or True else None,
+                     "opportunity_id": str(opportunity.id) if opportunity else None,
+                 },
+                 status=status.HTTP_200_OK,
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_242  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_242: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -122,7 +122,7 @@
+                     "message": "Lead Converted Successfully",
+                     "id": str(lead_obj.id),
+                     "account_id": str(account.id),
+-                    "contact_id": str(contact.id) if contact else None,
++                    "contact_id": str(None) if contact else None,
+                     "opportunity_id": str(opportunity.id) if opportunity else None,
+                 },
+                 status=status.HTTP_200_OK,
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_246  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_246: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -123,7 +123,7 @@
+                     "id": str(lead_obj.id),
+                     "account_id": str(account.id),
+                     "contact_id": str(contact.id) if contact else None,
+-                    "opportunity_id": str(opportunity.id) if opportunity else None,
++                    "opportunity_id": str(opportunity.id) if (opportunity) or True else None,
+                 },
+                 status=status.HTTP_200_OK,
+             )
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_247  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_247: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -123,7 +123,7 @@
+                     "id": str(lead_obj.id),
+                     "account_id": str(account.id),
+                     "contact_id": str(contact.id) if contact else None,
+-                    "opportunity_id": str(opportunity.id) if opportunity else None,
++                    "opportunity_id": str(None) if opportunity else None,
+                 },
+                 status=status.HTTP_200_OK,
+             )
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_249  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_249: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -133,7 +133,7 @@
+                 "message": "Lead Created Successfully",
+                 "id": str(lead_obj.id),
+             },
+-            status=status.HTTP_200_OK,
++            status=None,
+         )
+     return Response(
+         {"error": True, "errors": serializer.errors},
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_251  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_251: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -133,8 +133,7 @@
+                 "message": "Lead Created Successfully",
+                 "id": str(lead_obj.id),
+             },
+-            status=status.HTTP_200_OK,
+-        )
++            )
+     return Response(
+         {"error": True, "errors": serializer.errors},
+         status=status.HTTP_400_BAD_REQUEST,
+
+### leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_3  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_3: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -7,7 +7,7 @@
+         answered 403 instead, which confirmed the id was real.
+         """
+     visible = access.visible_leads_qs(self.request.profile)
+-    if getattr(self, "_lock_for_conversion", False):
++    if getattr(None, "_lock_for_conversion", False):
+         # Locked for the conversion's transaction; see `_atomic_when_converting`.
+         visible = Lead.objects.select_for_update().filter(
+             pk__in=visible.values("pk")
+
+### leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_5  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_5: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -7,7 +7,7 @@
+         answered 403 instead, which confirmed the id was real.
+         """
+     visible = access.visible_leads_qs(self.request.profile)
+-    if getattr(self, "_lock_for_conversion", False):
++    if getattr(self, "_lock_for_conversion", None):
+         # Locked for the conversion's transaction; see `_atomic_when_converting`.
+         visible = Lead.objects.select_for_update().filter(
+             pk__in=visible.values("pk")
+
+### leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_9  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_9: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -7,7 +7,7 @@
+         answered 403 instead, which confirmed the id was real.
+         """
+     visible = access.visible_leads_qs(self.request.profile)
+-    if getattr(self, "_lock_for_conversion", False):
++    if getattr(self, "XX_lock_for_conversionXX", False):
+         # Locked for the conversion's transaction; see `_atomic_when_converting`.
+         visible = Lead.objects.select_for_update().filter(
+             pk__in=visible.values("pk")
+
+### leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_10  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_10: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -7,7 +7,7 @@
+         answered 403 instead, which confirmed the id was real.
+         """
+     visible = access.visible_leads_qs(self.request.profile)
+-    if getattr(self, "_lock_for_conversion", False):
++    if getattr(self, "_LOCK_FOR_CONVERSION", False):
+         # Locked for the conversion's transaction; see `_atomic_when_converting`.
+         visible = Lead.objects.select_for_update().filter(
+             pk__in=visible.values("pk")
+
+### leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_11  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_11: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -7,7 +7,7 @@
+         answered 403 instead, which confirmed the id was real.
+         """
+     visible = access.visible_leads_qs(self.request.profile)
+-    if getattr(self, "_lock_for_conversion", False):
++    if getattr(self, "_lock_for_conversion", True):
+         # Locked for the conversion's transaction; see `_atomic_when_converting`.
+         visible = Lead.objects.select_for_update().filter(
+             pk__in=visible.values("pk")
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_30  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_30: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -21,7 +21,7 @@
+                 try:
+                     cf_payload = json.loads(cf_payload)
+                 except (TypeError, ValueError):
+-                    cf_payload = None
++                    cf_payload = ""
+             cleaned_cf, cf_errors = validate_custom_fields_payload(
+                 "Lead",
+                 cf_payload or {},
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_35  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_35: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -26,7 +26,7 @@
+                 "Lead",
+                 cf_payload or {},
+                 request.profile.org,
+-                existing=self.lead_obj.custom_fields or {},
++                existing=None,
+             )
+             if cf_errors:
+                 return Response(
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_39  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_39: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -26,8 +26,7 @@
+                 "Lead",
+                 cf_payload or {},
+                 request.profile.org,
+-                existing=self.lead_obj.custom_fields or {},
+-            )
++                )
+             if cf_errors:
+                 return Response(
+                     {"error": True, "errors": {"custom_fields": cf_errors}},
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_44  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_44: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -26,7 +26,7 @@
+                 "Lead",
+                 cf_payload or {},
+                 request.profile.org,
+-                existing=self.lead_obj.custom_fields or {},
++                existing=self.lead_obj.custom_fields and {},
+             )
+             if cf_errors:
+                 return Response(
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_49  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_49: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -30,7 +30,7 @@
+             )
+             if cf_errors:
+                 return Response(
+-                    {"error": True, "errors": {"custom_fields": cf_errors}},
++                    {"XXerrorXX": True, "errors": {"custom_fields": cf_errors}},
+                     status=status.HTTP_400_BAD_REQUEST,
+                 )
+             save_kwargs["custom_fields"] = cleaned_cf
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_50  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_50: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -30,7 +30,7 @@
+             )
+             if cf_errors:
+                 return Response(
+-                    {"error": True, "errors": {"custom_fields": cf_errors}},
++                    {"ERROR": True, "errors": {"custom_fields": cf_errors}},
+                     status=status.HTTP_400_BAD_REQUEST,
+                 )
+             save_kwargs["custom_fields"] = cleaned_cf
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_51  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_51: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -30,7 +30,7 @@
+             )
+             if cf_errors:
+                 return Response(
+-                    {"error": True, "errors": {"custom_fields": cf_errors}},
++                    {"error": False, "errors": {"custom_fields": cf_errors}},
+                     status=status.HTTP_400_BAD_REQUEST,
+                 )
+             save_kwargs["custom_fields"] = cleaned_cf
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_61  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_61: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -37,7 +37,7 @@
+         # Parsed before the first write, so a malformed id leaves the lead
+         # exactly as it was. `contacts` and `assigned_to` used to go through
+         # a raw `json.loads`, which answered 500 on text that was not JSON.
+-        tags = payload_id_list(params.get("tags"), "tags")
++        tags = payload_id_list(params.get("tags"), None)
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_67  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_67: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -37,7 +37,7 @@
+         # Parsed before the first write, so a malformed id leaves the lead
+         # exactly as it was. `contacts` and `assigned_to` used to go through
+         # a raw `json.loads`, which answered 500 on text that was not JSON.
+-        tags = payload_id_list(params.get("tags"), "tags")
++        tags = payload_id_list(params.get("tags"), "XXtagsXX")
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_68  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_68: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -37,7 +37,7 @@
+         # Parsed before the first write, so a malformed id leaves the lead
+         # exactly as it was. `contacts` and `assigned_to` used to go through
+         # a raw `json.loads`, which answered 500 on text that was not JSON.
+-        tags = payload_id_list(params.get("tags"), "tags")
++        tags = payload_id_list(params.get("tags"), "TAGS")
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_69  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_69: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -38,7 +38,7 @@
+         # exactly as it was. `contacts` and `assigned_to` used to go through
+         # a raw `json.loads`, which answered 500 on text that was not JSON.
+         tags = payload_id_list(params.get("tags"), "tags")
+-        contact_ids = payload_id_list(params.get("contacts"), "contacts")
++        contact_ids = None
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_70  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_70: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -38,7 +38,7 @@
+         # exactly as it was. `contacts` and `assigned_to` used to go through
+         # a raw `json.loads`, which answered 500 on text that was not JSON.
+         tags = payload_id_list(params.get("tags"), "tags")
+-        contact_ids = payload_id_list(params.get("contacts"), "contacts")
++        contact_ids = payload_id_list(None, "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_71  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_71: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -38,7 +38,7 @@
+         # exactly as it was. `contacts` and `assigned_to` used to go through
+         # a raw `json.loads`, which answered 500 on text that was not JSON.
+         tags = payload_id_list(params.get("tags"), "tags")
+-        contact_ids = payload_id_list(params.get("contacts"), "contacts")
++        contact_ids = payload_id_list(params.get("contacts"), None)
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_74  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_74: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -38,7 +38,7 @@
+         # exactly as it was. `contacts` and `assigned_to` used to go through
+         # a raw `json.loads`, which answered 500 on text that was not JSON.
+         tags = payload_id_list(params.get("tags"), "tags")
+-        contact_ids = payload_id_list(params.get("contacts"), "contacts")
++        contact_ids = payload_id_list(params.get(None), "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_75  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_75: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -38,7 +38,7 @@
+         # exactly as it was. `contacts` and `assigned_to` used to go through
+         # a raw `json.loads`, which answered 500 on text that was not JSON.
+         tags = payload_id_list(params.get("tags"), "tags")
+-        contact_ids = payload_id_list(params.get("contacts"), "contacts")
++        contact_ids = payload_id_list(params.get("XXcontactsXX"), "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_76  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_76: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -38,7 +38,7 @@
+         # exactly as it was. `contacts` and `assigned_to` used to go through
+         # a raw `json.loads`, which answered 500 on text that was not JSON.
+         tags = payload_id_list(params.get("tags"), "tags")
+-        contact_ids = payload_id_list(params.get("contacts"), "contacts")
++        contact_ids = payload_id_list(params.get("CONTACTS"), "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_77  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_77: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -38,7 +38,7 @@
+         # exactly as it was. `contacts` and `assigned_to` used to go through
+         # a raw `json.loads`, which answered 500 on text that was not JSON.
+         tags = payload_id_list(params.get("tags"), "tags")
+-        contact_ids = payload_id_list(params.get("contacts"), "contacts")
++        contact_ids = payload_id_list(params.get("contacts"), "XXcontactsXX")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_78  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_78: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -38,7 +38,7 @@
+         # exactly as it was. `contacts` and `assigned_to` used to go through
+         # a raw `json.loads`, which answered 500 on text that was not JSON.
+         tags = payload_id_list(params.get("tags"), "tags")
+-        contact_ids = payload_id_list(params.get("contacts"), "contacts")
++        contact_ids = payload_id_list(params.get("contacts"), "CONTACTS")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_81  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_81: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -39,7 +39,7 @@
+         # a raw `json.loads`, which answered 500 on text that was not JSON.
+         tags = payload_id_list(params.get("tags"), "tags")
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+-        team_ids = payload_id_list(params.get("teams"), "teams")
++        team_ids = payload_id_list(params.get("teams"), None)
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+         if params.get("status") == "converted":
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_87  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_87: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -39,7 +39,7 @@
+         # a raw `json.loads`, which answered 500 on text that was not JSON.
+         tags = payload_id_list(params.get("tags"), "tags")
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+-        team_ids = payload_id_list(params.get("teams"), "teams")
++        team_ids = payload_id_list(params.get("teams"), "XXteamsXX")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+         if params.get("status") == "converted":
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_88  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_88: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -39,7 +39,7 @@
+         # a raw `json.loads`, which answered 500 on text that was not JSON.
+         tags = payload_id_list(params.get("tags"), "tags")
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+-        team_ids = payload_id_list(params.get("teams"), "teams")
++        team_ids = payload_id_list(params.get("teams"), "TEAMS")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+         validate_attachment(request.FILES.get("lead_attachment"))
+         if params.get("status") == "converted":
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_91  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_91: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -40,7 +40,7 @@
+         tags = payload_id_list(params.get("tags"), "tags")
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+-        assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
++        assigned_ids = payload_id_list(params.get("assigned_to"), None)
+         validate_attachment(request.FILES.get("lead_attachment"))
+         if params.get("status") == "converted":
+             refused = _conversion_refused(request, serializer)
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_97  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_97: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -40,7 +40,7 @@
+         tags = payload_id_list(params.get("tags"), "tags")
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+-        assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
++        assigned_ids = payload_id_list(params.get("assigned_to"), "XXassigned_toXX")
+         validate_attachment(request.FILES.get("lead_attachment"))
+         if params.get("status") == "converted":
+             refused = _conversion_refused(request, serializer)
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_98  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_98: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -40,7 +40,7 @@
+         tags = payload_id_list(params.get("tags"), "tags")
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+-        assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
++        assigned_ids = payload_id_list(params.get("assigned_to"), "ASSIGNED_TO")
+         validate_attachment(request.FILES.get("lead_attachment"))
+         if params.get("status") == "converted":
+             refused = _conversion_refused(request, serializer)
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_99  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_99: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -41,7 +41,7 @@
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+-        validate_attachment(request.FILES.get("lead_attachment"))
++        validate_attachment(None)
+         if params.get("status") == "converted":
+             refused = _conversion_refused(request, serializer)
+             if refused:
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_100  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_100: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -41,7 +41,7 @@
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+-        validate_attachment(request.FILES.get("lead_attachment"))
++        validate_attachment(request.FILES.get(None))
+         if params.get("status") == "converted":
+             refused = _conversion_refused(request, serializer)
+             if refused:
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_101  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_101: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -41,7 +41,7 @@
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+-        validate_attachment(request.FILES.get("lead_attachment"))
++        validate_attachment(request.FILES.get("XXlead_attachmentXX"))
+         if params.get("status") == "converted":
+             refused = _conversion_refused(request, serializer)
+             if refused:
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_102  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_102: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -41,7 +41,7 @@
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+-        validate_attachment(request.FILES.get("lead_attachment"))
++        validate_attachment(request.FILES.get("LEAD_ATTACHMENT"))
+         if params.get("status") == "converted":
+             refused = _conversion_refused(request, serializer)
+             if refused:
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_119  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_119: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -50,7 +50,7 @@
+         lead_obj.tags.clear()
+         if tags:
+             tag_objs = Tags.objects.filter(
+-                id__in=tags, org=request.profile.org, is_active=True
++                org=request.profile.org, is_active=True
+             )
+             lead_obj.tags.add(*tag_objs)
+ 
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_120  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_120: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -50,7 +50,7 @@
+         lead_obj.tags.clear()
+         if tags:
+             tag_objs = Tags.objects.filter(
+-                id__in=tags, org=request.profile.org, is_active=True
++                id__in=tags, is_active=True
+             )
+             lead_obj.tags.add(*tag_objs)
+ 
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_121  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_121: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -50,8 +50,7 @@
+         lead_obj.tags.clear()
+         if tags:
+             tag_objs = Tags.objects.filter(
+-                id__in=tags, org=request.profile.org, is_active=True
+-            )
++                id__in=tags, org=request.profile.org, )
+             lead_obj.tags.add(*tag_objs)
+ 
+         if request.FILES.get("lead_attachment"):
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_136  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_136: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -61,7 +61,7 @@
+                 request.profile,
+             )
+ 
+-        replace_visible_contacts(lead_obj.contacts, contact_ids, request.profile)
++        replace_visible_contacts(lead_obj.contacts, None, request.profile)
+ 
+         lead_obj.teams.clear()
+         if team_ids:
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_144  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_144: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -65,7 +65,7 @@
+ 
+         lead_obj.teams.clear()
+         if team_ids:
+-            teams = Teams.objects.filter(id__in=team_ids, org=request.profile.org)
++            teams = Teams.objects.filter(org=request.profile.org)
+             lead_obj.teams.add(*teams)
+ 
+         # `set`, not clear and add, so only the newly added are alerted.
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_145  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_145: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -65,7 +65,7 @@
+ 
+         lead_obj.teams.clear()
+         if team_ids:
+-            teams = Teams.objects.filter(id__in=team_ids, org=request.profile.org)
++            teams = Teams.objects.filter(id__in=team_ids, )
+             lead_obj.teams.add(*teams)
+ 
+         # `set`, not clear and add, so only the newly added are alerted.
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_151  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_151: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -71,7 +71,7 @@
+         # `set`, not clear and add, so only the newly added are alerted.
+         lead_obj.assigned_to.set(
+             Profile.objects.filter(
+-                id__in=assigned_ids, org=request.profile.org, is_active=True
++                id__in=assigned_ids, is_active=True
+             )
+         )
+ 
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_152  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_152: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -71,8 +71,7 @@
+         # `set`, not clear and add, so only the newly added are alerted.
+         lead_obj.assigned_to.set(
+             Profile.objects.filter(
+-                id__in=assigned_ids, org=request.profile.org, is_active=True
+-            )
++                id__in=assigned_ids, org=request.profile.org, )
+         )
+ 
+         # Send email to newly assigned users (after assignees are updated)
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_154  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_154: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -77,7 +77,7 @@
+ 
+         # Send email to newly assigned users (after assignees are updated)
+         # Skip if status is "converted" - that branch handles its own email
+-        if params.get("status") != "converted":
++        if params.get(None) != "converted":
+             current_assigned_users = list(
+                 lead_obj.assigned_to.all().values_list("id", flat=True)
+             )
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_155  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_155: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -77,7 +77,7 @@
+ 
+         # Send email to newly assigned users (after assignees are updated)
+         # Skip if status is "converted" - that branch handles its own email
+-        if params.get("status") != "converted":
++        if params.get("XXstatusXX") != "converted":
+             current_assigned_users = list(
+                 lead_obj.assigned_to.all().values_list("id", flat=True)
+             )
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_156  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_156: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -77,7 +77,7 @@
+ 
+         # Send email to newly assigned users (after assignees are updated)
+         # Skip if status is "converted" - that branch handles its own email
+-        if params.get("status") != "converted":
++        if params.get("STATUS") != "converted":
+             current_assigned_users = list(
+                 lead_obj.assigned_to.all().values_list("id", flat=True)
+             )
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_158  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_158: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -77,7 +77,7 @@
+ 
+         # Send email to newly assigned users (after assignees are updated)
+         # Skip if status is "converted" - that branch handles its own email
+-        if params.get("status") != "converted":
++        if params.get("status") != "XXconvertedXX":
+             current_assigned_users = list(
+                 lead_obj.assigned_to.all().values_list("id", flat=True)
+             )
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_159  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_159: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -77,7 +77,7 @@
+ 
+         # Send email to newly assigned users (after assignees are updated)
+         # Skip if status is "converted" - that branch handles its own email
+-        if params.get("status") != "converted":
++        if params.get("status") != "CONVERTED":
+             current_assigned_users = list(
+                 lead_obj.assigned_to.all().values_list("id", flat=True)
+             )
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_175  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_175: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -88,7 +88,7 @@
+             if recipients:
+                 send_email_to_assigned_user.delay(
+                     recipients,
+-                    lead_obj.id,
++                    None,
+                     str(request.profile.org.id),
+                 )
+ 
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_176  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_176: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -89,7 +89,7 @@
+                 send_email_to_assigned_user.delay(
+                     recipients,
+                     lead_obj.id,
+-                    str(request.profile.org.id),
++                    None,
+                 )
+ 
+         if params.get("status") == "converted":
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_178  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_178: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -88,7 +88,6 @@
+             if recipients:
+                 send_email_to_assigned_user.delay(
+                     recipients,
+-                    lead_obj.id,
+                     str(request.profile.org.id),
+                 )
+ 
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_179  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_179: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -89,8 +89,7 @@
+                 send_email_to_assigned_user.delay(
+                     recipients,
+                     lead_obj.id,
+-                    str(request.profile.org.id),
+-                )
++                    )
+ 
+         if params.get("status") == "converted":
+             from leads.services import convert_lead_to_account
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_180  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_180: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -89,7 +89,7 @@
+                 send_email_to_assigned_user.delay(
+                     recipients,
+                     lead_obj.id,
+-                    str(request.profile.org.id),
++                    str(None),
+                 )
+ 
+         if params.get("status") == "converted":
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_212  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_212: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -122,7 +122,7 @@
+                     "contact_id": str(contact.id) if contact else None,
+                     "opportunity_id": str(opportunity.id) if opportunity else None,
+                 },
+-                status=status.HTTP_200_OK,
++                status=None,
+             )
+         return Response(
+             {"error": False, "message": "Lead updated Successfully"},
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_214  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_214: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -122,8 +122,7 @@
+                     "contact_id": str(contact.id) if contact else None,
+                     "opportunity_id": str(opportunity.id) if opportunity else None,
+                 },
+-                status=status.HTTP_200_OK,
+-            )
++                )
+         return Response(
+             {"error": False, "message": "Lead updated Successfully"},
+             status=status.HTTP_200_OK,
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_215  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_215: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -116,7 +116,7 @@
+ 
+             return Response(
+                 {
+-                    "error": False,
++                    "XXerrorXX": False,
+                     "message": "Lead Converted Successfully",
+                     "account_id": str(account.id),
+                     "contact_id": str(contact.id) if contact else None,
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_216  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_216: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -116,7 +116,7 @@
+ 
+             return Response(
+                 {
+-                    "error": False,
++                    "ERROR": False,
+                     "message": "Lead Converted Successfully",
+                     "account_id": str(account.id),
+                     "contact_id": str(contact.id) if contact else None,
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_217  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_217: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -116,7 +116,7 @@
+ 
+             return Response(
+                 {
+-                    "error": False,
++                    "error": True,
+                     "message": "Lead Converted Successfully",
+                     "account_id": str(account.id),
+                     "contact_id": str(contact.id) if contact else None,
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_223  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_223: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -118,7 +118,7 @@
+                 {
+                     "error": False,
+                     "message": "Lead Converted Successfully",
+-                    "account_id": str(account.id),
++                    "XXaccount_idXX": str(account.id),
+                     "contact_id": str(contact.id) if contact else None,
+                     "opportunity_id": str(opportunity.id) if opportunity else None,
+                 },
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_224  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_224: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -118,7 +118,7 @@
+                 {
+                     "error": False,
+                     "message": "Lead Converted Successfully",
+-                    "account_id": str(account.id),
++                    "ACCOUNT_ID": str(account.id),
+                     "contact_id": str(contact.id) if contact else None,
+                     "opportunity_id": str(opportunity.id) if opportunity else None,
+                 },
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_225  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_225: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -118,7 +118,7 @@
+                 {
+                     "error": False,
+                     "message": "Lead Converted Successfully",
+-                    "account_id": str(account.id),
++                    "account_id": str(None),
+                     "contact_id": str(contact.id) if contact else None,
+                     "opportunity_id": str(opportunity.id) if opportunity else None,
+                 },
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_229  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_229: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -119,7 +119,7 @@
+                     "error": False,
+                     "message": "Lead Converted Successfully",
+                     "account_id": str(account.id),
+-                    "contact_id": str(contact.id) if contact else None,
++                    "contact_id": str(contact.id) if (contact) or True else None,
+                     "opportunity_id": str(opportunity.id) if opportunity else None,
+                 },
+                 status=status.HTTP_200_OK,
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_230  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_230: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -119,7 +119,7 @@
+                     "error": False,
+                     "message": "Lead Converted Successfully",
+                     "account_id": str(account.id),
+-                    "contact_id": str(contact.id) if contact else None,
++                    "contact_id": str(None) if contact else None,
+                     "opportunity_id": str(opportunity.id) if opportunity else None,
+                 },
+                 status=status.HTTP_200_OK,
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_231  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_231: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -120,7 +120,7 @@
+                     "message": "Lead Converted Successfully",
+                     "account_id": str(account.id),
+                     "contact_id": str(contact.id) if contact else None,
+-                    "opportunity_id": str(opportunity.id) if opportunity else None,
++                    "XXopportunity_idXX": str(opportunity.id) if opportunity else None,
+                 },
+                 status=status.HTTP_200_OK,
+             )
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_232  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_232: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -120,7 +120,7 @@
+                     "message": "Lead Converted Successfully",
+                     "account_id": str(account.id),
+                     "contact_id": str(contact.id) if contact else None,
+-                    "opportunity_id": str(opportunity.id) if opportunity else None,
++                    "OPPORTUNITY_ID": str(opportunity.id) if opportunity else None,
+                 },
+                 status=status.HTTP_200_OK,
+             )
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_233  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_233: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -120,7 +120,7 @@
+                     "message": "Lead Converted Successfully",
+                     "account_id": str(account.id),
+                     "contact_id": str(contact.id) if contact else None,
+-                    "opportunity_id": str(opportunity.id) if opportunity else None,
++                    "opportunity_id": str(opportunity.id) if (opportunity) and False else None,
+                 },
+                 status=status.HTTP_200_OK,
+             )
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_234  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_234: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -120,7 +120,7 @@
+                     "message": "Lead Converted Successfully",
+                     "account_id": str(account.id),
+                     "contact_id": str(contact.id) if contact else None,
+-                    "opportunity_id": str(opportunity.id) if opportunity else None,
++                    "opportunity_id": str(opportunity.id) if (opportunity) or True else None,
+                 },
+                 status=status.HTTP_200_OK,
+             )
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_235  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_235: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -120,7 +120,7 @@
+                     "message": "Lead Converted Successfully",
+                     "account_id": str(account.id),
+                     "contact_id": str(contact.id) if contact else None,
+-                    "opportunity_id": str(opportunity.id) if opportunity else None,
++                    "opportunity_id": str(None) if opportunity else None,
+                 },
+                 status=status.HTTP_200_OK,
+             )
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_237  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_237: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -126,7 +126,7 @@
+             )
+         return Response(
+             {"error": False, "message": "Lead updated Successfully"},
+-            status=status.HTTP_200_OK,
++            status=None,
+         )
+     return Response(
+         {"error": True, "errors": serializer.errors},
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_239  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_239: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -126,8 +126,7 @@
+             )
+         return Response(
+             {"error": False, "message": "Lead updated Successfully"},
+-            status=status.HTTP_200_OK,
+-        )
++            )
+     return Response(
+         {"error": True, "errors": serializer.errors},
+         status=status.HTTP_400_BAD_REQUEST,
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_252  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_252: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -129,6 +129,6 @@
+             status=status.HTTP_200_OK,
+         )
+     return Response(
+-        {"error": True, "errors": serializer.errors},
++        {"XXerrorXX": True, "errors": serializer.errors},
+         status=status.HTTP_400_BAD_REQUEST,
+     )
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_253  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_253: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -129,6 +129,6 @@
+             status=status.HTTP_200_OK,
+         )
+     return Response(
+-        {"error": True, "errors": serializer.errors},
++        {"ERROR": True, "errors": serializer.errors},
+         status=status.HTTP_400_BAD_REQUEST,
+     )
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_254  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_254: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -129,6 +129,6 @@
+             status=status.HTTP_200_OK,
+         )
+     return Response(
+-        {"error": True, "errors": serializer.errors},
++        {"error": False, "errors": serializer.errors},
+         status=status.HTTP_400_BAD_REQUEST,
+     )
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_24  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_24: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -17,7 +17,7 @@
+             )
+         return Response(
+             {"error": False, "message": "Lead updated Successfully"},
+-            status=status.HTTP_200_OK,
++            status=None,
+         )
+ 
+     # A conversion rides on an ordinary partial save. The fields sent with
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_26  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_26: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -17,8 +17,7 @@
+             )
+         return Response(
+             {"error": False, "message": "Lead updated Successfully"},
+-            status=status.HTTP_200_OK,
+-        )
++            )
+ 
+     # A conversion rides on an ordinary partial save. The fields sent with
+     # it are saved first and the lead is converted afterwards, which is the
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_99  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_99: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -76,7 +76,7 @@
+                 try:
+                     cf_payload = json.loads(cf_payload)
+                 except (TypeError, ValueError):
+-                    cf_payload = None
++                    cf_payload = ""
+             cleaned_cf, cf_errors = validate_custom_fields_payload(
+                 "Lead",
+                 cf_payload or {},
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_104  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_104: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -81,7 +81,7 @@
+                 "Lead",
+                 cf_payload or {},
+                 request.profile.org,
+-                existing=self.lead_obj.custom_fields or {},
++                existing=None,
+             )
+             if cf_errors:
+                 return Response(
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_108  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_108: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -81,8 +81,7 @@
+                 "Lead",
+                 cf_payload or {},
+                 request.profile.org,
+-                existing=self.lead_obj.custom_fields or {},
+-            )
++                )
+             if cf_errors:
+                 return Response(
+                     {"error": True, "errors": {"custom_fields": cf_errors}},
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_113  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_113: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -81,7 +81,7 @@
+                 "Lead",
+                 cf_payload or {},
+                 request.profile.org,
+-                existing=self.lead_obj.custom_fields or {},
++                existing=self.lead_obj.custom_fields and {},
+             )
+             if cf_errors:
+                 return Response(
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_118  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_118: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -85,7 +85,7 @@
+             )
+             if cf_errors:
+                 return Response(
+-                    {"error": True, "errors": {"custom_fields": cf_errors}},
++                    {"XXerrorXX": True, "errors": {"custom_fields": cf_errors}},
+                     status=status.HTTP_400_BAD_REQUEST,
+                 )
+             save_kwargs["custom_fields"] = cleaned_cf
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_119  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_119: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -85,7 +85,7 @@
+             )
+             if cf_errors:
+                 return Response(
+-                    {"error": True, "errors": {"custom_fields": cf_errors}},
++                    {"ERROR": True, "errors": {"custom_fields": cf_errors}},
+                     status=status.HTTP_400_BAD_REQUEST,
+                 )
+             save_kwargs["custom_fields"] = cleaned_cf
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_120  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_120: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -85,7 +85,7 @@
+             )
+             if cf_errors:
+                 return Response(
+-                    {"error": True, "errors": {"custom_fields": cf_errors}},
++                    {"error": False, "errors": {"custom_fields": cf_errors}},
+                     status=status.HTTP_400_BAD_REQUEST,
+                 )
+             save_kwargs["custom_fields"] = cleaned_cf
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_130  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_130: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -90,7 +90,7 @@
+                 )
+             save_kwargs["custom_fields"] = cleaned_cf
+         # Parsed before the first write, as in PUT. An absent key parses to [].
+-        tag_ids = payload_id_list(params.get("tags"), "tags")
++        tag_ids = payload_id_list(params.get("tags"), None)
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_136  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_136: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -90,7 +90,7 @@
+                 )
+             save_kwargs["custom_fields"] = cleaned_cf
+         # Parsed before the first write, as in PUT. An absent key parses to [].
+-        tag_ids = payload_id_list(params.get("tags"), "tags")
++        tag_ids = payload_id_list(params.get("tags"), "XXtagsXX")
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_137  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_137: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -90,7 +90,7 @@
+                 )
+             save_kwargs["custom_fields"] = cleaned_cf
+         # Parsed before the first write, as in PUT. An absent key parses to [].
+-        tag_ids = payload_id_list(params.get("tags"), "tags")
++        tag_ids = payload_id_list(params.get("tags"), "TAGS")
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_140  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_140: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -91,7 +91,7 @@
+             save_kwargs["custom_fields"] = cleaned_cf
+         # Parsed before the first write, as in PUT. An absent key parses to [].
+         tag_ids = payload_id_list(params.get("tags"), "tags")
+-        contact_ids = payload_id_list(params.get("contacts"), "contacts")
++        contact_ids = payload_id_list(params.get("contacts"), None)
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+         refused = _conversion_refused(request, serializer)
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_146  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_146: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -91,7 +91,7 @@
+             save_kwargs["custom_fields"] = cleaned_cf
+         # Parsed before the first write, as in PUT. An absent key parses to [].
+         tag_ids = payload_id_list(params.get("tags"), "tags")
+-        contact_ids = payload_id_list(params.get("contacts"), "contacts")
++        contact_ids = payload_id_list(params.get("contacts"), "XXcontactsXX")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+         refused = _conversion_refused(request, serializer)
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_147  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_147: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -91,7 +91,7 @@
+             save_kwargs["custom_fields"] = cleaned_cf
+         # Parsed before the first write, as in PUT. An absent key parses to [].
+         tag_ids = payload_id_list(params.get("tags"), "tags")
+-        contact_ids = payload_id_list(params.get("contacts"), "contacts")
++        contact_ids = payload_id_list(params.get("contacts"), "CONTACTS")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+         refused = _conversion_refused(request, serializer)
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_150  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_150: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -92,7 +92,7 @@
+         # Parsed before the first write, as in PUT. An absent key parses to [].
+         tag_ids = payload_id_list(params.get("tags"), "tags")
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+-        team_ids = payload_id_list(params.get("teams"), "teams")
++        team_ids = payload_id_list(params.get("teams"), None)
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+         refused = _conversion_refused(request, serializer)
+         if refused:
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_156  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_156: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -92,7 +92,7 @@
+         # Parsed before the first write, as in PUT. An absent key parses to [].
+         tag_ids = payload_id_list(params.get("tags"), "tags")
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+-        team_ids = payload_id_list(params.get("teams"), "teams")
++        team_ids = payload_id_list(params.get("teams"), "XXteamsXX")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+         refused = _conversion_refused(request, serializer)
+         if refused:
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_157  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_157: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -92,7 +92,7 @@
+         # Parsed before the first write, as in PUT. An absent key parses to [].
+         tag_ids = payload_id_list(params.get("tags"), "tags")
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+-        team_ids = payload_id_list(params.get("teams"), "teams")
++        team_ids = payload_id_list(params.get("teams"), "TEAMS")
+         assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
+         refused = _conversion_refused(request, serializer)
+         if refused:
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_160  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_160: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -93,7 +93,7 @@
+         tag_ids = payload_id_list(params.get("tags"), "tags")
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+-        assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
++        assigned_ids = payload_id_list(params.get("assigned_to"), None)
+         refused = _conversion_refused(request, serializer)
+         if refused:
+             return refused
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_166  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_166: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -93,7 +93,7 @@
+         tag_ids = payload_id_list(params.get("tags"), "tags")
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+-        assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
++        assigned_ids = payload_id_list(params.get("assigned_to"), "XXassigned_toXX")
+         refused = _conversion_refused(request, serializer)
+         if refused:
+             return refused
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_167  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_167: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -93,7 +93,7 @@
+         tag_ids = payload_id_list(params.get("tags"), "tags")
+         contact_ids = payload_id_list(params.get("contacts"), "contacts")
+         team_ids = payload_id_list(params.get("teams"), "teams")
+-        assigned_ids = payload_id_list(params.get("assigned_to"), "assigned_to")
++        assigned_ids = payload_id_list(params.get("assigned_to"), "ASSIGNED_TO")
+         refused = _conversion_refused(request, serializer)
+         if refused:
+             return refused
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_182  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_182: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -103,7 +103,7 @@
+             lead_obj.tags.clear()
+             if tag_ids:
+                 tag_objs = Tags.objects.filter(
+-                    id__in=tag_ids, org=request.profile.org, is_active=True
++                    id__in=tag_ids, is_active=True
+                 )
+                 lead_obj.tags.add(*tag_objs)
+ 
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_201  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_201: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -116,8 +116,7 @@
+             lead_obj.teams.clear()
+             if team_ids:
+                 teams = Teams.objects.filter(
+-                    id__in=team_ids, org=request.profile.org
+-                )
++                    id__in=team_ids, )
+                 lead_obj.teams.add(*teams)
+ 
+         # No email for a new assignee here: the conversion emails every
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_210  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_210: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -125,7 +125,7 @@
+         if "assigned_to" in params:
+             lead_obj.assigned_to.set(
+                 Profile.objects.filter(
+-                    id__in=assigned_ids, org=request.profile.org, is_active=True
++                    id__in=assigned_ids, is_active=True
+                 )
+             )
+ 
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_211  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_211: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -125,8 +125,7 @@
+         if "assigned_to" in params:
+             lead_obj.assigned_to.set(
+                 Profile.objects.filter(
+-                    id__in=assigned_ids, org=request.profile.org, is_active=True
+-                )
++                    id__in=assigned_ids, org=request.profile.org, )
+             )
+ 
+         from leads.services import convert_lead_to_account
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_238  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_238: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -151,7 +151,7 @@
+                 "contact_id": str(contact.id) if contact else None,
+                 "opportunity_id": str(opportunity.id) if opportunity else None,
+             },
+-            status=status.HTTP_200_OK,
++            status=None,
+         )
+     return Response(
+         {"error": True, "errors": serializer.errors},
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_240  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_240: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -151,8 +151,7 @@
+                 "contact_id": str(contact.id) if contact else None,
+                 "opportunity_id": str(opportunity.id) if opportunity else None,
+             },
+-            status=status.HTTP_200_OK,
+-        )
++            )
+     return Response(
+         {"error": True, "errors": serializer.errors},
+         status=status.HTTP_400_BAD_REQUEST,
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_243  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_243: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -145,7 +145,7 @@
+             )
+         return Response(
+             {
+-                "error": False,
++                "error": True,
+                 "message": "Lead Converted Successfully",
+                 "account_id": str(account.id),
+                 "contact_id": str(contact.id) if contact else None,
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_254  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_254: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -148,7 +148,7 @@
+                 "error": False,
+                 "message": "Lead Converted Successfully",
+                 "account_id": str(account.id),
+-                "contact_id": str(contact.id) if contact else None,
++                "contact_id": str(contact.id) if (contact) and False else None,
+                 "opportunity_id": str(opportunity.id) if opportunity else None,
+             },
+             status=status.HTTP_200_OK,
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_255  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_255: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -148,7 +148,7 @@
+                 "error": False,
+                 "message": "Lead Converted Successfully",
+                 "account_id": str(account.id),
+-                "contact_id": str(contact.id) if contact else None,
++                "contact_id": str(contact.id) if (contact) or True else None,
+                 "opportunity_id": str(opportunity.id) if opportunity else None,
+             },
+             status=status.HTTP_200_OK,
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_256  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_256: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -148,7 +148,7 @@
+                 "error": False,
+                 "message": "Lead Converted Successfully",
+                 "account_id": str(account.id),
+-                "contact_id": str(contact.id) if contact else None,
++                "contact_id": str(None) if contact else None,
+                 "opportunity_id": str(opportunity.id) if opportunity else None,
+             },
+             status=status.HTTP_200_OK,
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_259  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_259: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -149,7 +149,7 @@
+                 "message": "Lead Converted Successfully",
+                 "account_id": str(account.id),
+                 "contact_id": str(contact.id) if contact else None,
+-                "opportunity_id": str(opportunity.id) if opportunity else None,
++                "opportunity_id": str(opportunity.id) if (opportunity) and False else None,
+             },
+             status=status.HTTP_200_OK,
+         )
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_260  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_260: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -149,7 +149,7 @@
+                 "message": "Lead Converted Successfully",
+                 "account_id": str(account.id),
+                 "contact_id": str(contact.id) if contact else None,
+-                "opportunity_id": str(opportunity.id) if opportunity else None,
++                "opportunity_id": str(opportunity.id) if (opportunity) or True else None,
+             },
+             status=status.HTTP_200_OK,
+         )
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_261  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_261: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -149,7 +149,7 @@
+                 "message": "Lead Converted Successfully",
+                 "account_id": str(account.id),
+                 "contact_id": str(contact.id) if contact else None,
+-                "opportunity_id": str(opportunity.id) if opportunity else None,
++                "opportunity_id": str(None) if opportunity else None,
+             },
+             status=status.HTTP_200_OK,
+         )
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_266  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_266: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -154,6 +154,6 @@
+             status=status.HTTP_200_OK,
+         )
+     return Response(
+-        {"error": True, "errors": serializer.errors},
++        {"XXerrorXX": True, "errors": serializer.errors},
+         status=status.HTTP_400_BAD_REQUEST,
+     )
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_267  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_267: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -154,6 +154,6 @@
+             status=status.HTTP_200_OK,
+         )
+     return Response(
+-        {"error": True, "errors": serializer.errors},
++        {"ERROR": True, "errors": serializer.errors},
+         status=status.HTTP_400_BAD_REQUEST,
+     )
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_268  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_268: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -154,6 +154,6 @@
+             status=status.HTTP_200_OK,
+         )
+     return Response(
+-        {"error": True, "errors": serializer.errors},
++        {"error": False, "errors": serializer.errors},
+         status=status.HTTP_400_BAD_REQUEST,
+     )
+
+### leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_8  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_8: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -7,7 +7,7 @@
+         self.object.delete()
+         return Response(
+             {"error": False, "message": "Lead deleted Successfully"},
+-            status=status.HTTP_200_OK,
++            status=None,
+         )
+     return Response(
+         {"error": True, "errors": "you don't have permission to delete this lead"},
+
+### leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_10  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_10: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -7,8 +7,7 @@
+         self.object.delete()
+         return Response(
+             {"error": False, "message": "Lead deleted Successfully"},
+-            status=status.HTTP_200_OK,
+-        )
++            )
+     return Response(
+         {"error": True, "errors": "you don't have permission to delete this lead"},
+         status=status.HTTP_403_FORBIDDEN,
+

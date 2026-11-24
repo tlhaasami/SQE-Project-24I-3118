@@ -1,0 +1,2014 @@
+{
+ "mutants": 109,
+ "killed": 106,
+ "survived": 3,
+ "errors": 0,
+ "score": 97.25,
+ "seconds": 428.9,
+ "per_operator": {
+  "OP-AUTH": {
+   "name": "RoleCondition",
+   "generated": 39,
+   "killed": 39,
+   "survived": 0,
+   "timeout": 0,
+   "error": 0,
+   "score": 100.0
+  },
+  "OP-BND": {
+   "name": "BoundaryFlip",
+   "generated": 10,
+   "killed": 10,
+   "survived": 0,
+   "timeout": 0,
+   "error": 0,
+   "score": 100.0
+  },
+  "OP-CASE": {
+   "name": "CaseSensitivity",
+   "generated": 5,
+   "killed": 4,
+   "survived": 1,
+   "timeout": 0,
+   "error": 0,
+   "score": 80.0
+  },
+  "OP-GUARD": {
+   "name": "RefusalGuardDrop",
+   "generated": 20,
+   "killed": 19,
+   "survived": 1,
+   "timeout": 0,
+   "error": 0,
+   "score": 95.0
+  },
+  "OP-STAT": {
+   "name": "StatusTerminalRule",
+   "generated": 35,
+   "killed": 34,
+   "survived": 1,
+   "timeout": 0,
+   "error": 0,
+   "score": 97.14
+  }
+ },
+ "results": [
+  {
+   "id": "OP-AUTH-016",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/access.py",
+   "line": 29,
+   "function": "has_lead_access",
+   "original": "is_org_admin(profile)",
+   "replacement": "True",
+   "description": "authz predicate `is_org_admin(profile)` -> True",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 15.2,
+   "killed_by": [
+    "FAILED unit/test_br02_access_mcc.py::test_has_lead_access_mcc[M01] - assert T..."
+   ],
+   "summary": "1 failed, 53 passed in 4.47s"
+  },
+  {
+   "id": "OP-AUTH-017",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/access.py",
+   "line": 29,
+   "function": "has_lead_access",
+   "original": "is_org_admin(profile)",
+   "replacement": "False",
+   "description": "authz predicate `is_org_admin(profile)` -> False",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 15.3,
+   "killed_by": [
+    "FAILED unit/test_br02_access_mcc.py::test_has_lead_access_mcc[M05] - assert F..."
+   ],
+   "summary": "1 failed, 57 passed in 4.55s"
+  },
+  {
+   "id": "OP-AUTH-018",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/access.py",
+   "line": 31,
+   "function": "has_lead_access",
+   "original": "profile.user_id == lead.created_by_id",
+   "replacement": "True",
+   "description": "authz predicate `profile.user_id == lead.created_by_id` -> True",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 15.4,
+   "killed_by": [
+    "FAILED unit/test_br02_access_mcc.py::test_has_lead_access_mcc[M01] - assert T..."
+   ],
+   "summary": "1 failed, 53 passed in 4.42s"
+  },
+  {
+   "id": "OP-AUTH-019",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/access.py",
+   "line": 31,
+   "function": "has_lead_access",
+   "original": "profile.user_id == lead.created_by_id",
+   "replacement": "False",
+   "description": "authz predicate `profile.user_id == lead.created_by_id` -> False",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 16.1,
+   "killed_by": [
+    "FAILED unit/test_br02_access_mcc.py::test_has_lead_access_mcc[M03] - assert F..."
+   ],
+   "summary": "1 failed, 55 passed in 4.64s"
+  },
+  {
+   "id": "OP-AUTH-020",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/access.py",
+   "line": 33,
+   "function": "has_lead_access",
+   "original": "profile.id in {assignee.id for assignee in lead.assigned_to.all()}",
+   "replacement": "True",
+   "description": "authz predicate `profile.id in {assignee.id for assignee in lead.assigned_to.all()}` -> True",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 15.6,
+   "killed_by": [
+    "FAILED unit/test_br02_access_mcc.py::test_has_lead_access_mcc[M01] - assert T..."
+   ],
+   "summary": "1 failed, 53 passed in 4.42s"
+  },
+  {
+   "id": "OP-AUTH-021",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/access.py",
+   "line": 33,
+   "function": "has_lead_access",
+   "original": "profile.id in {assignee.id for assignee in lead.assigned_to.all()}",
+   "replacement": "False",
+   "description": "authz predicate `profile.id in {assignee.id for assignee in lead.assigned_to.all()}` -> False",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 15.6,
+   "killed_by": [
+    "FAILED unit/test_br02_access_mcc.py::test_has_lead_access_mcc[M02] - assert F..."
+   ],
+   "summary": "1 failed, 54 passed in 4.53s"
+  },
+  {
+   "id": "OP-AUTH-022",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/access.py",
+   "line": 40,
+   "function": "may_delete_lead",
+   "original": "is_org_admin(profile)",
+   "replacement": "True",
+   "description": "authz predicate `is_org_admin(profile)` -> True",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 16.1,
+   "killed_by": [
+    "FAILED unit/test_br02_access_mcc.py::test_may_delete_lead_mcc[D1] - assert Tr..."
+   ],
+   "summary": "1 failed, 69 passed in 5.05s"
+  },
+  {
+   "id": "OP-AUTH-023",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/access.py",
+   "line": 40,
+   "function": "may_delete_lead",
+   "original": "is_org_admin(profile)",
+   "replacement": "False",
+   "description": "authz predicate `is_org_admin(profile)` -> False",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 16.2,
+   "killed_by": [
+    "FAILED unit/test_br02_access_mcc.py::test_may_delete_lead_mcc[D3] - assert Fa..."
+   ],
+   "summary": "1 failed, 71 passed in 5.12s"
+  },
+  {
+   "id": "OP-AUTH-024",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/access.py",
+   "line": 40,
+   "function": "may_delete_lead",
+   "original": "profile.user_id == lead.created_by_id",
+   "replacement": "True",
+   "description": "authz predicate `profile.user_id == lead.created_by_id` -> True",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 15.9,
+   "killed_by": [
+    "FAILED unit/test_br02_access_mcc.py::test_may_delete_lead_mcc[D1] - assert Tr..."
+   ],
+   "summary": "1 failed, 69 passed in 5.05s"
+  },
+  {
+   "id": "OP-AUTH-025",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/access.py",
+   "line": 40,
+   "function": "may_delete_lead",
+   "original": "profile.user_id == lead.created_by_id",
+   "replacement": "False",
+   "description": "authz predicate `profile.user_id == lead.created_by_id` -> False",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 15.6,
+   "killed_by": [
+    "FAILED unit/test_br02_access_mcc.py::test_may_delete_lead_mcc[D2] - assert Fa..."
+   ],
+   "summary": "1 failed, 70 passed in 4.85s"
+  },
+  {
+   "id": "OP-AUTH-026",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/access.py",
+   "line": 40,
+   "function": "may_delete_lead",
+   "original": "is_org_admin(profile) or profile.user_id == lead.created_by_id",
+   "replacement": "(is_org_admin(profile)) and (profile.user_id == lead.created_by_id)",
+   "description": "connective of `is_org_admin(profile) or profile.user_id == lead.created_by_` -> and",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 16.3,
+   "killed_by": [
+    "FAILED unit/test_br02_access_mcc.py::test_may_delete_lead_mcc[D2] - assert Fa..."
+   ],
+   "summary": "1 failed, 70 passed in 5.39s"
+  },
+  {
+   "id": "OP-AUTH-027",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/access.py",
+   "line": 54,
+   "function": "visible_leads_qs",
+   "original": "is_org_admin(profile)",
+   "replacement": "True",
+   "description": "authz predicate `is_org_admin(profile)` -> True",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 15.1,
+   "killed_by": [
+    "FAILED unit/test_br02_access_mcc.py::test_has_lead_access_mcc[M01] - Assertio..."
+   ],
+   "summary": "1 failed, 53 passed in 4.44s"
+  },
+  {
+   "id": "OP-AUTH-028",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/access.py",
+   "line": 54,
+   "function": "visible_leads_qs",
+   "original": "is_org_admin(profile)",
+   "replacement": "False",
+   "description": "authz predicate `is_org_admin(profile)` -> False",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 15.1,
+   "killed_by": [
+    "FAILED unit/test_br02_access_mcc.py::test_has_lead_access_mcc[M05] - Assertio..."
+   ],
+   "summary": "1 failed, 57 passed in 4.55s"
+  },
+  {
+   "id": "OP-AUTH-029",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/access.py",
+   "line": 57,
+   "function": "visible_leads_qs",
+   "original": "Q(created_by=profile.user)         | Q(pk__in=Lead.objects.filter(assigned_to=profile).values(\"pk\"))",
+   "replacement": "(Q(created_by=profile.user)) & (Q(pk__in=Lead.objects.filter(assigned_to=profile).values(\"pk\")))",
+   "description": "Q connective -> & (creator / assignee halves)",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 16.3,
+   "killed_by": [
+    "FAILED unit/test_br02_access_mcc.py::test_has_lead_access_mcc[M02] - Assertio..."
+   ],
+   "summary": "1 failed, 54 passed in 4.81s"
+  },
+  {
+   "id": "OP-AUTH-038",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/services.py",
+   "line": 47,
+   "function": "conversion_refusal",
+   "original": "not has_account_access(request.profile, account)",
+   "replacement": "True",
+   "description": "authz predicate `not has_account_access(request.profile, account)` -> True",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 25.2,
+   "killed_by": [
+    "FAILED unit/test_fr10_fr11_services.py::test_refusal_r2_matching_account_accessible"
+   ],
+   "summary": "1 failed, 195 passed, 6 xfailed, 2 warnings in 13.91s"
+  },
+  {
+   "id": "OP-AUTH-039",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/services.py",
+   "line": 47,
+   "function": "conversion_refusal",
+   "original": "not has_account_access(request.profile, account)",
+   "replacement": "False",
+   "description": "authz predicate `not has_account_access(request.profile, account)` -> False",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 25.4,
+   "killed_by": [
+    "FAILED unit/test_fr10_fr11_services.py::test_refusal_r3_matching_account_not_accessible"
+   ],
+   "summary": "1 failed, 196 passed, 6 xfailed, 2 warnings in 14.15s"
+  },
+  {
+   "id": "OP-AUTH-040",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/services.py",
+   "line": 179,
+   "function": "convert_lead_to_account",
+   "original": "not has_contact_access(request.profile, contact)",
+   "replacement": "True",
+   "description": "authz predicate `not has_contact_access(request.profile, contact)` -> True",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 26.0,
+   "killed_by": [
+    "FAILED unit/test_fr10_fr11_services.py::test_convert_x1_links_existing_unlinked_contact"
+   ],
+   "summary": "1 failed, 206 passed, 6 xfailed, 2 warnings in 14.98s"
+  },
+  {
+   "id": "OP-AUTH-041",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/services.py",
+   "line": 179,
+   "function": "convert_lead_to_account",
+   "original": "not has_contact_access(request.profile, contact)",
+   "replacement": "False",
+   "description": "authz predicate `not has_contact_access(request.profile, contact)` -> False",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 26.3,
+   "killed_by": [
+    "FAILED unit/test_fr10_fr11_services.py::test_convert_x3_hidden_contact_left_alone"
+   ],
+   "summary": "1 failed, 208 passed, 6 xfailed, 2 warnings in 15.03s"
+  },
+  {
+   "id": "OP-AUTH-054",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/serializer.py",
+   "line": 297,
+   "function": "create",
+   "original": "hasattr(request, \"profile\")",
+   "replacement": "True",
+   "description": "authz predicate `hasattr(request, \"profile\")` -> True",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 15.6,
+   "killed_by": [
+    "FAILED unit/test_br01_br04_create_serializer.py::test_create_does_not_default_currency[request-without-profile]"
+   ],
+   "summary": "1 failed, 51 passed in 4.57s"
+  },
+  {
+   "id": "OP-AUTH-055",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/serializer.py",
+   "line": 297,
+   "function": "create",
+   "original": "hasattr(request, \"profile\")",
+   "replacement": "False",
+   "description": "authz predicate `hasattr(request, \"profile\")` -> False",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 15.6,
+   "killed_by": [
+    "FAILED unit/test_br01_br04_create_serializer.py::test_create_defaults_currency_from_org"
+   ],
+   "summary": "1 failed, 46 passed in 4.41s"
+  },
+  {
+   "id": "OP-AUTH-056",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/serializer.py",
+   "line": 297,
+   "function": "create",
+   "original": "request and hasattr(request, \"profile\") and request.profile.org",
+   "replacement": "(request) or (hasattr(request, \"profile\")) or (request.profile.org)",
+   "description": "connective of `request and hasattr(request, \"profile\") and request.profile.` -> or",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 14.5,
+   "killed_by": [
+    "FAILED unit/test_br01_br04_create_serializer.py::test_opportunity_amount_bva[A-lo-above]"
+   ],
+   "summary": "1 failed, 8 passed in 3.63s"
+  },
+  {
+   "id": "OP-AUTH-063",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "common/permissions.py",
+   "line": 50,
+   "function": "is_org_admin",
+   "original": "getattr(profile, \"role\", None) == \"ADMIN\"",
+   "replacement": "True",
+   "description": "authz predicate `getattr(profile, \"role\", None) == \"ADMIN\"` -> True",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 16.6,
+   "killed_by": [
+    "FAILED unit/test_br02_access_mcc.py::test_has_lead_access_mcc[M01] - assert T..."
+   ],
+   "summary": "1 failed, 53 passed in 5.41s"
+  },
+  {
+   "id": "OP-AUTH-064",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "common/permissions.py",
+   "line": 50,
+   "function": "is_org_admin",
+   "original": "getattr(profile, \"role\", None) == \"ADMIN\"",
+   "replacement": "False",
+   "description": "authz predicate `getattr(profile, \"role\", None) == \"ADMIN\"` -> False",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 17.5,
+   "killed_by": [
+    "FAILED unit/test_br02_access_mcc.py::test_has_lead_access_mcc[M09] - assert F..."
+   ],
+   "summary": "1 failed, 61 passed in 5.78s"
+  },
+  {
+   "id": "OP-AUTH-065",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "common/permissions.py",
+   "line": 53,
+   "function": "is_org_admin",
+   "original": "getattr(user, \"is_superuser\", False) is True",
+   "replacement": "True",
+   "description": "authz predicate `getattr(user, \"is_superuser\", False) is True` -> True",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 16.8,
+   "killed_by": [
+    "FAILED unit/test_br02_access_mcc.py::test_has_lead_access_mcc[M01] - assert T..."
+   ],
+   "summary": "1 failed, 53 passed in 5.23s"
+  },
+  {
+   "id": "OP-AUTH-066",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "common/permissions.py",
+   "line": 53,
+   "function": "is_org_admin",
+   "original": "getattr(user, \"is_superuser\", False) is True",
+   "replacement": "False",
+   "description": "authz predicate `getattr(user, \"is_superuser\", False) is True` -> False",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 17.1,
+   "killed_by": [
+    "FAILED unit/test_br02_access_mcc.py::test_has_lead_access_mcc[M05] - assert F..."
+   ],
+   "summary": "1 failed, 57 passed in 5.20s"
+  },
+  {
+   "id": "OP-AUTH-067",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "common/permissions.py",
+   "line": 114,
+   "function": "has_permission",
+   "original": "not hasattr(request, \"profile\")",
+   "replacement": "True",
+   "description": "authz predicate `not hasattr(request, \"profile\")` -> True",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 30.5,
+   "killed_by": [
+    "FAILED unit/test_smoke_env.py::test_admin_can_create_lead_in_process - Assert..."
+   ],
+   "summary": "1 failed, 243 passed, 6 xfailed, 3 warnings in 18.03s"
+  },
+  {
+   "id": "OP-AUTH-068",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "common/permissions.py",
+   "line": 114,
+   "function": "has_permission",
+   "original": "not hasattr(request, \"profile\")",
+   "replacement": "False",
+   "description": "authz predicate `not hasattr(request, \"profile\")` -> False",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 31.2,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_has_org_context_decision_table[H1-no-profile-attr]"
+   ],
+   "summary": "1 failed, 245 passed, 6 xfailed, 4 warnings in 18.91s"
+  },
+  {
+   "id": "OP-AUTH-069",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "common/permissions.py",
+   "line": 114,
+   "function": "has_permission",
+   "original": "request.profile is None",
+   "replacement": "True",
+   "description": "authz predicate `request.profile is None` -> True",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 30.4,
+   "killed_by": [
+    "FAILED unit/test_smoke_env.py::test_admin_can_create_lead_in_process - Assert..."
+   ],
+   "summary": "1 failed, 243 passed, 6 xfailed, 3 warnings in 18.42s"
+  },
+  {
+   "id": "OP-AUTH-070",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "common/permissions.py",
+   "line": 114,
+   "function": "has_permission",
+   "original": "request.profile is None",
+   "replacement": "False",
+   "description": "authz predicate `request.profile is None` -> False",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 30.1,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_has_org_context_decision_table[H2-profile-None]"
+   ],
+   "summary": "1 failed, 246 passed, 6 xfailed, 4 warnings in 18.05s"
+  },
+  {
+   "id": "OP-AUTH-071",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "common/permissions.py",
+   "line": 114,
+   "function": "has_permission",
+   "original": "not hasattr(request, \"profile\") or request.profile is None",
+   "replacement": "(not hasattr(request, \"profile\")) and (request.profile is None)",
+   "description": "connective of `not hasattr(request, \"profile\") or request.profile is None` -> and",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 30.3,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_has_org_context_decision_table[H1-no-profile-attr]"
+   ],
+   "summary": "1 failed, 245 passed, 6 xfailed, 4 warnings in 17.91s"
+  },
+  {
+   "id": "OP-AUTH-072",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "common/permissions.py",
+   "line": 118,
+   "function": "has_permission",
+   "original": "not hasattr(request, \"org\")",
+   "replacement": "True",
+   "description": "authz predicate `not hasattr(request, \"org\")` -> True",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 29.6,
+   "killed_by": [
+    "FAILED unit/test_smoke_env.py::test_admin_can_create_lead_in_process - Assert..."
+   ],
+   "summary": "1 failed, 243 passed, 6 xfailed, 3 warnings in 17.14s"
+  },
+  {
+   "id": "OP-AUTH-073",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "common/permissions.py",
+   "line": 118,
+   "function": "has_permission",
+   "original": "not hasattr(request, \"org\")",
+   "replacement": "False",
+   "description": "authz predicate `not hasattr(request, \"org\")` -> False",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 29.1,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_has_org_context_decision_table[H3-no-org-attr]"
+   ],
+   "summary": "1 failed, 247 passed, 6 xfailed, 4 warnings in 16.92s"
+  },
+  {
+   "id": "OP-AUTH-074",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "common/permissions.py",
+   "line": 118,
+   "function": "has_permission",
+   "original": "request.org is None",
+   "replacement": "True",
+   "description": "authz predicate `request.org is None` -> True",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 29.0,
+   "killed_by": [
+    "FAILED unit/test_smoke_env.py::test_admin_can_create_lead_in_process - Assert..."
+   ],
+   "summary": "1 failed, 243 passed, 6 xfailed, 3 warnings in 16.97s"
+  },
+  {
+   "id": "OP-AUTH-075",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "common/permissions.py",
+   "line": 118,
+   "function": "has_permission",
+   "original": "request.org is None",
+   "replacement": "False",
+   "description": "authz predicate `request.org is None` -> False",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 29.1,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_has_org_context_decision_table[H4-org-None]"
+   ],
+   "summary": "1 failed, 248 passed, 6 xfailed, 4 warnings in 17.01s"
+  },
+  {
+   "id": "OP-AUTH-076",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "common/permissions.py",
+   "line": 118,
+   "function": "has_permission",
+   "original": "not hasattr(request, \"org\") or request.org is None",
+   "replacement": "(not hasattr(request, \"org\")) and (request.org is None)",
+   "description": "connective of `not hasattr(request, \"org\") or request.org is None` -> and",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 29.0,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_has_org_context_decision_table[H3-no-org-attr]"
+   ],
+   "summary": "1 failed, 247 passed, 6 xfailed, 4 warnings in 16.81s"
+  },
+  {
+   "id": "OP-AUTH-077",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "common/permissions.py",
+   "line": 122,
+   "function": "has_permission",
+   "original": "not request.profile.is_active",
+   "replacement": "True",
+   "description": "authz predicate `not request.profile.is_active` -> True",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 29.9,
+   "killed_by": [
+    "FAILED unit/test_smoke_env.py::test_admin_can_create_lead_in_process - Assert..."
+   ],
+   "summary": "1 failed, 243 passed, 6 xfailed, 3 warnings in 17.20s"
+  },
+  {
+   "id": "OP-AUTH-078",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "common/permissions.py",
+   "line": 122,
+   "function": "has_permission",
+   "original": "not request.profile.is_active",
+   "replacement": "False",
+   "description": "authz predicate `not request.profile.is_active` -> False",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 28.7,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_has_org_context_decision_table[H5-inactive]"
+   ],
+   "summary": "1 failed, 249 passed, 6 xfailed, 4 warnings in 17.05s"
+  },
+  {
+   "id": "OP-AUTH-084",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/views/lead_views.py",
+   "line": 1173,
+   "function": "delete",
+   "original": "access.may_delete_lead(request.profile, self.object)",
+   "replacement": "True",
+   "description": "authz predicate `access.may_delete_lead(request.profile, self.object)` -> True",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 34.1,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_delete_by_assignee_is_403_and_lead_kept"
+   ],
+   "summary": "1 failed, 300 passed, 6 xfailed, 53 warnings in 22.25s"
+  },
+  {
+   "id": "OP-AUTH-085",
+   "operator": "OP-AUTH",
+   "operator_name": "RoleCondition",
+   "file": "leads/views/lead_views.py",
+   "line": 1173,
+   "function": "delete",
+   "original": "access.may_delete_lead(request.profile, self.object)",
+   "replacement": "False",
+   "description": "authz predicate `access.may_delete_lead(request.profile, self.object)` -> False",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 33.6,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_delete_by_creator_is_200 - assert 403 =..."
+   ],
+   "summary": "1 failed, 299 passed, 6 xfailed, 52 warnings in 21.50s"
+  },
+  {
+   "id": "OP-BND-043",
+   "operator": "OP-BND",
+   "operator_name": "BoundaryFlip",
+   "file": "leads/serializer.py",
+   "line": 148,
+   "function": "LeadCreateSerializer",
+   "original": "0",
+   "replacement": "1",
+   "description": "min_value=0 -> 1",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 14.5,
+   "killed_by": [
+    "FAILED unit/test_br01_br04_create_serializer.py::test_probability_bva[P-lo-below]"
+   ],
+   "summary": "1 failed in 3.43s"
+  },
+  {
+   "id": "OP-BND-044",
+   "operator": "OP-BND",
+   "operator_name": "BoundaryFlip",
+   "file": "leads/serializer.py",
+   "line": 148,
+   "function": "LeadCreateSerializer",
+   "original": "0",
+   "replacement": "-1",
+   "description": "min_value=0 -> -1",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 14.1,
+   "killed_by": [
+    "FAILED unit/test_br01_br04_create_serializer.py::test_probability_bva[P-lo-below]"
+   ],
+   "summary": "1 failed in 3.35s"
+  },
+  {
+   "id": "OP-BND-045",
+   "operator": "OP-BND",
+   "operator_name": "BoundaryFlip",
+   "file": "leads/serializer.py",
+   "line": 148,
+   "function": "LeadCreateSerializer",
+   "original": "100",
+   "replacement": "101",
+   "description": "max_value=100 -> 101",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 14.7,
+   "killed_by": [
+    "FAILED unit/test_br01_br04_create_serializer.py::test_probability_bva[P-hi-above]"
+   ],
+   "summary": "1 failed, 5 passed in 3.78s"
+  },
+  {
+   "id": "OP-BND-046",
+   "operator": "OP-BND",
+   "operator_name": "BoundaryFlip",
+   "file": "leads/serializer.py",
+   "line": 148,
+   "function": "LeadCreateSerializer",
+   "original": "100",
+   "replacement": "99",
+   "description": "max_value=100 -> 99",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 14.4,
+   "killed_by": [
+    "FAILED unit/test_br01_br04_create_serializer.py::test_probability_bva[P-hi-at]"
+   ],
+   "summary": "1 failed, 4 passed in 3.67s"
+  },
+  {
+   "id": "OP-BND-047",
+   "operator": "OP-BND",
+   "operator_name": "BoundaryFlip",
+   "file": "leads/serializer.py",
+   "line": 151,
+   "function": "LeadCreateSerializer",
+   "original": "12",
+   "replacement": "13",
+   "description": "max_digits=12 -> 13",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 14.5,
+   "killed_by": [
+    "FAILED unit/test_br01_br04_create_serializer.py::test_opportunity_amount_bva[A-hi-above]"
+   ],
+   "summary": "1 failed, 11 passed in 3.62s"
+  },
+  {
+   "id": "OP-BND-048",
+   "operator": "OP-BND",
+   "operator_name": "BoundaryFlip",
+   "file": "leads/serializer.py",
+   "line": 151,
+   "function": "LeadCreateSerializer",
+   "original": "12",
+   "replacement": "11",
+   "description": "max_digits=12 -> 11",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 14.8,
+   "killed_by": [
+    "FAILED unit/test_br01_br04_create_serializer.py::test_opportunity_amount_bva[A-hi-below]"
+   ],
+   "summary": "1 failed, 9 passed in 3.62s"
+  },
+  {
+   "id": "OP-BND-049",
+   "operator": "OP-BND",
+   "operator_name": "BoundaryFlip",
+   "file": "leads/serializer.py",
+   "line": 152,
+   "function": "LeadCreateSerializer",
+   "original": "2",
+   "replacement": "3",
+   "description": "decimal_places=2 -> 3",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 14.3,
+   "killed_by": [
+    "FAILED unit/test_br01_br04_create_serializer.py::test_opportunity_amount_bva[A-hi-below]"
+   ],
+   "summary": "1 failed, 9 passed in 3.29s"
+  },
+  {
+   "id": "OP-BND-050",
+   "operator": "OP-BND",
+   "operator_name": "BoundaryFlip",
+   "file": "leads/serializer.py",
+   "line": 152,
+   "function": "LeadCreateSerializer",
+   "original": "2",
+   "replacement": "1",
+   "description": "decimal_places=2 -> 1",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 14.5,
+   "killed_by": [
+    "FAILED unit/test_br01_br04_create_serializer.py::test_opportunity_amount_bva[A-lo-at]"
+   ],
+   "summary": "1 failed, 7 passed in 3.25s"
+  },
+  {
+   "id": "OP-BND-051",
+   "operator": "OP-BND",
+   "operator_name": "BoundaryFlip",
+   "file": "leads/serializer.py",
+   "line": 153,
+   "function": "LeadCreateSerializer",
+   "original": "0",
+   "replacement": "1",
+   "description": "min_value=0 -> 1",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 14.4,
+   "killed_by": [
+    "FAILED unit/test_br01_br04_create_serializer.py::test_opportunity_amount_bva[A-lo-at]"
+   ],
+   "summary": "1 failed, 7 passed in 3.51s"
+  },
+  {
+   "id": "OP-BND-052",
+   "operator": "OP-BND",
+   "operator_name": "BoundaryFlip",
+   "file": "leads/serializer.py",
+   "line": 153,
+   "function": "LeadCreateSerializer",
+   "original": "0",
+   "replacement": "-1",
+   "description": "min_value=0 -> -1",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 14.3,
+   "killed_by": [
+    "FAILED unit/test_br01_br04_create_serializer.py::test_opportunity_amount_bva[A-lo-below]"
+   ],
+   "summary": "1 failed, 6 passed in 3.57s"
+  },
+  {
+   "id": "OP-CASE-035",
+   "operator": "OP-CASE",
+   "operator_name": "CaseSensitivity",
+   "file": "leads/services.py",
+   "line": 105,
+   "function": "convert_lead_to_account",
+   "original": "name__iexact=account_name",
+   "replacement": "name__exact=account_name",
+   "description": "`name__iexact` -> `name__exact`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 26.6,
+   "killed_by": [
+    "FAILED unit/test_fr10_fr11_services.py::test_convert_reuses_same_named_account"
+   ],
+   "summary": "1 failed, 215 passed, 6 xfailed, 2 warnings in 15.26s"
+  },
+  {
+   "id": "OP-CASE-036",
+   "operator": "OP-CASE",
+   "operator_name": "CaseSensitivity",
+   "file": "leads/services.py",
+   "line": 155,
+   "function": "convert_lead_to_account",
+   "original": "email__iexact=lead_obj.email",
+   "replacement": "email__exact=lead_obj.email",
+   "description": "`email__iexact` -> `email__exact`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 25.8,
+   "killed_by": [
+    "FAILED unit/test_fr10_fr11_services.py::test_convert_x1_links_existing_unlinked_contact"
+   ],
+   "summary": "1 failed, 206 passed, 6 xfailed, 2 warnings in 14.64s"
+  },
+  {
+   "id": "OP-CASE-037",
+   "operator": "OP-CASE",
+   "operator_name": "CaseSensitivity",
+   "file": "leads/services.py",
+   "line": 44,
+   "function": "conversion_refusal",
+   "original": "name__iexact=conversion_account_name(lead)",
+   "replacement": "name__exact=conversion_account_name(lead)",
+   "description": "`name__iexact` -> `name__exact`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 25.3,
+   "killed_by": [
+    "FAILED unit/test_fr10_fr11_services.py::test_refusal_r3_matching_account_not_accessible"
+   ],
+   "summary": "1 failed, 196 passed, 6 xfailed, 2 warnings in 14.12s"
+  },
+  {
+   "id": "OP-CASE-053",
+   "operator": "OP-CASE",
+   "operator_name": "CaseSensitivity",
+   "file": "leads/serializer.py",
+   "line": 201,
+   "function": "validate_email",
+   "original": "email__iexact=value",
+   "replacement": "email__exact=value",
+   "description": "`email__iexact` -> `email__exact`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 14.8,
+   "killed_by": [
+    "FAILED unit/test_br01_br04_create_serializer.py::test_dt_e3_duplicate_email_rejected_case_insensitive[E3-upper]"
+   ],
+   "summary": "1 failed, 25 passed in 3.77s"
+  },
+  {
+   "id": "OP-CASE-083",
+   "operator": "OP-CASE",
+   "operator_name": "CaseSensitivity",
+   "file": "leads/views/lead_views.py",
+   "line": 456,
+   "function": "post",
+   "original": "str(e).lower()",
+   "replacement": "str(e)",
+   "description": "drop `.lower()` in `\"email\" in str(e).lower()`",
+   "status": "survived",
+   "returncode": 0,
+   "seconds": 41.9,
+   "killed_by": [],
+   "summary": "396 passed, 7 xfailed, 146 warnings in 30.09s"
+  },
+  {
+   "id": "OP-GUARD-032",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "leads/updates.py",
+   "line": 48,
+   "function": "update_lead",
+   "original": "converts(data)",
+   "replacement": "False",
+   "description": "refusal guard `if converts(data)` disabled",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 24.1,
+   "killed_by": [
+    "FAILED unit/test_fr08_fr09_updates.py::test_update_refuses_conversion[status]"
+   ],
+   "summary": "1 failed, 171 passed, 6 xfailed, 2 warnings in 12.73s"
+  },
+  {
+   "id": "OP-GUARD-033",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "leads/updates.py",
+   "line": 61,
+   "function": "update_lead",
+   "original": "not serializer.is_valid()",
+   "replacement": "False",
+   "description": "refusal guard `if not serializer.is_valid()` disabled",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 24.4,
+   "killed_by": [
+    "FAILED unit/test_fr08_fr09_updates.py::test_update_changes_working_status[assigned]"
+   ],
+   "summary": "1 failed, 167 passed, 6 xfailed, 2 warnings in 12.77s"
+  },
+  {
+   "id": "OP-GUARD-034",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "leads/updates.py",
+   "line": 78,
+   "function": "update_lead",
+   "original": "cf_errors",
+   "replacement": "False",
+   "description": "refusal guard `if cf_errors` disabled",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 24.3,
+   "killed_by": [
+    "FAILED unit/test_fr08_fr09_updates.py::test_update_custom_fields_error_writes_nothing[not-an-object]"
+   ],
+   "summary": "1 failed, 179 passed, 6 xfailed, 2 warnings in 12.96s"
+  },
+  {
+   "id": "OP-GUARD-042",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "leads/services.py",
+   "line": 99,
+   "function": "convert_lead_to_account",
+   "original": "refusal",
+   "replacement": "False",
+   "description": "refusal guard `if refusal` disabled",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 26.2,
+   "killed_by": [
+    "FAILED unit/test_fr10_fr11_services.py::test_convert_refused_writes_nothing"
+   ],
+   "summary": "1 failed, 204 passed, 6 xfailed, 2 warnings in 14.82s"
+  },
+  {
+   "id": "OP-GUARD-061",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "leads/serializer.py",
+   "line": 204,
+   "function": "validate_email",
+   "original": "duplicates.exists()",
+   "replacement": "False",
+   "description": "refusal guard `if duplicates.exists()` disabled",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 15.4,
+   "killed_by": [
+    "FAILED unit/test_br01_br04_create_serializer.py::test_dt_e3_duplicate_email_rejected_case_insensitive[E3-same-case]"
+   ],
+   "summary": "1 failed, 24 passed in 4.49s"
+  },
+  {
+   "id": "OP-GUARD-062",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "leads/serializer.py",
+   "line": 240,
+   "function": "validate_status",
+   "original": "value == current",
+   "replacement": "False",
+   "description": "refusal guard `if value == current` disabled",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 18.3,
+   "killed_by": [
+    "FAILED unit/test_br03_status_state_machine.py::test_disallowed_transition_out_of_converted[X-converted->converted]"
+   ],
+   "summary": "1 failed, 123 passed in 7.38s"
+  },
+  {
+   "id": "OP-GUARD-079",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "common/permissions.py",
+   "line": 48,
+   "function": "is_org_admin",
+   "original": "profile is None",
+   "replacement": "False",
+   "description": "refusal guard `if profile is None` disabled",
+   "status": "survived",
+   "returncode": 0,
+   "seconds": 42.0,
+   "killed_by": [],
+   "summary": "396 passed, 7 xfailed, 146 warnings in 29.71s"
+  },
+  {
+   "id": "OP-GUARD-080",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "common/permissions.py",
+   "line": 114,
+   "function": "has_permission",
+   "original": "not hasattr(request, \"profile\") or request.profile is None",
+   "replacement": "False",
+   "description": "refusal guard `if not hasattr(request, \"profile\") or request.profile is None` disabled",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 29.8,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_has_org_context_decision_table[H2-profile-None]"
+   ],
+   "summary": "1 failed, 246 passed, 6 xfailed, 4 warnings in 17.49s"
+  },
+  {
+   "id": "OP-GUARD-081",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "common/permissions.py",
+   "line": 118,
+   "function": "has_permission",
+   "original": "not hasattr(request, \"org\") or request.org is None",
+   "replacement": "False",
+   "description": "refusal guard `if not hasattr(request, \"org\") or request.org is None` disabled",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 29.4,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_has_org_context_decision_table[H3-no-org-attr]"
+   ],
+   "summary": "1 failed, 247 passed, 6 xfailed, 4 warnings in 17.39s"
+  },
+  {
+   "id": "OP-GUARD-082",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "common/permissions.py",
+   "line": 122,
+   "function": "has_permission",
+   "original": "not request.profile.is_active",
+   "replacement": "False",
+   "description": "refusal guard `if not request.profile.is_active` disabled",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 29.8,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_has_org_context_decision_table[H5-inactive]"
+   ],
+   "summary": "1 failed, 249 passed, 6 xfailed, 4 warnings in 17.77s"
+  },
+  {
+   "id": "OP-GUARD-100",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "leads/views/lead_views.py",
+   "line": 1025,
+   "function": "patch",
+   "original": "self.lead_obj.status in IRREVERSIBLE_STATUSES",
+   "replacement": "False",
+   "description": "refusal guard `if self.lead_obj.status in IRREVERSIBLE_STATUSES` disabled",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 31.3,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_patch_reconvert_guard_refuses_converted_lead[is_converted]"
+   ],
+   "summary": "1 failed, 272 passed, 6 xfailed, 25 warnings in 19.13s"
+  },
+  {
+   "id": "OP-GUARD-101",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "leads/views/lead_views.py",
+   "line": 430,
+   "function": "post",
+   "original": "cf_errors",
+   "replacement": "False",
+   "description": "refusal guard `if cf_errors` disabled",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 29.8,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_post_custom_fields_error_is_400_and_nothing_stored"
+   ],
+   "summary": "1 failed, 260 passed, 6 xfailed, 13 warnings in 17.65s"
+  },
+  {
+   "id": "OP-GUARD-102",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "leads/views/lead_views.py",
+   "line": 1006,
+   "function": "patch",
+   "original": "errors is not None",
+   "replacement": "False",
+   "description": "refusal guard `if errors is not None` disabled",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 29.7,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_patch_invalid_edit_is_400_and_lead_unchanged"
+   ],
+   "summary": "1 failed, 270 passed, 6 xfailed, 23 warnings in 17.49s"
+  },
+  {
+   "id": "OP-GUARD-103",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "leads/views/lead_views.py",
+   "line": 1052,
+   "function": "patch",
+   "original": "not (email or \"\").strip()",
+   "replacement": "False",
+   "description": "refusal guard `if not (email or \"\").strip()` disabled",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 29.5,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_patch_conversion_without_email_is_refused[stored-None]"
+   ],
+   "summary": "1 failed, 274 passed, 6 xfailed, 27 warnings in 17.72s"
+  },
+  {
+   "id": "OP-GUARD-104",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "leads/views/lead_views.py",
+   "line": 1091,
+   "function": "patch",
+   "original": "refused",
+   "replacement": "False",
+   "description": "refusal guard `if refused` disabled",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 29.8,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_patch_conversion_refused_into_inaccessible_account"
+   ],
+   "summary": "1 failed, 280 passed, 6 xfailed, 33 warnings in 18.26s"
+  },
+  {
+   "id": "OP-GUARD-105",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "leads/views/lead_views.py",
+   "line": 444,
+   "function": "post",
+   "original": "refused",
+   "replacement": "False",
+   "description": "refusal guard `if refused` disabled",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 28.8,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_post_converted_into_inaccessible_account_is_refused"
+   ],
+   "summary": "1 failed, 265 passed, 6 xfailed, 18 warnings in 17.21s"
+  },
+  {
+   "id": "OP-GUARD-106",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "leads/views/lead_views.py",
+   "line": 866,
+   "function": "put",
+   "original": "cf_errors",
+   "replacement": "False",
+   "description": "refusal guard `if cf_errors` disabled",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 29.0,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_put_custom_fields_error_is_400 - assert..."
+   ],
+   "summary": "1 failed, 293 passed, 6 xfailed, 46 warnings in 17.80s"
+  },
+  {
+   "id": "OP-GUARD-107",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "leads/views/lead_views.py",
+   "line": 882,
+   "function": "put",
+   "original": "refused",
+   "replacement": "False",
+   "description": "refusal guard `if refused` disabled",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 28.0,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_put_conversion_refused_into_inaccessible_account"
+   ],
+   "summary": "1 failed, 297 passed, 6 xfailed, 50 warnings in 16.96s"
+  },
+  {
+   "id": "OP-GUARD-108",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "leads/views/lead_views.py",
+   "line": 1079,
+   "function": "patch",
+   "original": "cf_errors",
+   "replacement": "False",
+   "description": "refusal guard `if cf_errors` disabled",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 25.4,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_patch_conversion_custom_fields_error_is_400"
+   ],
+   "summary": "1 failed, 284 passed, 6 xfailed, 37 warnings in 14.90s"
+  },
+  {
+   "id": "OP-GUARD-109",
+   "operator": "OP-GUARD",
+   "operator_name": "RefusalGuardDrop",
+   "file": "leads/views/lead_views.py",
+   "line": 456,
+   "function": "post",
+   "original": "\"email\" in str(e).lower()",
+   "replacement": "False",
+   "description": "refusal guard `if \"email\" in str(e).lower()` disabled",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 22.8,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_post_integrity_error_is_400[email-race]"
+   ],
+   "summary": "1 failed, 266 passed, 6 xfailed, 19 warnings in 13.05s"
+  },
+  {
+   "id": "OP-STAT-001",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/workflow.py",
+   "line": 34,
+   "function": "<module>",
+   "original": "{\"converted\"}",
+   "replacement": "set()",
+   "description": "IRREVERSIBLE_STATUSES: drop 'converted'",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 18.0,
+   "killed_by": [
+    "FAILED unit/test_br03_status_state_machine.py::test_workflow_sets_are_exactly_the_documented_ones"
+   ],
+   "summary": "1 failed, 98 passed in 5.74s"
+  },
+  {
+   "id": "OP-STAT-002",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/workflow.py",
+   "line": 34,
+   "function": "<module>",
+   "original": "{\"converted\"}",
+   "replacement": "{\"converted\", \"assigned\"}",
+   "description": "IRREVERSIBLE_STATUSES: add 'assigned'",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 18.0,
+   "killed_by": [
+    "FAILED unit/test_br03_status_state_machine.py::test_workflow_sets_are_exactly_the_documented_ones"
+   ],
+   "summary": "1 failed, 98 passed in 5.79s"
+  },
+  {
+   "id": "OP-STAT-003",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/workflow.py",
+   "line": 34,
+   "function": "<module>",
+   "original": "{\"converted\"}",
+   "replacement": "{\"converted\", \"in process\"}",
+   "description": "IRREVERSIBLE_STATUSES: add 'in process'",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 18.2,
+   "killed_by": [
+    "FAILED unit/test_br03_status_state_machine.py::test_workflow_sets_are_exactly_the_documented_ones"
+   ],
+   "summary": "1 failed, 98 passed in 5.73s"
+  },
+  {
+   "id": "OP-STAT-004",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/workflow.py",
+   "line": 34,
+   "function": "<module>",
+   "original": "{\"converted\"}",
+   "replacement": "{\"converted\", \"recycled\"}",
+   "description": "IRREVERSIBLE_STATUSES: add 'recycled'",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 18.3,
+   "killed_by": [
+    "FAILED unit/test_br03_status_state_machine.py::test_workflow_sets_are_exactly_the_documented_ones"
+   ],
+   "summary": "1 failed, 98 passed in 5.65s"
+  },
+  {
+   "id": "OP-STAT-005",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/workflow.py",
+   "line": 34,
+   "function": "<module>",
+   "original": "{\"converted\"}",
+   "replacement": "{\"converted\", \"closed\"}",
+   "description": "IRREVERSIBLE_STATUSES: add 'closed'",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 18.4,
+   "killed_by": [
+    "FAILED unit/test_br03_status_state_machine.py::test_workflow_sets_are_exactly_the_documented_ones"
+   ],
+   "summary": "1 failed, 98 passed in 5.83s"
+  },
+  {
+   "id": "OP-STAT-006",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/workflow.py",
+   "line": 37,
+   "function": "<module>",
+   "original": "{\"closed\"}",
+   "replacement": "set()",
+   "description": "CLOSING_STATUSES: drop 'closed'",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 18.2,
+   "killed_by": [
+    "FAILED unit/test_br03_status_state_machine.py::test_workflow_sets_are_exactly_the_documented_ones"
+   ],
+   "summary": "1 failed, 98 passed in 5.74s"
+  },
+  {
+   "id": "OP-STAT-007",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/workflow.py",
+   "line": 37,
+   "function": "<module>",
+   "original": "{\"closed\"}",
+   "replacement": "{\"closed\", \"assigned\"}",
+   "description": "CLOSING_STATUSES: add 'assigned'",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 17.2,
+   "killed_by": [
+    "FAILED unit/test_br03_status_state_machine.py::test_workflow_sets_are_exactly_the_documented_ones"
+   ],
+   "summary": "1 failed, 98 passed in 6.09s"
+  },
+  {
+   "id": "OP-STAT-008",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/workflow.py",
+   "line": 37,
+   "function": "<module>",
+   "original": "{\"closed\"}",
+   "replacement": "{\"closed\", \"in process\"}",
+   "description": "CLOSING_STATUSES: add 'in process'",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 16.9,
+   "killed_by": [
+    "FAILED unit/test_br03_status_state_machine.py::test_workflow_sets_are_exactly_the_documented_ones"
+   ],
+   "summary": "1 failed, 98 passed in 6.01s"
+  },
+  {
+   "id": "OP-STAT-009",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/workflow.py",
+   "line": 37,
+   "function": "<module>",
+   "original": "{\"closed\"}",
+   "replacement": "{\"closed\", \"recycled\"}",
+   "description": "CLOSING_STATUSES: add 'recycled'",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 17.3,
+   "killed_by": [
+    "FAILED unit/test_br03_status_state_machine.py::test_workflow_sets_are_exactly_the_documented_ones"
+   ],
+   "summary": "1 failed, 98 passed in 6.08s"
+  },
+  {
+   "id": "OP-STAT-010",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/workflow.py",
+   "line": 37,
+   "function": "<module>",
+   "original": "{\"closed\"}",
+   "replacement": "{\"closed\", \"converted\"}",
+   "description": "CLOSING_STATUSES: add 'converted'",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 17.1,
+   "killed_by": [
+    "FAILED unit/test_br03_status_state_machine.py::test_workflow_sets_are_exactly_the_documented_ones"
+   ],
+   "summary": "1 failed, 98 passed in 6.02s"
+  },
+  {
+   "id": "OP-STAT-011",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/workflow.py",
+   "line": 40,
+   "function": "<module>",
+   "original": "{\"converted\"}",
+   "replacement": "set()",
+   "description": "EMAIL_REQUIRED_STATUSES: drop 'converted'",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 17.2,
+   "killed_by": [
+    "FAILED unit/test_br03_status_state_machine.py::test_workflow_sets_are_exactly_the_documented_ones"
+   ],
+   "summary": "1 failed, 98 passed in 6.09s"
+  },
+  {
+   "id": "OP-STAT-012",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/workflow.py",
+   "line": 40,
+   "function": "<module>",
+   "original": "{\"converted\"}",
+   "replacement": "{\"converted\", \"assigned\"}",
+   "description": "EMAIL_REQUIRED_STATUSES: add 'assigned'",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 17.0,
+   "killed_by": [
+    "FAILED unit/test_br03_status_state_machine.py::test_workflow_sets_are_exactly_the_documented_ones"
+   ],
+   "summary": "1 failed, 98 passed in 6.16s"
+  },
+  {
+   "id": "OP-STAT-013",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/workflow.py",
+   "line": 40,
+   "function": "<module>",
+   "original": "{\"converted\"}",
+   "replacement": "{\"converted\", \"in process\"}",
+   "description": "EMAIL_REQUIRED_STATUSES: add 'in process'",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 16.5,
+   "killed_by": [
+    "FAILED unit/test_br03_status_state_machine.py::test_workflow_sets_are_exactly_the_documented_ones"
+   ],
+   "summary": "1 failed, 98 passed in 5.61s"
+  },
+  {
+   "id": "OP-STAT-014",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/workflow.py",
+   "line": 40,
+   "function": "<module>",
+   "original": "{\"converted\"}",
+   "replacement": "{\"converted\", \"recycled\"}",
+   "description": "EMAIL_REQUIRED_STATUSES: add 'recycled'",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 16.6,
+   "killed_by": [
+    "FAILED unit/test_br03_status_state_machine.py::test_workflow_sets_are_exactly_the_documented_ones"
+   ],
+   "summary": "1 failed, 98 passed in 5.68s"
+  },
+  {
+   "id": "OP-STAT-015",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/workflow.py",
+   "line": 40,
+   "function": "<module>",
+   "original": "{\"converted\"}",
+   "replacement": "{\"converted\", \"closed\"}",
+   "description": "EMAIL_REQUIRED_STATUSES: add 'closed'",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 16.6,
+   "killed_by": [
+    "FAILED unit/test_br03_status_state_machine.py::test_workflow_sets_are_exactly_the_documented_ones"
+   ],
+   "summary": "1 failed, 98 passed in 5.70s"
+  },
+  {
+   "id": "OP-STAT-030",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/updates.py",
+   "line": 33,
+   "function": "converts",
+   "original": "\"converted\"",
+   "replacement": "\"closed\"",
+   "description": "status literal 'converted' -> 'closed' in `data.get(\"status\") == \"converted\"`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 23.6,
+   "killed_by": [
+    "FAILED unit/test_fr08_fr09_updates.py::test_converts_decision_table[C2] - Ass..."
+   ],
+   "summary": "1 failed, 160 passed, 3 xfailed, 2 warnings in 12.48s"
+  },
+  {
+   "id": "OP-STAT-031",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/updates.py",
+   "line": 33,
+   "function": "converts",
+   "original": "data.get(\"status\") == \"converted\"",
+   "replacement": "data.get(\"status\") != \"converted\"",
+   "description": "`data.get(\"status\") == \"converted\"` -> `!=`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 23.9,
+   "killed_by": [
+    "FAILED unit/test_fr08_fr09_updates.py::test_converts_decision_table[C1] - ass..."
+   ],
+   "summary": "1 failed, 159 passed, 3 xfailed, 2 warnings in 12.47s"
+  },
+  {
+   "id": "OP-STAT-057",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/serializer.py",
+   "line": 237,
+   "function": "validate_status",
+   "original": "current not in IRREVERSIBLE_STATUSES",
+   "replacement": "current in IRREVERSIBLE_STATUSES",
+   "description": "`current not in IRREVERSIBLE_STATUSES` negated",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 16.7,
+   "killed_by": [
+    "FAILED unit/test_br03_status_state_machine.py::test_allowed_transition[T-assigned->assigned]"
+   ],
+   "summary": "1 failed, 99 passed in 5.98s"
+  },
+  {
+   "id": "OP-STAT-058",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/serializer.py",
+   "line": 237,
+   "function": "validate_status",
+   "original": "IRREVERSIBLE_STATUSES",
+   "replacement": "CLOSING_STATUSES",
+   "description": "`IRREVERSIBLE_STATUSES` -> `CLOSING_STATUSES` in `current not in IRREVERSIBLE_STATUSES`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 16.9,
+   "killed_by": [
+    "FAILED unit/test_br03_status_state_machine.py::test_allowed_transition[T-assigned->assigned]"
+   ],
+   "summary": "1 failed, 99 passed in 6.26s"
+  },
+  {
+   "id": "OP-STAT-059",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/serializer.py",
+   "line": 162,
+   "function": "__init__",
+   "original": "\"converted\"",
+   "replacement": "\"closed\"",
+   "description": "status literal 'converted' -> 'closed' in `self.initial_data.get(\"status\") == \"converted\"`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 15.0,
+   "killed_by": [
+    "FAILED unit/test_br01_br04_create_serializer.py::test_init_email_required_only_when_creating_as_converted[I3-converted]"
+   ],
+   "summary": "1 failed, 34 passed in 4.23s"
+  },
+  {
+   "id": "OP-STAT-060",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/serializer.py",
+   "line": 162,
+   "function": "__init__",
+   "original": "self.initial_data.get(\"status\") == \"converted\"",
+   "replacement": "self.initial_data.get(\"status\") != \"converted\"",
+   "description": "`self.initial_data.get(\"status\") == \"converted\"` -> `!=`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 15.0,
+   "killed_by": [
+    "FAILED unit/test_br01_br04_create_serializer.py::test_probability_bva[P-lo-below]"
+   ],
+   "summary": "1 failed in 3.62s"
+  },
+  {
+   "id": "OP-STAT-086",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/views/lead_views.py",
+   "line": 1025,
+   "function": "patch",
+   "original": "self.lead_obj.status in IRREVERSIBLE_STATUSES",
+   "replacement": "self.lead_obj.status not in IRREVERSIBLE_STATUSES",
+   "description": "`self.lead_obj.status in IRREVERSIBLE_STATUSES` negated",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 31.1,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_patch_reconvert_guard_refuses_converted_lead[is_converted]"
+   ],
+   "summary": "1 failed, 272 passed, 6 xfailed, 25 warnings in 18.96s"
+  },
+  {
+   "id": "OP-STAT-087",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/views/lead_views.py",
+   "line": 1025,
+   "function": "patch",
+   "original": "IRREVERSIBLE_STATUSES",
+   "replacement": "CLOSING_STATUSES",
+   "description": "`IRREVERSIBLE_STATUSES` -> `CLOSING_STATUSES` in `self.lead_obj.status in IRREVERSIBLE_STATUSES`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 31.8,
+   "killed_by": [
+    "ERROR    django.request:log.py:283 Internal Server Error: /api/leads/77ff6fc2-f71e-408a-8e0b-bdd005ba1cc9/",
+    "FAILED unit/test_w1_w2_views.py::test_patch_reconvert_guard_refuses_converted_lead[status]"
+   ],
+   "summary": "1 failed, 271 passed, 6 xfailed, 24 warnings in 19.87s"
+  },
+  {
+   "id": "OP-STAT-088",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/views/lead_views.py",
+   "line": 442,
+   "function": "post",
+   "original": "\"converted\"",
+   "replacement": "\"closed\"",
+   "description": "status literal 'converted' -> 'closed' in `data.get(\"status\") == \"converted\"`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 30.6,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_post_converted_into_inaccessible_account_is_refused"
+   ],
+   "summary": "1 failed, 265 passed, 6 xfailed, 18 warnings in 18.38s"
+  },
+  {
+   "id": "OP-STAT-089",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/views/lead_views.py",
+   "line": 442,
+   "function": "post",
+   "original": "data.get(\"status\") == \"converted\"",
+   "replacement": "data.get(\"status\") != \"converted\"",
+   "description": "`data.get(\"status\") == \"converted\"` -> `!=`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 30.3,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_post_converted_into_inaccessible_account_is_refused"
+   ],
+   "summary": "1 failed, 265 passed, 6 xfailed, 18 warnings in 18.30s"
+  },
+  {
+   "id": "OP-STAT-090",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/views/lead_views.py",
+   "line": 502,
+   "function": "post",
+   "original": "\"converted\"",
+   "replacement": "\"closed\"",
+   "description": "status literal 'converted' -> 'closed' in `data.get(\"status\") != \"converted\"`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 29.9,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_post_created_as_converted_converts_once_and_mails_after_commit"
+   ],
+   "summary": "1 failed, 262 passed, 6 xfailed, 15 warnings in 17.90s"
+  },
+  {
+   "id": "OP-STAT-091",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/views/lead_views.py",
+   "line": 502,
+   "function": "post",
+   "original": "data.get(\"status\") != \"converted\"",
+   "replacement": "data.get(\"status\") == \"converted\"",
+   "description": "`data.get(\"status\") != \"converted\"` -> `==`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 29.3,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_post_links_tags_teams_assignees_attachment_and_mails_assignees"
+   ],
+   "summary": "1 failed, 261 passed, 6 xfailed, 14 warnings in 17.75s"
+  },
+  {
+   "id": "OP-STAT-092",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/views/lead_views.py",
+   "line": 513,
+   "function": "post",
+   "original": "\"converted\"",
+   "replacement": "\"closed\"",
+   "description": "status literal 'converted' -> 'closed' in `data.get(\"status\") == \"converted\"`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 28.8,
+   "killed_by": [
+    "FAILED unit/test_smoke_env.py::test_conversion_runs_on_the_test_database - As..."
+   ],
+   "summary": "1 failed, 244 passed, 6 xfailed, 4 warnings in 17.17s"
+  },
+  {
+   "id": "OP-STAT-093",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/views/lead_views.py",
+   "line": 513,
+   "function": "post",
+   "original": "data.get(\"status\") == \"converted\"",
+   "replacement": "data.get(\"status\") != \"converted\"",
+   "description": "`data.get(\"status\") == \"converted\"` -> `!=`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 28.7,
+   "killed_by": [
+    "FAILED unit/test_smoke_env.py::test_conversion_runs_on_the_test_database - As..."
+   ],
+   "summary": "1 failed, 244 passed, 6 xfailed, 4 warnings in 16.95s"
+  },
+  {
+   "id": "OP-STAT-094",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/views/lead_views.py",
+   "line": 880,
+   "function": "put",
+   "original": "\"converted\"",
+   "replacement": "\"closed\"",
+   "description": "status literal 'converted' -> 'closed' in `params.get(\"status\") == \"converted\"`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 33.3,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_put_conversion_refused_into_inaccessible_account"
+   ],
+   "summary": "1 failed, 297 passed, 6 xfailed, 50 warnings in 21.43s"
+  },
+  {
+   "id": "OP-STAT-095",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/views/lead_views.py",
+   "line": 880,
+   "function": "put",
+   "original": "params.get(\"status\") == \"converted\"",
+   "replacement": "params.get(\"status\") != \"converted\"",
+   "description": "`params.get(\"status\") == \"converted\"` -> `!=`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 33.9,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_put_conversion_refused_into_inaccessible_account"
+   ],
+   "summary": "1 failed, 297 passed, 6 xfailed, 50 warnings in 22.05s"
+  },
+  {
+   "id": "OP-STAT-096",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/views/lead_views.py",
+   "line": 915,
+   "function": "put",
+   "original": "\"converted\"",
+   "replacement": "\"closed\"",
+   "description": "status literal 'converted' -> 'closed' in `params.get(\"status\") != \"converted\"`",
+   "status": "survived",
+   "returncode": 0,
+   "seconds": 41.9,
+   "killed_by": [],
+   "summary": "396 passed, 7 xfailed, 146 warnings in 29.98s"
+  },
+  {
+   "id": "OP-STAT-097",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/views/lead_views.py",
+   "line": 915,
+   "function": "put",
+   "original": "params.get(\"status\") != \"converted\"",
+   "replacement": "params.get(\"status\") == \"converted\"",
+   "description": "`params.get(\"status\") != \"converted\"` -> `==`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 32.4,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_put_full_update_mails_only_new_assignees"
+   ],
+   "summary": "1 failed, 287 passed, 6 xfailed, 40 warnings in 20.36s"
+  },
+  {
+   "id": "OP-STAT-098",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/views/lead_views.py",
+   "line": 930,
+   "function": "put",
+   "original": "\"converted\"",
+   "replacement": "\"closed\"",
+   "description": "status literal 'converted' -> 'closed' in `params.get(\"status\") == \"converted\"`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 33.4,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_put_conversion_converts_and_mails_all_assignees"
+   ],
+   "summary": "1 failed, 295 passed, 6 xfailed, 48 warnings in 21.44s"
+  },
+  {
+   "id": "OP-STAT-099",
+   "operator": "OP-STAT",
+   "operator_name": "StatusTerminalRule",
+   "file": "leads/views/lead_views.py",
+   "line": 930,
+   "function": "put",
+   "original": "params.get(\"status\") == \"converted\"",
+   "replacement": "params.get(\"status\") != \"converted\"",
+   "description": "`params.get(\"status\") == \"converted\"` -> `!=`",
+   "status": "killed",
+   "returncode": 1,
+   "seconds": 32.3,
+   "killed_by": [
+    "FAILED unit/test_w1_w2_views.py::test_put_full_update_mails_only_new_assignees"
+   ],
+   "summary": "1 failed, 287 passed, 6 xfailed, 40 warnings in 20.30s"
+  }
+ ]
+}

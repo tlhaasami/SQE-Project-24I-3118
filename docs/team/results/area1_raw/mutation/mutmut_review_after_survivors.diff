@@ -1,0 +1,325 @@
+### common.permissions.x_is_org_admin__mutmut_24  [survived]
+# common.permissions.x_is_org_admin__mutmut_24: survived
+--- common/permissions.py
++++ common/permissions.py
+@@ -40,4 +40,4 @@
+     if getattr(profile, "role", None) == "ADMIN":
+         return True
+     user = getattr(profile, "user", None)
+-    return getattr(user, "is_superuser", False) is True
++    return getattr(user, "is_superuser", None) is True
+
+### leads.services.x_conversion_refusal__mutmut_2  [survived]
+# leads.services.x_conversion_refusal__mutmut_2: survived
+--- leads/services.py
++++ leads/services.py
+@@ -11,7 +11,7 @@
+     """
+     matches = Account.objects.filter(
+         name__iexact=conversion_account_name(lead), org=request.profile.org
+-    ).prefetch_related("assigned_to")
++    ).prefetch_related(None)
+     for account in matches:
+         if not has_account_access(request.profile, account):
+             return CONVERSION_REFUSED.format(name=account.name)
+
+### leads.updates.x_update_lead__mutmut_35  [survived]
+# leads.updates.x_update_lead__mutmut_35: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -33,7 +33,7 @@
+             try:
+                 cf_payload = json.loads(cf_payload)
+             except (TypeError, ValueError):
+-                cf_payload = None
++                cf_payload = ""
+         cleaned_cf, cf_errors = validate_custom_fields_payload(
+             "Lead",
+             cf_payload or {},
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_13  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_13: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -8,7 +8,7 @@
+             try:
+                 cf_payload = json.loads(cf_payload)
+             except (TypeError, ValueError):
+-                cf_payload = None
++                cf_payload = ""
+         cleaned_cf, cf_errors = validate_custom_fields_payload(
+             "Lead", cf_payload or {}, request.profile.org
+         )
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_92  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_92: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -33,7 +33,7 @@
+             # transaction leaves that transaction usable.
+             with transaction.atomic():
+                 lead_obj = serializer.save(
+-                    created_by=request.profile.user,
++                    created_by=None,
+                     org=request.profile.org,
+                     custom_fields=cleaned_cf,
+                 )
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_95  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_95: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -33,7 +33,6 @@
+             # transaction leaves that transaction usable.
+             with transaction.atomic():
+                 lead_obj = serializer.save(
+-                    created_by=request.profile.user,
+                     org=request.profile.org,
+                     custom_fields=cleaned_cf,
+                 )
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_221  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_221: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -125,7 +125,7 @@
+                     "contact_id": str(contact.id) if contact else None,
+                     "opportunity_id": str(opportunity.id) if opportunity else None,
+                 },
+-                status=status.HTTP_200_OK,
++                status=None,
+             )
+         return Response(
+             {
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_223  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_223: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -125,8 +125,7 @@
+                     "contact_id": str(contact.id) if contact else None,
+                     "opportunity_id": str(opportunity.id) if opportunity else None,
+                 },
+-                status=status.HTTP_200_OK,
+-            )
++                )
+         return Response(
+             {
+                 "error": False,
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_249  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_249: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -133,7 +133,7 @@
+                 "message": "Lead Created Successfully",
+                 "id": str(lead_obj.id),
+             },
+-            status=status.HTTP_200_OK,
++            status=None,
+         )
+     return Response(
+         {"error": True, "errors": serializer.errors},
+
+### leads.views.lead_views.xǁLeadListViewǁpost__mutmut_251  [survived]
+# leads.views.lead_views.xǁLeadListViewǁpost__mutmut_251: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -133,8 +133,7 @@
+                 "message": "Lead Created Successfully",
+                 "id": str(lead_obj.id),
+             },
+-            status=status.HTTP_200_OK,
+-        )
++            )
+     return Response(
+         {"error": True, "errors": serializer.errors},
+         status=status.HTTP_400_BAD_REQUEST,
+
+### leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_5  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_5: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -7,7 +7,7 @@
+         answered 403 instead, which confirmed the id was real.
+         """
+     visible = access.visible_leads_qs(self.request.profile)
+-    if getattr(self, "_lock_for_conversion", False):
++    if getattr(self, "_lock_for_conversion", None):
+         # Locked for the conversion's transaction; see `_atomic_when_converting`.
+         visible = Lead.objects.select_for_update().filter(
+             pk__in=visible.values("pk")
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_30  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_30: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -21,7 +21,7 @@
+                 try:
+                     cf_payload = json.loads(cf_payload)
+                 except (TypeError, ValueError):
+-                    cf_payload = None
++                    cf_payload = ""
+             cleaned_cf, cf_errors = validate_custom_fields_payload(
+                 "Lead",
+                 cf_payload or {},
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_212  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_212: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -122,7 +122,7 @@
+                     "contact_id": str(contact.id) if contact else None,
+                     "opportunity_id": str(opportunity.id) if opportunity else None,
+                 },
+-                status=status.HTTP_200_OK,
++                status=None,
+             )
+         return Response(
+             {"error": False, "message": "Lead updated Successfully"},
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_214  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_214: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -122,8 +122,7 @@
+                     "contact_id": str(contact.id) if contact else None,
+                     "opportunity_id": str(opportunity.id) if opportunity else None,
+                 },
+-                status=status.HTTP_200_OK,
+-            )
++                )
+         return Response(
+             {"error": False, "message": "Lead updated Successfully"},
+             status=status.HTTP_200_OK,
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_237  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_237: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -126,7 +126,7 @@
+             )
+         return Response(
+             {"error": False, "message": "Lead updated Successfully"},
+-            status=status.HTTP_200_OK,
++            status=None,
+         )
+     return Response(
+         {"error": True, "errors": serializer.errors},
+
+### leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_239  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_239: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -126,8 +126,7 @@
+             )
+         return Response(
+             {"error": False, "message": "Lead updated Successfully"},
+-            status=status.HTTP_200_OK,
+-        )
++            )
+     return Response(
+         {"error": True, "errors": serializer.errors},
+         status=status.HTTP_400_BAD_REQUEST,
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_24  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_24: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -17,7 +17,7 @@
+             )
+         return Response(
+             {"error": False, "message": "Lead updated Successfully"},
+-            status=status.HTTP_200_OK,
++            status=None,
+         )
+ 
+     # A conversion rides on an ordinary partial save. The fields sent with
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_26  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_26: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -17,8 +17,7 @@
+             )
+         return Response(
+             {"error": False, "message": "Lead updated Successfully"},
+-            status=status.HTTP_200_OK,
+-        )
++            )
+ 
+     # A conversion rides on an ordinary partial save. The fields sent with
+     # it are saved first and the lead is converted afterwards, which is the
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_99  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_99: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -76,7 +76,7 @@
+                 try:
+                     cf_payload = json.loads(cf_payload)
+                 except (TypeError, ValueError):
+-                    cf_payload = None
++                    cf_payload = ""
+             cleaned_cf, cf_errors = validate_custom_fields_payload(
+                 "Lead",
+                 cf_payload or {},
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_238  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_238: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -151,7 +151,7 @@
+                 "contact_id": str(contact.id) if contact else None,
+                 "opportunity_id": str(opportunity.id) if opportunity else None,
+             },
+-            status=status.HTTP_200_OK,
++            status=None,
+         )
+     return Response(
+         {"error": True, "errors": serializer.errors},
+
+### leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_240  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_240: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -151,8 +151,7 @@
+                 "contact_id": str(contact.id) if contact else None,
+                 "opportunity_id": str(opportunity.id) if opportunity else None,
+             },
+-            status=status.HTTP_200_OK,
+-        )
++            )
+     return Response(
+         {"error": True, "errors": serializer.errors},
+         status=status.HTTP_400_BAD_REQUEST,
+
+### leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_8  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_8: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -7,7 +7,7 @@
+         self.object.delete()
+         return Response(
+             {"error": False, "message": "Lead deleted Successfully"},
+-            status=status.HTTP_200_OK,
++            status=None,
+         )
+     return Response(
+         {"error": True, "errors": "you don't have permission to delete this lead"},
+
+### leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_10  [survived]
+# leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_10: survived
+--- leads/views/lead_views.py
++++ leads/views/lead_views.py
+@@ -7,8 +7,7 @@
+         self.object.delete()
+         return Response(
+             {"error": False, "message": "Lead deleted Successfully"},
+-            status=status.HTTP_200_OK,
+-        )
++            )
+     return Response(
+         {"error": True, "errors": "you don't have permission to delete this lead"},
+         status=status.HTTP_403_FORBIDDEN,
+

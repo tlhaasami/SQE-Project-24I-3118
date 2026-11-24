@@ -1,0 +1,9 @@
+﻿mutmut: {'killed': 1347, 'survived': 159, 'not checked': 716}
+mutmut score = 1347/1506 = 89.44% (threshold 98.0%)
+rule operators: 106/109 detected, survived 3, errors 0, score 97.25% (threshold 99.0%)
+  OP-AUTH   RoleCondition        generated  39 killed  39 survived   0 score 100.0%
+  OP-BND    BoundaryFlip         generated  10 killed  10 survived   0 score 100.0%
+  OP-CASE   CaseSensitivity      generated   5 killed   4 survived   1 score 80.0%
+  OP-GUARD  RefusalGuardDrop     generated  20 killed  19 survived   1 score 95.0%
+  OP-STAT   StatusTerminalRule   generated  35 killed  34 survived   1 score 97.14%
+MUTATION GATE: FAIL

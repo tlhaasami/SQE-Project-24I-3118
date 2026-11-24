@@ -1,0 +1,10 @@
+﻿mutmut: {'killed': 1483, 'survived': 23, 'not checked': 716}
+mutmut score = 1483/1506 = 98.47% (threshold 98.0%)
+targeted mutants (custom_mutants.py): killed 17, survived 0, errors 0, score 100.0% (threshold 100.0%)
+rule operators: 108/109 detected, survived 1, errors 0, score 99.08% (threshold 99.0%)
+  OP-AUTH   RoleCondition        generated  39 killed  39 survived   0 score 100.0%
+  OP-BND    BoundaryFlip         generated  10 killed  10 survived   0 score 100.0%
+  OP-CASE   CaseSensitivity      generated   5 killed   5 survived   0 score 100.0%
+  OP-GUARD  RefusalGuardDrop     generated  20 killed  19 survived   1 score 95.0%
+  OP-STAT   StatusTerminalRule   generated  35 killed  35 survived   0 score 100.0%
+MUTATION GATE: PASS

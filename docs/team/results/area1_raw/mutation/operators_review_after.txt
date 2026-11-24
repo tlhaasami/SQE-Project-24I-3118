@@ -1,0 +1,116 @@
+generated 109 mutants: {'OP-STAT': 35, 'OP-AUTH': 39, 'OP-GUARD': 20, 'OP-CASE': 5, 'OP-BND': 10}
+OP-STAT-005  killed     15.2s leads/workflow.py:34 IRREVERSIBLE_STATUSES: add 'closed'
+OP-STAT-003  killed     15.2s leads/workflow.py:34 IRREVERSIBLE_STATUSES: add 'in process'
+OP-STAT-006  killed     15.3s leads/workflow.py:37 CLOSING_STATUSES: drop 'closed'
+OP-STAT-002  killed     15.3s leads/workflow.py:34 IRREVERSIBLE_STATUSES: add 'assigned'
+OP-STAT-001  killed     15.4s leads/workflow.py:34 IRREVERSIBLE_STATUSES: drop 'converted'
+OP-STAT-004  killed     15.5s leads/workflow.py:34 IRREVERSIBLE_STATUSES: add 'recycled'
+OP-STAT-008  killed     14.9s leads/workflow.py:37 CLOSING_STATUSES: add 'in process'
+OP-STAT-011  killed     15.0s leads/workflow.py:40 EMAIL_REQUIRED_STATUSES: drop 'converted'
+OP-STAT-007  killed     15.2s leads/workflow.py:37 CLOSING_STATUSES: add 'assigned'
+OP-STAT-010  killed     15.3s leads/workflow.py:37 CLOSING_STATUSES: add 'converted'
+OP-STAT-009  killed     15.3s leads/workflow.py:37 CLOSING_STATUSES: add 'recycled'
+OP-STAT-012  killed     15.2s leads/workflow.py:40 EMAIL_REQUIRED_STATUSES: add 'assigned'
+OP-AUTH-016  killed     14.3s leads/access.py:29 authz predicate `is_org_admin(profile)` -> True
+OP-AUTH-017  killed     14.3s leads/access.py:29 authz predicate `is_org_admin(profile)` -> False
+OP-AUTH-018  killed     14.3s leads/access.py:31 authz predicate `profile.user_id == lead.created_by_id` -> True
+OP-STAT-014  killed     14.9s leads/workflow.py:40 EMAIL_REQUIRED_STATUSES: add 'recycled'
+OP-STAT-013  killed     15.2s leads/workflow.py:40 EMAIL_REQUIRED_STATUSES: add 'in process'
+OP-STAT-015  killed     15.3s leads/workflow.py:40 EMAIL_REQUIRED_STATUSES: add 'closed'
+OP-AUTH-019  killed     14.5s leads/access.py:31 authz predicate `profile.user_id == lead.created_by_id` -> False
+OP-AUTH-020  killed     14.5s leads/access.py:33 authz predicate `profile.id in {assignee.id for assignee in lead.assigned_to.all()}` -> Tr
+OP-AUTH-021  killed     14.5s leads/access.py:33 authz predicate `profile.id in {assignee.id for assignee in lead.assigned_to.all()}` -> Fa
+OP-AUTH-022  killed     15.2s leads/access.py:40 authz predicate `is_org_admin(profile)` -> True
+OP-AUTH-023  killed     15.3s leads/access.py:40 authz predicate `is_org_admin(profile)` -> False
+OP-AUTH-024  killed     15.2s leads/access.py:40 authz predicate `profile.user_id == lead.created_by_id` -> True
+OP-AUTH-027  killed     14.4s leads/access.py:54 authz predicate `is_org_admin(profile)` -> True
+OP-AUTH-026  killed     14.7s leads/access.py:40 connective of `is_org_admin(profile) or profile.user_id == lead.created_by_` -> and
+OP-AUTH-025  killed     15.2s leads/access.py:40 authz predicate `profile.user_id == lead.created_by_id` -> False
+OP-AUTH-028  killed     14.5s leads/access.py:54 authz predicate `is_org_admin(profile)` -> False
+OP-AUTH-029  killed     14.6s leads/access.py:57 Q connective -> & (creator / assignee halves)
+OP-STAT-030  killed     22.7s leads/updates.py:33 status literal 'converted' -> 'closed' in `data.get("status") == "converted"`
+OP-GUARD-032 killed     22.0s leads/updates.py:48 refusal guard `if converts(data)` disabled
+OP-STAT-031  killed     22.4s leads/updates.py:33 `data.get("status") == "converted"` -> `!=`
+OP-GUARD-033 killed     22.2s leads/updates.py:61 refusal guard `if not serializer.is_valid()` disabled
+OP-GUARD-034 killed     22.8s leads/updates.py:78 refusal guard `if cf_errors` disabled
+OP-CASE-035  killed     25.0s leads/services.py:105 `name__iexact` -> `name__exact`
+OP-CASE-036  killed     24.4s leads/services.py:155 `email__iexact` -> `email__exact`
+OP-CASE-037  killed     22.3s leads/services.py:44 `name__iexact` -> `name__exact`
+OP-AUTH-038  killed     22.5s leads/services.py:47 authz predicate `not has_account_access(request.profile, account)` -> True
+OP-AUTH-039  killed     23.3s leads/services.py:47 authz predicate `not has_account_access(request.profile, account)` -> False
+OP-AUTH-040  killed     24.0s leads/services.py:179 authz predicate `not has_contact_access(request.profile, contact)` -> True
+OP-AUTH-041  killed     23.8s leads/services.py:179 authz predicate `not has_contact_access(request.profile, contact)` -> False
+OP-GUARD-042 killed     23.3s leads/services.py:99 refusal guard `if refusal` disabled
+OP-BND-044   killed     13.1s leads/serializer.py:148 min_value=0 -> -1
+OP-BND-043   killed     13.5s leads/serializer.py:148 min_value=0 -> 1
+OP-BND-045   killed     13.5s leads/serializer.py:148 max_value=100 -> 101
+OP-BND-046   killed     13.6s leads/serializer.py:148 max_value=100 -> 99
+OP-BND-047   killed     13.5s leads/serializer.py:151 max_digits=12 -> 13
+OP-BND-048   killed     13.3s leads/serializer.py:151 max_digits=12 -> 11
+OP-BND-049   killed     13.2s leads/serializer.py:152 decimal_places=2 -> 3
+OP-BND-050   killed     13.4s leads/serializer.py:152 decimal_places=2 -> 1
+OP-BND-051   killed     12.8s leads/serializer.py:153 min_value=0 -> 1
+OP-BND-052   killed     12.9s leads/serializer.py:153 min_value=0 -> -1
+OP-CASE-053  killed     13.5s leads/serializer.py:201 `email__iexact` -> `email__exact`
+OP-AUTH-054  killed     14.2s leads/serializer.py:297 authz predicate `hasattr(request, "profile")` -> True
+OP-AUTH-056  killed     13.6s leads/serializer.py:297 connective of `request and hasattr(request, "profile") and request.profile.` -> or
+OP-AUTH-055  killed     14.2s leads/serializer.py:297 authz predicate `hasattr(request, "profile")` -> False
+OP-STAT-057  killed     15.3s leads/serializer.py:237 `current not in IRREVERSIBLE_STATUSES` negated
+OP-STAT-058  killed     15.5s leads/serializer.py:237 `IRREVERSIBLE_STATUSES` -> `CLOSING_STATUSES` in `current not in IRREVERSIBLE_STATUSES`
+OP-STAT-059  killed     14.2s leads/serializer.py:162 status literal 'converted' -> 'closed' in `self.initial_data.get("status") == "converted"`
+OP-STAT-060  killed     13.1s leads/serializer.py:162 `self.initial_data.get("status") == "converted"` -> `!=`
+OP-GUARD-061 killed     13.4s leads/serializer.py:204 refusal guard `if duplicates.exists()` disabled
+OP-GUARD-062 killed     15.9s leads/serializer.py:240 refusal guard `if value == current` disabled
+OP-AUTH-063  killed     14.3s common/permissions.py:50 authz predicate `getattr(profile, "role", None) == "ADMIN"` -> True
+OP-AUTH-064  killed     14.1s common/permissions.py:50 authz predicate `getattr(profile, "role", None) == "ADMIN"` -> False
+OP-AUTH-065  killed     14.2s common/permissions.py:53 authz predicate `getattr(user, "is_superuser", False) is True` -> True
+OP-AUTH-066  killed     14.7s common/permissions.py:53 authz predicate `getattr(user, "is_superuser", False) is True` -> False
+OP-AUTH-067  killed     25.5s common/permissions.py:114 authz predicate `not hasattr(request, "profile")` -> True
+OP-AUTH-069  killed     25.1s common/permissions.py:114 authz predicate `request.profile is None` -> True
+OP-AUTH-068  killed     28.2s common/permissions.py:114 authz predicate `not hasattr(request, "profile")` -> False
+OP-AUTH-070  killed     28.4s common/permissions.py:114 authz predicate `request.profile is None` -> False
+OP-AUTH-071  killed     28.3s common/permissions.py:114 connective of `not hasattr(request, "profile") or request.profile is None` -> and
+OP-AUTH-072  killed     24.8s common/permissions.py:118 authz predicate `not hasattr(request, "org")` -> True
+OP-AUTH-073  killed     29.2s common/permissions.py:118 authz predicate `not hasattr(request, "org")` -> False
+OP-AUTH-074  killed     26.3s common/permissions.py:118 authz predicate `request.org is None` -> True
+OP-AUTH-075  killed     30.1s common/permissions.py:118 authz predicate `request.org is None` -> False
+OP-AUTH-077  killed     26.0s common/permissions.py:122 authz predicate `not request.profile.is_active` -> True
+OP-AUTH-076  killed     29.9s common/permissions.py:118 connective of `not hasattr(request, "org") or request.org is None` -> and
+OP-AUTH-078  killed     29.9s common/permissions.py:122 authz predicate `not request.profile.is_active` -> False
+OP-GUARD-080 killed     29.5s common/permissions.py:114 refusal guard `if not hasattr(request, "profile") or request.profile is None` disabled
+OP-GUARD-081 killed     30.3s common/permissions.py:118 refusal guard `if not hasattr(request, "org") or request.org is None` disabled
+OP-GUARD-082 killed     30.1s common/permissions.py:122 refusal guard `if not request.profile.is_active` disabled
+OP-CASE-083  killed     29.6s leads/views/lead_views.py:456 drop `.lower()` in `"email" in str(e).lower()`
+OP-GUARD-079 survived   41.2s common/permissions.py:48 refusal guard `if profile is None` disabled
+OP-AUTH-084  killed     34.2s leads/views/lead_views.py:1173 authz predicate `access.may_delete_lead(request.profile, self.object)` -> True
+OP-STAT-086  killed     26.4s leads/views/lead_views.py:1025 `self.lead_obj.status in IRREVERSIBLE_STATUSES` negated
+OP-AUTH-085  killed     33.6s leads/views/lead_views.py:1173 authz predicate `access.may_delete_lead(request.profile, self.object)` -> False
+OP-STAT-087  killed     27.5s leads/views/lead_views.py:1025 `IRREVERSIBLE_STATUSES` -> `CLOSING_STATUSES` in `self.lead_obj.status in IRREVERSIBLE_STA
+OP-STAT-088  killed     31.2s leads/views/lead_views.py:442 status literal 'converted' -> 'closed' in `data.get("status") == "converted"`
+OP-STAT-089  killed     30.9s leads/views/lead_views.py:442 `data.get("status") == "converted"` -> `!=`
+OP-STAT-090  killed     30.5s leads/views/lead_views.py:502 status literal 'converted' -> 'closed' in `data.get("status") != "converted"`
+OP-STAT-092  killed     27.5s leads/views/lead_views.py:513 status literal 'converted' -> 'closed' in `data.get("status") == "converted"`
+OP-STAT-093  killed     28.1s leads/views/lead_views.py:513 `data.get("status") == "converted"` -> `!=`
+OP-STAT-091  killed     29.6s leads/views/lead_views.py:502 `data.get("status") != "converted"` -> `==`
+OP-STAT-094  killed     34.9s leads/views/lead_views.py:880 status literal 'converted' -> 'closed' in `params.get("status") == "converted"`
+OP-STAT-095  killed     35.0s leads/views/lead_views.py:880 `params.get("status") == "converted"` -> `!=`
+OP-STAT-096  killed     31.6s leads/views/lead_views.py:915 status literal 'converted' -> 'closed' in `params.get("status") != "converted"`
+OP-STAT-097  killed     31.3s leads/views/lead_views.py:915 `params.get("status") != "converted"` -> `==`
+OP-STAT-098  killed     30.4s leads/views/lead_views.py:930 status literal 'converted' -> 'closed' in `params.get("status") == "converted"`
+OP-STAT-099  killed     30.3s leads/views/lead_views.py:930 `params.get("status") == "converted"` -> `!=`
+OP-GUARD-101 killed     27.0s leads/views/lead_views.py:430 refusal guard `if cf_errors` disabled
+OP-GUARD-100 killed     31.6s leads/views/lead_views.py:1025 refusal guard `if self.lead_obj.status in IRREVERSIBLE_STATUSES` disabled
+OP-GUARD-102 killed     31.3s leads/views/lead_views.py:1006 refusal guard `if errors is not None` disabled
+OP-GUARD-105 killed     30.9s leads/views/lead_views.py:444 refusal guard `if refused` disabled
+OP-GUARD-103 killed     31.8s leads/views/lead_views.py:1052 refusal guard `if not (email or "").strip()` disabled
+OP-GUARD-104 killed     31.9s leads/views/lead_views.py:1091 refusal guard `if refused` disabled
+OP-GUARD-106 killed     26.3s leads/views/lead_views.py:866 refusal guard `if cf_errors` disabled
+OP-GUARD-108 killed     24.5s leads/views/lead_views.py:1079 refusal guard `if cf_errors` disabled
+OP-GUARD-107 killed     30.7s leads/views/lead_views.py:882 refusal guard `if refused` disabled
+OP-GUARD-109 killed     22.7s leads/views/lead_views.py:456 refusal guard `if "email" in str(e).lower()` disabled
+rule operators: 108/109 detected, score 99.08%  per operator:
+  OP-AUTH   RoleCondition        generated  39 killed  39 survived   0 timeout 0 error 0 score 100.0%
+  OP-BND    BoundaryFlip         generated  10 killed  10 survived   0 timeout 0 error 0 score 100.0%
+  OP-CASE   CaseSensitivity      generated   5 killed   5 survived   0 timeout 0 error 0 score 100.0%
+  OP-GUARD  RefusalGuardDrop     generated  20 killed  19 survived   1 timeout 0 error 0 score 95.0%
+  OP-STAT   StatusTerminalRule   generated  35 killed  35 survived   0 timeout 0 error 0 score 100.0%

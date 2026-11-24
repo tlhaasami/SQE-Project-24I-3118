@@ -3,8 +3,10 @@
 #   bash tools/mutation/run_mutmut.sh <label>          (repo root, Docker)
 #   IN_CONTAINER=1 SRC=<repo> OUT=<dir> bash tools/mutation/run_mutmut.sh <label>   (CI runner / inside container)
 # Only the mutants of the in-scope functions are run (name patterns below):
-# LeadCreateSerializer methods, is_org_admin, and every function of
-# workflow/access/source_rules/updates/services.
+# LeadCreateSerializer methods, is_org_admin, HasOrgContext, every function of
+# workflow/access/source_rules/updates/services, and the in-scope W1/W2 view
+# functions of leads/views/lead_views.py (decorated view methods are made
+# visible to mutmut by tools/mutation/lift_decorators.py in the workspace copy).
 set -euo pipefail
 LABEL="${1:-run}"
 PATTERNS=(
@@ -15,6 +17,15 @@ PATTERNS=(
   'leads.workflow.*'
   'leads.serializer.xǁLeadCreateSerializerǁ*'
   'common.permissions.x_is_org_admin*'
+  'common.permissions.xǁHasOrgContextǁ*'
+  # W1/W2 view code in the unit scope since the review fixes (F1/F4)
+  'leads.views.lead_views.x__atomic_when_converting*'
+  'leads.views.lead_views.x__conversion_refused*'
+  'leads.views.lead_views.xǁLeadListViewǁpost*'
+  'leads.views.lead_views.xǁLeadDetailViewǁget_object*'
+  'leads.views.lead_views.xǁLeadDetailViewǁput*'
+  'leads.views.lead_views.xǁLeadDetailViewǁpatch*'
+  'leads.views.lead_views.xǁLeadDetailViewǁdelete*'
 )
 if [ "${IN_CONTAINER:-0}" != "1" ]; then
   REPO="$(cd "$(dirname "$0")/../.." && (pwd -W 2>/dev/null || pwd))"
@@ -32,13 +43,17 @@ fi
 
 : "${SRC:?}" "${OUT:?}"
 WORK="${WORK:-/tmp/mutmut-work}"
-if [ -f /app/manage.py ] && [ "${SRC}/backend" != "/app" ]; then echo "a backend at /app would shadow the copy; run with --tmpfs /app"; exit 2; fi
+if [ -f /app/manage.py ]; then echo "a backend at /app would shadow the copy; run with --tmpfs /app"; exit 2; fi
 rm -rf "$WORK"; mkdir -p "$WORK/tests/team"
 cp -a "$SRC/backend/." "$WORK/"
-rm -rf "$WORK/staticfiles" "$WORK/media" "$WORK/mutants"
+rm -rf "${WORK:?}/staticfiles" "${WORK:?}/media" "${WORK:?}/mutants"
 cp -a "$SRC/tests/team/conftest.py" "$SRC/tests/team/pytest.ini" "$SRC/tests/team/unit" "$WORK/tests/team/"
 find "$WORK" -name __pycache__ -prune -exec rm -rf {} +
 cp "$SRC/tools/mutation/mutmut_setup.cfg" "$WORK/setup.cfg"
+# mutmut skips decorated functions: lift the decorators of the in-scope view
+# methods (workspace copy only; behaviour-preserving, see the script).
+python "$SRC/tools/mutation/lift_decorators.py" "$WORK/leads/views/lead_views.py" \
+  LeadListView.post LeadDetailView.put LeadDetailView.patch LeadDetailView.delete
 cd "$WORK"
 echo "mutmut $(mutmut --version 2>&1 | tail -1) in $WORK, started $(date -Iseconds)"
 start=$(date +%s)

@@ -1,0 +1,2222 @@
+    common.permissions.x_is_org_admin__mutmut_1: killed
+    common.permissions.x_is_org_admin__mutmut_2: killed
+    common.permissions.x_is_org_admin__mutmut_3: killed
+    common.permissions.x_is_org_admin__mutmut_4: killed
+    common.permissions.x_is_org_admin__mutmut_5: killed
+    common.permissions.x_is_org_admin__mutmut_6: killed
+    common.permissions.x_is_org_admin__mutmut_7: killed
+    common.permissions.x_is_org_admin__mutmut_8: killed
+    common.permissions.x_is_org_admin__mutmut_9: killed
+    common.permissions.x_is_org_admin__mutmut_10: killed
+    common.permissions.x_is_org_admin__mutmut_11: killed
+    common.permissions.x_is_org_admin__mutmut_12: killed
+    common.permissions.x_is_org_admin__mutmut_13: killed
+    common.permissions.x_is_org_admin__mutmut_14: killed
+    common.permissions.x_is_org_admin__mutmut_15: killed
+    common.permissions.x_is_org_admin__mutmut_16: killed
+    common.permissions.x_is_org_admin__mutmut_17: killed
+    common.permissions.x_is_org_admin__mutmut_18: killed
+    common.permissions.x_is_org_admin__mutmut_19: killed
+    common.permissions.x_is_org_admin__mutmut_20: killed
+    common.permissions.x_is_org_admin__mutmut_21: killed
+    common.permissions.x_is_org_admin__mutmut_22: killed
+    common.permissions.x_is_org_admin__mutmut_23: killed
+    common.permissions.x_is_org_admin__mutmut_24: survived
+    common.permissions.x_is_org_admin__mutmut_25: killed
+    common.permissions.x_is_org_admin__mutmut_26: killed
+    common.permissions.x_is_org_admin__mutmut_27: killed
+    common.permissions.x_is_org_admin__mutmut_28: killed
+    common.permissions.x_is_org_admin__mutmut_29: killed
+    common.permissions.x_is_org_admin__mutmut_30: killed
+    common.permissions.x_is_org_admin__mutmut_31: killed
+    common.permissions.x_is_org_admin__mutmut_32: killed
+    common.permissions.x_may_configure__mutmut_1: not checked
+    common.permissions.x_may_configure__mutmut_2: not checked
+    common.permissions.x_may_configure__mutmut_3: not checked
+    common.permissions.x_may_configure__mutmut_4: not checked
+    common.permissions.x_may_configure__mutmut_5: not checked
+    common.permissions.x_may_configure__mutmut_6: not checked
+    common.permissions.x_may_configure__mutmut_7: not checked
+    common.permissions.x_may_configure__mutmut_8: not checked
+    common.permissions.x_may_configure__mutmut_9: not checked
+    common.permissions.x_may_configure__mutmut_10: not checked
+    common.permissions.x_may_configure__mutmut_11: not checked
+    common.permissions.x_may_configure__mutmut_12: not checked
+    common.permissions.x_may_admin__mutmut_1: not checked
+    common.permissions.x_may_admin__mutmut_2: not checked
+    common.permissions.x_may_admin__mutmut_3: not checked
+    common.permissions.x_may_admin__mutmut_4: not checked
+    common.permissions.x_may_admin__mutmut_5: not checked
+    common.permissions.x_may_admin__mutmut_6: not checked
+    common.permissions.x_may_admin__mutmut_7: not checked
+    common.permissions.x_may_admin__mutmut_8: not checked
+    common.permissions.x_may_admin__mutmut_9: not checked
+    common.permissions.x_may_admin__mutmut_10: not checked
+    common.permissions.x_may_admin__mutmut_11: not checked
+    common.permissions.x_may_admin__mutmut_12: not checked
+    common.permissions.x_may_admin__mutmut_13: not checked
+    common.permissions.x_may_admin__mutmut_14: not checked
+    common.permissions.x_may_admin__mutmut_15: not checked
+    common.permissions.x_may_admin__mutmut_16: not checked
+    common.permissions.x_may_admin__mutmut_17: not checked
+    common.permissions.x_may_admin__mutmut_18: not checked
+    common.permissions.x_can_mass_import__mutmut_1: not checked
+    common.permissions.x_can_mass_import__mutmut_2: not checked
+    common.permissions.x_can_mass_import__mutmut_3: not checked
+    common.permissions.x_can_mass_import__mutmut_4: not checked
+    common.permissions.x_can_mass_import__mutmut_5: not checked
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_1: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_2: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_3: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_4: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_5: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_6: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_7: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_8: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_9: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_10: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_11: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_12: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_13: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_14: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_15: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_16: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_17: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_18: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_19: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_20: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_21: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_22: killed
+    common.permissions.xǁHasOrgContextǁhas_permission__mutmut_23: killed
+    common.permissions.xǁIsOrgAdminǁhas_permission__mutmut_1: not checked
+    common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_1: not checked
+    common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_2: not checked
+    common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_3: not checked
+    common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_4: not checked
+    common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_5: not checked
+    common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_6: not checked
+    common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_7: not checked
+    common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_8: not checked
+    common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_9: not checked
+    common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_10: not checked
+    common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_11: not checked
+    common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_12: not checked
+    common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_13: not checked
+    common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_14: not checked
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_1: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_2: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_3: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_4: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_5: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_6: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_7: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_8: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_9: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_10: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_11: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_12: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_13: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_14: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_15: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_16: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_17: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_18: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_19: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_20: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_21: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_22: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_23: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_24: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_25: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_26: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_27: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_28: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_29: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_30: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_31: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_32: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_33: killed
+    leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_34: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_1: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_2: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_3: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_4: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_5: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_6: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_7: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_8: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_9: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_10: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_11: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_12: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_13: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_14: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_15: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_16: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_17: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_email__mutmut_1: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_email__mutmut_2: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_email__mutmut_3: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_email__mutmut_4: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_email__mutmut_5: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_email__mutmut_6: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_email__mutmut_7: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_email__mutmut_8: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_email__mutmut_9: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_email__mutmut_10: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_email__mutmut_11: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_email__mutmut_12: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_email__mutmut_13: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_1: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_2: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_3: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_4: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_5: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_6: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_7: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_8: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_9: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_10: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_11: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_12: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_13: killed
+    leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_14: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_1: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_2: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_3: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_4: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_5: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_6: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_7: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_8: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_9: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_10: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_11: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_12: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_13: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_14: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_15: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_16: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_17: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_18: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_19: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_20: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_21: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_22: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_23: killed
+    leads.serializer.xǁLeadCreateSerializerǁcreate__mutmut_24: killed
+    leads.serializer.x__visible_lead_count__mutmut_1: not checked
+    leads.serializer.x__visible_lead_count__mutmut_2: not checked
+    leads.serializer.x__visible_lead_count__mutmut_3: not checked
+    leads.serializer.x__visible_lead_count__mutmut_4: not checked
+    leads.serializer.xǁLeadStageSerializerǁget_lead_count__mutmut_1: not checked
+    leads.serializer.xǁLeadStageSerializerǁget_lead_count__mutmut_2: not checked
+    leads.serializer.xǁLeadStageSerializerǁget_lead_count__mutmut_3: not checked
+    leads.serializer.xǁLeadStageSerializerǁget_lead_count__mutmut_4: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_1: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_2: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_3: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_4: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_5: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_6: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_7: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_8: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_9: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_10: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_11: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_12: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_13: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_14: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_15: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_16: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_1: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_2: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_3: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_4: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_5: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_6: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_7: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_8: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_9: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_10: not checked
+    leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_11: not checked
+    leads.serializer.xǁLeadPipelineSerializerǁget_lead_count__mutmut_1: not checked
+    leads.serializer.xǁLeadPipelineSerializerǁget_lead_count__mutmut_2: not checked
+    leads.serializer.xǁLeadPipelineSerializerǁget_lead_count__mutmut_3: not checked
+    leads.serializer.xǁLeadPipelineSerializerǁget_lead_count__mutmut_4: not checked
+    leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_1: not checked
+    leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_2: not checked
+    leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_3: not checked
+    leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_4: not checked
+    leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_5: not checked
+    leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_6: not checked
+    leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_7: not checked
+    leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_8: not checked
+    leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_9: not checked
+    leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_10: not checked
+    leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_11: not checked
+    leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_12: not checked
+    leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_13: not checked
+    leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_14: not checked
+    leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_15: not checked
+    leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_16: not checked
+    leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_17: not checked
+    leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_18: not checked
+    leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_19: not checked
+    leads.serializer.xǁLeadKanbanCardSerializerǁget_full_name__mutmut_1: not checked
+    leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_1: not checked
+    leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_2: not checked
+    leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_3: not checked
+    leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_4: not checked
+    leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_5: not checked
+    leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_6: not checked
+    leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_7: not checked
+    leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_8: not checked
+    leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_9: not checked
+    leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_10: not checked
+    leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_1: not checked
+    leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_2: not checked
+    leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_3: not checked
+    leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_4: not checked
+    leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_5: not checked
+    leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_6: not checked
+    leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_7: not checked
+    leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_8: not checked
+    leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_9: not checked
+    leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_10: not checked
+    leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_11: not checked
+    leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_12: not checked
+    leads.services.x_conversion_account_name__mutmut_1: killed
+    leads.services.x_conversion_account_name__mutmut_2: killed
+    leads.services.x_conversion_account_name__mutmut_3: killed
+    leads.services.x_conversion_account_name__mutmut_4: killed
+    leads.services.x_conversion_account_name__mutmut_5: killed
+    leads.services.x_conversion_account_name__mutmut_6: killed
+    leads.services.x_conversion_refusal__mutmut_1: killed
+    leads.services.x_conversion_refusal__mutmut_2: survived
+    leads.services.x_conversion_refusal__mutmut_3: killed
+    leads.services.x_conversion_refusal__mutmut_4: killed
+    leads.services.x_conversion_refusal__mutmut_5: killed
+    leads.services.x_conversion_refusal__mutmut_6: killed
+    leads.services.x_conversion_refusal__mutmut_7: killed
+    leads.services.x_conversion_refusal__mutmut_8: killed
+    leads.services.x_conversion_refusal__mutmut_9: killed
+    leads.services.x_conversion_refusal__mutmut_10: killed
+    leads.services.x_conversion_refusal__mutmut_11: killed
+    leads.services.x_conversion_refusal__mutmut_12: killed
+    leads.services.x_conversion_refusal__mutmut_13: killed
+    leads.services.x_conversion_refusal__mutmut_14: killed
+    leads.services.x_conversion_refusal__mutmut_15: killed
+    leads.services.x__move_interactions__mutmut_1: killed
+    leads.services.x__move_interactions__mutmut_2: killed
+    leads.services.x__move_interactions__mutmut_3: killed
+    leads.services.x__move_interactions__mutmut_4: killed
+    leads.services.x__move_interactions__mutmut_5: killed
+    leads.services.x__move_interactions__mutmut_6: killed
+    leads.services.x__move_interactions__mutmut_7: killed
+    leads.services.x__move_interactions__mutmut_8: killed
+    leads.services.x__move_interactions__mutmut_9: killed
+    leads.services.x__move_interactions__mutmut_10: killed
+    leads.services.x__move_interactions__mutmut_11: killed
+    leads.services.x__move_interactions__mutmut_12: killed
+    leads.services.x__move_interactions__mutmut_13: killed
+    leads.services.x__move_interactions__mutmut_14: killed
+    leads.services.x__move_interactions__mutmut_15: killed
+    leads.services.x__move_interactions__mutmut_16: killed
+    leads.services.x__move_interactions__mutmut_17: killed
+    leads.services.x__move_interactions__mutmut_18: killed
+    leads.services.x__move_interactions__mutmut_19: killed
+    leads.services.x__move_interactions__mutmut_20: killed
+    leads.services.x__move_interactions__mutmut_21: killed
+    leads.services.x__move_interactions__mutmut_22: killed
+    leads.services.x__move_interactions__mutmut_23: killed
+    leads.services.x__move_interactions__mutmut_24: killed
+    leads.services.x__move_interactions__mutmut_25: killed
+    leads.services.x__move_interactions__mutmut_26: killed
+    leads.services.x__move_interactions__mutmut_27: killed
+    leads.services.x__move_interactions__mutmut_28: killed
+    leads.services.x__move_interactions__mutmut_29: killed
+    leads.services.x__move_interactions__mutmut_30: killed
+    leads.services.x_convert_lead_to_account__mutmut_1: killed
+    leads.services.x_convert_lead_to_account__mutmut_2: killed
+    leads.services.x_convert_lead_to_account__mutmut_3: killed
+    leads.services.x_convert_lead_to_account__mutmut_4: killed
+    leads.services.x_convert_lead_to_account__mutmut_5: killed
+    leads.services.x_convert_lead_to_account__mutmut_6: killed
+    leads.services.x_convert_lead_to_account__mutmut_7: killed
+    leads.services.x_convert_lead_to_account__mutmut_8: killed
+    leads.services.x_convert_lead_to_account__mutmut_9: killed
+    leads.services.x_convert_lead_to_account__mutmut_10: killed
+    leads.services.x_convert_lead_to_account__mutmut_11: killed
+    leads.services.x_convert_lead_to_account__mutmut_12: killed
+    leads.services.x_convert_lead_to_account__mutmut_13: killed
+    leads.services.x_convert_lead_to_account__mutmut_14: killed
+    leads.services.x_convert_lead_to_account__mutmut_15: killed
+    leads.services.x_convert_lead_to_account__mutmut_16: killed
+    leads.services.x_convert_lead_to_account__mutmut_17: killed
+    leads.services.x_convert_lead_to_account__mutmut_18: killed
+    leads.services.x_convert_lead_to_account__mutmut_19: killed
+    leads.services.x_convert_lead_to_account__mutmut_20: killed
+    leads.services.x_convert_lead_to_account__mutmut_21: killed
+    leads.services.x_convert_lead_to_account__mutmut_22: killed
+    leads.services.x_convert_lead_to_account__mutmut_23: killed
+    leads.services.x_convert_lead_to_account__mutmut_24: killed
+    leads.services.x_convert_lead_to_account__mutmut_25: killed
+    leads.services.x_convert_lead_to_account__mutmut_26: killed
+    leads.services.x_convert_lead_to_account__mutmut_27: killed
+    leads.services.x_convert_lead_to_account__mutmut_28: killed
+    leads.services.x_convert_lead_to_account__mutmut_29: killed
+    leads.services.x_convert_lead_to_account__mutmut_30: killed
+    leads.services.x_convert_lead_to_account__mutmut_31: killed
+    leads.services.x_convert_lead_to_account__mutmut_32: killed
+    leads.services.x_convert_lead_to_account__mutmut_33: killed
+    leads.services.x_convert_lead_to_account__mutmut_34: killed
+    leads.services.x_convert_lead_to_account__mutmut_35: killed
+    leads.services.x_convert_lead_to_account__mutmut_36: killed
+    leads.services.x_convert_lead_to_account__mutmut_37: killed
+    leads.services.x_convert_lead_to_account__mutmut_38: killed
+    leads.services.x_convert_lead_to_account__mutmut_39: killed
+    leads.services.x_convert_lead_to_account__mutmut_40: killed
+    leads.services.x_convert_lead_to_account__mutmut_41: killed
+    leads.services.x_convert_lead_to_account__mutmut_42: killed
+    leads.services.x_convert_lead_to_account__mutmut_43: killed
+    leads.services.x_convert_lead_to_account__mutmut_44: killed
+    leads.services.x_convert_lead_to_account__mutmut_45: killed
+    leads.services.x_convert_lead_to_account__mutmut_46: killed
+    leads.services.x_convert_lead_to_account__mutmut_47: killed
+    leads.services.x_convert_lead_to_account__mutmut_48: killed
+    leads.services.x_convert_lead_to_account__mutmut_49: killed
+    leads.services.x_convert_lead_to_account__mutmut_50: killed
+    leads.services.x_convert_lead_to_account__mutmut_51: killed
+    leads.services.x_convert_lead_to_account__mutmut_52: killed
+    leads.services.x_convert_lead_to_account__mutmut_53: killed
+    leads.services.x_convert_lead_to_account__mutmut_54: killed
+    leads.services.x_convert_lead_to_account__mutmut_55: killed
+    leads.services.x_convert_lead_to_account__mutmut_56: killed
+    leads.services.x_convert_lead_to_account__mutmut_57: killed
+    leads.services.x_convert_lead_to_account__mutmut_58: killed
+    leads.services.x_convert_lead_to_account__mutmut_59: killed
+    leads.services.x_convert_lead_to_account__mutmut_60: killed
+    leads.services.x_convert_lead_to_account__mutmut_61: killed
+    leads.services.x_convert_lead_to_account__mutmut_62: killed
+    leads.services.x_convert_lead_to_account__mutmut_63: killed
+    leads.services.x_convert_lead_to_account__mutmut_64: killed
+    leads.services.x_convert_lead_to_account__mutmut_65: killed
+    leads.services.x_convert_lead_to_account__mutmut_66: killed
+    leads.services.x_convert_lead_to_account__mutmut_67: killed
+    leads.services.x_convert_lead_to_account__mutmut_68: killed
+    leads.services.x_convert_lead_to_account__mutmut_69: killed
+    leads.services.x_convert_lead_to_account__mutmut_70: killed
+    leads.services.x_convert_lead_to_account__mutmut_71: killed
+    leads.services.x_convert_lead_to_account__mutmut_72: killed
+    leads.services.x_convert_lead_to_account__mutmut_73: killed
+    leads.services.x_convert_lead_to_account__mutmut_74: killed
+    leads.services.x_convert_lead_to_account__mutmut_75: killed
+    leads.services.x_convert_lead_to_account__mutmut_76: killed
+    leads.services.x_convert_lead_to_account__mutmut_77: killed
+    leads.services.x_convert_lead_to_account__mutmut_78: killed
+    leads.services.x_convert_lead_to_account__mutmut_79: killed
+    leads.services.x_convert_lead_to_account__mutmut_80: killed
+    leads.services.x_convert_lead_to_account__mutmut_81: killed
+    leads.services.x_convert_lead_to_account__mutmut_82: killed
+    leads.services.x_convert_lead_to_account__mutmut_83: killed
+    leads.services.x_convert_lead_to_account__mutmut_84: killed
+    leads.services.x_convert_lead_to_account__mutmut_85: killed
+    leads.services.x_convert_lead_to_account__mutmut_86: killed
+    leads.services.x_convert_lead_to_account__mutmut_87: killed
+    leads.services.x_convert_lead_to_account__mutmut_88: killed
+    leads.services.x_convert_lead_to_account__mutmut_89: killed
+    leads.services.x_convert_lead_to_account__mutmut_90: killed
+    leads.services.x_convert_lead_to_account__mutmut_91: killed
+    leads.services.x_convert_lead_to_account__mutmut_92: killed
+    leads.services.x_convert_lead_to_account__mutmut_93: killed
+    leads.services.x_convert_lead_to_account__mutmut_94: killed
+    leads.services.x_convert_lead_to_account__mutmut_95: killed
+    leads.services.x_convert_lead_to_account__mutmut_96: killed
+    leads.services.x_convert_lead_to_account__mutmut_97: killed
+    leads.services.x_convert_lead_to_account__mutmut_98: killed
+    leads.services.x_convert_lead_to_account__mutmut_99: killed
+    leads.services.x_convert_lead_to_account__mutmut_100: killed
+    leads.services.x_convert_lead_to_account__mutmut_101: killed
+    leads.services.x_convert_lead_to_account__mutmut_102: killed
+    leads.services.x_convert_lead_to_account__mutmut_103: killed
+    leads.services.x_convert_lead_to_account__mutmut_104: killed
+    leads.services.x_convert_lead_to_account__mutmut_105: killed
+    leads.services.x_convert_lead_to_account__mutmut_106: killed
+    leads.services.x_convert_lead_to_account__mutmut_107: killed
+    leads.services.x_convert_lead_to_account__mutmut_108: killed
+    leads.services.x_convert_lead_to_account__mutmut_109: killed
+    leads.services.x_convert_lead_to_account__mutmut_110: killed
+    leads.services.x_convert_lead_to_account__mutmut_111: killed
+    leads.services.x_convert_lead_to_account__mutmut_112: killed
+    leads.services.x_convert_lead_to_account__mutmut_113: killed
+    leads.services.x_convert_lead_to_account__mutmut_114: killed
+    leads.services.x_convert_lead_to_account__mutmut_115: killed
+    leads.services.x_convert_lead_to_account__mutmut_116: killed
+    leads.services.x_convert_lead_to_account__mutmut_117: killed
+    leads.services.x_convert_lead_to_account__mutmut_118: killed
+    leads.services.x_convert_lead_to_account__mutmut_119: killed
+    leads.services.x_convert_lead_to_account__mutmut_120: killed
+    leads.services.x_convert_lead_to_account__mutmut_121: killed
+    leads.services.x_convert_lead_to_account__mutmut_122: killed
+    leads.services.x_convert_lead_to_account__mutmut_123: killed
+    leads.services.x_convert_lead_to_account__mutmut_124: killed
+    leads.services.x_convert_lead_to_account__mutmut_125: killed
+    leads.services.x_convert_lead_to_account__mutmut_126: killed
+    leads.services.x_convert_lead_to_account__mutmut_127: killed
+    leads.services.x_convert_lead_to_account__mutmut_128: killed
+    leads.services.x_convert_lead_to_account__mutmut_129: killed
+    leads.services.x_convert_lead_to_account__mutmut_130: killed
+    leads.services.x_convert_lead_to_account__mutmut_131: killed
+    leads.services.x_convert_lead_to_account__mutmut_132: killed
+    leads.services.x_convert_lead_to_account__mutmut_133: killed
+    leads.services.x_convert_lead_to_account__mutmut_134: killed
+    leads.services.x_convert_lead_to_account__mutmut_135: killed
+    leads.services.x_convert_lead_to_account__mutmut_136: killed
+    leads.services.x_convert_lead_to_account__mutmut_137: killed
+    leads.services.x_convert_lead_to_account__mutmut_138: killed
+    leads.services.x_convert_lead_to_account__mutmut_139: killed
+    leads.services.x_convert_lead_to_account__mutmut_140: killed
+    leads.services.x_convert_lead_to_account__mutmut_141: killed
+    leads.services.x_convert_lead_to_account__mutmut_142: killed
+    leads.services.x_convert_lead_to_account__mutmut_143: killed
+    leads.services.x_convert_lead_to_account__mutmut_144: killed
+    leads.services.x_convert_lead_to_account__mutmut_145: killed
+    leads.services.x_convert_lead_to_account__mutmut_146: killed
+    leads.services.x_convert_lead_to_account__mutmut_147: killed
+    leads.services.x_convert_lead_to_account__mutmut_148: killed
+    leads.services.x_convert_lead_to_account__mutmut_149: killed
+    leads.services.x_convert_lead_to_account__mutmut_150: killed
+    leads.services.x_convert_lead_to_account__mutmut_151: killed
+    leads.services.x_convert_lead_to_account__mutmut_152: killed
+    leads.services.x_convert_lead_to_account__mutmut_153: killed
+    leads.services.x_convert_lead_to_account__mutmut_154: killed
+    leads.services.x_convert_lead_to_account__mutmut_155: killed
+    leads.services.x_convert_lead_to_account__mutmut_156: killed
+    leads.services.x_convert_lead_to_account__mutmut_157: killed
+    leads.services.x_convert_lead_to_account__mutmut_158: killed
+    leads.services.x_convert_lead_to_account__mutmut_159: killed
+    leads.services.x_convert_lead_to_account__mutmut_160: killed
+    leads.services.x_convert_lead_to_account__mutmut_161: killed
+    leads.services.x_convert_lead_to_account__mutmut_162: killed
+    leads.services.x_convert_lead_to_account__mutmut_163: killed
+    leads.services.x_convert_lead_to_account__mutmut_164: killed
+    leads.services.x_convert_lead_to_account__mutmut_165: killed
+    leads.services.x_convert_lead_to_account__mutmut_166: killed
+    leads.services.x_convert_lead_to_account__mutmut_167: killed
+    leads.services.x_convert_lead_to_account__mutmut_168: killed
+    leads.services.x_convert_lead_to_account__mutmut_169: killed
+    leads.services.x_convert_lead_to_account__mutmut_170: killed
+    leads.services.x_convert_lead_to_account__mutmut_171: killed
+    leads.services.x_convert_lead_to_account__mutmut_172: killed
+    leads.services.x_convert_lead_to_account__mutmut_173: killed
+    leads.services.x_convert_lead_to_account__mutmut_174: killed
+    leads.services.x_convert_lead_to_account__mutmut_175: killed
+    leads.services.x_convert_lead_to_account__mutmut_176: killed
+    leads.services.x_convert_lead_to_account__mutmut_177: killed
+    leads.services.x_convert_lead_to_account__mutmut_178: killed
+    leads.services.x_convert_lead_to_account__mutmut_179: killed
+    leads.services.x_convert_lead_to_account__mutmut_180: killed
+    leads.services.x_convert_lead_to_account__mutmut_181: killed
+    leads.services.x_convert_lead_to_account__mutmut_182: killed
+    leads.services.x_convert_lead_to_account__mutmut_183: killed
+    leads.services.x_convert_lead_to_account__mutmut_184: killed
+    leads.services.x_convert_lead_to_account__mutmut_185: killed
+    leads.services.x_convert_lead_to_account__mutmut_186: killed
+    leads.services.x_convert_lead_to_account__mutmut_187: killed
+    leads.services.x_convert_lead_to_account__mutmut_188: killed
+    leads.services.x_convert_lead_to_account__mutmut_189: killed
+    leads.services.x_convert_lead_to_account__mutmut_190: killed
+    leads.services.x_convert_lead_to_account__mutmut_191: killed
+    leads.services.x_convert_lead_to_account__mutmut_192: killed
+    leads.services.x_convert_lead_to_account__mutmut_193: killed
+    leads.services.x_convert_lead_to_account__mutmut_194: killed
+    leads.services.x_convert_lead_to_account__mutmut_195: killed
+    leads.services.x_convert_lead_to_account__mutmut_196: killed
+    leads.services.x_convert_lead_to_account__mutmut_197: killed
+    leads.services.x_convert_lead_to_account__mutmut_198: killed
+    leads.services.x_convert_lead_to_account__mutmut_199: killed
+    leads.services.x_convert_lead_to_account__mutmut_200: killed
+    leads.services.x_convert_lead_to_account__mutmut_201: killed
+    leads.services.x_convert_lead_to_account__mutmut_202: killed
+    leads.services.x_convert_lead_to_account__mutmut_203: killed
+    leads.services.x_convert_lead_to_account__mutmut_204: killed
+    leads.services.x_convert_lead_to_account__mutmut_205: killed
+    leads.services.x_convert_lead_to_account__mutmut_206: killed
+    leads.services.x_convert_lead_to_account__mutmut_207: killed
+    leads.services.x_convert_lead_to_account__mutmut_208: killed
+    leads.services.x_convert_lead_to_account__mutmut_209: killed
+    leads.services.x_convert_lead_to_account__mutmut_210: killed
+    leads.updates.x_converts__mutmut_1: killed
+    leads.updates.x_converts__mutmut_2: killed
+    leads.updates.x_converts__mutmut_3: killed
+    leads.updates.x_converts__mutmut_4: killed
+    leads.updates.x_converts__mutmut_5: killed
+    leads.updates.x_converts__mutmut_6: killed
+    leads.updates.x_converts__mutmut_7: killed
+    leads.updates.x_converts__mutmut_8: killed
+    leads.updates.x_converts__mutmut_9: killed
+    leads.updates.x_converts__mutmut_10: killed
+    leads.updates.x_converts__mutmut_11: killed
+    leads.updates.x_update_lead__mutmut_1: killed
+    leads.updates.x_update_lead__mutmut_2: killed
+    leads.updates.x_update_lead__mutmut_3: killed
+    leads.updates.x_update_lead__mutmut_4: killed
+    leads.updates.x_update_lead__mutmut_5: killed
+    leads.updates.x_update_lead__mutmut_6: killed
+    leads.updates.x_update_lead__mutmut_7: killed
+    leads.updates.x_update_lead__mutmut_8: killed
+    leads.updates.x_update_lead__mutmut_9: killed
+    leads.updates.x_update_lead__mutmut_10: killed
+    leads.updates.x_update_lead__mutmut_11: killed
+    leads.updates.x_update_lead__mutmut_12: killed
+    leads.updates.x_update_lead__mutmut_13: killed
+    leads.updates.x_update_lead__mutmut_14: killed
+    leads.updates.x_update_lead__mutmut_15: killed
+    leads.updates.x_update_lead__mutmut_16: killed
+    leads.updates.x_update_lead__mutmut_17: killed
+    leads.updates.x_update_lead__mutmut_18: killed
+    leads.updates.x_update_lead__mutmut_19: killed
+    leads.updates.x_update_lead__mutmut_20: killed
+    leads.updates.x_update_lead__mutmut_21: killed
+    leads.updates.x_update_lead__mutmut_22: killed
+    leads.updates.x_update_lead__mutmut_23: killed
+    leads.updates.x_update_lead__mutmut_24: killed
+    leads.updates.x_update_lead__mutmut_25: killed
+    leads.updates.x_update_lead__mutmut_26: killed
+    leads.updates.x_update_lead__mutmut_27: killed
+    leads.updates.x_update_lead__mutmut_28: killed
+    leads.updates.x_update_lead__mutmut_29: killed
+    leads.updates.x_update_lead__mutmut_30: killed
+    leads.updates.x_update_lead__mutmut_31: killed
+    leads.updates.x_update_lead__mutmut_32: killed
+    leads.updates.x_update_lead__mutmut_33: killed
+    leads.updates.x_update_lead__mutmut_34: killed
+    leads.updates.x_update_lead__mutmut_35: survived
+    leads.updates.x_update_lead__mutmut_36: killed
+    leads.updates.x_update_lead__mutmut_37: killed
+    leads.updates.x_update_lead__mutmut_38: killed
+    leads.updates.x_update_lead__mutmut_39: killed
+    leads.updates.x_update_lead__mutmut_40: killed
+    leads.updates.x_update_lead__mutmut_41: killed
+    leads.updates.x_update_lead__mutmut_42: killed
+    leads.updates.x_update_lead__mutmut_43: killed
+    leads.updates.x_update_lead__mutmut_44: killed
+    leads.updates.x_update_lead__mutmut_45: killed
+    leads.updates.x_update_lead__mutmut_46: killed
+    leads.updates.x_update_lead__mutmut_47: killed
+    leads.updates.x_update_lead__mutmut_48: killed
+    leads.updates.x_update_lead__mutmut_49: killed
+    leads.updates.x_update_lead__mutmut_50: killed
+    leads.updates.x_update_lead__mutmut_51: killed
+    leads.updates.x_update_lead__mutmut_52: killed
+    leads.updates.x_update_lead__mutmut_53: killed
+    leads.updates.x_update_lead__mutmut_54: killed
+    leads.updates.x_update_lead__mutmut_55: killed
+    leads.updates.x_update_lead__mutmut_56: killed
+    leads.updates.x_update_lead__mutmut_57: killed
+    leads.updates.x_update_lead__mutmut_58: killed
+    leads.updates.x_update_lead__mutmut_59: killed
+    leads.updates.x_update_lead__mutmut_60: killed
+    leads.updates.x_update_lead__mutmut_61: killed
+    leads.updates.x_update_lead__mutmut_62: killed
+    leads.updates.x_update_lead__mutmut_63: killed
+    leads.updates.x_update_lead__mutmut_64: killed
+    leads.updates.x_update_lead__mutmut_65: killed
+    leads.updates.x_update_lead__mutmut_66: killed
+    leads.updates.x_update_lead__mutmut_67: killed
+    leads.updates.x_update_lead__mutmut_68: killed
+    leads.updates.x_update_lead__mutmut_69: killed
+    leads.updates.x_update_lead__mutmut_70: killed
+    leads.updates.x_update_lead__mutmut_71: killed
+    leads.updates.x_update_lead__mutmut_72: killed
+    leads.updates.x_update_lead__mutmut_73: killed
+    leads.updates.x_update_lead__mutmut_74: killed
+    leads.updates.x_update_lead__mutmut_75: killed
+    leads.updates.x_update_lead__mutmut_76: killed
+    leads.updates.x_update_lead__mutmut_77: killed
+    leads.updates.x_update_lead__mutmut_78: killed
+    leads.updates.x_update_lead__mutmut_79: killed
+    leads.updates.x_update_lead__mutmut_80: killed
+    leads.updates.x_update_lead__mutmut_81: killed
+    leads.updates.x_update_lead__mutmut_82: killed
+    leads.updates.x_update_lead__mutmut_83: killed
+    leads.updates.x_update_lead__mutmut_84: killed
+    leads.updates.x_update_lead__mutmut_85: killed
+    leads.updates.x_update_lead__mutmut_86: killed
+    leads.updates.x_update_lead__mutmut_87: killed
+    leads.updates.x_update_lead__mutmut_88: killed
+    leads.updates.x_update_lead__mutmut_89: killed
+    leads.updates.x_update_lead__mutmut_90: killed
+    leads.updates.x_update_lead__mutmut_91: killed
+    leads.updates.x_update_lead__mutmut_92: killed
+    leads.updates.x_update_lead__mutmut_93: killed
+    leads.updates.x_update_lead__mutmut_94: killed
+    leads.updates.x_update_lead__mutmut_95: killed
+    leads.updates.x_update_lead__mutmut_96: killed
+    leads.updates.x_update_lead__mutmut_97: killed
+    leads.updates.x_update_lead__mutmut_98: killed
+    leads.updates.x_update_lead__mutmut_99: killed
+    leads.updates.x_update_lead__mutmut_100: killed
+    leads.updates.x_update_lead__mutmut_101: killed
+    leads.updates.x_update_lead__mutmut_102: killed
+    leads.updates.x_update_lead__mutmut_103: killed
+    leads.updates.x_update_lead__mutmut_104: killed
+    leads.updates.x_update_lead__mutmut_105: killed
+    leads.updates.x_update_lead__mutmut_106: killed
+    leads.updates.x_update_lead__mutmut_107: killed
+    leads.updates.x_update_lead__mutmut_108: killed
+    leads.updates.x_update_lead__mutmut_109: killed
+    leads.updates.x_update_lead__mutmut_110: killed
+    leads.updates.x_update_lead__mutmut_111: killed
+    leads.updates.x_update_lead__mutmut_112: killed
+    leads.updates.x_update_lead__mutmut_113: killed
+    leads.updates.x_update_lead__mutmut_114: killed
+    leads.updates.x_update_lead__mutmut_115: killed
+    leads.updates.x_update_lead__mutmut_116: killed
+    leads.updates.x_update_lead__mutmut_117: killed
+    leads.updates.x_update_lead__mutmut_118: killed
+    leads.updates.x_update_lead__mutmut_119: killed
+    leads.updates.x_update_lead__mutmut_120: killed
+    leads.updates.x_update_lead__mutmut_121: killed
+    leads.updates.x_update_lead__mutmut_122: killed
+    leads.updates.x_update_lead__mutmut_123: killed
+    leads.updates.x_update_lead__mutmut_124: killed
+    leads.updates.x_update_lead__mutmut_125: killed
+    leads.updates.x_update_lead__mutmut_126: killed
+    leads.updates.x_update_lead__mutmut_127: killed
+    leads.updates.x_update_lead__mutmut_128: killed
+    leads.updates.x_update_lead__mutmut_129: killed
+    leads.updates.x_update_lead__mutmut_130: killed
+    leads.updates.x_update_lead__mutmut_131: killed
+    leads.updates.x_update_lead__mutmut_132: killed
+    leads.updates.x_update_lead__mutmut_133: killed
+    leads.updates.x_update_lead__mutmut_134: killed
+    leads.updates.x_update_lead__mutmut_135: killed
+    leads.updates.x_update_lead__mutmut_136: killed
+    leads.updates.x_update_lead__mutmut_137: killed
+    leads.updates.x_update_lead__mutmut_138: killed
+    leads.updates.x_update_lead__mutmut_139: killed
+    leads.updates.x_update_lead__mutmut_140: killed
+    leads.updates.x_update_lead__mutmut_141: killed
+    leads.updates.x_update_lead__mutmut_142: killed
+    leads.updates.x_update_lead__mutmut_143: killed
+    leads.updates.x_update_lead__mutmut_144: killed
+    leads.updates.x_update_lead__mutmut_145: killed
+    leads.updates.x_update_lead__mutmut_146: killed
+    leads.updates.x_update_lead__mutmut_147: killed
+    leads.updates.x_update_lead__mutmut_148: killed
+    leads.updates.x_update_lead__mutmut_149: killed
+    leads.updates.x_update_lead__mutmut_150: killed
+    leads.updates.x_update_lead__mutmut_151: killed
+    leads.updates.x_update_lead__mutmut_152: killed
+    leads.updates.x_update_lead__mutmut_153: killed
+    leads.updates.x_update_lead__mutmut_154: killed
+    leads.updates.x_update_lead__mutmut_155: killed
+    leads.updates.x_update_lead__mutmut_156: killed
+    leads.updates.x_update_lead__mutmut_157: killed
+    leads.updates.x_update_lead__mutmut_158: killed
+    leads.updates.x_update_lead__mutmut_159: killed
+    leads.updates.x_update_lead__mutmut_160: killed
+    leads.updates.x_update_lead__mutmut_161: killed
+    leads.updates.x_update_lead__mutmut_162: killed
+    leads.access.x_has_lead_access__mutmut_1: killed
+    leads.access.x_has_lead_access__mutmut_2: killed
+    leads.access.x_has_lead_access__mutmut_3: killed
+    leads.access.x_has_lead_access__mutmut_4: killed
+    leads.access.x_has_lead_access__mutmut_5: killed
+    leads.access.x_may_delete_lead__mutmut_1: killed
+    leads.access.x_may_delete_lead__mutmut_2: killed
+    leads.access.x_may_delete_lead__mutmut_3: killed
+    leads.access.x_visible_leads_qs__mutmut_1: killed
+    leads.access.x_visible_leads_qs__mutmut_2: killed
+    leads.access.x_visible_leads_qs__mutmut_3: killed
+    leads.access.x_visible_leads_qs__mutmut_4: killed
+    leads.access.x_visible_leads_qs__mutmut_5: killed
+    leads.access.x_visible_leads_qs__mutmut_6: killed
+    leads.access.x_visible_leads_qs__mutmut_7: killed
+    leads.access.x_visible_leads_qs__mutmut_8: killed
+    leads.access.x_visible_leads_qs__mutmut_9: killed
+    leads.access.x_visible_leads_qs__mutmut_10: killed
+    leads.access.x_visible_leads_qs__mutmut_11: killed
+    leads.source_rules.x_check_source__mutmut_1: killed
+    leads.source_rules.x_check_source__mutmut_2: killed
+    leads.source_rules.x_check_source__mutmut_3: killed
+    leads.source_rules.x_check_source__mutmut_4: killed
+    leads.source_rules.x_check_source__mutmut_5: killed
+    leads.source_rules.x_check_source__mutmut_6: killed
+    leads.source_rules.x_check_source__mutmut_7: killed
+    leads.source_rules.x_check_source__mutmut_8: killed
+    leads.source_rules.x_check_source__mutmut_9: killed
+    leads.source_rules.x_check_source__mutmut_10: killed
+    leads.source_rules.x_check_source__mutmut_11: killed
+    leads.source_rules.x_check_source__mutmut_12: killed
+    leads.source_rules.x_check_source__mutmut_13: killed
+    leads.source_rules.x_check_source__mutmut_14: killed
+    leads.source_rules.x_check_source__mutmut_15: killed
+    leads.source_rules.x_check_source__mutmut_16: killed
+    leads.source_rules.x_check_source__mutmut_17: killed
+    leads.source_rules.x_check_source__mutmut_18: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_1: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_2: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_3: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_4: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_5: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_6: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_7: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_8: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_9: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_10: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_11: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_12: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_13: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_14: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_15: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_16: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_17: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_18: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_19: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_20: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_21: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_22: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_23: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_24: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_25: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_26: killed
+    leads.views.lead_views.x__conversion_refused__mutmut_27: killed
+    leads.views.lead_views.x_lead_list_queryset__mutmut_1: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_2: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_3: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_4: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_5: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_6: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_7: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_8: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_9: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_10: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_11: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_12: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_13: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_14: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_15: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_16: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_17: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_18: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_19: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_20: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_21: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_22: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_23: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_24: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_25: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_26: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_27: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_28: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_29: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_30: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_31: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_32: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_33: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_34: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_35: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_36: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_37: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_38: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_39: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_40: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_41: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_42: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_43: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_44: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_45: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_46: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_47: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_48: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_49: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_50: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_51: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_52: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_53: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_54: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_55: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_56: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_57: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_58: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_59: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_60: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_61: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_62: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_63: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_64: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_65: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_66: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_67: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_68: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_69: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_70: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_71: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_72: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_73: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_74: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_75: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_76: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_77: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_78: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_79: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_80: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_81: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_82: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_83: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_84: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_85: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_86: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_87: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_88: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_89: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_90: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_91: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_92: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_93: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_94: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_95: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_96: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_97: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_98: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_99: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_100: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_101: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_102: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_103: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_104: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_105: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_106: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_107: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_108: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_109: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_110: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_111: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_112: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_113: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_114: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_115: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_116: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_117: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_118: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_119: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_120: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_121: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_122: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_123: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_124: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_125: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_126: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_127: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_128: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_129: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_130: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_131: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_132: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_133: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_134: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_135: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_136: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_137: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_138: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_139: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_140: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_141: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_142: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_143: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_144: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_145: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_146: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_147: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_148: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_149: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_150: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_151: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_152: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_153: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_154: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_155: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_156: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_157: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_158: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_159: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_160: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_161: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_162: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_163: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_164: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_165: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_166: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_167: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_168: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_169: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_170: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_171: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_172: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_173: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_174: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_175: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_176: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_177: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_178: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_179: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_180: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_181: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_182: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_183: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_184: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_185: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_186: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_187: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_188: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_189: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_190: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_191: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_192: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_193: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_194: not checked
+    leads.views.lead_views.x_lead_list_queryset__mutmut_195: not checked
+    leads.views.lead_views.x__choice_pairs__mutmut_1: not checked
+    leads.views.lead_views.x__choice_pairs__mutmut_2: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_totals__mutmut_1: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_totals__mutmut_2: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_totals__mutmut_3: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_totals__mutmut_4: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_totals__mutmut_5: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_totals__mutmut_6: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_totals__mutmut_7: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_totals__mutmut_8: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_totals__mutmut_9: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_totals__mutmut_10: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_totals__mutmut_11: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_totals__mutmut_12: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_totals__mutmut_13: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_totals__mutmut_14: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_totals__mutmut_15: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_totals__mutmut_16: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_totals__mutmut_17: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_totals__mutmut_18: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_totals__mutmut_19: not checked
+    leads.views.lead_views.xǁLeadListViewǁ_next_offset__mutmut_1: not checked
+    leads.views.lead_views.xǁLeadListViewǁ_next_offset__mutmut_2: not checked
+    leads.views.lead_views.xǁLeadListViewǁ_next_offset__mutmut_3: not checked
+    leads.views.lead_views.xǁLeadListViewǁ_next_offset__mutmut_4: not checked
+    leads.views.lead_views.xǁLeadListViewǁ_next_offset__mutmut_5: not checked
+    leads.views.lead_views.xǁLeadListViewǁ_next_offset__mutmut_6: not checked
+    leads.views.lead_views.xǁLeadListViewǁ_next_offset__mutmut_7: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_1: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_2: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_3: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_4: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_5: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_6: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_7: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_8: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_9: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_10: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_11: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_12: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_13: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_14: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_15: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_16: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_17: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_18: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_19: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_20: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_21: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_22: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_23: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_24: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_25: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_26: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_27: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_28: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_29: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_30: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_31: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_32: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_33: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_34: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_35: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_36: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_37: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_38: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_39: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_40: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_41: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_42: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_43: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_44: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_45: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_46: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_47: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_48: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_49: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_50: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_51: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_52: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_53: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_54: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_55: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_56: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_57: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_58: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_59: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_60: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_61: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_62: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_63: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_64: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_65: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_66: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_67: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_68: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_69: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_70: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_71: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_72: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_73: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_74: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_75: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_76: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_77: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_78: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_79: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_80: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_81: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_82: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_83: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_84: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_85: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_86: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_87: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_88: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_89: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_90: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_91: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_92: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_93: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_94: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_95: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_96: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_97: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_98: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_99: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_100: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_101: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_102: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_103: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_104: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_105: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_106: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_107: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_108: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_109: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_110: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_111: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_112: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_113: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_114: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_115: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_116: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_117: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_118: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_119: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_120: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_121: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_122: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_123: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_124: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_125: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_126: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_127: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_128: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_129: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_130: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_131: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_132: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_133: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_134: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_135: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_136: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_137: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_138: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_139: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_140: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_141: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_142: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_143: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_144: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_145: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_146: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_147: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_148: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_149: not checked
+    leads.views.lead_views.xǁLeadListViewǁget_context_data__mutmut_150: not checked
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_1: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_2: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_3: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_4: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_5: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_6: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_7: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_8: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_9: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_10: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_11: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_12: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_13: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_14: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_15: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_16: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_17: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_18: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_19: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_20: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_21: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_22: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_23: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_24: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_25: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_26: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_27: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_28: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_29: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_30: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_31: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_32: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_33: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_34: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_35: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_36: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_37: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_38: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_39: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_40: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_41: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_42: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_43: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_44: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_45: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_46: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_47: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_48: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_49: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_50: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_51: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_52: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_53: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_54: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_55: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_56: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_57: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_58: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_59: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_60: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_61: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_62: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_63: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_64: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_65: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_66: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_67: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_68: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_69: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_70: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_71: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_72: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_73: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_74: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_75: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_76: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_77: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_78: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_79: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_80: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_81: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_82: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_83: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_84: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_85: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_86: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_87: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_88: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_89: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_90: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_91: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_92: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_93: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_94: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_95: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_96: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_97: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_98: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_99: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_100: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_101: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_102: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_103: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_104: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_105: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_106: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_107: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_108: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_109: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_110: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_111: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_112: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_113: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_114: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_115: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_116: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_117: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_118: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_119: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_120: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_121: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_122: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_123: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_124: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_125: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_126: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_127: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_128: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_129: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_130: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_131: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_132: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_133: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_134: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_135: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_136: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_137: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_138: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_139: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_140: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_141: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_142: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_143: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_144: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_145: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_146: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_147: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_148: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_149: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_150: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_151: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_152: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_153: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_154: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_155: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_156: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_157: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_158: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_159: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_160: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_161: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_162: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_163: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_164: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_165: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_166: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_167: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_168: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_169: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_170: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_171: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_172: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_173: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_174: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_175: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_176: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_177: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_178: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_179: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_180: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_181: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_182: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_183: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_184: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_185: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_186: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_187: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_188: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_189: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_190: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_191: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_192: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_193: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_194: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_195: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_196: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_197: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_198: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_199: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_200: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_201: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_202: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_203: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_204: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_205: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_206: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_207: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_208: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_209: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_210: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_211: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_212: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_213: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_214: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_215: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_216: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_217: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_218: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_219: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_220: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_221: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_222: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_223: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_224: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_225: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_226: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_227: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_228: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_229: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_230: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_231: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_232: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_233: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_234: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_235: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_236: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_237: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_238: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_239: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_240: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_241: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_242: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_243: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_244: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_245: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_246: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_247: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_248: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_249: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_250: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_251: survived
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_252: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_253: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_254: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_255: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_256: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_257: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_258: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_259: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_260: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_261: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_262: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_263: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_264: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_265: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_266: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_267: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_268: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_269: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_270: killed
+    leads.views.lead_views.xǁLeadListViewǁpost__mutmut_271: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_1: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_2: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_3: survived
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_4: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_5: survived
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_6: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_7: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_8: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_9: survived
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_10: survived
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_11: survived
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_12: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_13: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_14: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_15: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_16: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_17: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_18: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_19: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_20: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_21: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_22: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_23: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_24: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_object__mutmut_25: killed
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_1: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_2: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_3: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_4: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_5: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_6: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_7: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_8: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_9: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_10: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_11: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_12: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_13: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_14: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_15: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_16: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_17: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_18: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_19: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_20: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_21: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_22: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_23: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_24: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_25: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_26: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_27: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_28: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_29: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_30: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_31: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_32: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_33: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_34: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_35: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_36: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_37: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_38: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_39: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_40: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_41: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_42: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_43: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_44: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_45: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_46: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_47: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_48: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_49: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_50: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_51: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_52: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_53: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_54: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_55: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_56: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_57: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_58: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_59: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_60: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_61: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_62: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_63: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_64: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_65: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_66: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_67: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_68: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_69: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_70: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_71: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_72: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_73: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_74: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_75: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_76: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_77: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_78: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_79: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_80: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_81: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_82: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_83: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_84: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_85: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_86: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_87: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_88: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_89: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_90: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_91: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_92: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_93: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_94: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_95: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_96: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_97: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_98: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_99: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_100: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_101: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_102: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_103: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_104: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_105: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_106: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_107: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_108: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_109: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_110: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_111: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_112: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_113: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_114: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_115: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_116: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_117: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_118: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_119: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_120: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_121: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_122: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_123: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_124: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_125: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_126: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_127: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_128: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_129: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_130: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_131: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_132: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_133: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_134: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_135: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_136: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_137: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_138: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_139: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_140: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_141: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_142: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_143: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_144: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_145: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_146: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_147: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_148: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_149: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_150: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_151: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_152: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_153: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_154: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_155: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_156: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_157: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_158: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_159: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_160: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_161: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_162: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_163: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_164: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_165: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_166: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_167: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_168: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_169: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_170: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_171: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_172: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_173: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_174: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_175: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_176: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_177: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_178: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_179: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_180: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_181: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_182: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_183: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_184: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_185: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_186: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_187: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_188: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_189: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_190: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_191: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_192: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_193: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_194: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_195: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_196: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_197: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_198: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_199: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_200: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_201: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_202: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_203: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_204: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_205: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_206: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_207: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_208: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_209: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_210: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_211: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁget_context_data__mutmut_212: not checked
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_1: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_2: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_3: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_4: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_5: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_6: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_7: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_8: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_9: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_10: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_11: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_12: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_13: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_14: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_15: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_16: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_17: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_18: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_19: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_20: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_21: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_22: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_23: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_24: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_25: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_26: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_27: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_28: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_29: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_30: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_31: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_32: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_33: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_34: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_35: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_36: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_37: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_38: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_39: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_40: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_41: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_42: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_43: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_44: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_45: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_46: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_47: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_48: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_49: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_50: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_51: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_52: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_53: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_54: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_55: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_56: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_57: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_58: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_59: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_60: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_61: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_62: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_63: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_64: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_65: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_66: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_67: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_68: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_69: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_70: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_71: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_72: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_73: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_74: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_75: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_76: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_77: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_78: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_79: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_80: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_81: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_82: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_83: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_84: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_85: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_86: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_87: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_88: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_89: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_90: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_91: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_92: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_93: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_94: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_95: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_96: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_97: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_98: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_99: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_100: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_101: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_102: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_103: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_104: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_105: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_106: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_107: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_108: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_109: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_110: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_111: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_112: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_113: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_114: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_115: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_116: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_117: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_118: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_119: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_120: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_121: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_122: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_123: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_124: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_125: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_126: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_127: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_128: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_129: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_130: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_131: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_132: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_133: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_134: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_135: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_136: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_137: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_138: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_139: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_140: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_141: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_142: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_143: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_144: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_145: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_146: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_147: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_148: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_149: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_150: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_151: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_152: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_153: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_154: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_155: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_156: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_157: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_158: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_159: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_160: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_161: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_162: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_163: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_164: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_165: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_166: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_167: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_168: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_169: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_170: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_171: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_172: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_173: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_174: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_175: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_176: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_177: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_178: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_179: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_180: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_181: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_182: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_183: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_184: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_185: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_186: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_187: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_188: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_189: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_190: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_191: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_192: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_193: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_194: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_195: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_196: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_197: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_198: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_199: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_200: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_201: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_202: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_203: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_204: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_205: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_206: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_207: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_208: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_209: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_210: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_211: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_212: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_213: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_214: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_215: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_216: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_217: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_218: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_219: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_220: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_221: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_222: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_223: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_224: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_225: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_226: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_227: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_228: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_229: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_230: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_231: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_232: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_233: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_234: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_235: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_236: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_237: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_238: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_239: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_240: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_241: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_242: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_243: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_244: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_245: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_246: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_247: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_248: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_249: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_250: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_251: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_252: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_253: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_254: survived
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_255: killed
+    leads.views.lead_views.xǁLeadDetailViewǁput__mutmut_256: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_1: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_2: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_3: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_4: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_5: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_6: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_7: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_8: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_9: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_10: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_11: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_12: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_13: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_14: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_15: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_16: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_17: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_18: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_19: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_20: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_21: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_22: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_23: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_24: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_25: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_26: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_27: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_28: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_29: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_30: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_31: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_32: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_33: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_34: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_35: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_36: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_37: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_38: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_39: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_40: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_41: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_42: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_43: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_44: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_45: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_46: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_47: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_48: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_49: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_50: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_51: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_52: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_53: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_54: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_55: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_56: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_57: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_58: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_59: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_60: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_61: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_62: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_63: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_64: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_65: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_66: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_67: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_68: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_69: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_70: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_71: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_72: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_73: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_74: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_75: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_76: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_77: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_78: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_79: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_80: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_81: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_82: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_83: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_84: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_85: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_86: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_87: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_88: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_89: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_90: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_91: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_92: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_93: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_94: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_95: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_96: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_97: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_98: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_99: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_100: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_101: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_102: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_103: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_104: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_105: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_106: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_107: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_108: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_109: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_110: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_111: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_112: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_113: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_114: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_115: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_116: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_117: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_118: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_119: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_120: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_121: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_122: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_123: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_124: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_125: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_126: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_127: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_128: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_129: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_130: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_131: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_132: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_133: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_134: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_135: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_136: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_137: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_138: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_139: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_140: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_141: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_142: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_143: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_144: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_145: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_146: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_147: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_148: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_149: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_150: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_151: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_152: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_153: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_154: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_155: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_156: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_157: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_158: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_159: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_160: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_161: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_162: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_163: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_164: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_165: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_166: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_167: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_168: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_169: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_170: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_171: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_172: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_173: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_174: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_175: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_176: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_177: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_178: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_179: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_180: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_181: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_182: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_183: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_184: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_185: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_186: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_187: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_188: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_189: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_190: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_191: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_192: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_193: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_194: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_195: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_196: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_197: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_198: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_199: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_200: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_201: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_202: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_203: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_204: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_205: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_206: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_207: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_208: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_209: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_210: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_211: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_212: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_213: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_214: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_215: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_216: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_217: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_218: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_219: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_220: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_221: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_222: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_223: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_224: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_225: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_226: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_227: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_228: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_229: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_230: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_231: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_232: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_233: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_234: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_235: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_236: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_237: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_238: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_239: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_240: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_241: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_242: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_243: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_244: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_245: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_246: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_247: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_248: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_249: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_250: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_251: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_252: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_253: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_254: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_255: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_256: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_257: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_258: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_259: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_260: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_261: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_262: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_263: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_264: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_265: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_266: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_267: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_268: survived
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_269: killed
+    leads.views.lead_views.xǁLeadDetailViewǁpatch__mutmut_270: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_1: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_2: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_3: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_4: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_5: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_6: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_7: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_8: survived
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_9: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_10: survived
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_11: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_12: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_13: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_14: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_15: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_16: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_17: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_18: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_19: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_20: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_21: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_22: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_23: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_24: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_25: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_26: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_27: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_28: killed
+    leads.views.lead_views.xǁLeadDetailViewǁdelete__mutmut_29: killed
