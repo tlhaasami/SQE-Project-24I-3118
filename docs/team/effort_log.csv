@@ -33,3 +33,6 @@ A3B,"Waiting for grafana/k6 and zaproxy/zap-stable image pulls",2026-11-24 23:15
 A3B,"k6 runs: smoke + 4 measured runs (1 VU x2, 5 VUs x2) on the isolated stack",2026-11-25 00:24,2026-11-25 00:37,13,"all four runs met the limits"
 A3B,"OWASP ZAP passive runs with Playwright through the proxy (4 attempts: start-up hang without -silent, export path bug)",2026-11-25 00:36,2026-11-25 01:15,39,"final run is the evidence; earlier consoles kept as attempt*"
 A3B,"Results documents (security, performance, summary) and final report",2026-11-25 00:38,2026-11-25 01:30,52,
+A1,"Fix-PR rebuild on main + full verification incl. mutation gate (98.52%); actionlint",2026-11-25 00:40,2026-11-25 01:00,20,"overlapped with image download"
+A1,"SonarQube 26.11: scans (backend + scope + CC probe), gate setup fix (26.x API differences), export, screenshots, analysis + CC comparison",2026-11-25 01:00,2026-11-25 01:35,35,"scans 4-8 min each on the Windows bind mount"
+A1,"Area 1 summary, justification docs, effort log",2026-11-25 01:35,2026-11-25 01:45,10,

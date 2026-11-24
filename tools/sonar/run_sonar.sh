@@ -138,7 +138,7 @@ if [ "${GATE_ONLY:-0}" != "1" ]; then
     -Dsonar.inclusions="backend/leads/serializer.py,backend/leads/access.py,backend/leads/source_rules.py,backend/leads/updates.py,backend/leads/services.py,backend/common/permissions.py" \
     -Dsonar.python.coverage.reportPaths=
   log "cc probe task: $(wait_ce area1-cc-probe)"
-  api "$URL/api/issues/search?componentKeys=area1-cc-probe&rules=python:FunctionComplexity,python:S3776&ps=500" > "$RAW/cc_probe_issues.json"
+  api "$URL/api/issues/search?componentKeys=area1-cc-probe&rules=python:FunctionComplexity,python:S3776&ps=500" | "$PY" -c "import sys,json; s=lambda o: {k: s(v) for k, v in o.items() if k not in ('author', 'assignee')} if isinstance(o, dict) else ([s(v) for v in o] if isinstance(o, list) else o); json.dump(s(json.load(sys.stdin)), sys.stdout, indent=1)" > "$RAW/cc_probe_issues.json"
   "$PY" tools/sonar/cc_probe_table.py "$RAW/cc_probe_issues.json" > "$OUT/area1_sonar_function_complexity.md"
 fi
 

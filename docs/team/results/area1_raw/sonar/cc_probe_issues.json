@@ -1,1 +1,3745 @@
-{"total":51,"p":1,"ps":500,"paging":{"pageIndex":1,"pageSize":500,"total":51},"effortTotal":590,"issues":[{"key":"736ad05a-6540-4adb-9216-38bdd5d1243b","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/common/permissions.py","project":"area1-cc-probe","line":11,"hash":"0f00dde460135b50e7808ed25b4d67db","textRange":{"startLine":11,"endLine":11,"startOffset":4,"endOffset":16},"flows":[{"locations":[{"component":"area1-cc-probe:backend/common/permissions.py","textRange":{"startLine":48,"endLine":48,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/common/permissions.py","textRange":{"startLine":50,"endLine":50,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 2 to the 0 allowed.","effort":"7min","debt":"7min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"e94c5aba-138b-4962-ab2e-fade99b3e7e3","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/common/permissions.py","project":"area1-cc-probe","line":11,"hash":"0f00dde460135b50e7808ed25b4d67db","textRange":{"startLine":11,"endLine":11,"startOffset":4,"endOffset":16},"flows":[],"status":"OPEN","message":"Function has a complexity of 3 which is greater than 1 authorized.","effort":"12min","debt":"12min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"1cd94174-e21f-45ef-b2a9-1f9c6c62a672","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/common/permissions.py","project":"area1-cc-probe","line":56,"hash":"caed341e59321ae18fa67d5761fef565","textRange":{"startLine":56,"endLine":56,"startOffset":4,"endOffset":17},"flows":[{"locations":[{"component":"area1-cc-probe:backend/common/permissions.py","textRange":{"startLine":66,"endLine":66,"startOffset":33,"endOffset":36},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 1 to the 0 allowed.","effort":"6min","debt":"6min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"7a110159-1705-4b18-b8a1-f5b239e5397f","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/common/permissions.py","project":"area1-cc-probe","line":56,"hash":"caed341e59321ae18fa67d5761fef565","textRange":{"startLine":56,"endLine":56,"startOffset":4,"endOffset":17},"flows":[],"status":"OPEN","message":"Function has a complexity of 2 which is greater than 1 authorized.","effort":"11min","debt":"11min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"8334ef4d-977c-4eda-9d1a-e7aa20987f97","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/common/permissions.py","project":"area1-cc-probe","line":69,"hash":"fb06d24be5cf14154e5c269fdef24a3f","textRange":{"startLine":69,"endLine":69,"startOffset":4,"endOffset":13},"flows":[{"locations":[{"component":"area1-cc-probe:backend/common/permissions.py","textRange":{"startLine":73,"endLine":73,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 1 to the 0 allowed.","effort":"6min","debt":"6min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"bd499d78-fe31-497e-8243-db9f1667bc50","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/common/permissions.py","project":"area1-cc-probe","line":69,"hash":"fb06d24be5cf14154e5c269fdef24a3f","textRange":{"startLine":69,"endLine":69,"startOffset":4,"endOffset":13},"flows":[],"status":"OPEN","message":"Function has a complexity of 2 which is greater than 1 authorized.","effort":"11min","debt":"11min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"cede761c-5d2f-4e4e-bf66-9f4b8273e7c9","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/common/permissions.py","project":"area1-cc-probe","line":78,"hash":"4d10ceaa6d1c233b89b2a05f7230e857","textRange":{"startLine":78,"endLine":78,"startOffset":4,"endOffset":19},"flows":[],"status":"OPEN","message":"Function has a complexity of 3 which is greater than 1 authorized.","effort":"12min","debt":"12min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"db34eee2-d697-459a-b517-9491d0ea0b62","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/common/permissions.py","project":"area1-cc-probe","line":78,"hash":"4d10ceaa6d1c233b89b2a05f7230e857","textRange":{"startLine":78,"endLine":78,"startOffset":4,"endOffset":19},"flows":[{"locations":[{"component":"area1-cc-probe:backend/common/permissions.py","textRange":{"startLine":88,"endLine":88,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/common/permissions.py","textRange":{"startLine":90,"endLine":90,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 2 to the 0 allowed.","effort":"7min","debt":"7min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"6b772a8c-00ec-4f58-91ba-49f582fed6c2","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/common/permissions.py","project":"area1-cc-probe","line":112,"hash":"823e7d94060163fcbec67d9709219045","textRange":{"startLine":112,"endLine":112,"startOffset":8,"endOffset":22},"flows":[{"locations":[{"component":"area1-cc-probe:backend/common/permissions.py","textRange":{"startLine":114,"endLine":114,"startOffset":8,"endOffset":10},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/common/permissions.py","textRange":{"startLine":114,"endLine":114,"startOffset":43,"endOffset":45},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/common/permissions.py","textRange":{"startLine":118,"endLine":118,"startOffset":8,"endOffset":10},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/common/permissions.py","textRange":{"startLine":118,"endLine":118,"startOffset":39,"endOffset":41},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/common/permissions.py","textRange":{"startLine":122,"endLine":122,"startOffset":8,"endOffset":10},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 5 to the 0 allowed.","effort":"10min","debt":"10min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"9bbf29c3-e441-4afc-8b07-26fd56c261ec","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/common/permissions.py","project":"area1-cc-probe","line":112,"hash":"823e7d94060163fcbec67d9709219045","textRange":{"startLine":112,"endLine":112,"startOffset":8,"endOffset":22},"flows":[],"status":"OPEN","message":"Function has a complexity of 6 which is greater than 1 authorized.","effort":"15min","debt":"15min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"14772d88-2205-4182-84fe-df67d39be21a","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/common/permissions.py","project":"area1-cc-probe","line":161,"hash":"823e7d94060163fcbec67d9709219045","textRange":{"startLine":161,"endLine":161,"startOffset":8,"endOffset":22},"flows":[{"locations":[{"component":"area1-cc-probe:backend/common/permissions.py","textRange":{"startLine":163,"endLine":163,"startOffset":8,"endOffset":10},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/common/permissions.py","textRange":{"startLine":163,"endLine":163,"startOffset":20,"endOffset":22},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/common/permissions.py","textRange":{"startLine":166,"endLine":166,"startOffset":35,"endOffset":38},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 3 to the 0 allowed.","effort":"8min","debt":"8min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"9ddfcca0-0a9d-4249-8b6b-efd7ac11ccc4","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/common/permissions.py","project":"area1-cc-probe","line":161,"hash":"823e7d94060163fcbec67d9709219045","textRange":{"startLine":161,"endLine":161,"startOffset":8,"endOffset":22},"flows":[],"status":"OPEN","message":"Function has a complexity of 4 which is greater than 1 authorized.","effort":"13min","debt":"13min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"019fdd65-d120-4b54-a4d1-5a2c99e50fdc","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/access.py","project":"area1-cc-probe","line":16,"hash":"b895878268392e4903f834497fc2f4f5","textRange":{"startLine":16,"endLine":16,"startOffset":4,"endOffset":19},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/access.py","textRange":{"startLine":29,"endLine":29,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/access.py","textRange":{"startLine":31,"endLine":31,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 2 to the 0 allowed.","effort":"7min","debt":"7min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"068843dc-4110-4b6b-9b81-f753100e1e53","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/access.py","project":"area1-cc-probe","line":16,"hash":"b895878268392e4903f834497fc2f4f5","textRange":{"startLine":16,"endLine":16,"startOffset":4,"endOffset":19},"flows":[],"status":"OPEN","message":"Function has a complexity of 3 which is greater than 1 authorized.","effort":"12min","debt":"12min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"25ee20b5-5b5b-4f53-8fbd-db67b8495bd3","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/access.py","project":"area1-cc-probe","line":36,"hash":"b2e2d1b316da190a479dfeb668767925","textRange":{"startLine":36,"endLine":36,"startOffset":4,"endOffset":19},"flows":[],"status":"OPEN","message":"Function has a complexity of 2 which is greater than 1 authorized.","effort":"11min","debt":"11min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"4fca3777-f9e2-486b-8eca-001f1d7f16b2","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/access.py","project":"area1-cc-probe","line":36,"hash":"b2e2d1b316da190a479dfeb668767925","textRange":{"startLine":36,"endLine":36,"startOffset":4,"endOffset":19},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/access.py","textRange":{"startLine":40,"endLine":40,"startOffset":33,"endOffset":35},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 1 to the 0 allowed.","effort":"6min","debt":"6min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"0d07c3b3-18d9-4ac3-8181-01a3e8cddabf","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/access.py","project":"area1-cc-probe","line":43,"hash":"80b011f3764bdc3be18632da26a35cf3","textRange":{"startLine":43,"endLine":43,"startOffset":4,"endOffset":20},"flows":[],"status":"OPEN","message":"Function has a complexity of 2 which is greater than 1 authorized.","effort":"11min","debt":"11min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"a8fe729c-b971-4abc-92d3-5a6592a9c394","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/access.py","project":"area1-cc-probe","line":43,"hash":"80b011f3764bdc3be18632da26a35cf3","textRange":{"startLine":43,"endLine":43,"startOffset":4,"endOffset":20},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/access.py","textRange":{"startLine":54,"endLine":54,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 1 to the 0 allowed.","effort":"6min","debt":"6min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"b5ebd20d-0b45-408f-9807-b1d6db5c1fdc","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/serializer.py","project":"area1-cc-probe","line":123,"hash":"f6aebdd1b8c581778229da8f9961b6d5","textRange":{"startLine":123,"endLine":123,"startOffset":8,"endOffset":37},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":125,"endLine":125,"startOffset":8,"endOffset":10},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":127,"endLine":127,"startOffset":65,"endOffset":67},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 2 to the 0 allowed.","effort":"7min","debt":"7min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"b9f28a3e-442e-4213-9abe-dcabc44ac4eb","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/serializer.py","project":"area1-cc-probe","line":123,"hash":"f6aebdd1b8c581778229da8f9961b6d5","textRange":{"startLine":123,"endLine":123,"startOffset":8,"endOffset":37},"flows":[],"status":"OPEN","message":"Function has a complexity of 3 which is greater than 1 authorized.","effort":"12min","debt":"12min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"2170504d-2cf8-494f-bc41-419f29dc8e32","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/serializer.py","project":"area1-cc-probe","line":159,"hash":"2f19914823bed822b0cc1fa9d8aca61c","textRange":{"startLine":159,"endLine":159,"startOffset":8,"endOffset":16},"flows":[],"status":"OPEN","message":"Function has a complexity of 3 which is greater than 1 authorized.","effort":"12min","debt":"12min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"6e12d7b4-ee4c-4ef9-9571-3b20734bca61","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/serializer.py","project":"area1-cc-probe","line":159,"hash":"2f19914823bed822b0cc1fa9d8aca61c","textRange":{"startLine":159,"endLine":159,"startOffset":8,"endOffset":16},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":162,"endLine":162,"startOffset":8,"endOffset":10},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":162,"endLine":162,"startOffset":29,"endOffset":32},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 2 to the 0 allowed.","effort":"7min","debt":"7min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"ded6dad6-3562-426a-a866-8d938ee79c51","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/serializer.py","project":"area1-cc-probe","line":170,"hash":"0047cf95548269603b74d747cb662c36","textRange":{"startLine":170,"endLine":170,"startOffset":8,"endOffset":23},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":178,"endLine":178,"startOffset":8,"endOffset":14},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 1 to the 0 allowed.","effort":"6min","debt":"6min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"7e70134c-3d7e-4cc4-9207-88b6bf974e1b","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/serializer.py","project":"area1-cc-probe","line":181,"hash":"0c30b52d3f6b92bb6ff9aeaf1c7a25a9","textRange":{"startLine":181,"endLine":181,"startOffset":8,"endOffset":22},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":198,"endLine":198,"startOffset":8,"endOffset":10},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":202,"endLine":202,"startOffset":8,"endOffset":10},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":204,"endLine":204,"startOffset":8,"endOffset":10},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 3 to the 0 allowed.","effort":"8min","debt":"8min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"d804a267-b2db-4f15-8d6b-80230ce48739","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/serializer.py","project":"area1-cc-probe","line":181,"hash":"0c30b52d3f6b92bb6ff9aeaf1c7a25a9","textRange":{"startLine":181,"endLine":181,"startOffset":8,"endOffset":22},"flows":[],"status":"OPEN","message":"Function has a complexity of 4 which is greater than 1 authorized.","effort":"13min","debt":"13min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"c8187c4a-2903-40c2-8b34-c966d454b6c3","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/serializer.py","project":"area1-cc-probe","line":210,"hash":"29a62c42ee2150662bf781e9abaf27ea","textRange":{"startLine":210,"endLine":210,"startOffset":8,"endOffset":23},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":233,"endLine":233,"startOffset":8,"endOffset":10},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":237,"endLine":237,"startOffset":8,"endOffset":10},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":240,"endLine":240,"startOffset":8,"endOffset":10},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 3 to the 0 allowed.","effort":"8min","debt":"8min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"f5a88c52-194f-4e20-92ef-498bfefb73a9","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/serializer.py","project":"area1-cc-probe","line":210,"hash":"29a62c42ee2150662bf781e9abaf27ea","textRange":{"startLine":210,"endLine":210,"startOffset":8,"endOffset":23},"flows":[],"status":"OPEN","message":"Function has a complexity of 4 which is greater than 1 authorized.","effort":"13min","debt":"13min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"aee0ceb0-70ee-4178-9cf8-e6653e01e9dd","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/serializer.py","project":"area1-cc-probe","line":291,"hash":"e84b4b33ccc62d24c595e67938e52cbb","textRange":{"startLine":291,"endLine":291,"startOffset":8,"endOffset":14},"flows":[],"status":"OPEN","message":"Function has a complexity of 6 which is greater than 1 authorized.","effort":"15min","debt":"15min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"f9623e03-64d7-4dc3-a5ef-53b2198d0191","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/serializer.py","project":"area1-cc-probe","line":291,"hash":"e84b4b33ccc62d24c595e67938e52cbb","textRange":{"startLine":291,"endLine":291,"startOffset":8,"endOffset":14},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":293,"endLine":293,"startOffset":8,"endOffset":10},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":293,"endLine":293,"startOffset":46,"endOffset":49},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":297,"endLine":297,"startOffset":12,"endOffset":14},"msg":"+2 (incl 1 for nesting)","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":297,"endLine":297,"startOffset":55,"endOffset":58},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 5 to the 0 allowed.","effort":"10min","debt":"10min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"07fe0c34-f406-481d-9c34-16abad7aecfe","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/serializer.py","project":"area1-cc-probe","line":422,"hash":"0c2da46c4ec435fc74ab87512e37a578","textRange":{"startLine":422,"endLine":422,"startOffset":8,"endOffset":21},"flows":[],"status":"OPEN","message":"Function has a complexity of 4 which is greater than 1 authorized.","effort":"13min","debt":"13min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"2112cffa-30f9-4156-a33a-d8232275b1d5","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/serializer.py","project":"area1-cc-probe","line":422,"hash":"0c2da46c4ec435fc74ab87512e37a578","textRange":{"startLine":422,"endLine":422,"startOffset":8,"endOffset":21},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":430,"endLine":430,"startOffset":42,"endOffset":44},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":432,"endLine":432,"startOffset":8,"endOffset":10},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":434,"endLine":434,"startOffset":8,"endOffset":10},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 3 to the 0 allowed.","effort":"8min","debt":"8min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"005535a2-3e24-44fc-92e6-db5773f969f0","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/serializer.py","project":"area1-cc-probe","line":440,"hash":"a48373b7b2e5c1717a10e7524d24af0b","textRange":{"startLine":440,"endLine":440,"startOffset":8,"endOffset":31},"flows":[],"status":"OPEN","message":"Function has a complexity of 4 which is greater than 1 authorized.","effort":"13min","debt":"13min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"ab1582ac-8014-45f5-b4ea-22ceda98f6a9","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/serializer.py","project":"area1-cc-probe","line":440,"hash":"a48373b7b2e5c1717a10e7524d24af0b","textRange":{"startLine":440,"endLine":440,"startOffset":8,"endOffset":31},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":449,"endLine":449,"startOffset":46,"endOffset":49},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":450,"endLine":450,"startOffset":8,"endOffset":10},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":450,"endLine":450,"startOffset":42,"endOffset":45},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 3 to the 0 allowed.","effort":"8min","debt":"8min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"23bb726b-f442-4429-afbe-58d529b45794","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/serializer.py","project":"area1-cc-probe","line":565,"hash":"3910b1c01af28d048606ceeca6982196","textRange":{"startLine":565,"endLine":565,"startOffset":8,"endOffset":20},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":573,"endLine":573,"startOffset":8,"endOffset":10},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 1 to the 0 allowed.","effort":"6min","debt":"6min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"9981c284-b078-4ab8-bb43-e691a994b192","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/serializer.py","project":"area1-cc-probe","line":565,"hash":"3910b1c01af28d048606ceeca6982196","textRange":{"startLine":565,"endLine":565,"startOffset":8,"endOffset":20},"flows":[],"status":"OPEN","message":"Function has a complexity of 2 which is greater than 1 authorized.","effort":"11min","debt":"11min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"1338a636-7d55-4daa-87b3-c01ca42b011a","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/serializer.py","project":"area1-cc-probe","line":589,"hash":"62ac57dd32c6302630e54dadf967279e","textRange":{"startLine":589,"endLine":589,"startOffset":8,"endOffset":16},"flows":[],"status":"OPEN","message":"Function has a complexity of 3 which is greater than 1 authorized.","effort":"12min","debt":"12min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"f6d16051-56c4-4ed0-b901-4a5a5c5ce1bf","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/serializer.py","project":"area1-cc-probe","line":589,"hash":"62ac57dd32c6302630e54dadf967279e","textRange":{"startLine":589,"endLine":589,"startOffset":8,"endOffset":16},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":592,"endLine":592,"startOffset":8,"endOffset":10},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/serializer.py","textRange":{"startLine":592,"endLine":592,"startOffset":35,"endOffset":38},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 2 to the 0 allowed.","effort":"7min","debt":"7min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"306d983e-aef8-4984-b7a3-750e07592be3","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/services.py","project":"area1-cc-probe","line":24,"hash":"64c348f22fb88c4cfeec1db0605acc20","textRange":{"startLine":24,"endLine":24,"startOffset":4,"endOffset":27},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":26,"endLine":26,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":28,"endLine":28,"startOffset":16,"endOffset":18},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":29,"endLine":29,"startOffset":43,"endOffset":45},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 3 to the 0 allowed.","effort":"8min","debt":"8min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"f7a4c1d8-f164-4d05-8eff-4f5ebee96093","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/services.py","project":"area1-cc-probe","line":24,"hash":"64c348f22fb88c4cfeec1db0605acc20","textRange":{"startLine":24,"endLine":24,"startOffset":4,"endOffset":27},"flows":[],"status":"OPEN","message":"Function has a complexity of 5 which is greater than 1 authorized.","effort":"14min","debt":"14min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"9f97d4c3-05bb-4968-878d-b76a0d535be1","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/services.py","project":"area1-cc-probe","line":32,"hash":"ac8893b0dde3356b5da8f2f6d98b8951","textRange":{"startLine":32,"endLine":32,"startOffset":4,"endOffset":22},"flows":[],"status":"OPEN","message":"Function has a complexity of 3 which is greater than 1 authorized.","effort":"12min","debt":"12min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"a3a28ad8-fdd4-4d37-a026-1588833b3bef","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/services.py","project":"area1-cc-probe","line":32,"hash":"ac8893b0dde3356b5da8f2f6d98b8951","textRange":{"startLine":32,"endLine":32,"startOffset":4,"endOffset":22},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":46,"endLine":46,"startOffset":4,"endOffset":7},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":47,"endLine":47,"startOffset":8,"endOffset":10},"msg":"+2 (incl 1 for nesting)","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 3 to the 0 allowed.","effort":"8min","debt":"8min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"15976476-28ed-41cd-8fcc-4ff89ed0b2c1","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/services.py","project":"area1-cc-probe","line":52,"hash":"5b37e3e7ba232911186fb1e493c7ff01","textRange":{"startLine":52,"endLine":52,"startOffset":4,"endOffset":22},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":60,"endLine":60,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":62,"endLine":62,"startOffset":4,"endOffset":8},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":64,"endLine":64,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 3 to the 0 allowed.","effort":"8min","debt":"8min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"60a24262-ff38-46cb-b07f-be4f7c9a0dc6","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/services.py","project":"area1-cc-probe","line":52,"hash":"5b37e3e7ba232911186fb1e493c7ff01","textRange":{"startLine":52,"endLine":52,"startOffset":4,"endOffset":22},"flows":[],"status":"OPEN","message":"Function has a complexity of 3 which is greater than 1 authorized.","effort":"12min","debt":"12min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"043f1f72-1b8c-4a5b-9a49-4f5b805290ca","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/services.py","project":"area1-cc-probe","line":71,"hash":"e5efade5b2d3052b61cc7ed0c20ee302","textRange":{"startLine":71,"endLine":71,"startOffset":4,"endOffset":27},"flows":[],"status":"OPEN","message":"Function has a complexity of 23 which is greater than 1 authorized.","effort":"32min","debt":"32min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"9c0ec29e-f2f7-4f3f-8f96-3b67f8791f0f","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/services.py","project":"area1-cc-probe","line":71,"hash":"e5efade5b2d3052b61cc7ed0c20ee302","textRange":{"startLine":71,"endLine":71,"startOffset":4,"endOffset":27},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":99,"endLine":99,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":124,"endLine":124,"startOffset":4,"endOffset":7},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":128,"endLine":128,"startOffset":4,"endOffset":7},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":132,"endLine":132,"startOffset":4,"endOffset":7},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":153,"endLine":153,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":158,"endLine":158,"startOffset":50,"endOffset":52},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":159,"endLine":159,"startOffset":48,"endOffset":50},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":162,"endLine":162,"startOffset":42,"endOffset":44},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":165,"endLine":165,"startOffset":54,"endOffset":56},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":177,"endLine":177,"startOffset":8,"endOffset":10},"msg":"+2 (incl 1 for nesting)","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":179,"endLine":179,"startOffset":8,"endOffset":12},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":184,"endLine":184,"startOffset":8,"endOffset":12},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":190,"endLine":190,"startOffset":8,"endOffset":10},"msg":"+2 (incl 1 for nesting)","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":205,"endLine":205,"startOffset":44,"endOffset":47},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":208,"endLine":208,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":208,"endLine":208,"startOffset":26,"endOffset":29},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":209,"endLine":209,"startOffset":59,"endOffset":61},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":213,"endLine":213,"startOffset":8,"endOffset":10},"msg":"+2 (incl 1 for nesting)","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":215,"endLine":215,"startOffset":8,"endOffset":10},"msg":"+2 (incl 1 for nesting)","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":215,"endLine":215,"startOffset":31,"endOffset":33},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":220,"endLine":220,"startOffset":12,"endOffset":14},"msg":"+2 (incl 1 for nesting)","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":228,"endLine":228,"startOffset":45,"endOffset":47},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/services.py","textRange":{"startLine":243,"endLine":243,"startOffset":8,"endOffset":10},"msg":"+2 (incl 1 for nesting)","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 29 to the 0 allowed.","effort":"34min","debt":"34min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"80602e0f-d8ed-4278-a88f-bb7ee27013df","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/source_rules.py","project":"area1-cc-probe","line":45,"hash":"85dd70e2e769d29e1b49d4213dea9ff4","textRange":{"startLine":45,"endLine":45,"startOffset":4,"endOffset":16},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/source_rules.py","textRange":{"startLine":51,"endLine":51,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/source_rules.py","textRange":{"startLine":52,"endLine":52,"startOffset":8,"endOffset":10},"msg":"+2 (incl 1 for nesting)","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/source_rules.py","textRange":{"startLine":56,"endLine":56,"startOffset":8,"endOffset":10},"msg":"+2 (incl 1 for nesting)","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/source_rules.py","textRange":{"startLine":56,"endLine":56,"startOffset":48,"endOffset":51},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/source_rules.py","textRange":{"startLine":58,"endLine":58,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/source_rules.py","textRange":{"startLine":60,"endLine":60,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/source_rules.py","textRange":{"startLine":62,"endLine":62,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/source_rules.py","textRange":{"startLine":62,"endLine":62,"startOffset":19,"endOffset":21},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 10 to the 0 allowed.","effort":"15min","debt":"15min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"92b17be6-0fda-47eb-9c20-2f1ee3771d52","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/source_rules.py","project":"area1-cc-probe","line":45,"hash":"85dd70e2e769d29e1b49d4213dea9ff4","textRange":{"startLine":45,"endLine":45,"startOffset":4,"endOffset":16},"flows":[],"status":"OPEN","message":"Function has a complexity of 10 which is greater than 1 authorized.","effort":"19min","debt":"19min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"a3d2dd36-e442-4d64-ad01-b3c1ba0313a7","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/updates.py","project":"area1-cc-probe","line":28,"hash":"d686236794de1ebfb15b05ea64635256","textRange":{"startLine":28,"endLine":28,"startOffset":4,"endOffset":12},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/updates.py","textRange":{"startLine":33,"endLine":33,"startOffset":45,"endOffset":47},"msg":"+1","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 1 to the 0 allowed.","effort":"6min","debt":"6min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"d18dc2b9-bd60-4b70-930b-1cc13408f9b0","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/updates.py","project":"area1-cc-probe","line":28,"hash":"d686236794de1ebfb15b05ea64635256","textRange":{"startLine":28,"endLine":28,"startOffset":4,"endOffset":12},"flows":[],"status":"OPEN","message":"Function has a complexity of 2 which is greater than 1 authorized.","effort":"11min","debt":"11min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"073c76a5-a0b5-4aff-bedf-a2a2c4e16841","rule":"python:S3776","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/updates.py","project":"area1-cc-probe","line":36,"hash":"b93074f5e4d6a8e1d7b5f9e3e4eb4310","textRange":{"startLine":36,"endLine":36,"startOffset":4,"endOffset":15},"flows":[{"locations":[{"component":"area1-cc-probe:backend/leads/updates.py","textRange":{"startLine":48,"endLine":48,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/updates.py","textRange":{"startLine":61,"endLine":61,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/updates.py","textRange":{"startLine":65,"endLine":65,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/updates.py","textRange":{"startLine":67,"endLine":67,"startOffset":8,"endOffset":10},"msg":"+2 (incl 1 for nesting)","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/updates.py","textRange":{"startLine":70,"endLine":70,"startOffset":12,"endOffset":18},"msg":"+3 (incl 2 for nesting)","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/updates.py","textRange":{"startLine":74,"endLine":74,"startOffset":23,"endOffset":25},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/updates.py","textRange":{"startLine":76,"endLine":76,"startOffset":40,"endOffset":42},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/updates.py","textRange":{"startLine":78,"endLine":78,"startOffset":8,"endOffset":10},"msg":"+2 (incl 1 for nesting)","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/updates.py","textRange":{"startLine":89,"endLine":89,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/updates.py","textRange":{"startLine":91,"endLine":91,"startOffset":8,"endOffset":10},"msg":"+2 (incl 1 for nesting)","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/updates.py","textRange":{"startLine":94,"endLine":94,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/updates.py","textRange":{"startLine":97,"endLine":97,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/updates.py","textRange":{"startLine":99,"endLine":99,"startOffset":8,"endOffset":10},"msg":"+2 (incl 1 for nesting)","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/updates.py","textRange":{"startLine":102,"endLine":102,"startOffset":4,"endOffset":6},"msg":"+1","msgFormattings":[]}]},{"locations":[{"component":"area1-cc-probe:backend/leads/updates.py","textRange":{"startLine":111,"endLine":111,"startOffset":8,"endOffset":10},"msg":"+2 (incl 1 for nesting)","msgFormattings":[]}]}],"status":"OPEN","message":"Refactor this function to reduce its Cognitive Complexity from 22 to the 0 allowed.","effort":"27min","debt":"27min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"},{"key":"72785668-6d7f-44bb-bfb6-c9fcbb20a9e6","rule":"python:FunctionComplexity","severity":"CRITICAL","component":"area1-cc-probe:backend/leads/updates.py","project":"area1-cc-probe","line":36,"hash":"b93074f5e4d6a8e1d7b5f9e3e4eb4310","textRange":{"startLine":36,"endLine":36,"startOffset":4,"endOffset":15},"flows":[],"status":"OPEN","message":"Function has a complexity of 15 which is greater than 1 authorized.","effort":"24min","debt":"24min","author":"tlhaasami@gmail.com","tags":["brain-overload"],"creationDate":"2026-11-24T16:09:33+0000","updateDate":"2026-11-24T20:15:22+0000","type":"CODE_SMELL","scope":"MAIN","quickFixAvailable":false,"messageFormattings":[],"codeVariants":[],"cleanCodeAttribute":"FOCUSED","cleanCodeAttributeCategory":"ADAPTABLE","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"HIGH"}],"issueStatus":"OPEN","prioritizedRule":false,"fromSonarQubeUpdate":false,"internalTags":[],"linkedTicketStatus":"NOT_LINKED"}],"components":[{"key":"area1-cc-probe:backend/leads/updates.py","enabled":true,"qualifier":"FIL","name":"updates.py","longName":"backend/leads/updates.py","path":"backend/leads/updates.py"},{"key":"area1-cc-probe:backend/leads/serializer.py","enabled":true,"qualifier":"FIL","name":"serializer.py","longName":"backend/leads/serializer.py","path":"backend/leads/serializer.py"},{"key":"area1-cc-probe","enabled":true,"qualifier":"TRK","name":"area1-cc-probe","longName":"area1-cc-probe"},{"key":"area1-cc-probe:backend/common/permissions.py","enabled":true,"qualifier":"FIL","name":"permissions.py","longName":"backend/common/permissions.py","path":"backend/common/permissions.py"},{"key":"area1-cc-probe:backend/leads/source_rules.py","enabled":true,"qualifier":"FIL","name":"source_rules.py","longName":"backend/leads/source_rules.py","path":"backend/leads/source_rules.py"},{"key":"area1-cc-probe:backend/leads/access.py","enabled":true,"qualifier":"FIL","name":"access.py","longName":"backend/leads/access.py","path":"backend/leads/access.py"},{"key":"area1-cc-probe:backend/leads/services.py","enabled":true,"qualifier":"FIL","name":"services.py","longName":"backend/leads/services.py","path":"backend/leads/services.py"}],"facets":[]}
+{
+ "total": 51,
+ "p": 1,
+ "ps": 500,
+ "paging": {
+  "pageIndex": 1,
+  "pageSize": 500,
+  "total": 51
+ },
+ "effortTotal": 590,
+ "issues": [
+  {
+   "key": "736ad05a-6540-4adb-9216-38bdd5d1243b",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/common/permissions.py",
+   "project": "area1-cc-probe",
+   "line": 11,
+   "hash": "0f00dde460135b50e7808ed25b4d67db",
+   "textRange": {
+    "startLine": 11,
+    "endLine": 11,
+    "startOffset": 4,
+    "endOffset": 16
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/common/permissions.py",
+       "textRange": {
+        "startLine": 48,
+        "endLine": 48,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/common/permissions.py",
+       "textRange": {
+        "startLine": 50,
+        "endLine": 50,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 2 to the 0 allowed.",
+   "effort": "7min",
+   "debt": "7min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "e94c5aba-138b-4962-ab2e-fade99b3e7e3",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/common/permissions.py",
+   "project": "area1-cc-probe",
+   "line": 11,
+   "hash": "0f00dde460135b50e7808ed25b4d67db",
+   "textRange": {
+    "startLine": 11,
+    "endLine": 11,
+    "startOffset": 4,
+    "endOffset": 16
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 3 which is greater than 1 authorized.",
+   "effort": "12min",
+   "debt": "12min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "1cd94174-e21f-45ef-b2a9-1f9c6c62a672",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/common/permissions.py",
+   "project": "area1-cc-probe",
+   "line": 56,
+   "hash": "caed341e59321ae18fa67d5761fef565",
+   "textRange": {
+    "startLine": 56,
+    "endLine": 56,
+    "startOffset": 4,
+    "endOffset": 17
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/common/permissions.py",
+       "textRange": {
+        "startLine": 66,
+        "endLine": 66,
+        "startOffset": 33,
+        "endOffset": 36
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 1 to the 0 allowed.",
+   "effort": "6min",
+   "debt": "6min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "7a110159-1705-4b18-b8a1-f5b239e5397f",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/common/permissions.py",
+   "project": "area1-cc-probe",
+   "line": 56,
+   "hash": "caed341e59321ae18fa67d5761fef565",
+   "textRange": {
+    "startLine": 56,
+    "endLine": 56,
+    "startOffset": 4,
+    "endOffset": 17
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 2 which is greater than 1 authorized.",
+   "effort": "11min",
+   "debt": "11min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "8334ef4d-977c-4eda-9d1a-e7aa20987f97",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/common/permissions.py",
+   "project": "area1-cc-probe",
+   "line": 69,
+   "hash": "fb06d24be5cf14154e5c269fdef24a3f",
+   "textRange": {
+    "startLine": 69,
+    "endLine": 69,
+    "startOffset": 4,
+    "endOffset": 13
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/common/permissions.py",
+       "textRange": {
+        "startLine": 73,
+        "endLine": 73,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 1 to the 0 allowed.",
+   "effort": "6min",
+   "debt": "6min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "bd499d78-fe31-497e-8243-db9f1667bc50",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/common/permissions.py",
+   "project": "area1-cc-probe",
+   "line": 69,
+   "hash": "fb06d24be5cf14154e5c269fdef24a3f",
+   "textRange": {
+    "startLine": 69,
+    "endLine": 69,
+    "startOffset": 4,
+    "endOffset": 13
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 2 which is greater than 1 authorized.",
+   "effort": "11min",
+   "debt": "11min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "cede761c-5d2f-4e4e-bf66-9f4b8273e7c9",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/common/permissions.py",
+   "project": "area1-cc-probe",
+   "line": 78,
+   "hash": "4d10ceaa6d1c233b89b2a05f7230e857",
+   "textRange": {
+    "startLine": 78,
+    "endLine": 78,
+    "startOffset": 4,
+    "endOffset": 19
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 3 which is greater than 1 authorized.",
+   "effort": "12min",
+   "debt": "12min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "db34eee2-d697-459a-b517-9491d0ea0b62",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/common/permissions.py",
+   "project": "area1-cc-probe",
+   "line": 78,
+   "hash": "4d10ceaa6d1c233b89b2a05f7230e857",
+   "textRange": {
+    "startLine": 78,
+    "endLine": 78,
+    "startOffset": 4,
+    "endOffset": 19
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/common/permissions.py",
+       "textRange": {
+        "startLine": 88,
+        "endLine": 88,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/common/permissions.py",
+       "textRange": {
+        "startLine": 90,
+        "endLine": 90,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 2 to the 0 allowed.",
+   "effort": "7min",
+   "debt": "7min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "6b772a8c-00ec-4f58-91ba-49f582fed6c2",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/common/permissions.py",
+   "project": "area1-cc-probe",
+   "line": 112,
+   "hash": "823e7d94060163fcbec67d9709219045",
+   "textRange": {
+    "startLine": 112,
+    "endLine": 112,
+    "startOffset": 8,
+    "endOffset": 22
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/common/permissions.py",
+       "textRange": {
+        "startLine": 114,
+        "endLine": 114,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/common/permissions.py",
+       "textRange": {
+        "startLine": 114,
+        "endLine": 114,
+        "startOffset": 43,
+        "endOffset": 45
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/common/permissions.py",
+       "textRange": {
+        "startLine": 118,
+        "endLine": 118,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/common/permissions.py",
+       "textRange": {
+        "startLine": 118,
+        "endLine": 118,
+        "startOffset": 39,
+        "endOffset": 41
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/common/permissions.py",
+       "textRange": {
+        "startLine": 122,
+        "endLine": 122,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 5 to the 0 allowed.",
+   "effort": "10min",
+   "debt": "10min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "9bbf29c3-e441-4afc-8b07-26fd56c261ec",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/common/permissions.py",
+   "project": "area1-cc-probe",
+   "line": 112,
+   "hash": "823e7d94060163fcbec67d9709219045",
+   "textRange": {
+    "startLine": 112,
+    "endLine": 112,
+    "startOffset": 8,
+    "endOffset": 22
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 6 which is greater than 1 authorized.",
+   "effort": "15min",
+   "debt": "15min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "14772d88-2205-4182-84fe-df67d39be21a",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/common/permissions.py",
+   "project": "area1-cc-probe",
+   "line": 161,
+   "hash": "823e7d94060163fcbec67d9709219045",
+   "textRange": {
+    "startLine": 161,
+    "endLine": 161,
+    "startOffset": 8,
+    "endOffset": 22
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/common/permissions.py",
+       "textRange": {
+        "startLine": 163,
+        "endLine": 163,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/common/permissions.py",
+       "textRange": {
+        "startLine": 163,
+        "endLine": 163,
+        "startOffset": 20,
+        "endOffset": 22
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/common/permissions.py",
+       "textRange": {
+        "startLine": 166,
+        "endLine": 166,
+        "startOffset": 35,
+        "endOffset": 38
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 3 to the 0 allowed.",
+   "effort": "8min",
+   "debt": "8min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "9ddfcca0-0a9d-4249-8b6b-efd7ac11ccc4",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/common/permissions.py",
+   "project": "area1-cc-probe",
+   "line": 161,
+   "hash": "823e7d94060163fcbec67d9709219045",
+   "textRange": {
+    "startLine": 161,
+    "endLine": 161,
+    "startOffset": 8,
+    "endOffset": 22
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 4 which is greater than 1 authorized.",
+   "effort": "13min",
+   "debt": "13min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "019fdd65-d120-4b54-a4d1-5a2c99e50fdc",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/access.py",
+   "project": "area1-cc-probe",
+   "line": 16,
+   "hash": "b895878268392e4903f834497fc2f4f5",
+   "textRange": {
+    "startLine": 16,
+    "endLine": 16,
+    "startOffset": 4,
+    "endOffset": 19
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/access.py",
+       "textRange": {
+        "startLine": 29,
+        "endLine": 29,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/access.py",
+       "textRange": {
+        "startLine": 31,
+        "endLine": 31,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 2 to the 0 allowed.",
+   "effort": "7min",
+   "debt": "7min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "068843dc-4110-4b6b-9b81-f753100e1e53",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/access.py",
+   "project": "area1-cc-probe",
+   "line": 16,
+   "hash": "b895878268392e4903f834497fc2f4f5",
+   "textRange": {
+    "startLine": 16,
+    "endLine": 16,
+    "startOffset": 4,
+    "endOffset": 19
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 3 which is greater than 1 authorized.",
+   "effort": "12min",
+   "debt": "12min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "25ee20b5-5b5b-4f53-8fbd-db67b8495bd3",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/access.py",
+   "project": "area1-cc-probe",
+   "line": 36,
+   "hash": "b2e2d1b316da190a479dfeb668767925",
+   "textRange": {
+    "startLine": 36,
+    "endLine": 36,
+    "startOffset": 4,
+    "endOffset": 19
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 2 which is greater than 1 authorized.",
+   "effort": "11min",
+   "debt": "11min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "4fca3777-f9e2-486b-8eca-001f1d7f16b2",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/access.py",
+   "project": "area1-cc-probe",
+   "line": 36,
+   "hash": "b2e2d1b316da190a479dfeb668767925",
+   "textRange": {
+    "startLine": 36,
+    "endLine": 36,
+    "startOffset": 4,
+    "endOffset": 19
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/access.py",
+       "textRange": {
+        "startLine": 40,
+        "endLine": 40,
+        "startOffset": 33,
+        "endOffset": 35
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 1 to the 0 allowed.",
+   "effort": "6min",
+   "debt": "6min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "0d07c3b3-18d9-4ac3-8181-01a3e8cddabf",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/access.py",
+   "project": "area1-cc-probe",
+   "line": 43,
+   "hash": "80b011f3764bdc3be18632da26a35cf3",
+   "textRange": {
+    "startLine": 43,
+    "endLine": 43,
+    "startOffset": 4,
+    "endOffset": 20
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 2 which is greater than 1 authorized.",
+   "effort": "11min",
+   "debt": "11min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "a8fe729c-b971-4abc-92d3-5a6592a9c394",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/access.py",
+   "project": "area1-cc-probe",
+   "line": 43,
+   "hash": "80b011f3764bdc3be18632da26a35cf3",
+   "textRange": {
+    "startLine": 43,
+    "endLine": 43,
+    "startOffset": 4,
+    "endOffset": 20
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/access.py",
+       "textRange": {
+        "startLine": 54,
+        "endLine": 54,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 1 to the 0 allowed.",
+   "effort": "6min",
+   "debt": "6min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "b5ebd20d-0b45-408f-9807-b1d6db5c1fdc",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/serializer.py",
+   "project": "area1-cc-probe",
+   "line": 123,
+   "hash": "f6aebdd1b8c581778229da8f9961b6d5",
+   "textRange": {
+    "startLine": 123,
+    "endLine": 123,
+    "startOffset": 8,
+    "endOffset": 37
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 125,
+        "endLine": 125,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 127,
+        "endLine": 127,
+        "startOffset": 65,
+        "endOffset": 67
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 2 to the 0 allowed.",
+   "effort": "7min",
+   "debt": "7min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "b9f28a3e-442e-4213-9abe-dcabc44ac4eb",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/serializer.py",
+   "project": "area1-cc-probe",
+   "line": 123,
+   "hash": "f6aebdd1b8c581778229da8f9961b6d5",
+   "textRange": {
+    "startLine": 123,
+    "endLine": 123,
+    "startOffset": 8,
+    "endOffset": 37
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 3 which is greater than 1 authorized.",
+   "effort": "12min",
+   "debt": "12min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "2170504d-2cf8-494f-bc41-419f29dc8e32",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/serializer.py",
+   "project": "area1-cc-probe",
+   "line": 159,
+   "hash": "2f19914823bed822b0cc1fa9d8aca61c",
+   "textRange": {
+    "startLine": 159,
+    "endLine": 159,
+    "startOffset": 8,
+    "endOffset": 16
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 3 which is greater than 1 authorized.",
+   "effort": "12min",
+   "debt": "12min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "6e12d7b4-ee4c-4ef9-9571-3b20734bca61",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/serializer.py",
+   "project": "area1-cc-probe",
+   "line": 159,
+   "hash": "2f19914823bed822b0cc1fa9d8aca61c",
+   "textRange": {
+    "startLine": 159,
+    "endLine": 159,
+    "startOffset": 8,
+    "endOffset": 16
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 162,
+        "endLine": 162,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 162,
+        "endLine": 162,
+        "startOffset": 29,
+        "endOffset": 32
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 2 to the 0 allowed.",
+   "effort": "7min",
+   "debt": "7min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "ded6dad6-3562-426a-a866-8d938ee79c51",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/serializer.py",
+   "project": "area1-cc-probe",
+   "line": 170,
+   "hash": "0047cf95548269603b74d747cb662c36",
+   "textRange": {
+    "startLine": 170,
+    "endLine": 170,
+    "startOffset": 8,
+    "endOffset": 23
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 178,
+        "endLine": 178,
+        "startOffset": 8,
+        "endOffset": 14
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 1 to the 0 allowed.",
+   "effort": "6min",
+   "debt": "6min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "7e70134c-3d7e-4cc4-9207-88b6bf974e1b",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/serializer.py",
+   "project": "area1-cc-probe",
+   "line": 181,
+   "hash": "0c30b52d3f6b92bb6ff9aeaf1c7a25a9",
+   "textRange": {
+    "startLine": 181,
+    "endLine": 181,
+    "startOffset": 8,
+    "endOffset": 22
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 198,
+        "endLine": 198,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 202,
+        "endLine": 202,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 204,
+        "endLine": 204,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 3 to the 0 allowed.",
+   "effort": "8min",
+   "debt": "8min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "d804a267-b2db-4f15-8d6b-80230ce48739",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/serializer.py",
+   "project": "area1-cc-probe",
+   "line": 181,
+   "hash": "0c30b52d3f6b92bb6ff9aeaf1c7a25a9",
+   "textRange": {
+    "startLine": 181,
+    "endLine": 181,
+    "startOffset": 8,
+    "endOffset": 22
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 4 which is greater than 1 authorized.",
+   "effort": "13min",
+   "debt": "13min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "c8187c4a-2903-40c2-8b34-c966d454b6c3",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/serializer.py",
+   "project": "area1-cc-probe",
+   "line": 210,
+   "hash": "29a62c42ee2150662bf781e9abaf27ea",
+   "textRange": {
+    "startLine": 210,
+    "endLine": 210,
+    "startOffset": 8,
+    "endOffset": 23
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 233,
+        "endLine": 233,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 237,
+        "endLine": 237,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 240,
+        "endLine": 240,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 3 to the 0 allowed.",
+   "effort": "8min",
+   "debt": "8min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "f5a88c52-194f-4e20-92ef-498bfefb73a9",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/serializer.py",
+   "project": "area1-cc-probe",
+   "line": 210,
+   "hash": "29a62c42ee2150662bf781e9abaf27ea",
+   "textRange": {
+    "startLine": 210,
+    "endLine": 210,
+    "startOffset": 8,
+    "endOffset": 23
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 4 which is greater than 1 authorized.",
+   "effort": "13min",
+   "debt": "13min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "aee0ceb0-70ee-4178-9cf8-e6653e01e9dd",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/serializer.py",
+   "project": "area1-cc-probe",
+   "line": 291,
+   "hash": "e84b4b33ccc62d24c595e67938e52cbb",
+   "textRange": {
+    "startLine": 291,
+    "endLine": 291,
+    "startOffset": 8,
+    "endOffset": 14
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 6 which is greater than 1 authorized.",
+   "effort": "15min",
+   "debt": "15min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "f9623e03-64d7-4dc3-a5ef-53b2198d0191",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/serializer.py",
+   "project": "area1-cc-probe",
+   "line": 291,
+   "hash": "e84b4b33ccc62d24c595e67938e52cbb",
+   "textRange": {
+    "startLine": 291,
+    "endLine": 291,
+    "startOffset": 8,
+    "endOffset": 14
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 293,
+        "endLine": 293,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 293,
+        "endLine": 293,
+        "startOffset": 46,
+        "endOffset": 49
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 297,
+        "endLine": 297,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 297,
+        "endLine": 297,
+        "startOffset": 55,
+        "endOffset": 58
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 5 to the 0 allowed.",
+   "effort": "10min",
+   "debt": "10min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "07fe0c34-f406-481d-9c34-16abad7aecfe",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/serializer.py",
+   "project": "area1-cc-probe",
+   "line": 422,
+   "hash": "0c2da46c4ec435fc74ab87512e37a578",
+   "textRange": {
+    "startLine": 422,
+    "endLine": 422,
+    "startOffset": 8,
+    "endOffset": 21
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 4 which is greater than 1 authorized.",
+   "effort": "13min",
+   "debt": "13min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "2112cffa-30f9-4156-a33a-d8232275b1d5",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/serializer.py",
+   "project": "area1-cc-probe",
+   "line": 422,
+   "hash": "0c2da46c4ec435fc74ab87512e37a578",
+   "textRange": {
+    "startLine": 422,
+    "endLine": 422,
+    "startOffset": 8,
+    "endOffset": 21
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 430,
+        "endLine": 430,
+        "startOffset": 42,
+        "endOffset": 44
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 432,
+        "endLine": 432,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 434,
+        "endLine": 434,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 3 to the 0 allowed.",
+   "effort": "8min",
+   "debt": "8min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "005535a2-3e24-44fc-92e6-db5773f969f0",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/serializer.py",
+   "project": "area1-cc-probe",
+   "line": 440,
+   "hash": "a48373b7b2e5c1717a10e7524d24af0b",
+   "textRange": {
+    "startLine": 440,
+    "endLine": 440,
+    "startOffset": 8,
+    "endOffset": 31
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 4 which is greater than 1 authorized.",
+   "effort": "13min",
+   "debt": "13min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "ab1582ac-8014-45f5-b4ea-22ceda98f6a9",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/serializer.py",
+   "project": "area1-cc-probe",
+   "line": 440,
+   "hash": "a48373b7b2e5c1717a10e7524d24af0b",
+   "textRange": {
+    "startLine": 440,
+    "endLine": 440,
+    "startOffset": 8,
+    "endOffset": 31
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 449,
+        "endLine": 449,
+        "startOffset": 46,
+        "endOffset": 49
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 450,
+        "endLine": 450,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 450,
+        "endLine": 450,
+        "startOffset": 42,
+        "endOffset": 45
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 3 to the 0 allowed.",
+   "effort": "8min",
+   "debt": "8min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "23bb726b-f442-4429-afbe-58d529b45794",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/serializer.py",
+   "project": "area1-cc-probe",
+   "line": 565,
+   "hash": "3910b1c01af28d048606ceeca6982196",
+   "textRange": {
+    "startLine": 565,
+    "endLine": 565,
+    "startOffset": 8,
+    "endOffset": 20
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 573,
+        "endLine": 573,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 1 to the 0 allowed.",
+   "effort": "6min",
+   "debt": "6min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "9981c284-b078-4ab8-bb43-e691a994b192",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/serializer.py",
+   "project": "area1-cc-probe",
+   "line": 565,
+   "hash": "3910b1c01af28d048606ceeca6982196",
+   "textRange": {
+    "startLine": 565,
+    "endLine": 565,
+    "startOffset": 8,
+    "endOffset": 20
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 2 which is greater than 1 authorized.",
+   "effort": "11min",
+   "debt": "11min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "1338a636-7d55-4daa-87b3-c01ca42b011a",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/serializer.py",
+   "project": "area1-cc-probe",
+   "line": 589,
+   "hash": "62ac57dd32c6302630e54dadf967279e",
+   "textRange": {
+    "startLine": 589,
+    "endLine": 589,
+    "startOffset": 8,
+    "endOffset": 16
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 3 which is greater than 1 authorized.",
+   "effort": "12min",
+   "debt": "12min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "f6d16051-56c4-4ed0-b901-4a5a5c5ce1bf",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/serializer.py",
+   "project": "area1-cc-probe",
+   "line": 589,
+   "hash": "62ac57dd32c6302630e54dadf967279e",
+   "textRange": {
+    "startLine": 589,
+    "endLine": 589,
+    "startOffset": 8,
+    "endOffset": 16
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 592,
+        "endLine": 592,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/serializer.py",
+       "textRange": {
+        "startLine": 592,
+        "endLine": 592,
+        "startOffset": 35,
+        "endOffset": 38
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 2 to the 0 allowed.",
+   "effort": "7min",
+   "debt": "7min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "306d983e-aef8-4984-b7a3-750e07592be3",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/services.py",
+   "project": "area1-cc-probe",
+   "line": 24,
+   "hash": "64c348f22fb88c4cfeec1db0605acc20",
+   "textRange": {
+    "startLine": 24,
+    "endLine": 24,
+    "startOffset": 4,
+    "endOffset": 27
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 26,
+        "endLine": 26,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 28,
+        "endLine": 28,
+        "startOffset": 16,
+        "endOffset": 18
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 29,
+        "endLine": 29,
+        "startOffset": 43,
+        "endOffset": 45
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 3 to the 0 allowed.",
+   "effort": "8min",
+   "debt": "8min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "f7a4c1d8-f164-4d05-8eff-4f5ebee96093",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/services.py",
+   "project": "area1-cc-probe",
+   "line": 24,
+   "hash": "64c348f22fb88c4cfeec1db0605acc20",
+   "textRange": {
+    "startLine": 24,
+    "endLine": 24,
+    "startOffset": 4,
+    "endOffset": 27
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 5 which is greater than 1 authorized.",
+   "effort": "14min",
+   "debt": "14min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "9f97d4c3-05bb-4968-878d-b76a0d535be1",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/services.py",
+   "project": "area1-cc-probe",
+   "line": 32,
+   "hash": "ac8893b0dde3356b5da8f2f6d98b8951",
+   "textRange": {
+    "startLine": 32,
+    "endLine": 32,
+    "startOffset": 4,
+    "endOffset": 22
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 3 which is greater than 1 authorized.",
+   "effort": "12min",
+   "debt": "12min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "a3a28ad8-fdd4-4d37-a026-1588833b3bef",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/services.py",
+   "project": "area1-cc-probe",
+   "line": 32,
+   "hash": "ac8893b0dde3356b5da8f2f6d98b8951",
+   "textRange": {
+    "startLine": 32,
+    "endLine": 32,
+    "startOffset": 4,
+    "endOffset": 22
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 46,
+        "endLine": 46,
+        "startOffset": 4,
+        "endOffset": 7
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 47,
+        "endLine": 47,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 3 to the 0 allowed.",
+   "effort": "8min",
+   "debt": "8min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "15976476-28ed-41cd-8fcc-4ff89ed0b2c1",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/services.py",
+   "project": "area1-cc-probe",
+   "line": 52,
+   "hash": "5b37e3e7ba232911186fb1e493c7ff01",
+   "textRange": {
+    "startLine": 52,
+    "endLine": 52,
+    "startOffset": 4,
+    "endOffset": 22
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 60,
+        "endLine": 60,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 62,
+        "endLine": 62,
+        "startOffset": 4,
+        "endOffset": 8
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 64,
+        "endLine": 64,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 3 to the 0 allowed.",
+   "effort": "8min",
+   "debt": "8min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "60a24262-ff38-46cb-b07f-be4f7c9a0dc6",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/services.py",
+   "project": "area1-cc-probe",
+   "line": 52,
+   "hash": "5b37e3e7ba232911186fb1e493c7ff01",
+   "textRange": {
+    "startLine": 52,
+    "endLine": 52,
+    "startOffset": 4,
+    "endOffset": 22
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 3 which is greater than 1 authorized.",
+   "effort": "12min",
+   "debt": "12min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "043f1f72-1b8c-4a5b-9a49-4f5b805290ca",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/services.py",
+   "project": "area1-cc-probe",
+   "line": 71,
+   "hash": "e5efade5b2d3052b61cc7ed0c20ee302",
+   "textRange": {
+    "startLine": 71,
+    "endLine": 71,
+    "startOffset": 4,
+    "endOffset": 27
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 23 which is greater than 1 authorized.",
+   "effort": "32min",
+   "debt": "32min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "9c0ec29e-f2f7-4f3f-8f96-3b67f8791f0f",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/services.py",
+   "project": "area1-cc-probe",
+   "line": 71,
+   "hash": "e5efade5b2d3052b61cc7ed0c20ee302",
+   "textRange": {
+    "startLine": 71,
+    "endLine": 71,
+    "startOffset": 4,
+    "endOffset": 27
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 99,
+        "endLine": 99,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 124,
+        "endLine": 124,
+        "startOffset": 4,
+        "endOffset": 7
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 128,
+        "endLine": 128,
+        "startOffset": 4,
+        "endOffset": 7
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 132,
+        "endLine": 132,
+        "startOffset": 4,
+        "endOffset": 7
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 153,
+        "endLine": 153,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 158,
+        "endLine": 158,
+        "startOffset": 50,
+        "endOffset": 52
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 159,
+        "endLine": 159,
+        "startOffset": 48,
+        "endOffset": 50
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 162,
+        "endLine": 162,
+        "startOffset": 42,
+        "endOffset": 44
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 165,
+        "endLine": 165,
+        "startOffset": 54,
+        "endOffset": 56
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 177,
+        "endLine": 177,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 179,
+        "endLine": 179,
+        "startOffset": 8,
+        "endOffset": 12
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 184,
+        "endLine": 184,
+        "startOffset": 8,
+        "endOffset": 12
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 190,
+        "endLine": 190,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 205,
+        "endLine": 205,
+        "startOffset": 44,
+        "endOffset": 47
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 208,
+        "endLine": 208,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 208,
+        "endLine": 208,
+        "startOffset": 26,
+        "endOffset": 29
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 209,
+        "endLine": 209,
+        "startOffset": 59,
+        "endOffset": 61
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 213,
+        "endLine": 213,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 215,
+        "endLine": 215,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 215,
+        "endLine": 215,
+        "startOffset": 31,
+        "endOffset": 33
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 220,
+        "endLine": 220,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 228,
+        "endLine": 228,
+        "startOffset": 45,
+        "endOffset": 47
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/services.py",
+       "textRange": {
+        "startLine": 243,
+        "endLine": 243,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 29 to the 0 allowed.",
+   "effort": "34min",
+   "debt": "34min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "80602e0f-d8ed-4278-a88f-bb7ee27013df",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/source_rules.py",
+   "project": "area1-cc-probe",
+   "line": 45,
+   "hash": "85dd70e2e769d29e1b49d4213dea9ff4",
+   "textRange": {
+    "startLine": 45,
+    "endLine": 45,
+    "startOffset": 4,
+    "endOffset": 16
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/source_rules.py",
+       "textRange": {
+        "startLine": 51,
+        "endLine": 51,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/source_rules.py",
+       "textRange": {
+        "startLine": 52,
+        "endLine": 52,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/source_rules.py",
+       "textRange": {
+        "startLine": 56,
+        "endLine": 56,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/source_rules.py",
+       "textRange": {
+        "startLine": 56,
+        "endLine": 56,
+        "startOffset": 48,
+        "endOffset": 51
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/source_rules.py",
+       "textRange": {
+        "startLine": 58,
+        "endLine": 58,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/source_rules.py",
+       "textRange": {
+        "startLine": 60,
+        "endLine": 60,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/source_rules.py",
+       "textRange": {
+        "startLine": 62,
+        "endLine": 62,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/source_rules.py",
+       "textRange": {
+        "startLine": 62,
+        "endLine": 62,
+        "startOffset": 19,
+        "endOffset": 21
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 10 to the 0 allowed.",
+   "effort": "15min",
+   "debt": "15min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "92b17be6-0fda-47eb-9c20-2f1ee3771d52",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/source_rules.py",
+   "project": "area1-cc-probe",
+   "line": 45,
+   "hash": "85dd70e2e769d29e1b49d4213dea9ff4",
+   "textRange": {
+    "startLine": 45,
+    "endLine": 45,
+    "startOffset": 4,
+    "endOffset": 16
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 10 which is greater than 1 authorized.",
+   "effort": "19min",
+   "debt": "19min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "a3d2dd36-e442-4d64-ad01-b3c1ba0313a7",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/updates.py",
+   "project": "area1-cc-probe",
+   "line": 28,
+   "hash": "d686236794de1ebfb15b05ea64635256",
+   "textRange": {
+    "startLine": 28,
+    "endLine": 28,
+    "startOffset": 4,
+    "endOffset": 12
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/updates.py",
+       "textRange": {
+        "startLine": 33,
+        "endLine": 33,
+        "startOffset": 45,
+        "endOffset": 47
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 1 to the 0 allowed.",
+   "effort": "6min",
+   "debt": "6min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "d18dc2b9-bd60-4b70-930b-1cc13408f9b0",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/updates.py",
+   "project": "area1-cc-probe",
+   "line": 28,
+   "hash": "d686236794de1ebfb15b05ea64635256",
+   "textRange": {
+    "startLine": 28,
+    "endLine": 28,
+    "startOffset": 4,
+    "endOffset": 12
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 2 which is greater than 1 authorized.",
+   "effort": "11min",
+   "debt": "11min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "073c76a5-a0b5-4aff-bedf-a2a2c4e16841",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/updates.py",
+   "project": "area1-cc-probe",
+   "line": 36,
+   "hash": "b93074f5e4d6a8e1d7b5f9e3e4eb4310",
+   "textRange": {
+    "startLine": 36,
+    "endLine": 36,
+    "startOffset": 4,
+    "endOffset": 15
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/updates.py",
+       "textRange": {
+        "startLine": 48,
+        "endLine": 48,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/updates.py",
+       "textRange": {
+        "startLine": 61,
+        "endLine": 61,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/updates.py",
+       "textRange": {
+        "startLine": 65,
+        "endLine": 65,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/updates.py",
+       "textRange": {
+        "startLine": 67,
+        "endLine": 67,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/updates.py",
+       "textRange": {
+        "startLine": 70,
+        "endLine": 70,
+        "startOffset": 12,
+        "endOffset": 18
+       },
+       "msg": "+3 (incl 2 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/updates.py",
+       "textRange": {
+        "startLine": 74,
+        "endLine": 74,
+        "startOffset": 23,
+        "endOffset": 25
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/updates.py",
+       "textRange": {
+        "startLine": 76,
+        "endLine": 76,
+        "startOffset": 40,
+        "endOffset": 42
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/updates.py",
+       "textRange": {
+        "startLine": 78,
+        "endLine": 78,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/updates.py",
+       "textRange": {
+        "startLine": 89,
+        "endLine": 89,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/updates.py",
+       "textRange": {
+        "startLine": 91,
+        "endLine": 91,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/updates.py",
+       "textRange": {
+        "startLine": 94,
+        "endLine": 94,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/updates.py",
+       "textRange": {
+        "startLine": 97,
+        "endLine": 97,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/updates.py",
+       "textRange": {
+        "startLine": 99,
+        "endLine": 99,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/updates.py",
+       "textRange": {
+        "startLine": 102,
+        "endLine": 102,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/updates.py",
+       "textRange": {
+        "startLine": 111,
+        "endLine": 111,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 22 to the 0 allowed.",
+   "effort": "27min",
+   "debt": "27min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "72785668-6d7f-44bb-bfb6-c9fcbb20a9e6",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/updates.py",
+   "project": "area1-cc-probe",
+   "line": 36,
+   "hash": "b93074f5e4d6a8e1d7b5f9e3e4eb4310",
+   "textRange": {
+    "startLine": 36,
+    "endLine": 36,
+    "startOffset": 4,
+    "endOffset": 15
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 15 which is greater than 1 authorized.",
+   "effort": "24min",
+   "debt": "24min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T20:15:22+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  }
+ ],
+ "components": [
+  {
+   "key": "area1-cc-probe:backend/leads/updates.py",
+   "enabled": true,
+   "qualifier": "FIL",
+   "name": "updates.py",
+   "longName": "backend/leads/updates.py",
+   "path": "backend/leads/updates.py"
+  },
+  {
+   "key": "area1-cc-probe:backend/leads/serializer.py",
+   "enabled": true,
+   "qualifier": "FIL",
+   "name": "serializer.py",
+   "longName": "backend/leads/serializer.py",
+   "path": "backend/leads/serializer.py"
+  },
+  {
+   "key": "area1-cc-probe",
+   "enabled": true,
+   "qualifier": "TRK",
+   "name": "area1-cc-probe",
+   "longName": "area1-cc-probe"
+  },
+  {
+   "key": "area1-cc-probe:backend/common/permissions.py",
+   "enabled": true,
+   "qualifier": "FIL",
+   "name": "permissions.py",
+   "longName": "backend/common/permissions.py",
+   "path": "backend/common/permissions.py"
+  },
+  {
+   "key": "area1-cc-probe:backend/leads/source_rules.py",
+   "enabled": true,
+   "qualifier": "FIL",
+   "name": "source_rules.py",
+   "longName": "backend/leads/source_rules.py",
+   "path": "backend/leads/source_rules.py"
+  },
+  {
+   "key": "area1-cc-probe:backend/leads/access.py",
+   "enabled": true,
+   "qualifier": "FIL",
+   "name": "access.py",
+   "longName": "backend/leads/access.py",
+   "path": "backend/leads/access.py"
+  },
+  {
+   "key": "area1-cc-probe:backend/leads/services.py",
+   "enabled": true,
+   "qualifier": "FIL",
+   "name": "services.py",
+   "longName": "backend/leads/services.py",
+   "path": "backend/leads/services.py"
+  }
+ ],
+ "facets": []
+}
