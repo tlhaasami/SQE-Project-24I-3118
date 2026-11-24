@@ -1,0 +1,12 @@
+{
+  "name": "sqe-team-security",
+  "private": true,
+  "type": "module",
+  "description": "Area 3b: Playwright access-matrix and session-control checks (run through OWASP ZAP passive proxy)",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.0"
+  }
+}

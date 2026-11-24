@@ -1,0 +1,53 @@
+# Area 3b ISOLATED stack for performance and recovery runs.
+#
+#   docker compose -p area3b -f tests/team/perf/docker-compose.area3b.yml up -d
+#
+# Same backend image and code as the shared team stack (repo-backend:latest,
+# ./backend bind mount, .env.docker), but its OWN Postgres volume, Redis and
+# network, and the API on host port 18000. Nothing here touches the shared
+# stack (project "repo", ports 8000/5181/5432), so load and the controlled DB
+# outage of the recovery test never disturb other workstreams.
+name: area3b
+services:
+  db:
+    image: postgres:16-alpine
+    env_file:
+      - ../../../.env.docker
+    volumes:
+      - area3b_pg:/var/lib/postgresql/data
+      - ../../../docker/postgres/init-rls-user.sql:/docker-entrypoint-initdb.d/init-rls-user.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    image: repo-backend:latest
+    env_file:
+      - ../../../.env.docker
+    volumes:
+      - ../../../backend:/app
+      - ../../../docker/backend/entrypoint.sh:/entrypoint.sh:ro
+    ports:
+      - "18000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    # The upstream entrypoint waits for Postgres once, migrates and runs
+    # `runserver` (the documented development deployment, same as the shared stack).
+    command: /bin/bash /entrypoint.sh
+    restart: "no"
+
+volumes:
+  area3b_pg:
