@@ -1,1 +1,1 @@
-exit=1
+node v24.22.3 pnpm 11.17.0 Tue Nov 24 19:54:37 UTC 2026

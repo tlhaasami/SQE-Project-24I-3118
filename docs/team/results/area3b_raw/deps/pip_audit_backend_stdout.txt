@@ -1,4 +1,4 @@
-Tue Nov 24 18:45:47 UTC 2026
+Tue Nov 24 19:52:12 UTC 2026
 pip-audit 2.10.1
 WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies
 WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes
