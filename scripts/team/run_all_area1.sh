@@ -67,7 +67,7 @@ fi
 if has lint; then
   echo "== actionlint"
   docker run --rm --mount "type=bind,source=$( (pwd -W 2>/dev/null) || pwd),target=/repo,readonly" -w /repo \
-    rhysd/actionlint:latest -color=never .github/workflows/pr-quality-gate.yml | tee "$RAW/actionlint.txt"
+    rhysd/actionlint:latest -no-color .github/workflows/pr-quality-gate.yml | tee "$RAW/actionlint.txt"
 fi
 
 if has suites; then

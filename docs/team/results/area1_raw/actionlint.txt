@@ -1,0 +1,8 @@
+1.7.12
+installed by building from source
+built with go1.26.1 compiler for linux/amd64
+verbose: Linting .github/workflows/pr-quality-gate.yml
+verbose: Using project at /repo
+verbose: Found 0 parse errors in 5 ms for .github/workflows/pr-quality-gate.yml
+verbose: Found total 0 errors in 153 ms for .github/workflows/pr-quality-gate.yml
+exit=0
