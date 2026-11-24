@@ -1,0 +1,58 @@
+From 93e0a619f02cf6ee61ba169de01e0483ced1414f Mon Sep 17 00:00:00 2001
+From: tlhaasami <tlhaasami@gmail.com>
+Date: Tue, 24 Nov 2026 23:48:44 +0500
+Subject: [PATCH 2/2] fix(leads): is_converted sent as text 'false' no longer
+ converts a lead (DEF-A1-001)
+
+converts() used bool() on the raw value, so the string 'false' from a
+form/multipart PATCH took the irreversible conversion path.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ backend/leads/updates.py         | 12 ++++++++++--
+ tools/mutation/custom_mutants.py |  2 +-
+ 2 files changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/backend/leads/updates.py b/backend/leads/updates.py
+index 8e81794..34c894c 100644
+--- a/backend/leads/updates.py
++++ b/backend/leads/updates.py
+@@ -25,12 +25,20 @@ from leads.tasks import send_email_to_assigned_user
+ CONVERSION_REFUSED = "A lead is converted from its page, not by an edit."
+ 
+ 
++# The text forms of True that DRF's BooleanField accepts. A form or multipart
++# body carries every value as text, so "false" must not count as a request.
++_TRUE_TEXT = {"true", "t", "1", "yes", "y", "on"}
++
++
+ def converts(data):
+     """Whether a write with this body converts the lead.
+ 
+-    PATCH also takes `is_converted`.
++    PATCH also takes `is_converted`, as a JSON boolean or as text from a form.
+     """
+-    return data.get("status") == "converted" or bool(data.get("is_converted"))
++    flag = data.get("is_converted")
++    if isinstance(flag, str):
++        flag = flag.strip().lower() in _TRUE_TEXT
++    return data.get("status") == "converted" or bool(flag)
+ 
+ 
+ def update_lead(request, lead, data):
+diff --git a/tools/mutation/custom_mutants.py b/tools/mutation/custom_mutants.py
+index cc04e9a..881e7e8 100644
+--- a/tools/mutation/custom_mutants.py
++++ b/tools/mutation/custom_mutants.py
+@@ -148,7 +148,7 @@ OPERATORS = [
+     Operator(
+         "CM-15", "FR-10", "is_converted flag ignored by converts()",
+         "leads/updates.py",
+-        'return data.get("status") == "converted" or bool(data.get("is_converted"))',
++        'return data.get("status") == "converted" or bool(flag)',
+         'return data.get("status") == "converted"',
+         "PATCH {is_converted: true} would bypass the conversion refusal.",
+     ),
+-- 
+2.55.0.windows.5
+

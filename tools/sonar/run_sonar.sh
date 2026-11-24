@@ -11,12 +11,12 @@
 #     (the business-logic files of docs/team/00_system_and_scope.md s.7)
 #  4. scan both with sonarsource/sonar-scanner-cli, our coverage.xml imported,
 #     tests/team as test code
-#  7. read the gate status of the in-scope project from the API; exit 1 unless
-#     it is OK (this exit code is the CI gate)
 #  5. export metrics/issues/hotspots via the web API to
 #     docs/team/results/area1_sonar_metrics.json (+ raw API dumps)
 #  6. cyclomatic/cognitive complexity per function for the CC hand-calc via a
 #     probe project with rules S1541/S3776 at threshold 1/0
+#  7. read the gate status of the in-scope project from the API; exit 1 unless
+#     it is OK (this exit code is the CI gate)
 #
 # Inputs: docs/team/results/area1_coverage_all.xml (coverage.py Cobertura XML,
 # produced by scripts/team/run_all_area1.sh or the CI unit job).
@@ -34,7 +34,7 @@ ADMIN_PW="${SONAR_ADMIN_PASSWORD:-Area1-Local-Sonar-2026!}"
 OUT="docs/team/results"
 RAW="$OUT/area1_raw/sonar"
 mkdir -p "$RAW"
-PY="$(command -v python3 || command -v python)"
+PY="${PY:-$(command -v python3 || command -v python)}"   # on Windows: PY=python
 SCANNER_IMAGE="${SCANNER_IMAGE:-sonarsource/sonar-scanner-cli:latest}"
 GATE="Area1 Leads Gate"
 SCOPE_FILES="backend/leads/workflow.py,backend/leads/access.py,backend/leads/updates.py,backend/leads/services.py,backend/leads/source_rules.py,backend/leads/serializer.py,backend/common/permissions.py"

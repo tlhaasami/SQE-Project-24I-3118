@@ -1,0 +1,53 @@
+From ef02e6cc12ff85175ce4f07d2554e177dc1cfc86 Mon Sep 17 00:00:00 2001
+From: tlhaasami <tlhaasami@gmail.com>
+Date: Tue, 24 Nov 2026 23:48:33 +0500
+Subject: [PATCH 1/2] test(unit): DEF-A1-001 expected behaviour as a normal
+ test (red until fixed)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ tests/team/unit/test_def_a1_001_is_converted_text.py | 4 +---
+ tests/team/unit/test_fr08_fr09_updates.py            | 5 -----
+ 2 files changed, 1 insertion(+), 8 deletions(-)
+
+diff --git a/tests/team/unit/test_def_a1_001_is_converted_text.py b/tests/team/unit/test_def_a1_001_is_converted_text.py
+index 9aff6a4..4467bdf 100644
+--- a/tests/team/unit/test_def_a1_001_is_converted_text.py
++++ b/tests/team/unit/test_def_a1_001_is_converted_text.py
+@@ -8,8 +8,7 @@ the conversion branch and the lead is irreversibly converted (Account +
+ Contact + Opportunity created) although the client said *not* converted.
+ 
+ Expected (FR-08 / BR-03): the edit is applied and the status is unchanged.
+-Kept as a strict xfail until the fix (docs/team/ci_scenarios/fix_pr/) lands;
+-then the marker is removed and the test must pass.
++Regression test for the fix (docs/team/ci_scenarios/fix_pr/).
+ """
+ 
+ import pytest
+@@ -22,7 +21,6 @@ pytestmark = [pytest.mark.django_db, pytest.mark.unit]
+ 
+ @pytest.mark.req("FR-08", "BR-03")
+ @pytest.mark.technique("EP")
+-@pytest.mark.xfail(strict=True, reason="DEF-A1-001: is_converted='false' converts the lead")
+ def test_multipart_patch_with_is_converted_false_does_not_convert(admin_client, org_a, admin_user):
+     lead = Lead.objects.create(
+         org=org_a, created_by=admin_user, first_name="Keep", status="in process",
+diff --git a/tests/team/unit/test_fr08_fr09_updates.py b/tests/team/unit/test_fr08_fr09_updates.py
+index fd8ae49..0ffb797 100644
+--- a/tests/team/unit/test_fr08_fr09_updates.py
++++ b/tests/team/unit/test_fr08_fr09_updates.py
+@@ -39,11 +39,6 @@ def test_converts_decision_table(row, data, expected):
+ 
+ @pytest.mark.req("BR-03", "FR-08", "FR-10")
+ @pytest.mark.technique("EP")
+-@pytest.mark.xfail(
+-    strict=True,
+-    reason="DEF-A1-001: converts() uses bool() on is_converted, so the string "
+-    "'false' (multipart/form PATCH) counts as a conversion request",
+-)
+ @pytest.mark.parametrize("text", ["false", "False", "0"])
+ def test_converts_string_false_is_not_a_conversion(text):
+     assert converts({"is_converted": text}) is False
+-- 
+2.55.0.windows.5
+

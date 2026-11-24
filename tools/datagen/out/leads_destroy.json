@@ -1,6 +1,6 @@
 {
   "generated_from": "openapi/leads_api.yaml",
-  "spec_sha256_16": "86b24b06c75ebfcd",
+  "spec_sha256_16": "5a9d5064b006de27",
   "operation": "leads_destroy",
   "method": "DELETE",
   "path": "/api/leads/{id}/",

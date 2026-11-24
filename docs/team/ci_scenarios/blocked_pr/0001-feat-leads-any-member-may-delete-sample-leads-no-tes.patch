@@ -1,0 +1,28 @@
+From 4f950b841fb8ef43759b5bdef9d89d969c4ae82b Mon Sep 17 00:00:00 2001
+From: tlhaasami <tlhaasami@gmail.com>
+Date: Tue, 24 Nov 2026 23:48:55 +0500
+Subject: [PATCH] feat(leads): any member may delete sample leads (no tests:
+ expected to be BLOCKED by the gate)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ backend/leads/access.py | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/backend/leads/access.py b/backend/leads/access.py
+index c87c33e..15982af 100644
+--- a/backend/leads/access.py
++++ b/backend/leads/access.py
+@@ -37,6 +37,9 @@ def may_delete_lead(profile, lead):
+     """Narrower than reading or editing: admins (superusers included) and the
+     lead's creator. An assignee may open and edit a lead but not destroy it,
+     which includes merging it away into another lead."""
++    # Sample data seeded for a new org may be cleaned up by anyone.
++    if lead.is_sample:
++        return True
+     return is_org_admin(profile) or profile.user_id == lead.created_by_id
+ 
+ 
+-- 
+2.55.0.windows.5
+

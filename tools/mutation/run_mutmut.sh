@@ -21,7 +21,7 @@ if [ "${IN_CONTAINER:-0}" != "1" ]; then
   OUT_REL="docs/team/results/area1_raw/mutation"
   mkdir -p "$OUT_REL"
   export MSYS_NO_PATHCONV=1
-  docker run --rm --cpus "${MUTATION_CPUS:-4}" \
+  docker run --rm --cpus "${MUTATION_CPUS:-4}" --tmpfs /app \
     --mount "type=bind,source=${REPO},target=/src,readonly" \
     --mount "type=bind,source=${REPO}/${OUT_REL},target=/out" \
     -e IN_CONTAINER=1 -e SRC=/src -e OUT=/out -e MAX_CHILDREN="${MAX_CHILDREN:-4}" \
@@ -32,7 +32,7 @@ fi
 
 : "${SRC:?}" "${OUT:?}"
 WORK="${WORK:-/tmp/mutmut-work}"
-if [ -f /app/manage.py ] && [ "${SRC}/backend" != "/app" ]; then rm -rf /app; fi   # never import a stale backend
+if [ -f /app/manage.py ] && [ "${SRC}/backend" != "/app" ]; then echo "a backend at /app would shadow the copy; run with --tmpfs /app"; exit 2; fi
 rm -rf "$WORK"; mkdir -p "$WORK/tests/team"
 cp -a "$SRC/backend/." "$WORK/"
 rm -rf "$WORK/staticfiles" "$WORK/media" "$WORK/mutants"
