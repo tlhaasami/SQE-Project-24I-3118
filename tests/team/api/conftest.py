@@ -50,6 +50,7 @@ class Tracker:
     def __init__(self, admin):
         self.admin = admin
         self.leads, self.accounts, self.contacts, self.opps = [], [], [], []
+        self.mark = len(a2lib.CREATED)
 
     def lead(self, lead_id):
         if lead_id:
@@ -64,6 +65,11 @@ class Tracker:
                     bucket.append(body[key])
 
     def cleanup(self):
+        buckets = {"lead": self.leads, "opportunity_id": self.opps, "contact_id": self.contacts,
+                   "account_id": self.accounts}
+        for kind, rid in a2lib.CREATED[self.mark:]:
+            if rid not in buckets[kind]:
+                buckets[kind].append(rid)
         for lid in self.leads:
             r = self.admin.call("DELETE", f"/api/leads/{lid}/")
             if r.status == 500:

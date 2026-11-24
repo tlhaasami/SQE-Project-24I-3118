@@ -31,6 +31,8 @@ TIMEOUT = 60
 
 # (operationId, status) pairs observed during the run -> status-code coverage.
 OBSERVED = set()
+# (kind, id) of every record created through Client.call (see Tracker).
+CREATED = []
 
 
 def new_token():
@@ -97,6 +99,14 @@ class Client:
         r = Resp(requests.request(method, API + path, **kw))
         if op:
             OBSERVED.add((op, r.status))
+        # Safety net for teardown: remember EVERY record a request created,
+        # even when the test fails before it could register it.
+        if r.status == 200 and isinstance(r.json, dict):
+            if method == "POST" and path == "/api/leads/" and r.json.get("id"):
+                CREATED.append(("lead", r.json["id"]))
+            for key in ("opportunity_id", "contact_id", "account_id"):
+                if r.json.get(key):
+                    CREATED.append((key, r.json[key]))
         return r
 
     def get(self, path, params=None, op=None):
