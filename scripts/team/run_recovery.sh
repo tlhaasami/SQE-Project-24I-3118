@@ -37,7 +37,7 @@ if ! "${COMPOSE[@]}" exec -T backend python manage.py shell -c "from common.mode
   log "isolated stack seeded"
 fi
 python -m pytest -c tests/team/perf/isolated/pytest.ini tests/team/perf/isolated -v -s -rA \
-  --junitxml="$OUT/isolated_stack_junit.xml" > "$OUT/isolated_stack_pytest_output.txt" 2>&1
+  --junitxml="$(cd "$OUT" && (pwd -W 2>/dev/null || pwd))/isolated_stack_junit.xml" > "$OUT/isolated_stack_pytest_output.txt" 2>&1
 RC2=$?
 grep -E "PASSED|FAILED|ERROR|\[recovery\]|passed|failed" "$OUT/isolated_stack_pytest_output.txt" | tee -a "$OUT/run_recovery_console.txt"
 "${COMPOSE[@]}" logs --no-color --since 15m backend > "$OUT/isolated_backend_log_tail.txt" 2>&1
