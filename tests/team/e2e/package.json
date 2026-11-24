@@ -1,0 +1,11 @@
+{
+  "name": "sqe-team-e2e",
+  "private": true,
+  "description": "Team Playwright tests (W1/W2 use cases, accessibility, access matrix)",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.0"
+  }
+}

@@ -23,3 +23,16 @@ def test_admin_can_create_lead_in_process(admin_client):
     )
     assert resp.status_code == 200, resp.content
     assert Lead.objects.filter(email="smoke@example.com").count() == 1
+
+
+def test_conversion_runs_on_the_test_database(admin_client):
+    """Conversion needs Account/Contact/Opportunity tables and the org's deal
+    pipeline; proves the test DB (with or without --no-migrations) supports it."""
+    resp = admin_client.post(
+        "/api/leads/",
+        {"first_name": "Conv", "email": "conv@example.com", "status": "converted"},
+        format="json",
+    )
+    assert resp.status_code == 200, resp.content
+    assert resp.json()["message"] == "Lead Converted Successfully"
+    assert Lead.objects.get(email="conv@example.com").status == "converted"
