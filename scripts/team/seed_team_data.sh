@@ -18,6 +18,12 @@ if [[ "${1:-}" == "--tokens" ]]; then
   SCRIPT="scripts/team/mint_tokens.py"
 fi
 
+# Wait until the backend has migrated and serves requests (first start: ~2 min).
+for _ in $(seq 1 90); do
+  curl -fsS -o /dev/null http://localhost:8000/healthz/ 2>/dev/null && break
+  sleep 2
+done
+
 RAW="$(docker compose exec -T backend python manage.py shell < "$SCRIPT")"
 JSON="$(printf '%s\n' "$RAW" | sed -n '/^TEAM_SEED_JSON_BEGIN$/,/^TEAM_SEED_JSON_END$/p' | sed '1d;$d')"
 if [[ -z "$JSON" ]]; then

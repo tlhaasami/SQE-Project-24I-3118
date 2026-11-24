@@ -1,0 +1,887 @@
+{
+  "run_at_utc": "2026-11-24T18:10:55+00:00",
+  "api": "http://localhost:8000",
+  "results": [
+    {
+      "id": "V-01",
+      "rules": [
+        "FR-01"
+      ],
+      "actor": "user",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "Valid",
+        "last_name": "Lead",
+        "email": "w1.valid.fb09fb@example.com",
+        "company_name": "W1 Co",
+        "status": "assigned",
+        "probability": 20
+      },
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Lead Created Successfully\", \"id\": \"c94d9f59-7884-430d-a16b-558d7e2aad7e\"}",
+      "note": "USER creates a lead with valid data",
+      "result": "PASS"
+    },
+    {
+      "id": "V-01b",
+      "rules": [
+        "FR-01"
+      ],
+      "actor": "user",
+      "request": "GET /api/leads/c94d9f59-7884-430d-a16b-558d7e2aad7e/",
+      "body": null,
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"status\": \"assigned\", \"email\": \"w1.valid.fb09fb@example.com\", \"probability\": 20, \"created_by\": {\"id\": \"ef958edd-470e-4f46-94d7-09a6ed440db0\", \"email\": \"sqe.user@example.com\", \"name\": \"sqe.user\", \"profile_pic\": null}}",
+      "note": "read-back of the created lead",
+      "result": "PASS"
+    },
+    {
+      "id": "V-01c",
+      "rules": [
+        "FR-03",
+        "BR-02"
+      ],
+      "actor": "user2",
+      "request": "GET /api/leads/c94d9f59-7884-430d-a16b-558d7e2aad7e/",
+      "body": null,
+      "expected_status": 404,
+      "observed_status": 404,
+      "observed_body": "{\"detail\": \"No Lead matches the given query.\"}",
+      "note": "another USER cannot see the new lead",
+      "result": "PASS"
+    },
+    {
+      "id": "V-01d",
+      "rules": [
+        "FR-03",
+        "BR-02"
+      ],
+      "actor": "admin",
+      "request": "GET /api/leads/c94d9f59-7884-430d-a16b-558d7e2aad7e/",
+      "body": null,
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"lead_obj\": {\"id\": \"c94d9f59-7884-430d-a16b-558d7e2aad7e\", \"title\": null, \"salutation\": null, \"first_name\": \"Valid\", \"last_name\": \"Lead\", \"email\": \"w1.valid.fb09fb@example.com\", \"phone\": null, \"job_title\": null, \"website\": null, \"linkedin_url\": null, \"status\": \"assigned\", \"source\": null, \"source_detail\": \"\", \"source_ref\": \"\", \"industry\": null, \"rating\": null, \"opportunity_amount\": null, \"currency\": null, \"probability\": 20, \"close_date\": null, \"address_line\": null, \"city\": null, \"state\": null, \"postcode\": null, \"country\": null, \"assigned_to\": [], \"teams\": [], \"last_contacted\": null, \"next_foll",
+      "note": "ADMIN sees the new lead",
+      "result": "PASS"
+    },
+    {
+      "id": "V-02",
+      "rules": [
+        "FR-02"
+      ],
+      "actor": "anonymous",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "Anon"
+      },
+      "expected_status": 403,
+      "observed_status": 403,
+      "observed_body": "{\"detail\": \"Organization context is required. Please login again.\"}",
+      "note": "no JWT -> refused (observed 403 'Organization context is required', not 401)",
+      "result": "PASS"
+    },
+    {
+      "id": "V-03",
+      "rules": [
+        "FR-02"
+      ],
+      "actor": "anonymous",
+      "request": "GET /api/leads/",
+      "body": null,
+      "expected_status": 403,
+      "observed_status": 403,
+      "observed_body": "{\"detail\": \"Organization context is required. Please login again.\"}",
+      "note": "no JWT -> refused",
+      "result": "PASS"
+    },
+    {
+      "id": "V-03b",
+      "rules": [
+        "FR-02"
+      ],
+      "actor": "forged token",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "Forged"
+      },
+      "expected_status": 403,
+      "observed_status": 403,
+      "observed_body": "{\"detail\": \"Organization context is required. Please login again.\"}",
+      "note": "malformed bearer token -> refused",
+      "result": "PASS"
+    },
+    {
+      "id": "V-04",
+      "rules": [
+        "BR-01",
+        "FR-04"
+      ],
+      "actor": "user",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "Prob-1",
+        "email": "probm1.fb09fb@example.com",
+        "probability": -1
+      },
+      "expected_status": 400,
+      "observed_status": 400,
+      "observed_body": "{\"error\": true, \"errors\": {\"probability\": [\"Ensure this value is greater than or equal to 0.\"]}}",
+      "note": "probability = -1",
+      "result": "PASS"
+    },
+    {
+      "id": "V-05",
+      "rules": [
+        "BR-01",
+        "FR-04"
+      ],
+      "actor": "user",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "Prob0",
+        "email": "prob0.fb09fb@example.com",
+        "probability": 0
+      },
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Lead Created Successfully\", \"id\": \"013f5a1e-d82f-479d-a381-88d5c1b20192\"}",
+      "note": "probability = 0",
+      "result": "PASS"
+    },
+    {
+      "id": "V-06",
+      "rules": [
+        "BR-01",
+        "FR-04"
+      ],
+      "actor": "user",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "Prob1",
+        "email": "prob1.fb09fb@example.com",
+        "probability": 1
+      },
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Lead Created Successfully\", \"id\": \"09be5673-d728-480e-a08f-c4af53062f8c\"}",
+      "note": "probability = 1",
+      "result": "PASS"
+    },
+    {
+      "id": "V-07",
+      "rules": [
+        "BR-01",
+        "FR-04"
+      ],
+      "actor": "user",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "Prob99",
+        "email": "prob99.fb09fb@example.com",
+        "probability": 99
+      },
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Lead Created Successfully\", \"id\": \"793b5445-4e11-431f-995e-d32ab16ae100\"}",
+      "note": "probability = 99",
+      "result": "PASS"
+    },
+    {
+      "id": "V-08",
+      "rules": [
+        "BR-01",
+        "FR-04"
+      ],
+      "actor": "user",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "Prob100",
+        "email": "prob100.fb09fb@example.com",
+        "probability": 100
+      },
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Lead Created Successfully\", \"id\": \"805a0a82-0800-4119-af60-1b0f1d79bb01\"}",
+      "note": "probability = 100",
+      "result": "PASS"
+    },
+    {
+      "id": "V-09",
+      "rules": [
+        "BR-01",
+        "FR-04"
+      ],
+      "actor": "user",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "Prob101",
+        "email": "prob101.fb09fb@example.com",
+        "probability": 101
+      },
+      "expected_status": 400,
+      "observed_status": 400,
+      "observed_body": "{\"error\": true, \"errors\": {\"probability\": [\"Ensure this value is less than or equal to 100.\"]}}",
+      "note": "probability = 101",
+      "result": "PASS"
+    },
+    {
+      "id": "V-10",
+      "rules": [
+        "BR-01",
+        "FR-04"
+      ],
+      "actor": "user",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "Amt-0.01",
+        "email": "amtm0.01.fb09fb@example.com",
+        "opportunity_amount": "-0.01"
+      },
+      "expected_status": 400,
+      "observed_status": 400,
+      "observed_body": "{\"error\": true, \"errors\": {\"opportunity_amount\": [\"Ensure this value is greater than or equal to 0.\"]}}",
+      "note": "opportunity_amount = -0.01",
+      "result": "PASS"
+    },
+    {
+      "id": "V-11",
+      "rules": [
+        "BR-01",
+        "FR-04"
+      ],
+      "actor": "user",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "Amt0.00",
+        "email": "amt0.00.fb09fb@example.com",
+        "opportunity_amount": "0.00"
+      },
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Lead Created Successfully\", \"id\": \"f5f975ff-0f34-410f-bdec-1ed626288644\"}",
+      "note": "opportunity_amount = 0.00",
+      "result": "PASS"
+    },
+    {
+      "id": "V-12",
+      "rules": [
+        "BR-01",
+        "FR-04"
+      ],
+      "actor": "user",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "Amt0.01",
+        "email": "amt0.01.fb09fb@example.com",
+        "opportunity_amount": "0.01"
+      },
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Lead Created Successfully\", \"id\": \"92b3bed3-48b4-4937-99f8-2b3e256122f0\"}",
+      "note": "opportunity_amount = 0.01",
+      "result": "PASS"
+    },
+    {
+      "id": "V-13",
+      "rules": [
+        "BR-01",
+        "FR-04"
+      ],
+      "actor": "user",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "Amt9999999999.99",
+        "email": "amt9999999999.99.fb09fb@example.com",
+        "opportunity_amount": "9999999999.99"
+      },
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Lead Created Successfully\", \"id\": \"77d543c5-be56-4a85-bd1e-00a2db87f89f\"}",
+      "note": "opportunity_amount = 9999999999.99",
+      "result": "PASS"
+    },
+    {
+      "id": "V-14",
+      "rules": [
+        "BR-01",
+        "FR-04"
+      ],
+      "actor": "user",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "Amt10000000000.00",
+        "email": "amt10000000000.00.fb09fb@example.com",
+        "opportunity_amount": "10000000000.00"
+      },
+      "expected_status": 400,
+      "observed_status": 400,
+      "observed_body": "{\"error\": true, \"errors\": {\"opportunity_amount\": [\"Ensure that there are no more than 12 digits in total.\"]}}",
+      "note": "opportunity_amount = 10000000000.00",
+      "result": "PASS"
+    },
+    {
+      "id": "V-15",
+      "rules": [
+        "BR-04",
+        "FR-05"
+      ],
+      "actor": "user",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "Dup1",
+        "email": "dup.fb09fb@example.com"
+      },
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Lead Created Successfully\", \"id\": \"c681720b-644e-4a92-9ec1-2c31d959f1eb\"}",
+      "note": "first lead with this e-mail",
+      "result": "PASS"
+    },
+    {
+      "id": "V-16",
+      "rules": [
+        "BR-04",
+        "FR-05"
+      ],
+      "actor": "user",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "Dup2",
+        "email": "DUP.FB09FB@EXAMPLE.COM"
+      },
+      "expected_status": 400,
+      "observed_status": 400,
+      "observed_body": "{\"error\": true, \"errors\": {\"email\": [\"Another lead in this organisation already uses that email address.\"]}}",
+      "note": "same e-mail, different case -> refused",
+      "result": "PASS"
+    },
+    {
+      "id": "V-17",
+      "rules": [
+        "BR-04",
+        "FR-05"
+      ],
+      "actor": "admin",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "Dup3",
+        "email": "dup.fb09fb@example.com"
+      },
+      "expected_status": 400,
+      "observed_status": 400,
+      "observed_body": "{\"error\": true, \"errors\": {\"email\": [\"Another lead in this organisation already uses that email address.\"]}}",
+      "note": "same e-mail by another member of the org -> refused (org-wide rule)",
+      "result": "PASS"
+    },
+    {
+      "id": "V-18",
+      "rules": [
+        "BR-03",
+        "FR-06"
+      ],
+      "actor": "user",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "ConvNoEmail",
+        "status": "converted"
+      },
+      "expected_status": 400,
+      "observed_status": 400,
+      "observed_body": "{\"error\": true, \"errors\": {\"email\": [\"This field is required.\"]}}",
+      "note": "create directly as converted without e-mail -> email required",
+      "result": "PASS"
+    },
+    {
+      "id": "V-19",
+      "rules": [
+        "FR-06"
+      ],
+      "actor": "user",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "BadStatus",
+        "status": "won"
+      },
+      "expected_status": 400,
+      "observed_status": 400,
+      "observed_body": "{\"error\": true, \"errors\": {\"status\": [\"\\\"won\\\" is not a valid choice.\"]}}",
+      "note": "status outside LEAD_STATUS",
+      "result": "PASS"
+    },
+    {
+      "id": "V-20",
+      "rules": [
+        "FR-07"
+      ],
+      "actor": "user",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "BadSource",
+        "source": "no-such-source"
+      },
+      "expected_status": 400,
+      "observed_status": 400,
+      "observed_body": "{\"error\": true, \"errors\": {\"source\": [\"Choose one of your lead sources.\"]}}",
+      "note": "unknown lead source key",
+      "result": "PASS"
+    },
+    {
+      "id": "V-21",
+      "rules": [
+        "FR-07"
+      ],
+      "actor": "user",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "GoodSource",
+        "email": "src.fb09fb@example.com",
+        "source": "call"
+      },
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Lead Created Successfully\", \"id\": \"cde04c34-25fd-46d8-9dce-3c632177b815\"}",
+      "note": "default source key 'call'",
+      "result": "PASS"
+    },
+    {
+      "id": "V-22",
+      "rules": [
+        "FR-04"
+      ],
+      "actor": "user",
+      "request": "POST /api/leads/",
+      "body": {
+        "first_name": "BadEmail",
+        "email": "not-an-email"
+      },
+      "expected_status": 400,
+      "observed_status": 400,
+      "observed_body": "{\"error\": true, \"errors\": {\"email\": [\"Enter a valid email address.\"]}}",
+      "note": "malformed e-mail",
+      "result": "PASS"
+    },
+    {
+      "id": "V-30",
+      "rules": [
+        "BR-03",
+        "FR-08"
+      ],
+      "actor": "user",
+      "request": "PATCH /api/leads/2d09a157-8c1f-4514-b4e8-aee5cdb066c6/",
+      "body": {
+        "status": "assigned"
+      },
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Lead updated Successfully\"}",
+      "note": "in process -> assigned",
+      "result": "PASS"
+    },
+    {
+      "id": "V-31",
+      "rules": [
+        "BR-03",
+        "FR-08"
+      ],
+      "actor": "user",
+      "request": "PATCH /api/leads/2d09a157-8c1f-4514-b4e8-aee5cdb066c6/",
+      "body": {
+        "status": "closed"
+      },
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Lead updated Successfully\"}",
+      "note": "assigned -> closed",
+      "result": "PASS"
+    },
+    {
+      "id": "V-32",
+      "rules": [
+        "BR-03",
+        "FR-08"
+      ],
+      "actor": "user",
+      "request": "PATCH /api/leads/2d09a157-8c1f-4514-b4e8-aee5cdb066c6/",
+      "body": {
+        "status": "recycled"
+      },
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Lead updated Successfully\"}",
+      "note": "closed -> recycled (closed is reversible)",
+      "result": "PASS"
+    },
+    {
+      "id": "V-33",
+      "rules": [
+        "BR-03",
+        "FR-08"
+      ],
+      "actor": "user",
+      "request": "PATCH /api/leads/2d09a157-8c1f-4514-b4e8-aee5cdb066c6/",
+      "body": {
+        "status": "in process"
+      },
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Lead updated Successfully\"}",
+      "note": "recycled -> in process",
+      "result": "PASS"
+    },
+    {
+      "id": "V-34",
+      "rules": [
+        "BR-01",
+        "FR-09"
+      ],
+      "actor": "user",
+      "request": "PATCH /api/leads/2d09a157-8c1f-4514-b4e8-aee5cdb066c6/",
+      "body": {
+        "probability": 101
+      },
+      "expected_status": 400,
+      "observed_status": 400,
+      "observed_body": "{\"error\": true, \"errors\": {\"probability\": [\"Ensure this value is less than or equal to 100.\"]}}",
+      "note": "probability 101 on update",
+      "result": "PASS"
+    },
+    {
+      "id": "V-34b",
+      "rules": [
+        "FR-09"
+      ],
+      "actor": "user",
+      "request": "GET /api/leads/2d09a157-8c1f-4514-b4e8-aee5cdb066c6/",
+      "body": null,
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"status\": \"in process\", \"probability\": 50}",
+      "note": "read-back after rejected update: unchanged",
+      "result": "PASS"
+    },
+    {
+      "id": "V-35",
+      "rules": [
+        "BR-02",
+        "FR-11"
+      ],
+      "actor": "user",
+      "request": "PATCH /api/leads/e5c847e3-492e-4efd-9adc-06df0444c1a2/",
+      "body": {
+        "status": "converted"
+      },
+      "expected_status": 400,
+      "observed_status": 400,
+      "observed_body": "{\"error\": true, \"errors\": {\"email\": [\"This lead needs an email address before it can be converted. The contact record is created from it.\"]}}",
+      "note": "convert a lead with no e-mail -> refused",
+      "result": "PASS"
+    },
+    {
+      "id": "V-35b",
+      "rules": [
+        "BR-02",
+        "FR-11"
+      ],
+      "actor": "user",
+      "request": "GET /api/leads/e5c847e3-492e-4efd-9adc-06df0444c1a2/",
+      "body": null,
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"status\": \"assigned\"}",
+      "note": "read-back: still 'assigned'",
+      "result": "PASS"
+    },
+    {
+      "id": "V-36",
+      "rules": [
+        "BR-02",
+        "FR-12"
+      ],
+      "actor": "user2",
+      "request": "PATCH /api/leads/2d09a157-8c1f-4514-b4e8-aee5cdb066c6/",
+      "body": {
+        "status": "closed"
+      },
+      "expected_status": 404,
+      "observed_status": 404,
+      "observed_body": "{\"detail\": \"No Lead matches the given query.\"}",
+      "note": "another USER (not creator, not assignee) cannot update -> 404 (hidden)",
+      "result": "PASS"
+    },
+    {
+      "id": "V-37",
+      "rules": [
+        "BR-02",
+        "FR-12"
+      ],
+      "actor": "user",
+      "request": "GET /api/leads/980f824a-27f2-4d91-868c-fd07c45f7ec5/",
+      "body": null,
+      "expected_status": 404,
+      "observed_status": 404,
+      "observed_body": "{\"detail\": \"No Lead matches the given query.\"}",
+      "note": "USER cannot open the ADMIN's lead -> 404",
+      "result": "PASS"
+    },
+    {
+      "id": "V-38",
+      "rules": [
+        "BR-02",
+        "FR-12"
+      ],
+      "actor": "admin",
+      "request": "PATCH /api/leads/2d09a157-8c1f-4514-b4e8-aee5cdb066c6/",
+      "body": {
+        "probability": 60
+      },
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Lead updated Successfully\"}",
+      "note": "ADMIN can update any lead in the org",
+      "result": "PASS"
+    },
+    {
+      "id": "V-39",
+      "rules": [
+        "BR-03",
+        "FR-10"
+      ],
+      "actor": "user",
+      "request": "PATCH /api/leads/2d09a157-8c1f-4514-b4e8-aee5cdb066c6/",
+      "body": {
+        "status": "converted"
+      },
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Lead Converted Successfully\", \"account_id\": \"647e5254-6e56-4cf9-8219-8f979cc25023\", \"contact_id\": \"9c214a3c-79b4-46f9-8e5c-c9ccc5f7eb24\", \"opportunity_id\": \"e85381c8-017e-44a2-8e54-68268f23c2fc\"}",
+      "note": "convert (in process -> converted), lead has e-mail",
+      "result": "PASS"
+    },
+    {
+      "id": "V-39b",
+      "rules": [
+        "FR-10"
+      ],
+      "actor": "user",
+      "request": "GET /api/leads/2d09a157-8c1f-4514-b4e8-aee5cdb066c6/",
+      "body": null,
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"status\": \"converted\"}",
+      "note": "read-back: status converted",
+      "result": "PASS"
+    },
+    {
+      "id": "V-39c",
+      "rules": [
+        "FR-10"
+      ],
+      "actor": "user",
+      "request": "GET /api/accounts/647e5254-6e56-4cf9-8219-8f979cc25023/",
+      "body": null,
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"account_obj\": {\"id\": \"647e5254-6e56-4cf9-8219-8f979cc25023\", \"name\": \"Seed User Co\", \"email\": \"seed.user.lead@example.com\", \"phone\": null, \"website\": null, \"industry\": null, \"number_of_employees\": null, \"annual_revenue\": null, \"currency\": null, \"address_line\": null, \"city\": null, \"state\": null, \"p",
+      "note": "account created by the conversion exists",
+      "result": "PASS"
+    },
+    {
+      "id": "V-39d",
+      "rules": [
+        "FR-10"
+      ],
+      "actor": "user",
+      "request": "GET /api/leads/",
+      "body": null,
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"converted_lead_in_open_list\": false, \"open_count\": 11}",
+      "note": "converted lead leaves the working (open) list",
+      "result": "PASS"
+    },
+    {
+      "id": "V-40",
+      "rules": [
+        "BR-03",
+        "FR-10"
+      ],
+      "actor": "user",
+      "request": "PATCH /api/leads/2d09a157-8c1f-4514-b4e8-aee5cdb066c6/",
+      "body": {
+        "status": "converted"
+      },
+      "expected_status": 400,
+      "observed_status": 400,
+      "observed_body": "{\"error\": true, \"errors\": {\"status\": [\"This lead is already converted. Converting it again would create a second opportunity against the same account.\"]}}",
+      "note": "re-convert (converted -> converted) -> refused",
+      "result": "PASS"
+    },
+    {
+      "id": "V-41",
+      "rules": [
+        "BR-03",
+        "FR-10"
+      ],
+      "actor": "user",
+      "request": "PATCH /api/leads/2d09a157-8c1f-4514-b4e8-aee5cdb066c6/",
+      "body": {
+        "status": "assigned"
+      },
+      "expected_status": 400,
+      "observed_status": 400,
+      "observed_body": "{\"error\": true, \"errors\": {\"status\": [\"A converted lead cannot be changed back to 'assigned'. The account, contact and opportunity created by the conversion are not removed, so the lead would reopen with duplicates already downstream of it.\"]}}",
+      "note": "converted -> assigned -> refused (irreversible)",
+      "result": "PASS"
+    },
+    {
+      "id": "V-42",
+      "rules": [
+        "BR-03",
+        "FR-10"
+      ],
+      "actor": "user",
+      "request": "PUT /api/leads/2d09a157-8c1f-4514-b4e8-aee5cdb066c6/",
+      "body": {
+        "first_name": "Uma",
+        "email": "seed.user.lead@example.com",
+        "status": "in process"
+      },
+      "expected_status": 400,
+      "observed_status": 400,
+      "observed_body": "{\"error\": true, \"errors\": {\"status\": [\"A converted lead cannot be changed back to 'in process'. The account, contact and opportunity created by the conversion are not removed, so the lead would reopen with duplicates already downstream of it.\"]}}",
+      "note": "converted -> in process via PUT -> refused",
+      "result": "PASS"
+    },
+    {
+      "id": "V-43",
+      "rules": [
+        "BR-03",
+        "FR-10"
+      ],
+      "actor": "user",
+      "request": "PATCH /api/leads/2d09a157-8c1f-4514-b4e8-aee5cdb066c6/",
+      "body": {
+        "is_converted": true
+      },
+      "expected_status": 400,
+      "observed_status": 400,
+      "observed_body": "{\"error\": true, \"errors\": {\"status\": [\"This lead is already converted. Converting it again would create a second opportunity against the same account.\"]}}",
+      "note": "re-convert via is_converted flag -> refused",
+      "result": "PASS"
+    },
+    {
+      "id": "V-43b",
+      "rules": [
+        "BR-03"
+      ],
+      "actor": "user",
+      "request": "GET /api/opportunities/",
+      "body": null,
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"opportunities_count\": 1, \"names\": [\"Seed User Co - Uma User-Owned\"]}",
+      "note": "after the refused re-conversions the USER still sees exactly one deal (no duplicate)",
+      "result": "PASS"
+    },
+    {
+      "id": "V-44a",
+      "rules": [
+        "BR-02"
+      ],
+      "actor": "admin",
+      "request": "POST /api/accounts/",
+      "body": {
+        "name": "Locked Account Co"
+      },
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Account Created Successfully\", \"id\": \"c17cacb1-91bf-4309-9961-900c804d8a6c\"}",
+      "note": "setup: ADMIN-only account",
+      "result": "PASS"
+    },
+    {
+      "id": "V-44",
+      "rules": [
+        "BR-02",
+        "FR-11"
+      ],
+      "actor": "user",
+      "request": "PATCH /api/leads/ec79407f-d841-4f46-9f5b-bbd6fa8b401b/",
+      "body": {
+        "status": "converted"
+      },
+      "expected_status": 400,
+      "observed_status": 400,
+      "observed_body": "{\"error\": true, \"errors\": {\"status\": [\"An account named 'Locked Account Co' already exists and you don't have access to it. Ask an admin to convert this lead or give you access.\"]}}",
+      "note": "USER converts into an existing account they cannot open -> refused",
+      "result": "PASS"
+    },
+    {
+      "id": "V-45",
+      "rules": [
+        "BR-02",
+        "FR-11"
+      ],
+      "actor": "admin",
+      "request": "PATCH /api/leads/ec79407f-d841-4f46-9f5b-bbd6fa8b401b/",
+      "body": {
+        "status": "converted"
+      },
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Lead Converted Successfully\", \"account_id\": \"c17cacb1-91bf-4309-9961-900c804d8a6c\", \"contact_id\": \"a7207621-7c23-43b8-8877-7709ef0ca9ef\", \"opportunity_id\": \"5dcf16d4-13c5-4da8-8195-15ab58a37ce8\"}",
+      "note": "ADMIN converts the same lead -> allowed (admin can open the account)",
+      "result": "PASS"
+    },
+    {
+      "id": "V-46",
+      "rules": [
+        "BR-02",
+        "FR-12"
+      ],
+      "actor": "user2",
+      "request": "PATCH /api/leads/b4c0a984-fffd-48c6-ad4a-b6ac49d8e30c/",
+      "body": {
+        "status": "closed"
+      },
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Lead updated Successfully\"}",
+      "note": "assignee (USER2) can update the lead",
+      "result": "PASS"
+    },
+    {
+      "id": "V-47",
+      "rules": [
+        "BR-02",
+        "FR-13"
+      ],
+      "actor": "user2",
+      "request": "DELETE /api/leads/b4c0a984-fffd-48c6-ad4a-b6ac49d8e30c/",
+      "body": null,
+      "expected_status": 403,
+      "observed_status": 403,
+      "observed_body": "{\"error\": true, \"errors\": \"you don't have permission to delete this lead\"}",
+      "note": "assignee cannot delete -> 403",
+      "result": "PASS"
+    },
+    {
+      "id": "V-48",
+      "rules": [
+        "BR-02",
+        "FR-13"
+      ],
+      "actor": "admin",
+      "request": "DELETE /api/leads/b4c0a984-fffd-48c6-ad4a-b6ac49d8e30c/",
+      "body": null,
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": "{\"error\": false, \"message\": \"Lead deleted Successfully\"}",
+      "note": "ADMIN deletes -> 200",
+      "result": "PASS"
+    }
+  ]
+}

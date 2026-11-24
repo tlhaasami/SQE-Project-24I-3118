@@ -6,7 +6,7 @@
 #                                          # that org (leads, accounts, contacts,
 #                                          # deals...), then re-seed. ~5 s.
 #   bash scripts/team/reset_db.sh --hard   # hard reset: drop the Postgres volume,
-#                                          # re-run all migrations, re-seed. ~1-2 min.
+#                                          # re-run all migrations, re-seed. ~5 min.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"

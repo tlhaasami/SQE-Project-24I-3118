@@ -1,0 +1,58 @@
+{
+  "run_at": "2026-11-24T17:58:27.366Z",
+  "log": [
+    {
+      "step": "magic-link token read from DB",
+      "found": true
+    },
+    {
+      "step": "magic-link login landed",
+      "url": "http://localhost:5181/"
+    },
+    {
+      "step": "new lead page",
+      "url": "http://localhost:5181/leads/new",
+      "title": "BottleCRM v2"
+    },
+    {
+      "step": "W1 duplicate e-mail refused",
+      "url": "http://localhost:5181/leads/new?/create",
+      "shown": "The server refused this lead\nemail: Another lead in this organisation already uses that email address."
+    },
+    {
+      "step": "W1 created",
+      "url": "http://localhost:5181/leads/2521d221-2db9-400b-b41a-5a29859b5f4a"
+    },
+    {
+      "step": "W2 status saved",
+      "url": "http://localhost:5181/leads/2521d221-2db9-400b-b41a-5a29859b5f4a/edit?/save",
+      "api_status": "closed",
+      "alerts": ""
+    },
+    {
+      "step": "W2 converted",
+      "panel": "CONVERTED\n\nThe account, contact and deal are ready.\n\nView account\nView contact\nView deal"
+    },
+    {
+      "step": "W2 repeated convert POST",
+      "shown": "status: This lead is already converted. Converting it again would create a second opportunity against the same account."
+    },
+    {
+      "step": "W2 lead page after convert",
+      "alreadyConverted": true
+    },
+    {
+      "step": "W2 status select locked",
+      "disabled": true
+    },
+    {
+      "step": "convert disabled without e-mail",
+      "disabled": true
+    },
+    {
+      "step": "USER opens ADMIN lead",
+      "status": 404,
+      "url": "http://localhost:5181/leads/413653cf-658a-4f27-9edb-a9d6ad284b54"
+    }
+  ]
+}
