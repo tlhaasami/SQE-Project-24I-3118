@@ -79,3 +79,10 @@ openapi.json
 TODO.md
 .playwright-mcp
 .superpowers/
+
+# Team (SQE) local artefacts
+.venv-local/
+tests/team/.auth/
+tests/team/**/test-results/
+tests/team/**/playwright-report/
+tests/team/**/node_modules/

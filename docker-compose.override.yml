@@ -1,0 +1,9 @@
+# Team addition (not upstream). Auto-loaded by `docker compose`.
+# Mounts the team's tests and scripts into the backend container so the team
+# suites can run against the real backend code with the container's Python 3.12
+# environment:  docker compose exec backend bash -lc "cd /tests/team && pytest unit"
+services:
+  backend:
+    volumes:
+      - ./tests:/tests
+      - ./scripts:/scripts

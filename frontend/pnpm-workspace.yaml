@@ -12,3 +12,8 @@ overrides:
   # one breaking change makes insertion during iteration safe; typography only
   # removes nodes from a copied array, and the built CSS is byte-identical.
   'postcss-selector-parser@<7.1.6': '^7.1.6'
+# SQE team (local environment fix, not a product change): the default 60 s
+# fetch timeout aborted `pnpm install` in the Docker build on a slow link.
+fetchTimeout: 600000
+fetchRetries: 5
+networkConcurrency: 4

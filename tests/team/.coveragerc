@@ -1,0 +1,17 @@
+# Coverage for the business-logic module under test (see
+# docs/team/00_system_and_scope.md, "Business-logic module under test").
+# Paths are relative to the backend directory (/app in Docker).
+[run]
+branch = True
+include =
+    */leads/workflow.py
+    */leads/access.py
+    */leads/updates.py
+    */leads/services.py
+    */leads/source_rules.py
+    */leads/serializer.py
+
+[report]
+show_missing = True
+skip_covered = False
+precision = 2
