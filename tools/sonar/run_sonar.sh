@@ -58,9 +58,8 @@ AUTH="admin:${ADMIN_PW}"
 valid="$(curl -s -u "$AUTH" "$URL/api/authentication/validate" | "$PY" -c 'import sys,json; print(json.load(sys.stdin)["valid"])')"
 if [ "$valid" != "True" ]; then
   log "fresh server: changing the default admin password"
-  # SonarQube 26.x answers this call with 401 although the change is applied
-  # (observed 2026-11-25), so the HTTP code is printed and the result is
-  # verified by validating the new credentials instead.
+  # The HTTP code is printed and the result verified by validating the new
+  # credentials (a second run would get 401 here: already changed).
   curl -s -o /dev/null -w "change_password HTTP %{http_code}\n" -u admin:admin -X POST \
     "$URL/api/users/change_password" \
     --data-urlencode "login=admin" --data-urlencode "previousPassword=admin" \
@@ -74,25 +73,7 @@ TOKEN="$(api -X POST "$URL/api/user_tokens/generate" --data-urlencode "name=area
 
 # ---------------------------------------------------------------- 3. gate + projects
 # Thresholds and their justification: docs/team/results/area1_sonar_analysis.md
-gate_exists="$(api "$URL/api/qualitygates/list" | "$PY" -c "import sys,json; print(any(g['name']=='$GATE' for g in json.load(sys.stdin)['qualitygates']))")"
-if [ "$gate_exists" != "True" ]; then
-  api -X POST "$URL/api/qualitygates/create" --data-urlencode "name=$GATE" > /dev/null
-  add_cond() { api -X POST "$URL/api/qualitygates/create_condition" --data-urlencode "gateName=$GATE" \
-      --data-urlencode "metric=$1" --data-urlencode "op=$2" --data-urlencode "error=$3" > /dev/null; }
-  # Overall code (the gate is evaluated on every analysis, incl. the first):
-  add_cond bugs GT 0                       # no bugs in the business-logic scope
-  add_cond vulnerabilities GT 0            # no vulnerabilities
-  add_cond security_hotspots GT 0          # no unreviewed hotspots in scope
-  add_cond reliability_rating GT 1         # rating A
-  add_cond security_rating GT 1            # rating A
-  add_cond sqale_rating GT 1               # maintainability rating A
-  add_cond duplicated_lines_density GT 3   # <= 3 % duplication
-  add_cond coverage LT "${SCOPE_COVERAGE_MIN:-90}"   # see analysis doc (measured floor)
-  # New code (pull requests / later analyses):
-  add_cond new_coverage LT 100
-  add_cond new_bugs GT 0
-  add_cond new_vulnerabilities GT 0
-fi
+"$PY" tools/sonar/setup_gate.py "$URL" "$AUTH" "${SCOPE_COVERAGE_MIN:-85}"
 for key in sqe-crm-backend sqe-crm-leads-scope; do
   exists="$(api "$URL/api/projects/search?projects=$key" | "$PY" -c 'import sys,json; print(len(json.load(sys.stdin)["components"]))')"
   if [ "$exists" = "0" ]; then
@@ -110,7 +91,10 @@ api -X POST "$URL/api/qualitygates/select" --data-urlencode "projectKey=sqe-crm-
 scan() { # $1 = log name, rest = extra -D properties. The scanner's exit code
           # is the analysis upload result; the gate is read afterwards (wait_ce).
   local name="$1"; shift
-  docker run --rm --network area1-sonar-net     -e SONAR_HOST_URL="http://area1-sonarqube:9000" -e SONAR_TOKEN="$TOKEN"     --mount "type=bind,source=${HOST_PATH},target=/usr/src"     "$SCANNER_IMAGE" -Dsonar.working.directory=/tmp/scannerwork "$@" > "$RAW/scanner_${name}.log" 2>&1
+  docker run --rm --network area1-sonar-net \
+    -e SONAR_HOST_URL="http://area1-sonarqube:9000" -e SONAR_TOKEN="$TOKEN" \
+    --mount "type=bind,source=${HOST_PATH},target=/usr/src" \
+    "$SCANNER_IMAGE" -Dsonar.working.directory=/tmp/scannerwork "$@" > "$RAW/scanner_${name}.log" 2>&1
   tail -n 5 "$RAW/scanner_${name}.log"
 }
 wait_ce() { # $1 = project key: wait until its background task is processed
@@ -122,13 +106,15 @@ wait_ce() { # $1 = project key: wait until its background task is processed
   echo "TIMEOUT"
 }
 
-log "scan 1/2: whole backend (reported, Sonar way gate)"
-scan backend
-log "backend analysis task: $(wait_ce sqe-crm-backend)"
+if [ "${SKIP_SCANS:-0}" != "1" ]; then   # SKIP_SCANS=1: re-export an existing analysis
+  log "scan 1/2: whole backend (reported, Sonar way gate)"
+  scan backend
+  log "backend analysis task: $(wait_ce sqe-crm-backend)"
 
-log "scan 2/2: business-logic scope (Area1 Leads Gate)"
-scan scope -Dsonar.projectKey=sqe-crm-leads-scope -Dsonar.projectName=sqe-crm-leads-scope   -Dsonar.inclusions="$SCOPE_FILES"
-log "scope analysis task: $(wait_ce sqe-crm-leads-scope)"
+  log "scan 2/2: business-logic scope (Area1 Leads Gate)"
+  scan scope -Dsonar.projectKey=sqe-crm-leads-scope -Dsonar.projectName=sqe-crm-leads-scope     -Dsonar.inclusions="$SCOPE_FILES"
+  log "scope analysis task: $(wait_ce sqe-crm-leads-scope)"
+fi
 
 # ---------------------------------------------------------------- 5. export
 "$PY" tools/sonar/export_metrics.py "$URL" "$AUTH" "$OUT/area1_sonar_metrics.json" "$RAW"

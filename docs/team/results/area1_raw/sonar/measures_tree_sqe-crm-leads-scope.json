@@ -1,0 +1,292 @@
+{
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 500,
+    "total": 7
+  },
+  "baseComponent": {
+    "key": "sqe-crm-leads-scope",
+    "name": "sqe-crm-leads-scope",
+    "qualifier": "TRK",
+    "measures": []
+  },
+  "components": [
+    {
+      "key": "sqe-crm-leads-scope:backend/leads/serializer.py",
+      "name": "serializer.py",
+      "qualifier": "FIL",
+      "path": "backend/leads/serializer.py",
+      "language": "py",
+      "measures": [
+        {
+          "metric": "branch_coverage",
+          "value": "60.0",
+          "bestValue": false
+        },
+        {
+          "metric": "cognitive_complexity",
+          "value": "25",
+          "bestValue": false
+        },
+        {
+          "metric": "complexity",
+          "value": "42"
+        },
+        {
+          "metric": "coverage",
+          "value": "79.5",
+          "bestValue": false
+        },
+        {
+          "metric": "functions",
+          "value": "18"
+        },
+        {
+          "metric": "line_coverage",
+          "value": "82.8",
+          "bestValue": false
+        },
+        {
+          "metric": "ncloc",
+          "value": "396"
+        }
+      ]
+    },
+    {
+      "key": "sqe-crm-leads-scope:backend/leads/services.py",
+      "name": "services.py",
+      "qualifier": "FIL",
+      "path": "backend/leads/services.py",
+      "language": "py",
+      "measures": [
+        {
+          "metric": "branch_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "cognitive_complexity",
+          "value": "38",
+          "bestValue": false
+        },
+        {
+          "metric": "complexity",
+          "value": "34"
+        },
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "functions",
+          "value": "4"
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "ncloc",
+          "value": "160"
+        }
+      ]
+    },
+    {
+      "key": "sqe-crm-leads-scope:backend/common/permissions.py",
+      "name": "permissions.py",
+      "qualifier": "FIL",
+      "path": "backend/common/permissions.py",
+      "language": "py",
+      "measures": [
+        {
+          "metric": "branch_coverage",
+          "value": "38.9",
+          "bestValue": false
+        },
+        {
+          "metric": "cognitive_complexity",
+          "value": "14",
+          "bestValue": false
+        },
+        {
+          "metric": "complexity",
+          "value": "21"
+        },
+        {
+          "metric": "coverage",
+          "value": "51.7",
+          "bestValue": false
+        },
+        {
+          "metric": "functions",
+          "value": "7"
+        },
+        {
+          "metric": "line_coverage",
+          "value": "57.1",
+          "bestValue": false
+        },
+        {
+          "metric": "ncloc",
+          "value": "42"
+        }
+      ]
+    },
+    {
+      "key": "sqe-crm-leads-scope:backend/leads/updates.py",
+      "name": "updates.py",
+      "qualifier": "FIL",
+      "path": "backend/leads/updates.py",
+      "language": "py",
+      "measures": [
+        {
+          "metric": "branch_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "cognitive_complexity",
+          "value": "23",
+          "bestValue": false
+        },
+        {
+          "metric": "complexity",
+          "value": "17"
+        },
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "functions",
+          "value": "2"
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "ncloc",
+          "value": "76"
+        }
+      ]
+    },
+    {
+      "key": "sqe-crm-leads-scope:backend/leads/source_rules.py",
+      "name": "source_rules.py",
+      "qualifier": "FIL",
+      "path": "backend/leads/source_rules.py",
+      "language": "py",
+      "measures": [
+        {
+          "metric": "branch_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "cognitive_complexity",
+          "value": "10",
+          "bestValue": false
+        },
+        {
+          "metric": "complexity",
+          "value": "10"
+        },
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "functions",
+          "value": "1"
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "ncloc",
+          "value": "38"
+        }
+      ]
+    },
+    {
+      "key": "sqe-crm-leads-scope:backend/leads/access.py",
+      "name": "access.py",
+      "qualifier": "FIL",
+      "path": "backend/leads/access.py",
+      "language": "py",
+      "measures": [
+        {
+          "metric": "branch_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "cognitive_complexity",
+          "value": "4",
+          "bestValue": false
+        },
+        {
+          "metric": "complexity",
+          "value": "7"
+        },
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "functions",
+          "value": "3"
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "ncloc",
+          "value": "19"
+        }
+      ]
+    },
+    {
+      "key": "sqe-crm-leads-scope:backend/leads/workflow.py",
+      "name": "workflow.py",
+      "qualifier": "FIL",
+      "path": "backend/leads/workflow.py",
+      "language": "py",
+      "measures": [
+        {
+          "metric": "complexity",
+          "value": "0"
+        },
+        {
+          "metric": "coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "functions",
+          "value": "0"
+        },
+        {
+          "metric": "line_coverage",
+          "value": "100.0",
+          "bestValue": true
+        },
+        {
+          "metric": "ncloc",
+          "value": "3"
+        }
+      ]
+    }
+  ]
+}

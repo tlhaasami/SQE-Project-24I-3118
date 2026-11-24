@@ -1,0 +1,22 @@
+2026-11-25T01:15:04+05:00
+ Container area1-sonarqube Running 
+[20:15:05] waiting for SonarQube at http://localhost:9000
+[20:15:06] SonarQube 26.11.0.134175 is UP
+normalised 1126 file entries -> source /usr/src/backend
+wrote docs/team/results/area1_sonar_metrics.json
+sqe-crm-backend {'ncloc': '69904', 'complexity': '10550', 'cognitive_complexity': '9837', 'coverage': '31.1', 'bugs': '18', 'vulnerabilities': '160', 'code_smells': '18', 'security_hotspots': '0', 'duplicated_lines_density': '1.5', 'sqale_index': '250', 'alert_status': 'OK'}
+sqe-crm-leads-scope {'ncloc': '734', 'complexity': '131', 'cognitive_complexity': '114', 'coverage': '86.2', 'bugs': '0', 'vulnerabilities': '0', 'code_smells': '1', 'security_hotspots': '0', 'duplicated_lines_density': '0.0', 'sqale_index': '10', 'alert_status': 'OK'}
+[20:15:12] CC probe: per-function cyclomatic (S1541>1) and cognitive (S3776>0) on serializer.py
+20:18:22.012 INFO  More about the report processing at http://area1-sonarqube:9000/api/ce/task?id=d44adc11-0596-4b5f-8eb1-56c40b4d513f
+20:18:22.175 INFO  Analysis total time: 3:03.151 min
+20:18:22.177 INFO  SonarScanner Engine completed successfully
+20:18:22.250 INFO  EXECUTION SUCCESS
+20:18:22.251 INFO  Total time: 3:08.452s
+[20:18:27] cc probe task: SUCCESS
+[20:18:29] quality gate: sqe-crm-leads-scope=OK (decides), sqe-crm-backend=OK (reported)
+gate status: OK
+  OK    bugs                         GT 0  actual=0
+  OK    vulnerabilities              GT 0  actual=0
+Quality gate passed for sqe-crm-leads-scope
+exit=0
+2026-11-25T01:18:29+05:00

@@ -1,0 +1,87 @@
+{
+  "total": 1,
+  "p": 1,
+  "ps": 500,
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 500,
+    "total": 1
+  },
+  "effortTotal": 10,
+  "issues": [
+    {
+      "key": "9fdb94f1-eb6b-4f98-9594-7da01fbc55b2",
+      "rule": "typescript:S2699",
+      "severity": "BLOCKER",
+      "component": "sqe-crm-leads-scope:tests/team/security/session_controls.spec.ts",
+      "project": "sqe-crm-leads-scope",
+      "line": 74,
+      "hash": "fc7b708e77cc67eea1217a86f4c3d8db",
+      "textRange": {
+        "startLine": 74,
+        "endLine": 74,
+        "startOffset": 0,
+        "endOffset": 4
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add at least one assertion to this test case.",
+      "effort": "10min",
+      "debt": "10min",
+      "tags": [
+        "chai",
+        "type-dependent",
+        "mocha",
+        "jasmine",
+        "jest",
+        "cypress",
+        "node",
+        "sinon",
+        "tests",
+        "playwright",
+        "editable-source",
+        "bun",
+        "supertest",
+        "vitest"
+      ],
+      "creationDate": "2026-11-24T18:30:33+0000",
+      "updateDate": "2026-11-24T20:09:55+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TESTED",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "BLOCKER"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    }
+  ],
+  "components": [
+    {
+      "key": "sqe-crm-leads-scope:tests/team/security/session_controls.spec.ts",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "session_controls.spec.ts",
+      "longName": "tests/team/security/session_controls.spec.ts",
+      "path": "tests/team/security/session_controls.spec.ts"
+    },
+    {
+      "key": "sqe-crm-leads-scope",
+      "enabled": true,
+      "qualifier": "TRK",
+      "name": "sqe-crm-leads-scope",
+      "longName": "sqe-crm-leads-scope"
+    }
+  ],
+  "facets": []
+}

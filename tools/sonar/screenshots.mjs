@@ -15,14 +15,14 @@ const OUT = "docs/team/results/area1_raw/sonar/screenshots";
 mkdirSync(OUT, { recursive: true });
 
 const pages = [
-  ["01_scope_overview", "/dashboard?id=sqe-crm-leads-scope"],
+  ["01_scope_overview", "/summary/overall?id=sqe-crm-leads-scope"],
   ["02_scope_measures_complexity", "/component_measures?id=sqe-crm-leads-scope&metric=complexity&view=list"],
   ["03_scope_issues", "/project/issues?id=sqe-crm-leads-scope&resolved=false"],
   ["04_scope_hotspots", "/security_hotspots?id=sqe-crm-leads-scope"],
-  ["05_backend_overview", "/dashboard?id=sqe-crm-backend"],
+  ["05_backend_overview", "/summary/overall?id=sqe-crm-backend"],
   ["06_backend_measures_maintainability", "/component_measures?id=sqe-crm-backend&metric=Maintainability"],
   ["07_backend_issues_leads", "/project/issues?id=sqe-crm-backend&resolved=false&directories=backend%2Fleads"],
-  ["08_quality_gate", "/quality_gates"],
+  ["08_quality_gate", "/quality_gates/show/Area1%20Leads%20Gate"],
   ["09_ccprobe_issues", "/project/issues?id=area1-cc-probe&resolved=false&files=backend%2Fleads%2Fserializer.py"],
 ];
 

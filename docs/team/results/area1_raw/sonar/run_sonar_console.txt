@@ -1,0 +1,47 @@
+2026-11-25T01:18:42+05:00
+ Container area1-sonarqube Running 
+[20:18:43] waiting for SonarQube at http://localhost:9000
+[20:18:43] SonarQube 26.11.0.134175 is UP
+  condition new_violations                   GT 0
+  condition new_coverage                     LT 100
+  condition new_duplicated_lines_density     GT 3
+  condition new_security_hotspots_reviewed   LT 100
+  condition bugs                             GT 0
+  condition vulnerabilities                  GT 0
+  condition reliability_rating               GT 1
+  condition security_rating                  GT 1
+  condition sqale_rating                     GT 1
+  condition security_hotspots_reviewed       LT 100
+  condition duplicated_lines_density         GT 3
+  condition coverage                         LT 85
+normalised 1126 file entries -> source /usr/src/backend
+[20:18:48] scan 1/2: whole backend (reported, Sonar way gate)
+20:23:06.582 INFO  More about the report processing at http://area1-sonarqube:9000/api/ce/task?id=4b95d192-a924-46bd-a696-7768cd02c50a
+20:23:06.817 INFO  Analysis total time: 4:11.078 min
+20:23:06.820 INFO  SonarScanner Engine completed successfully
+20:23:06.897 INFO  EXECUTION SUCCESS
+20:23:06.898 INFO  Total time: 4:16.425s
+[20:23:15] backend analysis task: SUCCESS
+[20:23:15] scan 2/2: business-logic scope (Area1 Leads Gate)
+20:27:08.113 INFO  More about the report processing at http://area1-sonarqube:9000/api/ce/task?id=a68d29c4-3a95-49c2-985e-36bd56dbde36
+20:27:08.267 INFO  Analysis total time: 3:46.452 min
+20:27:08.271 INFO  SonarScanner Engine completed successfully
+20:27:08.343 INFO  EXECUTION SUCCESS
+20:27:08.344 INFO  Total time: 3:51.808s
+[20:27:13] scope analysis task: SUCCESS
+wrote docs/team/results/area1_sonar_metrics.json
+sqe-crm-backend {'ncloc': '69904', 'complexity': '10550', 'cognitive_complexity': '9837', 'coverage': '31.1', 'bugs': '18', 'vulnerabilities': '160', 'code_smells': '18', 'security_hotspots': '0', 'duplicated_lines_density': '1.5', 'sqale_index': '250', 'alert_status': 'OK'}
+sqe-crm-leads-scope {'ncloc': '734', 'complexity': '131', 'cognitive_complexity': '114', 'coverage': '86.2', 'bugs': '0', 'vulnerabilities': '0', 'code_smells': '1', 'security_hotspots': '0', 'duplicated_lines_density': '0.0', 'sqale_index': '10', 'alert_status': 'OK'}
+[20:27:17] quality gate: sqe-crm-leads-scope=OK (decides), sqe-crm-backend=OK (reported)
+gate status: OK
+  OK    reliability_rating           GT 1  actual=1
+  OK    security_rating              GT 1  actual=1
+  OK    sqale_rating                 GT 1  actual=1
+  OK    coverage                     LT 85  actual=86.2
+  OK    duplicated_lines_density     GT 3  actual=0.0
+  OK    bugs                         GT 0  actual=0
+  OK    new_violations               GT 0  actual=0
+  OK    vulnerabilities              GT 0  actual=0
+Quality gate passed for sqe-crm-leads-scope
+exit=0
+2026-11-25T01:27:17+05:00

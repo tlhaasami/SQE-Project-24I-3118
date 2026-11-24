@@ -41,7 +41,17 @@ def get(path, **params):
         return json.load(r)
 
 
+def _scrub(obj):
+    """Drop personal data (SCM author e-mails) from the raw API dumps."""
+    if isinstance(obj, dict):
+        return {k: _scrub(v) for k, v in obj.items() if k not in ("author", "assignee", "email")}
+    if isinstance(obj, list):
+        return [_scrub(v) for v in obj]
+    return obj
+
+
 def dump(name, data):
+    data = _scrub(data)
     with open(os.path.join(RAW, name), "w", encoding="utf-8") as fh:
         json.dump(data, fh, indent=2)
 
@@ -63,7 +73,7 @@ for key in ("sqe-crm-backend", "sqe-crm-leads-scope"):
     leads_files = {p: v for p, v in files.items() if p.startswith("backend/leads/") or p == "backend/common/permissions.py"}
     issues = get("/api/issues/search", componentKeys=key, ps=500, resolved="false")
     dump(f"issues_{key}.json", issues)
-    hotspots = get("/api/hotspots/search", projectKey=key, ps=500)
+    hotspots = get("/api/hotspots/search", project=key, ps=500)
     dump(f"hotspots_{key}.json", hotspots)
     by_type, by_sev = {}, {}
     for i in issues["issues"]:

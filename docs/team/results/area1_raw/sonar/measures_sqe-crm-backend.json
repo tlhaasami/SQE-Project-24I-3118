@@ -1,0 +1,154 @@
+{
+  "component": {
+    "key": "sqe-crm-backend",
+    "name": "SQE Django-CRM backend (baseline f63fe8cf + team tests)",
+    "qualifier": "TRK",
+    "measures": [
+      {
+        "metric": "complexity",
+        "value": "10550"
+      },
+      {
+        "metric": "duplicated_lines_density",
+        "value": "1.5",
+        "bestValue": false
+      },
+      {
+        "metric": "duplicated_lines",
+        "value": "1516",
+        "bestValue": false
+      },
+      {
+        "metric": "functions",
+        "value": "2922"
+      },
+      {
+        "metric": "security_remediation_effort",
+        "value": "1640",
+        "bestValue": false
+      },
+      {
+        "metric": "classes",
+        "value": "1216"
+      },
+      {
+        "metric": "statements",
+        "value": "35615"
+      },
+      {
+        "metric": "sqale_index",
+        "value": "250",
+        "bestValue": false
+      },
+      {
+        "metric": "sqale_rating",
+        "value": "1.0",
+        "bestValue": true
+      },
+      {
+        "metric": "bugs",
+        "value": "18",
+        "bestValue": false
+      },
+      {
+        "metric": "lines_to_cover",
+        "value": "34949"
+      },
+      {
+        "metric": "uncovered_conditions",
+        "value": "9621",
+        "bestValue": false
+      },
+      {
+        "metric": "branch_coverage",
+        "value": "4.0",
+        "bestValue": false
+      },
+      {
+        "metric": "ncloc",
+        "value": "69904"
+      },
+      {
+        "metric": "reliability_remediation_effort",
+        "value": "57",
+        "bestValue": false
+      },
+      {
+        "metric": "line_coverage",
+        "value": "38.9",
+        "bestValue": false
+      },
+      {
+        "metric": "lines",
+        "value": "98749"
+      },
+      {
+        "metric": "coverage",
+        "value": "31.1",
+        "bestValue": false
+      },
+      {
+        "metric": "reliability_rating",
+        "value": "3.0",
+        "bestValue": false
+      },
+      {
+        "metric": "code_smells",
+        "value": "18",
+        "bestValue": false
+      },
+      {
+        "metric": "security_rating",
+        "value": "4.0",
+        "bestValue": false
+      },
+      {
+        "metric": "sqale_debt_ratio",
+        "value": "0.0",
+        "bestValue": true
+      },
+      {
+        "metric": "security_hotspots",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "security_review_rating",
+        "value": "1.0",
+        "bestValue": true
+      },
+      {
+        "metric": "alert_status",
+        "value": "OK"
+      },
+      {
+        "metric": "uncovered_lines",
+        "value": "21369",
+        "bestValue": false
+      },
+      {
+        "metric": "cognitive_complexity",
+        "value": "9837",
+        "bestValue": false
+      },
+      {
+        "metric": "duplicated_blocks",
+        "value": "80",
+        "bestValue": false
+      },
+      {
+        "metric": "files",
+        "value": "420"
+      },
+      {
+        "metric": "vulnerabilities",
+        "value": "160",
+        "bestValue": false
+      },
+      {
+        "metric": "conditions_to_cover",
+        "value": "10018"
+      }
+    ]
+  }
+}
