@@ -208,7 +208,9 @@
   margin-left: auto;
   font-family: var(--v2-mono);
   font-size: 11px;
-  color: var(--v2-slate);
+  /* Slate alone is 4.39:1 on the active row's stone-100 (WCAG 1.4.3 needs
+     4.5:1 for 11px text). Pulled 40% toward ink: 7.5:1 (DEF-A3A-003). */
+  color: color-mix(in srgb, var(--v2-slate) 60%, var(--v2-ink));
 }
 .v2-link:hover {
   background: var(--v2-line-soft);
@@ -800,7 +802,9 @@ a.v2-setting:hover {
   font-weight: 650;
   flex: none;
   background: var(--v2-line);
-  color: var(--v2-slate);
+  /* Slate on stone-200 is 3.82:1; the initials are visible text, so 1.4.3
+     applies even though the chip is aria-hidden. 6.5:1 (DEF-A3A-003). */
+  color: color-mix(in srgb, var(--v2-slate) 60%, var(--v2-ink));
 }
 
 /* ── right rail ───────────────────────────────────────────────────────── */

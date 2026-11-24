@@ -551,13 +551,15 @@
     <dl class="v2-kv">
       <dt>Email</dt>
       <dd style="font-size:12px">
-        {#if lead.email}<a href="mailto:{lead.email}" style="color:inherit">{lead.email}</a>{:else},
-        {/if}
+        <!-- Was a stray "," (read aloud as "comma"); the comment above promises
+             an em dash (DEF-A3A-001). -->
+        {#if lead.email}<a href="mailto:{lead.email}" style="color:inherit">{lead.email}</a
+          >{:else}—{/if}
       </dd>
       <dt>Phone</dt>
       <dd class="v2-num" style="font-size:12px">
-        {#if lead.phone}<a href="tel:{lead.phone}" style="color:inherit">{lead.phone}</a>{:else},
-        {/if}
+        {#if lead.phone}<a href="tel:{lead.phone}" style="color:inherit">{lead.phone}</a
+          >{:else}—{/if}
       </dd>
       <dt>Website</dt>
       <dd style="font-size:12px">

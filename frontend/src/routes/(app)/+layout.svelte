@@ -87,7 +87,10 @@
     objects={objectNavItems(data.customObjects)}
     onsearch={() => (paletteOpen = true)}
   />
-  <div class="v2-main">
+  <!-- <main>, not <div>: the app shell had no main landmark, so screen-reader
+       users could not jump past the sidebar to the page content (axe
+       landmark-one-main + region, Lighthouse landmark-one-main; DEF-A3A-002). -->
+  <main class="v2-main">
     <!-- Phone top bar. The sidebar is hidden below 768px; this replaces the
          org mark and the search affordance it carried. -->
     <div class="v2-mobile-top">
@@ -133,7 +136,7 @@
         </a>
       {/each}
     </nav>
-  </div>
+  </main>
 
   <!-- Both live inside .v2-root so they inherit the scoped tokens; both are
        position:fixed, so the shell's overflow:hidden does not clip them. -->

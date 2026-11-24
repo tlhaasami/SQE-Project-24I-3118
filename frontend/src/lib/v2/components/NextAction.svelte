@@ -27,6 +27,12 @@
   } = $props();
 
   let accent = $derived(tone === 'rust' ? 'var(--v2-rust)' : 'var(--v2-ember)');
+  // The 10px label as text: ember on its own 9% tint is 3.05:1, below the
+  // 4.5:1 WCAG 1.4.3 needs. Mixed 30% toward ink it is 4.99:1 and still reads
+  // as ember (DEF-A3A-003). Rust already passes and is left alone.
+  let labelColor = $derived(
+    tone === 'rust' ? 'var(--v2-rust)' : 'color-mix(in srgb, var(--v2-ember) 70%, var(--v2-ink))'
+  );
 </script>
 
 <div
@@ -36,7 +42,7 @@
     : ''}
 >
   <div class="v2-next-body">
-    <div class="v2-label" style="color:{accent}">{label}</div>
+    <div class="v2-label" style="color:{labelColor}">{label}</div>
     <div class="v2-next-text">{text}</div>
   </div>
   {#if action && href}
