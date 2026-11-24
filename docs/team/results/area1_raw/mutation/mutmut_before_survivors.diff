@@ -1,0 +1,2964 @@
+### common.permissions.x_is_org_admin__mutmut_24  [survived]
+# common.permissions.x_is_org_admin__mutmut_24: survived
+--- common/permissions.py
++++ common/permissions.py
+@@ -40,4 +40,4 @@
+     if getattr(profile, "role", None) == "ADMIN":
+         return True
+     user = getattr(profile, "user", None)
+-    return getattr(user, "is_superuser", False) is True
++    return getattr(user, "is_superuser", None) is True
+
+### common.permissions.x_may_configure__mutmut_1  [not checked]
+# common.permissions.x_may_configure__mutmut_1: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -8,4 +8,4 @@
+     a leaked app key cannot reconfigure the org. A configuration write checks
+     this; a read, and an admin-only action on a record, checks ``is_org_admin``.
+     """
+-    return is_org_admin(profile) and not getattr(profile, "is_app", False)
++    return is_org_admin(profile) or not getattr(profile, "is_app", False)
+
+### common.permissions.x_may_configure__mutmut_2  [not checked]
+# common.permissions.x_may_configure__mutmut_2: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -8,4 +8,4 @@
+     a leaked app key cannot reconfigure the org. A configuration write checks
+     this; a read, and an admin-only action on a record, checks ``is_org_admin``.
+     """
+-    return is_org_admin(profile) and not getattr(profile, "is_app", False)
++    return is_org_admin(None) and not getattr(profile, "is_app", False)
+
+### common.permissions.x_may_configure__mutmut_3  [not checked]
+# common.permissions.x_may_configure__mutmut_3: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -8,4 +8,4 @@
+     a leaked app key cannot reconfigure the org. A configuration write checks
+     this; a read, and an admin-only action on a record, checks ``is_org_admin``.
+     """
+-    return is_org_admin(profile) and not getattr(profile, "is_app", False)
++    return is_org_admin(profile) and getattr(profile, "is_app", False)
+
+### common.permissions.x_may_configure__mutmut_4  [not checked]
+# common.permissions.x_may_configure__mutmut_4: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -8,4 +8,4 @@
+     a leaked app key cannot reconfigure the org. A configuration write checks
+     this; a read, and an admin-only action on a record, checks ``is_org_admin``.
+     """
+-    return is_org_admin(profile) and not getattr(profile, "is_app", False)
++    return is_org_admin(profile) and not getattr(None, "is_app", False)
+
+### common.permissions.x_may_configure__mutmut_5  [not checked]
+# common.permissions.x_may_configure__mutmut_5: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -8,4 +8,4 @@
+     a leaked app key cannot reconfigure the org. A configuration write checks
+     this; a read, and an admin-only action on a record, checks ``is_org_admin``.
+     """
+-    return is_org_admin(profile) and not getattr(profile, "is_app", False)
++    return is_org_admin(profile) and not getattr(profile, None, False)
+
+### common.permissions.x_may_configure__mutmut_6  [not checked]
+# common.permissions.x_may_configure__mutmut_6: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -8,4 +8,4 @@
+     a leaked app key cannot reconfigure the org. A configuration write checks
+     this; a read, and an admin-only action on a record, checks ``is_org_admin``.
+     """
+-    return is_org_admin(profile) and not getattr(profile, "is_app", False)
++    return is_org_admin(profile) and not getattr(profile, "is_app", None)
+
+### common.permissions.x_may_configure__mutmut_7  [not checked]
+# common.permissions.x_may_configure__mutmut_7: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -8,4 +8,4 @@
+     a leaked app key cannot reconfigure the org. A configuration write checks
+     this; a read, and an admin-only action on a record, checks ``is_org_admin``.
+     """
+-    return is_org_admin(profile) and not getattr(profile, "is_app", False)
++    return is_org_admin(profile) and not getattr("is_app", False)
+
+### common.permissions.x_may_configure__mutmut_8  [not checked]
+# common.permissions.x_may_configure__mutmut_8: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -8,4 +8,4 @@
+     a leaked app key cannot reconfigure the org. A configuration write checks
+     this; a read, and an admin-only action on a record, checks ``is_org_admin``.
+     """
+-    return is_org_admin(profile) and not getattr(profile, "is_app", False)
++    return is_org_admin(profile) and not getattr(profile, False)
+
+### common.permissions.x_may_configure__mutmut_9  [not checked]
+# common.permissions.x_may_configure__mutmut_9: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -8,4 +8,4 @@
+     a leaked app key cannot reconfigure the org. A configuration write checks
+     this; a read, and an admin-only action on a record, checks ``is_org_admin``.
+     """
+-    return is_org_admin(profile) and not getattr(profile, "is_app", False)
++    return is_org_admin(profile) and not getattr(profile, "is_app", )
+
+### common.permissions.x_may_configure__mutmut_10  [not checked]
+# common.permissions.x_may_configure__mutmut_10: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -8,4 +8,4 @@
+     a leaked app key cannot reconfigure the org. A configuration write checks
+     this; a read, and an admin-only action on a record, checks ``is_org_admin``.
+     """
+-    return is_org_admin(profile) and not getattr(profile, "is_app", False)
++    return is_org_admin(profile) and not getattr(profile, "XXis_appXX", False)
+
+### common.permissions.x_may_configure__mutmut_11  [not checked]
+# common.permissions.x_may_configure__mutmut_11: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -8,4 +8,4 @@
+     a leaked app key cannot reconfigure the org. A configuration write checks
+     this; a read, and an admin-only action on a record, checks ``is_org_admin``.
+     """
+-    return is_org_admin(profile) and not getattr(profile, "is_app", False)
++    return is_org_admin(profile) and not getattr(profile, "IS_APP", False)
+
+### common.permissions.x_may_configure__mutmut_12  [not checked]
+# common.permissions.x_may_configure__mutmut_12: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -8,4 +8,4 @@
+     a leaked app key cannot reconfigure the org. A configuration write checks
+     this; a read, and an admin-only action on a record, checks ``is_org_admin``.
+     """
+-    return is_org_admin(profile) and not getattr(profile, "is_app", False)
++    return is_org_admin(profile) and not getattr(profile, "is_app", True)
+
+### common.permissions.x_may_admin__mutmut_1  [not checked]
+# common.permissions.x_may_admin__mutmut_1: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,7 +1,7 @@
+ def may_admin(request):
+     """``is_org_admin`` for a safe method, ``may_configure`` for any other: the
+     gate for an admin-only view that both shows and changes configuration."""
+-    profile = getattr(request, "profile", None)
++    profile = None
+     if getattr(request, "method", None) in permissions.SAFE_METHODS:
+         return is_org_admin(profile)
+     return may_configure(profile)
+
+### common.permissions.x_may_admin__mutmut_2  [not checked]
+# common.permissions.x_may_admin__mutmut_2: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,7 +1,7 @@
+ def may_admin(request):
+     """``is_org_admin`` for a safe method, ``may_configure`` for any other: the
+     gate for an admin-only view that both shows and changes configuration."""
+-    profile = getattr(request, "profile", None)
++    profile = getattr(None, "profile", None)
+     if getattr(request, "method", None) in permissions.SAFE_METHODS:
+         return is_org_admin(profile)
+     return may_configure(profile)
+
+### common.permissions.x_may_admin__mutmut_3  [not checked]
+# common.permissions.x_may_admin__mutmut_3: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,7 +1,7 @@
+ def may_admin(request):
+     """``is_org_admin`` for a safe method, ``may_configure`` for any other: the
+     gate for an admin-only view that both shows and changes configuration."""
+-    profile = getattr(request, "profile", None)
++    profile = getattr(request, None, None)
+     if getattr(request, "method", None) in permissions.SAFE_METHODS:
+         return is_org_admin(profile)
+     return may_configure(profile)
+
+### common.permissions.x_may_admin__mutmut_4  [not checked]
+# common.permissions.x_may_admin__mutmut_4: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,7 +1,7 @@
+ def may_admin(request):
+     """``is_org_admin`` for a safe method, ``may_configure`` for any other: the
+     gate for an admin-only view that both shows and changes configuration."""
+-    profile = getattr(request, "profile", None)
++    profile = getattr("profile", None)
+     if getattr(request, "method", None) in permissions.SAFE_METHODS:
+         return is_org_admin(profile)
+     return may_configure(profile)
+
+### common.permissions.x_may_admin__mutmut_5  [not checked]
+# common.permissions.x_may_admin__mutmut_5: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,7 +1,7 @@
+ def may_admin(request):
+     """``is_org_admin`` for a safe method, ``may_configure`` for any other: the
+     gate for an admin-only view that both shows and changes configuration."""
+-    profile = getattr(request, "profile", None)
++    profile = getattr(request, None)
+     if getattr(request, "method", None) in permissions.SAFE_METHODS:
+         return is_org_admin(profile)
+     return may_configure(profile)
+
+### common.permissions.x_may_admin__mutmut_6  [not checked]
+# common.permissions.x_may_admin__mutmut_6: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,7 +1,7 @@
+ def may_admin(request):
+     """``is_org_admin`` for a safe method, ``may_configure`` for any other: the
+     gate for an admin-only view that both shows and changes configuration."""
+-    profile = getattr(request, "profile", None)
++    profile = getattr(request, "profile", )
+     if getattr(request, "method", None) in permissions.SAFE_METHODS:
+         return is_org_admin(profile)
+     return may_configure(profile)
+
+### common.permissions.x_may_admin__mutmut_7  [not checked]
+# common.permissions.x_may_admin__mutmut_7: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,7 +1,7 @@
+ def may_admin(request):
+     """``is_org_admin`` for a safe method, ``may_configure`` for any other: the
+     gate for an admin-only view that both shows and changes configuration."""
+-    profile = getattr(request, "profile", None)
++    profile = getattr(request, "XXprofileXX", None)
+     if getattr(request, "method", None) in permissions.SAFE_METHODS:
+         return is_org_admin(profile)
+     return may_configure(profile)
+
+### common.permissions.x_may_admin__mutmut_8  [not checked]
+# common.permissions.x_may_admin__mutmut_8: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,7 +1,7 @@
+ def may_admin(request):
+     """``is_org_admin`` for a safe method, ``may_configure`` for any other: the
+     gate for an admin-only view that both shows and changes configuration."""
+-    profile = getattr(request, "profile", None)
++    profile = getattr(request, "PROFILE", None)
+     if getattr(request, "method", None) in permissions.SAFE_METHODS:
+         return is_org_admin(profile)
+     return may_configure(profile)
+
+### common.permissions.x_may_admin__mutmut_9  [not checked]
+# common.permissions.x_may_admin__mutmut_9: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -2,6 +2,6 @@
+     """``is_org_admin`` for a safe method, ``may_configure`` for any other: the
+     gate for an admin-only view that both shows and changes configuration."""
+     profile = getattr(request, "profile", None)
+-    if getattr(request, "method", None) in permissions.SAFE_METHODS:
++    if getattr(None, "method", None) in permissions.SAFE_METHODS:
+         return is_org_admin(profile)
+     return may_configure(profile)
+
+### common.permissions.x_may_admin__mutmut_10  [not checked]
+# common.permissions.x_may_admin__mutmut_10: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -2,6 +2,6 @@
+     """``is_org_admin`` for a safe method, ``may_configure`` for any other: the
+     gate for an admin-only view that both shows and changes configuration."""
+     profile = getattr(request, "profile", None)
+-    if getattr(request, "method", None) in permissions.SAFE_METHODS:
++    if getattr(request, None, None) in permissions.SAFE_METHODS:
+         return is_org_admin(profile)
+     return may_configure(profile)
+
+### common.permissions.x_may_admin__mutmut_11  [not checked]
+# common.permissions.x_may_admin__mutmut_11: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -2,6 +2,6 @@
+     """``is_org_admin`` for a safe method, ``may_configure`` for any other: the
+     gate for an admin-only view that both shows and changes configuration."""
+     profile = getattr(request, "profile", None)
+-    if getattr(request, "method", None) in permissions.SAFE_METHODS:
++    if getattr("method", None) in permissions.SAFE_METHODS:
+         return is_org_admin(profile)
+     return may_configure(profile)
+
+### common.permissions.x_may_admin__mutmut_12  [not checked]
+# common.permissions.x_may_admin__mutmut_12: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -2,6 +2,6 @@
+     """``is_org_admin`` for a safe method, ``may_configure`` for any other: the
+     gate for an admin-only view that both shows and changes configuration."""
+     profile = getattr(request, "profile", None)
+-    if getattr(request, "method", None) in permissions.SAFE_METHODS:
++    if getattr(request, None) in permissions.SAFE_METHODS:
+         return is_org_admin(profile)
+     return may_configure(profile)
+
+### common.permissions.x_may_admin__mutmut_13  [not checked]
+# common.permissions.x_may_admin__mutmut_13: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -2,6 +2,6 @@
+     """``is_org_admin`` for a safe method, ``may_configure`` for any other: the
+     gate for an admin-only view that both shows and changes configuration."""
+     profile = getattr(request, "profile", None)
+-    if getattr(request, "method", None) in permissions.SAFE_METHODS:
++    if getattr(request, "method", ) in permissions.SAFE_METHODS:
+         return is_org_admin(profile)
+     return may_configure(profile)
+
+### common.permissions.x_may_admin__mutmut_14  [not checked]
+# common.permissions.x_may_admin__mutmut_14: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -2,6 +2,6 @@
+     """``is_org_admin`` for a safe method, ``may_configure`` for any other: the
+     gate for an admin-only view that both shows and changes configuration."""
+     profile = getattr(request, "profile", None)
+-    if getattr(request, "method", None) in permissions.SAFE_METHODS:
++    if getattr(request, "XXmethodXX", None) in permissions.SAFE_METHODS:
+         return is_org_admin(profile)
+     return may_configure(profile)
+
+### common.permissions.x_may_admin__mutmut_15  [not checked]
+# common.permissions.x_may_admin__mutmut_15: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -2,6 +2,6 @@
+     """``is_org_admin`` for a safe method, ``may_configure`` for any other: the
+     gate for an admin-only view that both shows and changes configuration."""
+     profile = getattr(request, "profile", None)
+-    if getattr(request, "method", None) in permissions.SAFE_METHODS:
++    if getattr(request, "METHOD", None) in permissions.SAFE_METHODS:
+         return is_org_admin(profile)
+     return may_configure(profile)
+
+### common.permissions.x_may_admin__mutmut_16  [not checked]
+# common.permissions.x_may_admin__mutmut_16: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -2,6 +2,6 @@
+     """``is_org_admin`` for a safe method, ``may_configure`` for any other: the
+     gate for an admin-only view that both shows and changes configuration."""
+     profile = getattr(request, "profile", None)
+-    if getattr(request, "method", None) in permissions.SAFE_METHODS:
++    if getattr(request, "method", None) not in permissions.SAFE_METHODS:
+         return is_org_admin(profile)
+     return may_configure(profile)
+
+### common.permissions.x_may_admin__mutmut_17  [not checked]
+# common.permissions.x_may_admin__mutmut_17: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -3,5 +3,5 @@
+     gate for an admin-only view that both shows and changes configuration."""
+     profile = getattr(request, "profile", None)
+     if getattr(request, "method", None) in permissions.SAFE_METHODS:
+-        return is_org_admin(profile)
++        return is_org_admin(None)
+     return may_configure(profile)
+
+### common.permissions.x_may_admin__mutmut_18  [not checked]
+# common.permissions.x_may_admin__mutmut_18: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -4,4 +4,4 @@
+     profile = getattr(request, "profile", None)
+     if getattr(request, "method", None) in permissions.SAFE_METHODS:
+         return is_org_admin(profile)
+-    return may_configure(profile)
++    return may_configure(None)
+
+### common.permissions.x_can_mass_import__mutmut_1  [not checked]
+# common.permissions.x_can_mass_import__mutmut_1: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -8,7 +8,7 @@
+     contact, ticket and lead importers, which used to carry three copies of
+     it, none of which admitted a superuser.
+     """
+-    if profile is None:
++    if profile is not None:
+         return False
+     if is_org_admin(profile):
+         return True
+
+### common.permissions.x_can_mass_import__mutmut_2  [not checked]
+# common.permissions.x_can_mass_import__mutmut_2: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -9,7 +9,7 @@
+     it, none of which admitted a superuser.
+     """
+     if profile is None:
+-        return False
++        return True
+     if is_org_admin(profile):
+         return True
+     return bool(profile.has_sales_access)
+
+### common.permissions.x_can_mass_import__mutmut_3  [not checked]
+# common.permissions.x_can_mass_import__mutmut_3: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -10,6 +10,6 @@
+     """
+     if profile is None:
+         return False
+-    if is_org_admin(profile):
++    if is_org_admin(None):
+         return True
+     return bool(profile.has_sales_access)
+
+### common.permissions.x_can_mass_import__mutmut_4  [not checked]
+# common.permissions.x_can_mass_import__mutmut_4: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -11,5 +11,5 @@
+     if profile is None:
+         return False
+     if is_org_admin(profile):
+-        return True
++        return False
+     return bool(profile.has_sales_access)
+
+### common.permissions.x_can_mass_import__mutmut_5  [not checked]
+# common.permissions.x_can_mass_import__mutmut_5: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -12,4 +12,4 @@
+         return False
+     if is_org_admin(profile):
+         return True
+-    return bool(profile.has_sales_access)
++    return bool(None)
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_1  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_1: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,6 +1,6 @@
+ def has_permission(self, request, view):
+     # Must have profile set by middleware
+-    if not hasattr(request, "profile") or request.profile is None:
++    if not hasattr(request, "profile") and request.profile is None:
+         return False
+ 
+     # Must have org set
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_2  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_2: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,6 +1,6 @@
+ def has_permission(self, request, view):
+     # Must have profile set by middleware
+-    if not hasattr(request, "profile") or request.profile is None:
++    if hasattr(request, "profile") or request.profile is None:
+         return False
+ 
+     # Must have org set
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_3  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_3: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,6 +1,6 @@
+ def has_permission(self, request, view):
+     # Must have profile set by middleware
+-    if not hasattr(request, "profile") or request.profile is None:
++    if not hasattr(None, "profile") or request.profile is None:
+         return False
+ 
+     # Must have org set
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_4  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_4: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,6 +1,6 @@
+ def has_permission(self, request, view):
+     # Must have profile set by middleware
+-    if not hasattr(request, "profile") or request.profile is None:
++    if not hasattr(request, None) or request.profile is None:
+         return False
+ 
+     # Must have org set
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_5  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_5: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,6 +1,6 @@
+ def has_permission(self, request, view):
+     # Must have profile set by middleware
+-    if not hasattr(request, "profile") or request.profile is None:
++    if not hasattr("profile") or request.profile is None:
+         return False
+ 
+     # Must have org set
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_6  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_6: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,6 +1,6 @@
+ def has_permission(self, request, view):
+     # Must have profile set by middleware
+-    if not hasattr(request, "profile") or request.profile is None:
++    if not hasattr(request, ) or request.profile is None:
+         return False
+ 
+     # Must have org set
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_7  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_7: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,6 +1,6 @@
+ def has_permission(self, request, view):
+     # Must have profile set by middleware
+-    if not hasattr(request, "profile") or request.profile is None:
++    if not hasattr(request, "XXprofileXX") or request.profile is None:
+         return False
+ 
+     # Must have org set
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_8  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_8: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,6 +1,6 @@
+ def has_permission(self, request, view):
+     # Must have profile set by middleware
+-    if not hasattr(request, "profile") or request.profile is None:
++    if not hasattr(request, "PROFILE") or request.profile is None:
+         return False
+ 
+     # Must have org set
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_9  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_9: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,6 +1,6 @@
+ def has_permission(self, request, view):
+     # Must have profile set by middleware
+-    if not hasattr(request, "profile") or request.profile is None:
++    if not hasattr(request, "profile") or request.profile is not None:
+         return False
+ 
+     # Must have org set
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_10  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_10: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,7 +1,7 @@
+ def has_permission(self, request, view):
+     # Must have profile set by middleware
+     if not hasattr(request, "profile") or request.profile is None:
+-        return False
++        return True
+ 
+     # Must have org set
+     if not hasattr(request, "org") or request.org is None:
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_11  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_11: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -4,7 +4,7 @@
+         return False
+ 
+     # Must have org set
+-    if not hasattr(request, "org") or request.org is None:
++    if not hasattr(request, "org") and request.org is None:
+         return False
+ 
+     # Profile must be active
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_12  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_12: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -4,7 +4,7 @@
+         return False
+ 
+     # Must have org set
+-    if not hasattr(request, "org") or request.org is None:
++    if hasattr(request, "org") or request.org is None:
+         return False
+ 
+     # Profile must be active
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_13  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_13: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -4,7 +4,7 @@
+         return False
+ 
+     # Must have org set
+-    if not hasattr(request, "org") or request.org is None:
++    if not hasattr(None, "org") or request.org is None:
+         return False
+ 
+     # Profile must be active
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_14  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_14: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -4,7 +4,7 @@
+         return False
+ 
+     # Must have org set
+-    if not hasattr(request, "org") or request.org is None:
++    if not hasattr(request, None) or request.org is None:
+         return False
+ 
+     # Profile must be active
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_15  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_15: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -4,7 +4,7 @@
+         return False
+ 
+     # Must have org set
+-    if not hasattr(request, "org") or request.org is None:
++    if not hasattr("org") or request.org is None:
+         return False
+ 
+     # Profile must be active
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_16  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_16: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -4,7 +4,7 @@
+         return False
+ 
+     # Must have org set
+-    if not hasattr(request, "org") or request.org is None:
++    if not hasattr(request, ) or request.org is None:
+         return False
+ 
+     # Profile must be active
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_17  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_17: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -4,7 +4,7 @@
+         return False
+ 
+     # Must have org set
+-    if not hasattr(request, "org") or request.org is None:
++    if not hasattr(request, "XXorgXX") or request.org is None:
+         return False
+ 
+     # Profile must be active
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_18  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_18: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -4,7 +4,7 @@
+         return False
+ 
+     # Must have org set
+-    if not hasattr(request, "org") or request.org is None:
++    if not hasattr(request, "ORG") or request.org is None:
+         return False
+ 
+     # Profile must be active
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_19  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_19: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -4,7 +4,7 @@
+         return False
+ 
+     # Must have org set
+-    if not hasattr(request, "org") or request.org is None:
++    if not hasattr(request, "org") or request.org is not None:
+         return False
+ 
+     # Profile must be active
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_20  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_20: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -5,7 +5,7 @@
+ 
+     # Must have org set
+     if not hasattr(request, "org") or request.org is None:
+-        return False
++        return True
+ 
+     # Profile must be active
+     if not request.profile.is_active:
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_21  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_21: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -8,7 +8,7 @@
+         return False
+ 
+     # Profile must be active
+-    if not request.profile.is_active:
++    if request.profile.is_active:
+         return False
+ 
+     return True
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_22  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_22: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -9,6 +9,6 @@
+ 
+     # Profile must be active
+     if not request.profile.is_active:
+-        return False
++        return True
+ 
+     return True
+
+### common.permissions.xǁHasOrgContextǁhas_permission__mutmut_23  [not checked]
+# common.permissions.xǁHasOrgContextǁhas_permission__mutmut_23: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -11,4 +11,4 @@
+     if not request.profile.is_active:
+         return False
+ 
+-    return True
++    return False
+
+### common.permissions.xǁIsOrgAdminǁhas_permission__mutmut_1  [not checked]
+# common.permissions.xǁIsOrgAdminǁhas_permission__mutmut_1: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,2 +1,2 @@
+ def has_permission(self, request, view):
+-    return may_admin(request)
++    return may_admin(None)
+
+### common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_1  [not checked]
+# common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_1: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,5 +1,5 @@
+ def has_permission(self, request, view):
+-    user = getattr(request, "user", None)
++    user = None
+     if not user or not user.is_authenticated:
+         return False
+ 
+
+### common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_2  [not checked]
+# common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_2: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,5 +1,5 @@
+ def has_permission(self, request, view):
+-    user = getattr(request, "user", None)
++    user = getattr(None, "user", None)
+     if not user or not user.is_authenticated:
+         return False
+ 
+
+### common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_3  [not checked]
+# common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_3: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,5 +1,5 @@
+ def has_permission(self, request, view):
+-    user = getattr(request, "user", None)
++    user = getattr(request, None, None)
+     if not user or not user.is_authenticated:
+         return False
+ 
+
+### common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_4  [not checked]
+# common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_4: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,5 +1,5 @@
+ def has_permission(self, request, view):
+-    user = getattr(request, "user", None)
++    user = getattr("user", None)
+     if not user or not user.is_authenticated:
+         return False
+ 
+
+### common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_5  [not checked]
+# common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_5: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,5 +1,5 @@
+ def has_permission(self, request, view):
+-    user = getattr(request, "user", None)
++    user = getattr(request, None)
+     if not user or not user.is_authenticated:
+         return False
+ 
+
+### common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_6  [not checked]
+# common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_6: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,5 +1,5 @@
+ def has_permission(self, request, view):
+-    user = getattr(request, "user", None)
++    user = getattr(request, "user", )
+     if not user or not user.is_authenticated:
+         return False
+ 
+
+### common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_7  [not checked]
+# common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_7: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,5 +1,5 @@
+ def has_permission(self, request, view):
+-    user = getattr(request, "user", None)
++    user = getattr(request, "XXuserXX", None)
+     if not user or not user.is_authenticated:
+         return False
+ 
+
+### common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_8  [not checked]
+# common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_8: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,5 +1,5 @@
+ def has_permission(self, request, view):
+-    user = getattr(request, "user", None)
++    user = getattr(request, "USER", None)
+     if not user or not user.is_authenticated:
+         return False
+ 
+
+### common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_9  [not checked]
+# common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_9: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,6 +1,6 @@
+ def has_permission(self, request, view):
+     user = getattr(request, "user", None)
+-    if not user or not user.is_authenticated:
++    if not user and not user.is_authenticated:
+         return False
+ 
+     return bool(user.is_active and user.is_superuser)
+
+### common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_10  [not checked]
+# common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_10: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,6 +1,6 @@
+ def has_permission(self, request, view):
+     user = getattr(request, "user", None)
+-    if not user or not user.is_authenticated:
++    if user or not user.is_authenticated:
+         return False
+ 
+     return bool(user.is_active and user.is_superuser)
+
+### common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_11  [not checked]
+# common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_11: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,6 +1,6 @@
+ def has_permission(self, request, view):
+     user = getattr(request, "user", None)
+-    if not user or not user.is_authenticated:
++    if not user or user.is_authenticated:
+         return False
+ 
+     return bool(user.is_active and user.is_superuser)
+
+### common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_12  [not checked]
+# common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_12: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -1,6 +1,6 @@
+ def has_permission(self, request, view):
+     user = getattr(request, "user", None)
+     if not user or not user.is_authenticated:
+-        return False
++        return True
+ 
+     return bool(user.is_active and user.is_superuser)
+
+### common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_13  [not checked]
+# common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_13: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -3,4 +3,4 @@
+     if not user or not user.is_authenticated:
+         return False
+ 
+-    return bool(user.is_active and user.is_superuser)
++    return bool(None)
+
+### common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_14  [not checked]
+# common.permissions.xǁIsSuperAdminǁhas_permission__mutmut_14: not checked
+--- common/permissions.py
++++ common/permissions.py
+@@ -3,4 +3,4 @@
+     if not user or not user.is_authenticated:
+         return False
+ 
+-    return bool(user.is_active and user.is_superuser)
++    return bool(user.is_active or user.is_superuser)
+
+### leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_4  [survived]
+# leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_4: survived
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -1,5 +1,5 @@
+ def __init__(self, *args, **kwargs):
+-    request_obj = kwargs.pop("request_obj", None)
++    request_obj = kwargs.pop("request_obj", )
+     super().__init__(*args, **kwargs)
+     if self.initial_data and self.initial_data.get("status") == "converted":
+         self.fields["email"].required = True
+
+### leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_7  [survived]
+# leads.serializer.xǁLeadCreateSerializerǁ__init____mutmut_7: survived
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -1,6 +1,6 @@
+ def __init__(self, *args, **kwargs):
+     request_obj = kwargs.pop("request_obj", None)
+-    super().__init__(*args, **kwargs)
++    super().__init__(**kwargs)
+     if self.initial_data and self.initial_data.get("status") == "converted":
+         self.fields["email"].required = True
+     self.fields["first_name"].required = False
+
+### leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_4  [survived]
+# leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_4: survived
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -4,7 +4,7 @@
+             value,
+             self.org,
+             getattr(self.instance, "source", None),
+-            self.legacy_phone,
++            None,
+         )
+     except ValueError as exc:
+         raise serializers.ValidationError(str(exc))
+
+### leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_8  [survived]
+# leads.serializer.xǁLeadCreateSerializerǁvalidate_source__mutmut_8: survived
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -4,7 +4,6 @@
+             value,
+             self.org,
+             getattr(self.instance, "source", None),
+-            self.legacy_phone,
+-        )
++            )
+     except ValueError as exc:
+         raise serializers.ValidationError(str(exc))
+
+### leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_6  [survived]
+# leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_6: survived
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -31,7 +31,7 @@
+     if value == current:
+         raise serializers.ValidationError(
+             f"This lead is already {current}. Converting it again would "
+-            "create a second opportunity against the same account."
++            "XXcreate a second opportunity against the same account.XX"
+         )
+     raise serializers.ValidationError(
+         f"A {current} lead cannot be changed back to '{value}'. The "
+
+### leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_9  [survived]
+# leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_9: survived
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -35,7 +35,7 @@
+         )
+     raise serializers.ValidationError(
+         f"A {current} lead cannot be changed back to '{value}'. The "
+-        "account, contact and opportunity created by the conversion are "
++        "XXaccount, contact and opportunity created by the conversion are XX"
+         "not removed, so the lead would reopen with duplicates already "
+         "downstream of it."
+     )
+
+### leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_10  [survived]
+# leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_10: survived
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -35,7 +35,7 @@
+         )
+     raise serializers.ValidationError(
+         f"A {current} lead cannot be changed back to '{value}'. The "
+-        "account, contact and opportunity created by the conversion are "
++        "ACCOUNT, CONTACT AND OPPORTUNITY CREATED BY THE CONVERSION ARE "
+         "not removed, so the lead would reopen with duplicates already "
+         "downstream of it."
+     )
+
+### leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_11  [survived]
+# leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_11: survived
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -36,6 +36,6 @@
+     raise serializers.ValidationError(
+         f"A {current} lead cannot be changed back to '{value}'. The "
+         "account, contact and opportunity created by the conversion are "
+-        "not removed, so the lead would reopen with duplicates already "
++        "XXnot removed, so the lead would reopen with duplicates already XX"
+         "downstream of it."
+     )
+
+### leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_12  [survived]
+# leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_12: survived
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -36,6 +36,6 @@
+     raise serializers.ValidationError(
+         f"A {current} lead cannot be changed back to '{value}'. The "
+         "account, contact and opportunity created by the conversion are "
+-        "not removed, so the lead would reopen with duplicates already "
++        "NOT REMOVED, SO THE LEAD WOULD REOPEN WITH DUPLICATES ALREADY "
+         "downstream of it."
+     )
+
+### leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_13  [survived]
+# leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_13: survived
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -37,5 +37,5 @@
+         f"A {current} lead cannot be changed back to '{value}'. The "
+         "account, contact and opportunity created by the conversion are "
+         "not removed, so the lead would reopen with duplicates already "
+-        "downstream of it."
++        "XXdownstream of it.XX"
+     )
+
+### leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_14  [survived]
+# leads.serializer.xǁLeadCreateSerializerǁvalidate_status__mutmut_14: survived
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -37,5 +37,5 @@
+         f"A {current} lead cannot be changed back to '{value}'. The "
+         "account, contact and opportunity created by the conversion are "
+         "not removed, so the lead would reopen with duplicates already "
+-        "downstream of it."
++        "DOWNSTREAM OF IT."
+     )
+
+### leads.serializer.x__visible_lead_count__mutmut_1  [not checked]
+# leads.serializer.x__visible_lead_count__mutmut_1: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -11,5 +11,5 @@
+     the rule the lead list and the board use. The request has to be in the
+     serializer context: a missing one is a KeyError, never an unscoped count.
+     """
+-    request = serializer.context["request"]
++    request = None
+     return visible_leads_qs(request.profile).filter(**lookup).count()
+
+### leads.serializer.x__visible_lead_count__mutmut_2  [not checked]
+# leads.serializer.x__visible_lead_count__mutmut_2: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -11,5 +11,5 @@
+     the rule the lead list and the board use. The request has to be in the
+     serializer context: a missing one is a KeyError, never an unscoped count.
+     """
+-    request = serializer.context["request"]
++    request = serializer.context["XXrequestXX"]
+     return visible_leads_qs(request.profile).filter(**lookup).count()
+
+### leads.serializer.x__visible_lead_count__mutmut_3  [not checked]
+# leads.serializer.x__visible_lead_count__mutmut_3: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -11,5 +11,5 @@
+     the rule the lead list and the board use. The request has to be in the
+     serializer context: a missing one is a KeyError, never an unscoped count.
+     """
+-    request = serializer.context["request"]
++    request = serializer.context["REQUEST"]
+     return visible_leads_qs(request.profile).filter(**lookup).count()
+
+### leads.serializer.x__visible_lead_count__mutmut_4  [not checked]
+# leads.serializer.x__visible_lead_count__mutmut_4: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -12,4 +12,4 @@
+     serializer context: a missing one is a KeyError, never an unscoped count.
+     """
+     request = serializer.context["request"]
+-    return visible_leads_qs(request.profile).filter(**lookup).count()
++    return visible_leads_qs(None).filter(**lookup).count()
+
+### leads.serializer.xǁLeadStageSerializerǁget_lead_count__mutmut_1  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁget_lead_count__mutmut_1: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -1,2 +1,2 @@
+ def get_lead_count(self, obj) -> int:
+-    return _visible_lead_count(self, stage=obj)
++    return _visible_lead_count(None, stage=obj)
+
+### leads.serializer.xǁLeadStageSerializerǁget_lead_count__mutmut_2  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁget_lead_count__mutmut_2: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -1,2 +1,2 @@
+ def get_lead_count(self, obj) -> int:
+-    return _visible_lead_count(self, stage=obj)
++    return _visible_lead_count(self, stage=None)
+
+### leads.serializer.xǁLeadStageSerializerǁget_lead_count__mutmut_3  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁget_lead_count__mutmut_3: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -1,2 +1,2 @@
+ def get_lead_count(self, obj) -> int:
+-    return _visible_lead_count(self, stage=obj)
++    return _visible_lead_count(stage=obj)
+
+### leads.serializer.xǁLeadStageSerializerǁget_lead_count__mutmut_4  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁget_lead_count__mutmut_4: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -1,2 +1,2 @@
+ def get_lead_count(self, obj) -> int:
+-    return _visible_lead_count(self, stage=obj)
++    return _visible_lead_count(self, )
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_1  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_1: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -6,7 +6,7 @@
+         the database and answered 500. On create the view passes the pipeline
+         in the context; on update it is the instance's.
+         """
+-    pipeline = self.instance.pipeline if self.instance else self.context["pipeline"]
++    pipeline = None
+     clash = LeadStage.objects.filter(pipeline=pipeline, name__iexact=value)
+     if self.instance:
+         clash = clash.exclude(pk=self.instance.pk)
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_2  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_2: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -6,7 +6,7 @@
+         the database and answered 500. On create the view passes the pipeline
+         in the context; on update it is the instance's.
+         """
+-    pipeline = self.instance.pipeline if self.instance else self.context["pipeline"]
++    pipeline = self.instance.pipeline if (self.instance) and False else self.context["pipeline"]
+     clash = LeadStage.objects.filter(pipeline=pipeline, name__iexact=value)
+     if self.instance:
+         clash = clash.exclude(pk=self.instance.pk)
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_3  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_3: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -6,7 +6,7 @@
+         the database and answered 500. On create the view passes the pipeline
+         in the context; on update it is the instance's.
+         """
+-    pipeline = self.instance.pipeline if self.instance else self.context["pipeline"]
++    pipeline = self.instance.pipeline if (self.instance) or True else self.context["pipeline"]
+     clash = LeadStage.objects.filter(pipeline=pipeline, name__iexact=value)
+     if self.instance:
+         clash = clash.exclude(pk=self.instance.pk)
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_4  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_4: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -6,7 +6,7 @@
+         the database and answered 500. On create the view passes the pipeline
+         in the context; on update it is the instance's.
+         """
+-    pipeline = self.instance.pipeline if self.instance else self.context["pipeline"]
++    pipeline = self.instance.pipeline if self.instance else self.context["XXpipelineXX"]
+     clash = LeadStage.objects.filter(pipeline=pipeline, name__iexact=value)
+     if self.instance:
+         clash = clash.exclude(pk=self.instance.pk)
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_5  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_5: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -6,7 +6,7 @@
+         the database and answered 500. On create the view passes the pipeline
+         in the context; on update it is the instance's.
+         """
+-    pipeline = self.instance.pipeline if self.instance else self.context["pipeline"]
++    pipeline = self.instance.pipeline if self.instance else self.context["PIPELINE"]
+     clash = LeadStage.objects.filter(pipeline=pipeline, name__iexact=value)
+     if self.instance:
+         clash = clash.exclude(pk=self.instance.pk)
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_6  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_6: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -7,7 +7,7 @@
+         in the context; on update it is the instance's.
+         """
+     pipeline = self.instance.pipeline if self.instance else self.context["pipeline"]
+-    clash = LeadStage.objects.filter(pipeline=pipeline, name__iexact=value)
++    clash = None
+     if self.instance:
+         clash = clash.exclude(pk=self.instance.pk)
+     if clash.exists():
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_7  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_7: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -7,7 +7,7 @@
+         in the context; on update it is the instance's.
+         """
+     pipeline = self.instance.pipeline if self.instance else self.context["pipeline"]
+-    clash = LeadStage.objects.filter(pipeline=pipeline, name__iexact=value)
++    clash = LeadStage.objects.filter(pipeline=None, name__iexact=value)
+     if self.instance:
+         clash = clash.exclude(pk=self.instance.pk)
+     if clash.exists():
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_8  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_8: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -7,7 +7,7 @@
+         in the context; on update it is the instance's.
+         """
+     pipeline = self.instance.pipeline if self.instance else self.context["pipeline"]
+-    clash = LeadStage.objects.filter(pipeline=pipeline, name__iexact=value)
++    clash = LeadStage.objects.filter(pipeline=pipeline, name__iexact=None)
+     if self.instance:
+         clash = clash.exclude(pk=self.instance.pk)
+     if clash.exists():
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_9  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_9: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -7,7 +7,7 @@
+         in the context; on update it is the instance's.
+         """
+     pipeline = self.instance.pipeline if self.instance else self.context["pipeline"]
+-    clash = LeadStage.objects.filter(pipeline=pipeline, name__iexact=value)
++    clash = LeadStage.objects.filter(name__iexact=value)
+     if self.instance:
+         clash = clash.exclude(pk=self.instance.pk)
+     if clash.exists():
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_10  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_10: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -7,7 +7,7 @@
+         in the context; on update it is the instance's.
+         """
+     pipeline = self.instance.pipeline if self.instance else self.context["pipeline"]
+-    clash = LeadStage.objects.filter(pipeline=pipeline, name__iexact=value)
++    clash = LeadStage.objects.filter(pipeline=pipeline, )
+     if self.instance:
+         clash = clash.exclude(pk=self.instance.pk)
+     if clash.exists():
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_11  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_11: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -9,7 +9,7 @@
+     pipeline = self.instance.pipeline if self.instance else self.context["pipeline"]
+     clash = LeadStage.objects.filter(pipeline=pipeline, name__iexact=value)
+     if self.instance:
+-        clash = clash.exclude(pk=self.instance.pk)
++        clash = None
+     if clash.exists():
+         raise serializers.ValidationError(
+             "This pipeline already has a stage with that name."
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_12  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_12: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -9,7 +9,7 @@
+     pipeline = self.instance.pipeline if self.instance else self.context["pipeline"]
+     clash = LeadStage.objects.filter(pipeline=pipeline, name__iexact=value)
+     if self.instance:
+-        clash = clash.exclude(pk=self.instance.pk)
++        clash = clash.exclude(pk=None)
+     if clash.exists():
+         raise serializers.ValidationError(
+             "This pipeline already has a stage with that name."
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_13  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_13: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -12,6 +12,6 @@
+         clash = clash.exclude(pk=self.instance.pk)
+     if clash.exists():
+         raise serializers.ValidationError(
+-            "This pipeline already has a stage with that name."
++            None
+         )
+     return value
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_14  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_14: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -12,6 +12,6 @@
+         clash = clash.exclude(pk=self.instance.pk)
+     if clash.exists():
+         raise serializers.ValidationError(
+-            "This pipeline already has a stage with that name."
++            "XXThis pipeline already has a stage with that name.XX"
+         )
+     return value
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_15  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_15: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -12,6 +12,6 @@
+         clash = clash.exclude(pk=self.instance.pk)
+     if clash.exists():
+         raise serializers.ValidationError(
+-            "This pipeline already has a stage with that name."
++            "this pipeline already has a stage with that name."
+         )
+     return value
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_16  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_name__mutmut_16: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -12,6 +12,6 @@
+         clash = clash.exclude(pk=self.instance.pk)
+     if clash.exists():
+         raise serializers.ValidationError(
+-            "This pipeline already has a stage with that name."
++            "THIS PIPELINE ALREADY HAS A STAGE WITH THAT NAME."
+         )
+     return value
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_1  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_1: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -7,7 +7,7 @@
+         sends the stage back unchanged is not refused for a value it did not
+         pick.
+         """
+-    unchanged = self.instance is not None and self.instance.maps_to_status == value
++    unchanged = None
+     if value in IRREVERSIBLE_STATUSES and not unchanged:
+         raise serializers.ValidationError(
+             "A stage cannot convert a lead. Convert it from the lead's own page."
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_2  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_2: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -7,7 +7,7 @@
+         sends the stage back unchanged is not refused for a value it did not
+         pick.
+         """
+-    unchanged = self.instance is not None and self.instance.maps_to_status == value
++    unchanged = self.instance is not None or self.instance.maps_to_status == value
+     if value in IRREVERSIBLE_STATUSES and not unchanged:
+         raise serializers.ValidationError(
+             "A stage cannot convert a lead. Convert it from the lead's own page."
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_3  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_3: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -7,7 +7,7 @@
+         sends the stage back unchanged is not refused for a value it did not
+         pick.
+         """
+-    unchanged = self.instance is not None and self.instance.maps_to_status == value
++    unchanged = self.instance is None and self.instance.maps_to_status == value
+     if value in IRREVERSIBLE_STATUSES and not unchanged:
+         raise serializers.ValidationError(
+             "A stage cannot convert a lead. Convert it from the lead's own page."
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_4  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_4: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -7,7 +7,7 @@
+         sends the stage back unchanged is not refused for a value it did not
+         pick.
+         """
+-    unchanged = self.instance is not None and self.instance.maps_to_status == value
++    unchanged = self.instance is not None and self.instance.maps_to_status != value
+     if value in IRREVERSIBLE_STATUSES and not unchanged:
+         raise serializers.ValidationError(
+             "A stage cannot convert a lead. Convert it from the lead's own page."
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_5  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_5: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -8,7 +8,7 @@
+         pick.
+         """
+     unchanged = self.instance is not None and self.instance.maps_to_status == value
+-    if value in IRREVERSIBLE_STATUSES and not unchanged:
++    if value in IRREVERSIBLE_STATUSES or not unchanged:
+         raise serializers.ValidationError(
+             "A stage cannot convert a lead. Convert it from the lead's own page."
+         )
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_6  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_6: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -8,7 +8,7 @@
+         pick.
+         """
+     unchanged = self.instance is not None and self.instance.maps_to_status == value
+-    if value in IRREVERSIBLE_STATUSES and not unchanged:
++    if value not in IRREVERSIBLE_STATUSES and not unchanged:
+         raise serializers.ValidationError(
+             "A stage cannot convert a lead. Convert it from the lead's own page."
+         )
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_7  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_7: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -8,7 +8,7 @@
+         pick.
+         """
+     unchanged = self.instance is not None and self.instance.maps_to_status == value
+-    if value in IRREVERSIBLE_STATUSES and not unchanged:
++    if value in IRREVERSIBLE_STATUSES and unchanged:
+         raise serializers.ValidationError(
+             "A stage cannot convert a lead. Convert it from the lead's own page."
+         )
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_8  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_8: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -10,6 +10,6 @@
+     unchanged = self.instance is not None and self.instance.maps_to_status == value
+     if value in IRREVERSIBLE_STATUSES and not unchanged:
+         raise serializers.ValidationError(
+-            "A stage cannot convert a lead. Convert it from the lead's own page."
++            None
+         )
+     return value
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_9  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_9: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -10,6 +10,6 @@
+     unchanged = self.instance is not None and self.instance.maps_to_status == value
+     if value in IRREVERSIBLE_STATUSES and not unchanged:
+         raise serializers.ValidationError(
+-            "A stage cannot convert a lead. Convert it from the lead's own page."
++            "XXA stage cannot convert a lead. Convert it from the lead's own page.XX"
+         )
+     return value
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_10  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_10: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -10,6 +10,6 @@
+     unchanged = self.instance is not None and self.instance.maps_to_status == value
+     if value in IRREVERSIBLE_STATUSES and not unchanged:
+         raise serializers.ValidationError(
+-            "A stage cannot convert a lead. Convert it from the lead's own page."
++            "a stage cannot convert a lead. convert it from the lead's own page."
+         )
+     return value
+
+### leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_11  [not checked]
+# leads.serializer.xǁLeadStageSerializerǁvalidate_maps_to_status__mutmut_11: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -10,6 +10,6 @@
+     unchanged = self.instance is not None and self.instance.maps_to_status == value
+     if value in IRREVERSIBLE_STATUSES and not unchanged:
+         raise serializers.ValidationError(
+-            "A stage cannot convert a lead. Convert it from the lead's own page."
++            "A STAGE CANNOT CONVERT A LEAD. CONVERT IT FROM THE LEAD'S OWN PAGE."
+         )
+     return value
+
+### leads.serializer.xǁLeadPipelineSerializerǁget_lead_count__mutmut_1  [not checked]
+# leads.serializer.xǁLeadPipelineSerializerǁget_lead_count__mutmut_1: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -1,2 +1,2 @@
+ def get_lead_count(self, obj) -> int:
+-    return _visible_lead_count(self, stage__pipeline=obj)
++    return _visible_lead_count(None, stage__pipeline=obj)
+
+### leads.serializer.xǁLeadPipelineSerializerǁget_lead_count__mutmut_2  [not checked]
+# leads.serializer.xǁLeadPipelineSerializerǁget_lead_count__mutmut_2: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -1,2 +1,2 @@
+ def get_lead_count(self, obj) -> int:
+-    return _visible_lead_count(self, stage__pipeline=obj)
++    return _visible_lead_count(self, stage__pipeline=None)
+
+### leads.serializer.xǁLeadPipelineSerializerǁget_lead_count__mutmut_3  [not checked]
+# leads.serializer.xǁLeadPipelineSerializerǁget_lead_count__mutmut_3: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -1,2 +1,2 @@
+ def get_lead_count(self, obj) -> int:
+-    return _visible_lead_count(self, stage__pipeline=obj)
++    return _visible_lead_count(stage__pipeline=obj)
+
+### leads.serializer.xǁLeadPipelineSerializerǁget_lead_count__mutmut_4  [not checked]
+# leads.serializer.xǁLeadPipelineSerializerǁget_lead_count__mutmut_4: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -1,2 +1,2 @@
+ def get_lead_count(self, obj) -> int:
+-    return _visible_lead_count(self, stage__pipeline=obj)
++    return _visible_lead_count(self, )
+
+### leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_1  [not checked]
+# leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_1: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -3,7 +3,7 @@
+     # The lead join repeats a stage once per lead in it, hence distinct on
+     # the stage count. A lead sits in one stage, so it is counted once.
+     return pipelines.annotate(
+-        stage_count=Count("stages", distinct=True),
++        stage_count=None,
+         lead_count=Count(
+             "stages__leads",
+             filter=Q(stages__leads__in=visible_leads_qs(profile)),
+
+### leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_2  [not checked]
+# leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_2: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -4,8 +4,5 @@
+     # the stage count. A lead sits in one stage, so it is counted once.
+     return pipelines.annotate(
+         stage_count=Count("stages", distinct=True),
+-        lead_count=Count(
+-            "stages__leads",
+-            filter=Q(stages__leads__in=visible_leads_qs(profile)),
+-        ),
++        lead_count=None,
+     )
+
+### leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_3  [not checked]
+# leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_3: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -3,7 +3,6 @@
+     # The lead join repeats a stage once per lead in it, hence distinct on
+     # the stage count. A lead sits in one stage, so it is counted once.
+     return pipelines.annotate(
+-        stage_count=Count("stages", distinct=True),
+         lead_count=Count(
+             "stages__leads",
+             filter=Q(stages__leads__in=visible_leads_qs(profile)),
+
+### leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_4  [not checked]
+# leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_4: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -4,8 +4,4 @@
+     # the stage count. A lead sits in one stage, so it is counted once.
+     return pipelines.annotate(
+         stage_count=Count("stages", distinct=True),
+-        lead_count=Count(
+-            "stages__leads",
+-            filter=Q(stages__leads__in=visible_leads_qs(profile)),
+-        ),
+-    )
++        )
+
+### leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_5  [not checked]
+# leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_5: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -3,7 +3,7 @@
+     # The lead join repeats a stage once per lead in it, hence distinct on
+     # the stage count. A lead sits in one stage, so it is counted once.
+     return pipelines.annotate(
+-        stage_count=Count("stages", distinct=True),
++        stage_count=Count(None, distinct=True),
+         lead_count=Count(
+             "stages__leads",
+             filter=Q(stages__leads__in=visible_leads_qs(profile)),
+
+### leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_6  [not checked]
+# leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_6: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -3,7 +3,7 @@
+     # The lead join repeats a stage once per lead in it, hence distinct on
+     # the stage count. A lead sits in one stage, so it is counted once.
+     return pipelines.annotate(
+-        stage_count=Count("stages", distinct=True),
++        stage_count=Count("stages", distinct=None),
+         lead_count=Count(
+             "stages__leads",
+             filter=Q(stages__leads__in=visible_leads_qs(profile)),
+
+### leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_7  [not checked]
+# leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_7: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -3,7 +3,7 @@
+     # The lead join repeats a stage once per lead in it, hence distinct on
+     # the stage count. A lead sits in one stage, so it is counted once.
+     return pipelines.annotate(
+-        stage_count=Count("stages", distinct=True),
++        stage_count=Count(distinct=True),
+         lead_count=Count(
+             "stages__leads",
+             filter=Q(stages__leads__in=visible_leads_qs(profile)),
+
+### leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_8  [not checked]
+# leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_8: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -3,7 +3,7 @@
+     # The lead join repeats a stage once per lead in it, hence distinct on
+     # the stage count. A lead sits in one stage, so it is counted once.
+     return pipelines.annotate(
+-        stage_count=Count("stages", distinct=True),
++        stage_count=Count("stages", ),
+         lead_count=Count(
+             "stages__leads",
+             filter=Q(stages__leads__in=visible_leads_qs(profile)),
+
+### leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_9  [not checked]
+# leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_9: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -3,7 +3,7 @@
+     # The lead join repeats a stage once per lead in it, hence distinct on
+     # the stage count. A lead sits in one stage, so it is counted once.
+     return pipelines.annotate(
+-        stage_count=Count("stages", distinct=True),
++        stage_count=Count("XXstagesXX", distinct=True),
+         lead_count=Count(
+             "stages__leads",
+             filter=Q(stages__leads__in=visible_leads_qs(profile)),
+
+### leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_10  [not checked]
+# leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_10: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -3,7 +3,7 @@
+     # The lead join repeats a stage once per lead in it, hence distinct on
+     # the stage count. A lead sits in one stage, so it is counted once.
+     return pipelines.annotate(
+-        stage_count=Count("stages", distinct=True),
++        stage_count=Count("STAGES", distinct=True),
+         lead_count=Count(
+             "stages__leads",
+             filter=Q(stages__leads__in=visible_leads_qs(profile)),
+
+### leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_11  [not checked]
+# leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_11: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -3,7 +3,7 @@
+     # The lead join repeats a stage once per lead in it, hence distinct on
+     # the stage count. A lead sits in one stage, so it is counted once.
+     return pipelines.annotate(
+-        stage_count=Count("stages", distinct=True),
++        stage_count=Count("stages", distinct=False),
+         lead_count=Count(
+             "stages__leads",
+             filter=Q(stages__leads__in=visible_leads_qs(profile)),
+
+### leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_12  [not checked]
+# leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_12: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -5,7 +5,7 @@
+     return pipelines.annotate(
+         stage_count=Count("stages", distinct=True),
+         lead_count=Count(
+-            "stages__leads",
++            None,
+             filter=Q(stages__leads__in=visible_leads_qs(profile)),
+         ),
+     )
+
+### leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_13  [not checked]
+# leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_13: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -6,6 +6,6 @@
+         stage_count=Count("stages", distinct=True),
+         lead_count=Count(
+             "stages__leads",
+-            filter=Q(stages__leads__in=visible_leads_qs(profile)),
++            filter=None,
+         ),
+     )
+
+### leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_14  [not checked]
+# leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_14: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -5,7 +5,6 @@
+     return pipelines.annotate(
+         stage_count=Count("stages", distinct=True),
+         lead_count=Count(
+-            "stages__leads",
+             filter=Q(stages__leads__in=visible_leads_qs(profile)),
+         ),
+     )
+
+### leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_15  [not checked]
+# leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_15: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -6,6 +6,5 @@
+         stage_count=Count("stages", distinct=True),
+         lead_count=Count(
+             "stages__leads",
+-            filter=Q(stages__leads__in=visible_leads_qs(profile)),
+-        ),
++            ),
+     )
+
+### leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_16  [not checked]
+# leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_16: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -5,7 +5,7 @@
+     return pipelines.annotate(
+         stage_count=Count("stages", distinct=True),
+         lead_count=Count(
+-            "stages__leads",
++            "XXstages__leadsXX",
+             filter=Q(stages__leads__in=visible_leads_qs(profile)),
+         ),
+     )
+
+### leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_17  [not checked]
+# leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_17: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -5,7 +5,7 @@
+     return pipelines.annotate(
+         stage_count=Count("stages", distinct=True),
+         lead_count=Count(
+-            "stages__leads",
++            "STAGES__LEADS",
+             filter=Q(stages__leads__in=visible_leads_qs(profile)),
+         ),
+     )
+
+### leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_18  [not checked]
+# leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_18: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -6,6 +6,6 @@
+         stage_count=Count("stages", distinct=True),
+         lead_count=Count(
+             "stages__leads",
+-            filter=Q(stages__leads__in=visible_leads_qs(profile)),
++            filter=Q(stages__leads__in=None),
+         ),
+     )
+
+### leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_19  [not checked]
+# leads.serializer.xǁLeadPipelineListSerializerǁwith_counts__mutmut_19: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -6,6 +6,6 @@
+         stage_count=Count("stages", distinct=True),
+         lead_count=Count(
+             "stages__leads",
+-            filter=Q(stages__leads__in=visible_leads_qs(profile)),
++            filter=Q(stages__leads__in=visible_leads_qs(None)),
+         ),
+     )
+
+### leads.serializer.xǁLeadKanbanCardSerializerǁget_full_name__mutmut_1  [not checked]
+# leads.serializer.xǁLeadKanbanCardSerializerǁget_full_name__mutmut_1: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -1,2 +1,2 @@
+ def get_full_name(self, obj):
+-    return str(obj)
++    return str(None)
+
+### leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_1  [not checked]
+# leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_1: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -5,7 +5,7 @@
+         accepted. False without a request in context. `assigned_to` is
+         prefetched by the board, so this adds no query per card.
+         """
+-    request = self.context.get("request")
++    request = None
+     if request is None:
+         return False
+     return has_lead_access(request.profile, obj)
+
+### leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_2  [not checked]
+# leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_2: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -5,7 +5,7 @@
+         accepted. False without a request in context. `assigned_to` is
+         prefetched by the board, so this adds no query per card.
+         """
+-    request = self.context.get("request")
++    request = self.context.get(None)
+     if request is None:
+         return False
+     return has_lead_access(request.profile, obj)
+
+### leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_3  [not checked]
+# leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_3: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -5,7 +5,7 @@
+         accepted. False without a request in context. `assigned_to` is
+         prefetched by the board, so this adds no query per card.
+         """
+-    request = self.context.get("request")
++    request = self.context.get("XXrequestXX")
+     if request is None:
+         return False
+     return has_lead_access(request.profile, obj)
+
+### leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_4  [not checked]
+# leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_4: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -5,7 +5,7 @@
+         accepted. False without a request in context. `assigned_to` is
+         prefetched by the board, so this adds no query per card.
+         """
+-    request = self.context.get("request")
++    request = self.context.get("REQUEST")
+     if request is None:
+         return False
+     return has_lead_access(request.profile, obj)
+
+### leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_5  [not checked]
+# leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_5: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -6,6 +6,6 @@
+         prefetched by the board, so this adds no query per card.
+         """
+     request = self.context.get("request")
+-    if request is None:
++    if request is not None:
+         return False
+     return has_lead_access(request.profile, obj)
+
+### leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_6  [not checked]
+# leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_6: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -7,5 +7,5 @@
+         """
+     request = self.context.get("request")
+     if request is None:
+-        return False
++        return True
+     return has_lead_access(request.profile, obj)
+
+### leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_7  [not checked]
+# leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_7: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -8,4 +8,4 @@
+     request = self.context.get("request")
+     if request is None:
+         return False
+-    return has_lead_access(request.profile, obj)
++    return has_lead_access(None, obj)
+
+### leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_8  [not checked]
+# leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_8: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -8,4 +8,4 @@
+     request = self.context.get("request")
+     if request is None:
+         return False
+-    return has_lead_access(request.profile, obj)
++    return has_lead_access(request.profile, None)
+
+### leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_9  [not checked]
+# leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_9: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -8,4 +8,4 @@
+     request = self.context.get("request")
+     if request is None:
+         return False
+-    return has_lead_access(request.profile, obj)
++    return has_lead_access(obj)
+
+### leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_10  [not checked]
+# leads.serializer.xǁLeadKanbanCardSerializerǁget_can_move__mutmut_10: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -8,4 +8,4 @@
+     request = self.context.get("request")
+     if request is None:
+         return False
+-    return has_lead_access(request.profile, obj)
++    return has_lead_access(request.profile, )
+
+### leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_1  [not checked]
+# leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_1: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -1,7 +1,7 @@
+ def validate(self, attrs):
+     # A stage, a status, or an explicit `"stage_id": null`, which moves the
+     # lead back out of its pipeline to the board's "No stage" group.
+-    if "stage_id" not in attrs and not attrs.get("status"):
++    if "stage_id" not in attrs or not attrs.get("status"):
+         raise serializers.ValidationError(
+             "Either stage_id or status must be provided"
+         )
+
+### leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_2  [not checked]
+# leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_2: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -1,7 +1,7 @@
+ def validate(self, attrs):
+     # A stage, a status, or an explicit `"stage_id": null`, which moves the
+     # lead back out of its pipeline to the board's "No stage" group.
+-    if "stage_id" not in attrs and not attrs.get("status"):
++    if "XXstage_idXX" not in attrs and not attrs.get("status"):
+         raise serializers.ValidationError(
+             "Either stage_id or status must be provided"
+         )
+
+### leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_3  [not checked]
+# leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_3: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -1,7 +1,7 @@
+ def validate(self, attrs):
+     # A stage, a status, or an explicit `"stage_id": null`, which moves the
+     # lead back out of its pipeline to the board's "No stage" group.
+-    if "stage_id" not in attrs and not attrs.get("status"):
++    if "STAGE_ID" not in attrs and not attrs.get("status"):
+         raise serializers.ValidationError(
+             "Either stage_id or status must be provided"
+         )
+
+### leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_4  [not checked]
+# leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_4: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -1,7 +1,7 @@
+ def validate(self, attrs):
+     # A stage, a status, or an explicit `"stage_id": null`, which moves the
+     # lead back out of its pipeline to the board's "No stage" group.
+-    if "stage_id" not in attrs and not attrs.get("status"):
++    if "stage_id" in attrs and not attrs.get("status"):
+         raise serializers.ValidationError(
+             "Either stage_id or status must be provided"
+         )
+
+### leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_5  [not checked]
+# leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_5: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -1,7 +1,7 @@
+ def validate(self, attrs):
+     # A stage, a status, or an explicit `"stage_id": null`, which moves the
+     # lead back out of its pipeline to the board's "No stage" group.
+-    if "stage_id" not in attrs and not attrs.get("status"):
++    if "stage_id" not in attrs and attrs.get("status"):
+         raise serializers.ValidationError(
+             "Either stage_id or status must be provided"
+         )
+
+### leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_6  [not checked]
+# leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_6: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -1,7 +1,7 @@
+ def validate(self, attrs):
+     # A stage, a status, or an explicit `"stage_id": null`, which moves the
+     # lead back out of its pipeline to the board's "No stage" group.
+-    if "stage_id" not in attrs and not attrs.get("status"):
++    if "stage_id" not in attrs and not attrs.get(None):
+         raise serializers.ValidationError(
+             "Either stage_id or status must be provided"
+         )
+
+### leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_7  [not checked]
+# leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_7: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -1,7 +1,7 @@
+ def validate(self, attrs):
+     # A stage, a status, or an explicit `"stage_id": null`, which moves the
+     # lead back out of its pipeline to the board's "No stage" group.
+-    if "stage_id" not in attrs and not attrs.get("status"):
++    if "stage_id" not in attrs and not attrs.get("XXstatusXX"):
+         raise serializers.ValidationError(
+             "Either stage_id or status must be provided"
+         )
+
+### leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_8  [not checked]
+# leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_8: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -1,7 +1,7 @@
+ def validate(self, attrs):
+     # A stage, a status, or an explicit `"stage_id": null`, which moves the
+     # lead back out of its pipeline to the board's "No stage" group.
+-    if "stage_id" not in attrs and not attrs.get("status"):
++    if "stage_id" not in attrs and not attrs.get("STATUS"):
+         raise serializers.ValidationError(
+             "Either stage_id or status must be provided"
+         )
+
+### leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_9  [not checked]
+# leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_9: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -3,6 +3,6 @@
+     # lead back out of its pipeline to the board's "No stage" group.
+     if "stage_id" not in attrs and not attrs.get("status"):
+         raise serializers.ValidationError(
+-            "Either stage_id or status must be provided"
++            None
+         )
+     return attrs
+
+### leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_10  [not checked]
+# leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_10: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -3,6 +3,6 @@
+     # lead back out of its pipeline to the board's "No stage" group.
+     if "stage_id" not in attrs and not attrs.get("status"):
+         raise serializers.ValidationError(
+-            "Either stage_id or status must be provided"
++            "XXEither stage_id or status must be providedXX"
+         )
+     return attrs
+
+### leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_11  [not checked]
+# leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_11: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -3,6 +3,6 @@
+     # lead back out of its pipeline to the board's "No stage" group.
+     if "stage_id" not in attrs and not attrs.get("status"):
+         raise serializers.ValidationError(
+-            "Either stage_id or status must be provided"
++            "either stage_id or status must be provided"
+         )
+     return attrs
+
+### leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_12  [not checked]
+# leads.serializer.xǁLeadMoveSerializerǁvalidate__mutmut_12: not checked
+--- leads/serializer.py
++++ leads/serializer.py
+@@ -3,6 +3,6 @@
+     # lead back out of its pipeline to the board's "No stage" group.
+     if "stage_id" not in attrs and not attrs.get("status"):
+         raise serializers.ValidationError(
+-            "Either stage_id or status must be provided"
++            "EITHER STAGE_ID OR STATUS MUST BE PROVIDED"
+         )
+     return attrs
+
+### leads.services.x_conversion_refusal__mutmut_2  [survived]
+# leads.services.x_conversion_refusal__mutmut_2: survived
+--- leads/services.py
++++ leads/services.py
+@@ -11,7 +11,7 @@
+     """
+     matches = Account.objects.filter(
+         name__iexact=conversion_account_name(lead), org=request.profile.org
+-    ).prefetch_related("assigned_to")
++    ).prefetch_related(None)
+     for account in matches:
+         if not has_account_access(request.profile, account):
+             return CONVERSION_REFUSED.format(name=account.name)
+
+### leads.services.x_conversion_refusal__mutmut_5  [survived]
+# leads.services.x_conversion_refusal__mutmut_5: survived
+--- leads/services.py
++++ leads/services.py
+@@ -10,7 +10,7 @@
+     a view can ask with the values a save is about to write, before writing.
+     """
+     matches = Account.objects.filter(
+-        name__iexact=conversion_account_name(lead), org=request.profile.org
++        org=request.profile.org
+     ).prefetch_related("assigned_to")
+     for account in matches:
+         if not has_account_access(request.profile, account):
+
+### leads.services.x__move_interactions__mutmut_21  [survived]
+# leads.services.x__move_interactions__mutmut_21: survived
+--- leads/services.py
++++ leads/services.py
+@@ -13,5 +13,5 @@
+     if opportunity is not None:
+         moved["opportunity"] = opportunity
+     Interaction.objects.filter(org_id=lead.org_id, lead=lead, home="lead").update(
+-        updated_at=timezone.now(), **moved
++        **moved
+     )
+
+### leads.services.x__move_interactions__mutmut_26  [survived]
+# leads.services.x__move_interactions__mutmut_26: survived
+--- leads/services.py
++++ leads/services.py
+@@ -12,6 +12,6 @@
+         moved["home"] = "account"
+     if opportunity is not None:
+         moved["opportunity"] = opportunity
+-    Interaction.objects.filter(org_id=lead.org_id, lead=lead, home="lead").update(
++    Interaction.objects.filter(lead=lead, home="lead").update(
+         updated_at=timezone.now(), **moved
+     )
+
+### leads.services.x__move_interactions__mutmut_28  [survived]
+# leads.services.x__move_interactions__mutmut_28: survived
+--- leads/services.py
++++ leads/services.py
+@@ -12,6 +12,6 @@
+         moved["home"] = "account"
+     if opportunity is not None:
+         moved["opportunity"] = opportunity
+-    Interaction.objects.filter(org_id=lead.org_id, lead=lead, home="lead").update(
++    Interaction.objects.filter(org_id=lead.org_id, lead=lead, ).update(
+         updated_at=timezone.now(), **moved
+     )
+
+### leads.services.x_convert_lead_to_account__mutmut_16  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_16: survived
+--- leads/services.py
++++ leads/services.py
+@@ -32,7 +32,6 @@
+     # Create or get existing Account (handles unique_account_name_per_org constraint)
+     account_name = conversion_account_name(lead_obj)
+     account, created = Account.objects.get_or_create(
+-        name__iexact=account_name,
+         org=request.profile.org,
+         defaults={
+             "created_by": request.profile.user,
+
+### leads.services.x_convert_lead_to_account__mutmut_33  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_33: survived
+--- leads/services.py
++++ leads/services.py
+@@ -41,7 +41,7 @@
+             "phone": lead_obj.phone,
+             "description": lead_obj.description,
+             "website": lead_obj.website,
+-            "is_active": True,
++            "is_active": False,
+             "address_line": lead_obj.address_line,
+             "city": lead_obj.city,
+             "state": lead_obj.state,
+
+### leads.services.x_convert_lead_to_account__mutmut_54  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_54: survived
+--- leads/services.py
++++ leads/services.py
+@@ -69,7 +69,7 @@
+         content_type=lead_ct,
+         object_id=lead_obj.id,
+         org=request.profile.org,
+-    ).update(content_type=account_ct, object_id=account.id)
++    ).update(content_type=account_ct, )
+ 
+     # Move attachments from Lead to Account
+     Attachments.objects.filter(
+
+### leads.services.x_convert_lead_to_account__mutmut_58  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_58: survived
+--- leads/services.py
++++ leads/services.py
+@@ -66,7 +66,6 @@
+     lead_ct = ContentType.objects.get_for_model(lead_obj.__class__)
+     account_ct = ContentType.objects.get_for_model(Account)
+     Comment.objects.filter(
+-        content_type=lead_ct,
+         object_id=lead_obj.id,
+         org=request.profile.org,
+     ).update(content_type=account_ct, object_id=account.id)
+
+### leads.services.x_convert_lead_to_account__mutmut_59  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_59: survived
+--- leads/services.py
++++ leads/services.py
+@@ -67,7 +67,6 @@
+     account_ct = ContentType.objects.get_for_model(Account)
+     Comment.objects.filter(
+         content_type=lead_ct,
+-        object_id=lead_obj.id,
+         org=request.profile.org,
+     ).update(content_type=account_ct, object_id=account.id)
+ 
+
+### leads.services.x_convert_lead_to_account__mutmut_60  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_60: survived
+--- leads/services.py
++++ leads/services.py
+@@ -68,8 +68,7 @@
+     Comment.objects.filter(
+         content_type=lead_ct,
+         object_id=lead_obj.id,
+-        org=request.profile.org,
+-    ).update(content_type=account_ct, object_id=account.id)
++        ).update(content_type=account_ct, object_id=account.id)
+ 
+     # Move attachments from Lead to Account
+     Attachments.objects.filter(
+
+### leads.services.x_convert_lead_to_account__mutmut_63  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_63: survived
+--- leads/services.py
++++ leads/services.py
+@@ -76,7 +76,7 @@
+         content_type=lead_ct,
+         object_id=lead_obj.id,
+         org=request.profile.org,
+-    ).update(content_type=account_ct, object_id=account.id)
++    ).update(object_id=account.id)
+ 
+     # Create or get existing Contact from Lead data (handles unique_contact_email_per_org constraint)
+     contact = None
+
+### leads.services.x_convert_lead_to_account__mutmut_68  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_68: survived
+--- leads/services.py
++++ leads/services.py
+@@ -73,7 +73,6 @@
+ 
+     # Move attachments from Lead to Account
+     Attachments.objects.filter(
+-        content_type=lead_ct,
+         object_id=lead_obj.id,
+         org=request.profile.org,
+     ).update(content_type=account_ct, object_id=account.id)
+
+### leads.services.x_convert_lead_to_account__mutmut_69  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_69: survived
+--- leads/services.py
++++ leads/services.py
+@@ -74,7 +74,6 @@
+     # Move attachments from Lead to Account
+     Attachments.objects.filter(
+         content_type=lead_ct,
+-        object_id=lead_obj.id,
+         org=request.profile.org,
+     ).update(content_type=account_ct, object_id=account.id)
+ 
+
+### leads.services.x_convert_lead_to_account__mutmut_70  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_70: survived
+--- leads/services.py
++++ leads/services.py
+@@ -75,8 +75,7 @@
+     Attachments.objects.filter(
+         content_type=lead_ct,
+         object_id=lead_obj.id,
+-        org=request.profile.org,
+-    ).update(content_type=account_ct, object_id=account.id)
++        ).update(content_type=account_ct, object_id=account.id)
+ 
+     # Create or get existing Contact from Lead data (handles unique_contact_email_per_org constraint)
+     contact = None
+
+### leads.services.x_convert_lead_to_account__mutmut_81  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_81: survived
+--- leads/services.py
++++ leads/services.py
+@@ -85,7 +85,7 @@
+             email__iexact=lead_obj.email,
+             org=request.profile.org,
+             defaults={
+-                "first_name": lead_obj.first_name or "",
++                "first_name": lead_obj.first_name and "",
+                 "last_name": lead_obj.last_name or "",
+                 "email": lead_obj.email,
+                 "phone": lead_obj.phone,
+
+### leads.services.x_convert_lead_to_account__mutmut_82  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_82: survived
+--- leads/services.py
++++ leads/services.py
+@@ -85,7 +85,7 @@
+             email__iexact=lead_obj.email,
+             org=request.profile.org,
+             defaults={
+-                "first_name": lead_obj.first_name or "",
++                "first_name": lead_obj.first_name or "XXXX",
+                 "last_name": lead_obj.last_name or "",
+                 "email": lead_obj.email,
+                 "phone": lead_obj.phone,
+
+### leads.services.x_convert_lead_to_account__mutmut_86  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_86: survived
+--- leads/services.py
++++ leads/services.py
+@@ -86,7 +86,7 @@
+             org=request.profile.org,
+             defaults={
+                 "first_name": lead_obj.first_name or "",
+-                "last_name": lead_obj.last_name or "",
++                "last_name": lead_obj.last_name or "XXXX",
+                 "email": lead_obj.email,
+                 "phone": lead_obj.phone,
+                 "source": lead_obj.source or "",
+
+### leads.services.x_convert_lead_to_account__mutmut_94  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_94: survived
+--- leads/services.py
++++ leads/services.py
+@@ -89,7 +89,7 @@
+                 "last_name": lead_obj.last_name or "",
+                 "email": lead_obj.email,
+                 "phone": lead_obj.phone,
+-                "source": lead_obj.source or "",
++                "source": lead_obj.source or "XXXX",
+                 "source_detail": lead_obj.source_detail,
+                 "source_ref": lead_obj.source_ref,
+                 "organization": lead_obj.company_name or "",
+
+### leads.services.x_convert_lead_to_account__mutmut_101  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_101: survived
+--- leads/services.py
++++ leads/services.py
+@@ -92,7 +92,7 @@
+                 "source": lead_obj.source or "",
+                 "source_detail": lead_obj.source_detail,
+                 "source_ref": lead_obj.source_ref,
+-                "organization": lead_obj.company_name or "",
++                "organization": lead_obj.company_name and "",
+                 "title": lead_obj.job_title,
+                 "description": lead_obj.description,
+                 "address_line": lead_obj.address_line,
+
+### leads.services.x_convert_lead_to_account__mutmut_102  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_102: survived
+--- leads/services.py
++++ leads/services.py
+@@ -92,7 +92,7 @@
+                 "source": lead_obj.source or "",
+                 "source_detail": lead_obj.source_detail,
+                 "source_ref": lead_obj.source_ref,
+-                "organization": lead_obj.company_name or "",
++                "organization": lead_obj.company_name or "XXXX",
+                 "title": lead_obj.job_title,
+                 "description": lead_obj.description,
+                 "address_line": lead_obj.address_line,
+
+### leads.services.x_convert_lead_to_account__mutmut_130  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_130: survived
+--- leads/services.py
++++ leads/services.py
+@@ -114,7 +114,7 @@
+         elif not contact.account:
+             # Link existing contact to the account if not already linked
+             contact.account = account
+-            contact.save(update_fields=["account"])
++            contact.save(update_fields=None)
+ 
+         # Also link contact to account via M2M (for backwards compatibility)
+         if contact is not None:
+
+### leads.services.x_convert_lead_to_account__mutmut_169  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_169: survived
+--- leads/services.py
++++ leads/services.py
+@@ -153,7 +153,7 @@
+ 
+         opportunity = Opportunity.objects.create(
+             name=opp_name,
+-            account=account,
++            account=None,
+             amount=lead_obj.opportunity_amount,
+             probability=lead_obj.probability or 0,
+             closed_on=lead_obj.close_date,
+
+### leads.services.x_convert_lead_to_account__mutmut_172  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_172: survived
+--- leads/services.py
++++ leads/services.py
+@@ -156,7 +156,7 @@
+             account=account,
+             amount=lead_obj.opportunity_amount,
+             probability=lead_obj.probability or 0,
+-            closed_on=lead_obj.close_date,
++            closed_on=None,
+             lead_source=lead_obj.source,
+             source_detail=lead_obj.source_detail,
+             source_ref=lead_obj.source_ref,
+
+### leads.services.x_convert_lead_to_account__mutmut_173  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_173: survived
+--- leads/services.py
++++ leads/services.py
+@@ -157,7 +157,7 @@
+             amount=lead_obj.opportunity_amount,
+             probability=lead_obj.probability or 0,
+             closed_on=lead_obj.close_date,
+-            lead_source=lead_obj.source,
++            lead_source=None,
+             source_detail=lead_obj.source_detail,
+             source_ref=lead_obj.source_ref,
+             description=lead_obj.description,
+
+### leads.services.x_convert_lead_to_account__mutmut_176  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_176: survived
+--- leads/services.py
++++ leads/services.py
+@@ -160,7 +160,7 @@
+             lead_source=lead_obj.source,
+             source_detail=lead_obj.source_detail,
+             source_ref=lead_obj.source_ref,
+-            description=lead_obj.description,
++            description=None,
+             stage="QUALIFICATION",  # Initial stage after lead conversion
+             created_by=request.profile.user,
+             org=request.profile.org,
+
+### leads.services.x_convert_lead_to_account__mutmut_178  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_178: survived
+--- leads/services.py
++++ leads/services.py
+@@ -162,7 +162,7 @@
+             source_ref=lead_obj.source_ref,
+             description=lead_obj.description,
+             stage="QUALIFICATION",  # Initial stage after lead conversion
+-            created_by=request.profile.user,
++            created_by=None,
+             org=request.profile.org,
+         )
+         # Copy assigned users to opportunity
+
+### leads.services.x_convert_lead_to_account__mutmut_181  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_181: survived
+--- leads/services.py
++++ leads/services.py
+@@ -153,7 +153,6 @@
+ 
+         opportunity = Opportunity.objects.create(
+             name=opp_name,
+-            account=account,
+             amount=lead_obj.opportunity_amount,
+             probability=lead_obj.probability or 0,
+             closed_on=lead_obj.close_date,
+
+### leads.services.x_convert_lead_to_account__mutmut_184  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_184: survived
+--- leads/services.py
++++ leads/services.py
+@@ -156,7 +156,6 @@
+             account=account,
+             amount=lead_obj.opportunity_amount,
+             probability=lead_obj.probability or 0,
+-            closed_on=lead_obj.close_date,
+             lead_source=lead_obj.source,
+             source_detail=lead_obj.source_detail,
+             source_ref=lead_obj.source_ref,
+
+### leads.services.x_convert_lead_to_account__mutmut_185  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_185: survived
+--- leads/services.py
++++ leads/services.py
+@@ -157,7 +157,6 @@
+             amount=lead_obj.opportunity_amount,
+             probability=lead_obj.probability or 0,
+             closed_on=lead_obj.close_date,
+-            lead_source=lead_obj.source,
+             source_detail=lead_obj.source_detail,
+             source_ref=lead_obj.source_ref,
+             description=lead_obj.description,
+
+### leads.services.x_convert_lead_to_account__mutmut_186  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_186: survived
+--- leads/services.py
++++ leads/services.py
+@@ -158,7 +158,6 @@
+             probability=lead_obj.probability or 0,
+             closed_on=lead_obj.close_date,
+             lead_source=lead_obj.source,
+-            source_detail=lead_obj.source_detail,
+             source_ref=lead_obj.source_ref,
+             description=lead_obj.description,
+             stage="QUALIFICATION",  # Initial stage after lead conversion
+
+### leads.services.x_convert_lead_to_account__mutmut_187  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_187: survived
+--- leads/services.py
++++ leads/services.py
+@@ -159,7 +159,6 @@
+             closed_on=lead_obj.close_date,
+             lead_source=lead_obj.source,
+             source_detail=lead_obj.source_detail,
+-            source_ref=lead_obj.source_ref,
+             description=lead_obj.description,
+             stage="QUALIFICATION",  # Initial stage after lead conversion
+             created_by=request.profile.user,
+
+### leads.services.x_convert_lead_to_account__mutmut_188  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_188: survived
+--- leads/services.py
++++ leads/services.py
+@@ -160,7 +160,6 @@
+             lead_source=lead_obj.source,
+             source_detail=lead_obj.source_detail,
+             source_ref=lead_obj.source_ref,
+-            description=lead_obj.description,
+             stage="QUALIFICATION",  # Initial stage after lead conversion
+             created_by=request.profile.user,
+             org=request.profile.org,
+
+### leads.services.x_convert_lead_to_account__mutmut_190  [survived]
+# leads.services.x_convert_lead_to_account__mutmut_190: survived
+--- leads/services.py
++++ leads/services.py
+@@ -162,7 +162,6 @@
+             source_ref=lead_obj.source_ref,
+             description=lead_obj.description,
+             stage="QUALIFICATION",  # Initial stage after lead conversion
+-            created_by=request.profile.user,
+             org=request.profile.org,
+         )
+         # Copy assigned users to opportunity
+
+### leads.updates.x_update_lead__mutmut_18  [survived]
+# leads.updates.x_update_lead__mutmut_18: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -21,7 +21,7 @@
+         data=data,
+         instance=lead,
+         request_obj=request,
+-        partial=True,
++        partial=None,
+     )
+     if not serializer.is_valid():
+         return serializer.errors
+
+### leads.updates.x_update_lead__mutmut_22  [survived]
+# leads.updates.x_update_lead__mutmut_22: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -21,8 +21,7 @@
+         data=data,
+         instance=lead,
+         request_obj=request,
+-        partial=True,
+-    )
++        )
+     if not serializer.is_valid():
+         return serializer.errors
+ 
+
+### leads.updates.x_update_lead__mutmut_23  [survived]
+# leads.updates.x_update_lead__mutmut_23: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -21,7 +21,7 @@
+         data=data,
+         instance=lead,
+         request_obj=request,
+-        partial=True,
++        partial=False,
+     )
+     if not serializer.is_valid():
+         return serializer.errors
+
+### leads.updates.x_update_lead__mutmut_35  [survived]
+# leads.updates.x_update_lead__mutmut_35: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -33,7 +33,7 @@
+             try:
+                 cf_payload = json.loads(cf_payload)
+             except (TypeError, ValueError):
+-                cf_payload = None
++                cf_payload = ""
+         cleaned_cf, cf_errors = validate_custom_fields_payload(
+             "Lead",
+             cf_payload or {},
+
+### leads.updates.x_update_lead__mutmut_40  [survived]
+# leads.updates.x_update_lead__mutmut_40: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -38,7 +38,7 @@
+             "Lead",
+             cf_payload or {},
+             org,
+-            existing=lead.custom_fields or {},
++            existing=None,
+         )
+         if cf_errors:
+             return {"custom_fields": cf_errors}
+
+### leads.updates.x_update_lead__mutmut_44  [survived]
+# leads.updates.x_update_lead__mutmut_44: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -38,8 +38,7 @@
+             "Lead",
+             cf_payload or {},
+             org,
+-            existing=lead.custom_fields or {},
+-        )
++            )
+         if cf_errors:
+             return {"custom_fields": cf_errors}
+         save_kwargs["custom_fields"] = cleaned_cf
+
+### leads.updates.x_update_lead__mutmut_49  [survived]
+# leads.updates.x_update_lead__mutmut_49: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -38,7 +38,7 @@
+             "Lead",
+             cf_payload or {},
+             org,
+-            existing=lead.custom_fields or {},
++            existing=lead.custom_fields and {},
+         )
+         if cf_errors:
+             return {"custom_fields": cf_errors}
+
+### leads.updates.x_update_lead__mutmut_57  [survived]
+# leads.updates.x_update_lead__mutmut_57: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -45,7 +45,7 @@
+         save_kwargs["custom_fields"] = cleaned_cf
+     # Parsed before the first write, so a malformed id leaves the lead as it
+     # was. An absent key parses to [].
+-    tag_ids = payload_id_list(data.get("tags"), "tags")
++    tag_ids = payload_id_list(data.get("tags"), None)
+     contact_ids = payload_id_list(data.get("contacts"), "contacts")
+     team_ids = payload_id_list(data.get("teams"), "teams")
+     assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+
+### leads.updates.x_update_lead__mutmut_63  [survived]
+# leads.updates.x_update_lead__mutmut_63: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -45,7 +45,7 @@
+         save_kwargs["custom_fields"] = cleaned_cf
+     # Parsed before the first write, so a malformed id leaves the lead as it
+     # was. An absent key parses to [].
+-    tag_ids = payload_id_list(data.get("tags"), "tags")
++    tag_ids = payload_id_list(data.get("tags"), "XXtagsXX")
+     contact_ids = payload_id_list(data.get("contacts"), "contacts")
+     team_ids = payload_id_list(data.get("teams"), "teams")
+     assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+
+### leads.updates.x_update_lead__mutmut_64  [survived]
+# leads.updates.x_update_lead__mutmut_64: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -45,7 +45,7 @@
+         save_kwargs["custom_fields"] = cleaned_cf
+     # Parsed before the first write, so a malformed id leaves the lead as it
+     # was. An absent key parses to [].
+-    tag_ids = payload_id_list(data.get("tags"), "tags")
++    tag_ids = payload_id_list(data.get("tags"), "TAGS")
+     contact_ids = payload_id_list(data.get("contacts"), "contacts")
+     team_ids = payload_id_list(data.get("teams"), "teams")
+     assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+
+### leads.updates.x_update_lead__mutmut_67  [survived]
+# leads.updates.x_update_lead__mutmut_67: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -46,7 +46,7 @@
+     # Parsed before the first write, so a malformed id leaves the lead as it
+     # was. An absent key parses to [].
+     tag_ids = payload_id_list(data.get("tags"), "tags")
+-    contact_ids = payload_id_list(data.get("contacts"), "contacts")
++    contact_ids = payload_id_list(data.get("contacts"), None)
+     team_ids = payload_id_list(data.get("teams"), "teams")
+     assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+     lead = serializer.save(**save_kwargs)
+
+### leads.updates.x_update_lead__mutmut_73  [survived]
+# leads.updates.x_update_lead__mutmut_73: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -46,7 +46,7 @@
+     # Parsed before the first write, so a malformed id leaves the lead as it
+     # was. An absent key parses to [].
+     tag_ids = payload_id_list(data.get("tags"), "tags")
+-    contact_ids = payload_id_list(data.get("contacts"), "contacts")
++    contact_ids = payload_id_list(data.get("contacts"), "XXcontactsXX")
+     team_ids = payload_id_list(data.get("teams"), "teams")
+     assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+     lead = serializer.save(**save_kwargs)
+
+### leads.updates.x_update_lead__mutmut_74  [survived]
+# leads.updates.x_update_lead__mutmut_74: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -46,7 +46,7 @@
+     # Parsed before the first write, so a malformed id leaves the lead as it
+     # was. An absent key parses to [].
+     tag_ids = payload_id_list(data.get("tags"), "tags")
+-    contact_ids = payload_id_list(data.get("contacts"), "contacts")
++    contact_ids = payload_id_list(data.get("contacts"), "CONTACTS")
+     team_ids = payload_id_list(data.get("teams"), "teams")
+     assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+     lead = serializer.save(**save_kwargs)
+
+### leads.updates.x_update_lead__mutmut_77  [survived]
+# leads.updates.x_update_lead__mutmut_77: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -47,7 +47,7 @@
+     # was. An absent key parses to [].
+     tag_ids = payload_id_list(data.get("tags"), "tags")
+     contact_ids = payload_id_list(data.get("contacts"), "contacts")
+-    team_ids = payload_id_list(data.get("teams"), "teams")
++    team_ids = payload_id_list(data.get("teams"), None)
+     assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+     lead = serializer.save(**save_kwargs)
+ 
+
+### leads.updates.x_update_lead__mutmut_83  [survived]
+# leads.updates.x_update_lead__mutmut_83: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -47,7 +47,7 @@
+     # was. An absent key parses to [].
+     tag_ids = payload_id_list(data.get("tags"), "tags")
+     contact_ids = payload_id_list(data.get("contacts"), "contacts")
+-    team_ids = payload_id_list(data.get("teams"), "teams")
++    team_ids = payload_id_list(data.get("teams"), "XXteamsXX")
+     assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+     lead = serializer.save(**save_kwargs)
+ 
+
+### leads.updates.x_update_lead__mutmut_84  [survived]
+# leads.updates.x_update_lead__mutmut_84: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -47,7 +47,7 @@
+     # was. An absent key parses to [].
+     tag_ids = payload_id_list(data.get("tags"), "tags")
+     contact_ids = payload_id_list(data.get("contacts"), "contacts")
+-    team_ids = payload_id_list(data.get("teams"), "teams")
++    team_ids = payload_id_list(data.get("teams"), "TEAMS")
+     assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
+     lead = serializer.save(**save_kwargs)
+ 
+
+### leads.updates.x_update_lead__mutmut_87  [survived]
+# leads.updates.x_update_lead__mutmut_87: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -48,7 +48,7 @@
+     tag_ids = payload_id_list(data.get("tags"), "tags")
+     contact_ids = payload_id_list(data.get("contacts"), "contacts")
+     team_ids = payload_id_list(data.get("teams"), "teams")
+-    assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
++    assigned_ids = payload_id_list(data.get("assigned_to"), None)
+     lead = serializer.save(**save_kwargs)
+ 
+     if "tags" in data:
+
+### leads.updates.x_update_lead__mutmut_93  [survived]
+# leads.updates.x_update_lead__mutmut_93: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -48,7 +48,7 @@
+     tag_ids = payload_id_list(data.get("tags"), "tags")
+     contact_ids = payload_id_list(data.get("contacts"), "contacts")
+     team_ids = payload_id_list(data.get("teams"), "teams")
+-    assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
++    assigned_ids = payload_id_list(data.get("assigned_to"), "XXassigned_toXX")
+     lead = serializer.save(**save_kwargs)
+ 
+     if "tags" in data:
+
+### leads.updates.x_update_lead__mutmut_94  [survived]
+# leads.updates.x_update_lead__mutmut_94: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -48,7 +48,7 @@
+     tag_ids = payload_id_list(data.get("tags"), "tags")
+     contact_ids = payload_id_list(data.get("contacts"), "contacts")
+     team_ids = payload_id_list(data.get("teams"), "teams")
+-    assigned_ids = payload_id_list(data.get("assigned_to"), "assigned_to")
++    assigned_ids = payload_id_list(data.get("assigned_to"), "ASSIGNED_TO")
+     lead = serializer.save(**save_kwargs)
+ 
+     if "tags" in data:
+
+### leads.updates.x_update_lead__mutmut_103  [survived]
+# leads.updates.x_update_lead__mutmut_103: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -54,7 +54,7 @@
+     if "tags" in data:
+         lead.tags.clear()
+         if tag_ids:
+-            lead.tags.add(*Tags.objects.filter(id__in=tag_ids, org=org, is_active=True))
++            lead.tags.add(*Tags.objects.filter(id__in=tag_ids, is_active=True))
+ 
+     if "contacts" in data:
+         replace_visible_contacts(lead.contacts, contact_ids, request.profile)
+
+### leads.updates.x_update_lead__mutmut_104  [survived]
+# leads.updates.x_update_lead__mutmut_104: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -54,7 +54,7 @@
+     if "tags" in data:
+         lead.tags.clear()
+         if tag_ids:
+-            lead.tags.add(*Tags.objects.filter(id__in=tag_ids, org=org, is_active=True))
++            lead.tags.add(*Tags.objects.filter(id__in=tag_ids, org=org, ))
+ 
+     if "contacts" in data:
+         replace_visible_contacts(lead.contacts, contact_ids, request.profile)
+
+### leads.updates.x_update_lead__mutmut_121  [survived]
+# leads.updates.x_update_lead__mutmut_121: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -62,7 +62,7 @@
+     if "teams" in data:
+         lead.teams.clear()
+         if team_ids:
+-            lead.teams.add(*Teams.objects.filter(id__in=team_ids, org=org))
++            lead.teams.add(*Teams.objects.filter(id__in=team_ids, ))
+ 
+     if "assigned_to" in data:
+         with assigned_by(request.profile):
+
+### leads.updates.x_update_lead__mutmut_125  [survived]
+# leads.updates.x_update_lead__mutmut_125: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -65,7 +65,7 @@
+             lead.teams.add(*Teams.objects.filter(id__in=team_ids, org=org))
+ 
+     if "assigned_to" in data:
+-        with assigned_by(request.profile):
++        with assigned_by(None):
+             lead.assigned_to.set(
+                 Profile.objects.filter(id__in=assigned_ids, org=org, is_active=True)
+             )
+
+### leads.updates.x_update_lead__mutmut_152  [survived]
+# leads.updates.x_update_lead__mutmut_152: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -78,6 +78,6 @@
+             org_id = str(org.id)
+             transaction.on_commit(
+                 lambda: send_email_to_assigned_user.delay(recipients, lead_id, org_id),
+-                robust=True,
++                robust=None,
+             )
+     return None
+
+### leads.updates.x_update_lead__mutmut_154  [survived]
+# leads.updates.x_update_lead__mutmut_154: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -78,6 +78,5 @@
+             org_id = str(org.id)
+             transaction.on_commit(
+                 lambda: send_email_to_assigned_user.delay(recipients, lead_id, org_id),
+-                robust=True,
+-            )
++                )
+     return None
+
+### leads.updates.x_update_lead__mutmut_162  [survived]
+# leads.updates.x_update_lead__mutmut_162: survived
+--- leads/updates.py
++++ leads/updates.py
+@@ -78,6 +78,6 @@
+             org_id = str(org.id)
+             transaction.on_commit(
+                 lambda: send_email_to_assigned_user.delay(recipients, lead_id, org_id),
+-                robust=True,
++                robust=False,
+             )
+     return None
+
+### leads.source_rules.x_check_source__mutmut_1  [survived]
+# leads.source_rules.x_check_source__mutmut_1: survived
+--- leads/source_rules.py
++++ leads/source_rules.py
+@@ -1,4 +1,4 @@
+-def check_source(value, org, stored, legacy_phone=False, picker_keys=LEAD_PICKER_KEYS):
++def check_source(value, org, stored, legacy_phone=True, picker_keys=LEAD_PICKER_KEYS):
+     """Return the value to store, or raise ValueError(NOT_A_SOURCE).
+ 
+     `stored` is the record's current value (None on create); `org` may be None
+

@@ -53,7 +53,7 @@ python - "$OUT/mutmut_${LABEL}_results.txt" > "$OUT/mutmut_${LABEL}_survivors.di
 import subprocess, sys
 for line in open(sys.argv[1], encoding="utf-8"):
     name, _, status = line.strip().rpartition(": ")
-    if status and status != "killed":
+    if status and status not in ("killed", "not checked"):
         print(f"### {name}  [{status}]")
         print(subprocess.run(["mutmut", "show", name], capture_output=True, text=True).stdout)
 PY

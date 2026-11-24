@@ -1,0 +1,56 @@
+2026-11-24T23:29:05+05:00
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 495B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/repo-backend:latest
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B 0.0s done
+#3 DONE 0.1s
+
+#4 [1/3] FROM docker.io/library/repo-backend:latest@sha256:78d56c1d3f11331747db253621d2c2899aef040311f9189053bfb7b1ec3a4119
+#4 resolve docker.io/library/repo-backend:latest@sha256:78d56c1d3f11331747db253621d2c2899aef040311f9189053bfb7b1ec3a4119 0.1s done
+#4 DONE 0.2s
+
+#5 [2/3] RUN uv pip install --python /opt/venv/bin/python "mutmut==3.8.1"
+#5 1.156 Using Python 3.12.16 environment at: /opt/venv
+#5 113.0 Resolved 19 packages in 1m 51s
+#5 113.8 Downloading libcst (2.2MiB)
+#5 408.6 Downloading libcst (2.2MiB)
+#5 546.6 Downloading libcst (2.2MiB)
+#5 836.7  Downloaded libcst
+#5 836.7 Prepared 10 packages in 12m 03s
+#5 836.8 Installed 10 packages in 62ms
+#5 836.8  + libcst==1.9.0
+#5 836.8  + linkify-it-py==2.2.0
+#5 836.8  + markdown-it-py==4.3.0
+#5 836.8  + mdit-py-plugins==0.7.0
+#5 836.8  + mdurl==0.1.2
+#5 836.8  + mutmut==3.8.1
+#5 836.8  + platformdirs==4.14.8
+#5 836.8  + rich==15.0.0
+#5 836.8  + setproctitle==1.3.8
+#5 836.8  + textual==8.2.8
+#5 DONE 836.9s
+
+#6 [3/3] WORKDIR /work
+#6 DONE 0.1s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 1.9s done
+#7 exporting manifest sha256:62966ec954010ba37574a7e3f8f7c389c4bf908ef8315a9d42e48beefe380536
+#7 exporting manifest sha256:62966ec954010ba37574a7e3f8f7c389c4bf908ef8315a9d42e48beefe380536 0.0s done
+#7 exporting config sha256:f860f16ac6a6071c613191605a2906781ce328abe29c1947d74f89e798f359a5 0.0s done
+#7 exporting attestation manifest sha256:f7d0cb58116c0eb0330baa135601f31b2b78b1476414a4048749d93c49e03438
+#7 exporting attestation manifest sha256:f7d0cb58116c0eb0330baa135601f31b2b78b1476414a4048749d93c49e03438 0.0s done
+#7 exporting manifest list sha256:3a2fbe35124924f7547c8de7a05282aebca1529e3272149f8905e8d5428b030d 0.0s done
+#7 naming to docker.io/library/area1-mutmut:latest done
+#7 unpacking to docker.io/library/area1-mutmut:latest
+#7 unpacking to docker.io/library/area1-mutmut:latest 0.9s done
+#7 DONE 3.2s
+2026-11-24T23:43:07+05:00
