@@ -42,7 +42,7 @@ Solo project: one person holds every role; AI assistants were used as tools unde
 |---|---|
 | Test manager (plan, estimation, risks, exit criteria, reports) | 24I-3118 |
 | Test analyst / designer, automation engineer, defect triage | 24I-3118 |
-| AI assistants (Claude Code main session + 6 subagents) | tool, outputs verified by 24I-3118 (pending, see `09_ai_use_record.md` s.5) |
+| AI assistants (Claude Code main session + 7 subagents) | tool, outputs verified by 24I-3118 (pending, see `09_ai_use_record.md` s.5) |
 
 **Area ownership** (brief section 6: every member owns at least one area and is examined on it)
 

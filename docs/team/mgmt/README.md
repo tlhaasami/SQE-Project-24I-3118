@@ -18,6 +18,8 @@ Project: SE3002 SQE final project, solo, **24I-3118, Section B**. System: Bottle
 | `09_ai_use_record.md` (+ `prompts/`) | AI-use record: tools, purpose, outputs, prompts (verbatim), what the student must verify |
 | `10_viva_prep.md` | key numbers, re-run commands, model answers, live-task walk-throughs |
 | `generated_metrics.json` | every computed number used above |
+| `11_submission_checklist.md` | remaining human steps (group-size confirmation, public repo, PR runs, issues, PDF/zip rebuild, registration row, viva) |
+| `../links.yaml`, `../../../scripts/team/build_report.py`, `make_submission.sh` | links shown in the PDF; one-command PDF build; one-command zip build |
 
 Regenerate: `python scripts/team/build_traceability.py && python scripts/team/build_mgmt_artifacts.py`.
 

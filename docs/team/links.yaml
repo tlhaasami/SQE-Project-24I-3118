@@ -1,0 +1,31 @@
+# Links shown in the final PDF (Project_24I-3118_B.pdf). Fill these in ONLY
+# after the thing exists (pushed repo, real Actions run, real issue), then
+# rebuild the PDF in one command:
+#
+#   .venv-report/Scripts/python scripts/team/build_report.py     (Windows)
+#   .venv-report/bin/python    scripts/team/build_report.py      (Linux/macOS)
+#
+# Empty values are printed as "PENDING - to be filled before submission".
+# Never put a URL here for something that has not happened.
+
+# Public GitHub repository of this project, e.g. https://github.com/<user>/<repo>
+repo_url: ""
+# Branch the evidence links point to
+branch: main
+
+# GitHub Actions run URLs (docs/team/ci_scenarios/README.md s.3)
+ci_runs:
+  fix_pr_url: ""            # the pull request itself
+  fix_pr_step1_run: ""      # tests only -> RED (unit-coverage fails, merge-gate blocks)
+  fix_pr_step2_run: ""      # with the fix -> GREEN
+  blocked_pr_url: ""        # the PR the gate blocked
+  blocked_pr_run: ""        # its red run
+  main_push_run: ""         # first green run on main (optional)
+
+# GitHub Issues: written by scripts/team/create_github_issues.sh. If the file
+# exists, its "DEF-id <tab> url" rows are shown next to each defect.
+github_issue_urls_tsv: docs/team/mgmt/github_issue_urls.tsv
+
+# Registration (Section B tab of the shared sheet)
+registration:
+  sheet_row_done: false

@@ -1,0 +1,89 @@
+# 11 Submission checklist: remaining HUMAN steps
+
+Everything below must be done by the student. None of it has been done by the AI agents, and nothing in the repository or the PDF may claim it before it happens. The PDF shows each missing item as **"PENDING - to be filled before submission"**. Work top to bottom; tick each box with the date.
+
+State at hand-over (2026-11-25): all tests and documents committed; `team-suites` CI gap fixed and dry-run locally (`ci_scenarios/README.md` s.4); SonarQube container stopped; shared-stack frontend restarted (serves the a11y fix); PDF and zip built in `../submission/` from the current `main`.
+
+## 0. Group size (do this first)
+
+- [ ] The brief says "Groups of two to three students" and the Section B registration tab says **"Groups must have 2 or 3 members. No exemptions."** This project is solo (24I-3118). **Ask the instructor in writing whether a solo submission is accepted** (or whether you must join a group), keep the reply, and do not register until it is answered. If you join a group, the file names, the area ownership (brief s.6: each member owns an area, pairs split area 3) and the commit history requirement ("every member commits their own work") change.
+
+## 1. Verify the AI-assisted work (brief s.7: "check every output")
+
+- [ ] Work through `09_ai_use_record.md` s.5 row by row: run the named command, read the named file, mark the row with the date and what you checked or changed. Do not tick a row you have not done.
+- [ ] Do the manual checks in `09_ai_use_record.md` s.6 (re-run each runner once, read every document).
+- [ ] Add any further AI use (including the planned "3 teacher agents" review, if run) to `09_ai_use_record.md` s.2, with its findings and your changes. Keep the transcripts (s.3).
+- [ ] Log your own verification effort in `docs/team/effort_log.csv` (area `HUMAN`).
+
+## 2. Public GitHub repository
+
+```bash
+gh auth login
+gh repo create <your-user>/<repo-name> --public --source . --remote origin --description "SE3002 SQE: automated testing of BottleCRM (Django-CRM) Leads"
+git push -u origin main
+git push origin ci-scenario/fix-def-a1-001 ci-scenario/blocked-uncovered-delete-rule
+```
+
+- [ ] Repository is public and shows the full history (`git log` on GitHub).
+- [ ] Put the URL into `docs/team/links.yaml` (`repo_url`).
+
+## 3. Branch protection and environment (`ci_scenarios/README.md` s.0)
+
+- [ ] Wait for the first `PR quality gate` run on `main` to finish (it creates the `merge-gate` check). Record its URL as `ci_runs.main_push_run`. If a job fails, read the log and fix the cause; never add `continue-on-error` or `|| true`.
+- [ ] Settings -> Branches: protect `main`, require a PR, require status check `merge-gate`, require up-to-date branches, no bypass for admins, block force pushes.
+- [ ] Settings -> Environments: `production`, deployment branches `main` only.
+
+## 4. The two pull-request scenarios (`ci_scenarios/README.md` s.1-2)
+
+- [ ] Fix PR (DEF-A1-001): branch from `main`, `git am docs/team/ci_scenarios/fix_pr/0001-*.patch`, push, open the PR -> expect **red** (`unit-coverage` fails, `merge-gate` blocks). Screenshot + run URL.
+- [ ] Then `git am docs/team/ci_scenarios/fix_pr/0002-*.patch`, push -> expect **green**. Screenshot + run URL. Merge.
+- [ ] Blocked PR: branch from `main`, `git am docs/team/ci_scenarios/blocked_pr/0001-*.patch`, push, open the PR -> expect **red** and the merge button blocked. Screenshot + run URL. Leave it open or close it unmerged.
+- [ ] Record all URLs in `ci_scenarios/README.md` s.3 **and** in `docs/team/links.yaml` (`ci_runs.*`). Save the screenshots under `docs/team/ci_scenarios/screenshots/`.
+- [ ] After the fix PR is merged: set DEF-A1-001 to Closed in `docs/team/defects/DEF-A1-001.md` and `mgmt/06_defect_log.csv`, re-run `python scripts/team/build_mgmt_artifacts.py`, update `04_exit_criteria.md` / `08_test_completion_report.md` (RC-1 then counts 4 open Majors, EC-12 becomes met if both runs behaved as expected). The decision stays HOLD unless RC-1 and RC-3 reach 0.
+
+## 5. GitHub Issues (brief s.2 "Defects: GitHub Issues")
+
+```bash
+DRY_RUN=1 bash scripts/team/create_github_issues.sh   # prints what it would do
+bash scripts/team/create_github_issues.sh             # creates labels + 35 issues, writes docs/team/mgmt/github_issue_urls.tsv
+```
+
+- [ ] Check a few issues on GitHub (severity, priority, status, triage labels). Close the ones whose status is Fixed / Closed.
+- [ ] Commit `docs/team/mgmt/github_issue_urls.tsv`; the PDF build reads it (`github_issue_urls_tsv` in `links.yaml`) and shows each issue link in the findings register.
+
+## 6. Rebuild the PDF and the zip (one command each)
+
+```bash
+.venv-report/Scripts/python scripts/team/build_report.py    # reads docs/team/links.yaml -> ../submission/Project_24I-3118_B.pdf
+git add -A docs/team && git commit -m "docs: real GitHub links, issues, verification record"
+bash scripts/team/make_submission.sh                        # -> ../submission/Project_24I-3118_B.zip (with .git), verified
+```
+
+(First time only: `python -m venv .venv-report && .venv-report/Scripts/python -m pip install markdown pyyaml pymupdf matplotlib`; the e2e Playwright install in `tests/team/e2e` provides Chromium.)
+
+- [ ] Search the new PDF for "PENDING": only items you deliberately leave open may remain, and each must be explained.
+- [ ] Build the zip **after** the last commit (the script refuses uncommitted changes) and push the same commit to GitHub.
+- [ ] File names exactly `Project_24I-3118_B.pdf` and `Project_24I-3118_B.zip` (pairs/groups: all roll numbers, brief s.6).
+
+## 7. Registration (Section B tab of the shared sheet)
+
+Columns of the tab: Member 1 Roll Number | Member 2 Roll Number | Member 3 Roll Number (if applicable) | Original GitHub Repository URL | Project Description. Draft row (only after step 0 is settled; check that nobody in Section B has registered Django-CRM first):
+
+| Member 1 | Member 2 | Member 3 | Original GitHub Repository URL | Project Description |
+|---|---|---|---|---|
+| 24I-3118 | | | https://github.com/Django-CRM/Django-CRM | BottleCRM (Django-CRM) is an open-source, multi-tenant CRM (Django REST Framework, SvelteKit, PostgreSQL; MIT) and our chosen MIS. The selected module is Leads, with two related workflows: (1) create a lead and (2) change a lead's status / convert it into an Account, Contact and Opportunity. The Lead record created by workflow 1 is read and changed by workflow 2. |
+
+- [ ] Registered (the sheet asks for the *original* upstream URL; your own public repository link goes into the PDF via `links.yaml`). Set `registration.sheet_row_done: true` in `links.yaml`.
+
+## 8. Viva preparation
+
+- [ ] Rehearse with `10_viva_prep.md`: re-run one test per area and explain its assertions; explain every component (the viva can zero any component you cannot explain).
+- [ ] Live task drill: a business-rule change (e.g. probability limit 100 -> 50) and an updated spec (`openapi/demo_changed_spec.yaml`): predict which tests and which pipeline gate fail, make the change, show the result (`results/area2_regeneration_demo.md`).
+- [ ] Be ready to show the commit history (`git log --format='%h %an %s'`) and to say which commits were AI-assisted (all carry a `Co-Authored-By: Claude ...` trailer).
+
+## 9. Known items to be able to explain
+
+- The ZAP evidence (`docs/team/results/area3b_raw/security/zap_*`) contains two magic-link tokens of the local dev stack in URLs. They were single-use, already consumed during the run, and grant nothing; they were not scrubbed because raw evidence must not be edited.
+- `.env.docker` is the upstream development configuration (default passwords for the local containers), not a secret.
+- The packaging agent's commits carry the trailer "Claude Sonnet 5.5" as instructed by its brief, although the model that ran was Claude Opus 5.5 (`09_ai_use_record.md` s.1).
+- `scripts/team/reproduce_all.sh` chains the runners but was not executed end to end as one command.

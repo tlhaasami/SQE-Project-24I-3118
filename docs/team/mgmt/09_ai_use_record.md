@@ -6,8 +6,8 @@ The brief allows AI tools only if every output is checked and the use is disclos
 
 | Tool | Version / model | How it was used |
 |---|---|---|
-| Claude Code (Anthropic CLI, Claude Agent SDK), Windows 11 | session `0a602797-a879-495c-9bb8-1d4844b5903d`, 2026-11-24 20:46 to 2026-11-25 (+05:00) | one main (orchestrating) session that the student prompted, plus 6 background subagents it briefed |
-| Models | Claude Opus 5.5 (subagents spawned with model "opus"; commit trailers `Co-Authored-By: Claude Opus 5.5`; some briefs asked for a "Sonnet 5.5" trailer, see `08_test_completion_report.md` s.3) | code, tests, scripts, documents, running the tools |
+| Claude Code (Anthropic CLI, Claude Agent SDK), Windows 11 | session `0a602797-a879-495c-9bb8-1d4844b5903d`, 2026-11-24 20:46 to 2026-11-25 (+05:00) | one main (orchestrating) session that the student prompted, plus 7 background subagents it briefed (6 test/management agents + 1 packaging agent) |
+| Models | Claude Opus 5.5 (subagents spawned with model "opus"; commit trailers `Co-Authored-By: Claude Opus 5.5`; some briefs asked for a "Sonnet 5.5" trailer, see `08_test_completion_report.md` s.3; the packaging agent also ran on Claude Opus 5.5 but, as its brief instructed, its commits carry the trailer `Co-Authored-By: Claude Sonnet 5.5`: the trailer names the requested label, not the model that ran) | code, tests, scripts, documents, running the tools |
 | No other generative AI | | |
 
 Every commit produced with AI carries a `Co-Authored-By: Claude ...` trailer (`git log --format='%h %s%n%b'`).
@@ -23,6 +23,7 @@ Every commit produced with AI carries a `Co-Authored-By: Claude ...` trailer (`g
 | Area 3a (`prompts/04_area3a_brief.md`) | 23:12-00:42 | use cases, Playwright flows, usability tests, Lighthouse + axe before/after, one-screen a11y fix | `usecases/use_cases.md`, `tests/team/e2e/`, `scripts/team/run_e2e.sh`, fix commit `36e7a6a`, `results/area3a_*`, DEF-A3A-* |
 | Area 3b (`prompts/05_area3b_brief.md`) | 23:12-01:10 | access matrix, ZAP passive, dependency audit, k6 runs, recovery tests | `tests/team/security/`, `tests/team/perf/`, `scripts/team/run_security.sh`, `run_perf.sh`, `run_recovery.sh`, `results/area3b_*`, DEF-A3B-* |
 | Test management (`prompts/06_test_management_brief.md`) | 01:32-end | plan, estimation, risk register, exit criteria, traceability, defect log + RCA + Pareto, progress and completion reports, this record, viva prep | `docs/team/mgmt/*`, `scripts/team/build_traceability.py`, `build_mgmt_artifacts.py`, `create_github_issues.sh`, R-ids in defect records, effort-log corrections |
+| Packaging (`prompts/07_packaging_brief.md`) | 2026-11-25 02:00 onward | close the CI stack-start gap and dry-run it, stop SonarQube, restart the frontend, collect tool versions, build the final PDF and the submission zip, write the submission checklist | `scripts/team/ci_api.sh` (rewritten), `seed_team_data.sh` (TEAM_COMPOSE/A2_API, timeout), `pr-quality-gate.yml` (setup-python, artifact), `ci_scenarios/README.md` s.4 + dry-run evidence, `scripts/team/tool_versions.sh`, `docs/team/tool_versions.md`, `scripts/team/build_report.py`, `report_screens.mjs`, `make_submission.sh`, `docs/team/links.yaml`, `docs/team/report/img/`, `README_SQE.md`, `mgmt/11_submission_checklist.md`; the PDF and zip are outside the repo (`solution/submission/`) |
 | Planned, not yet run | | "3 teacher agents" review of the submission at three strictness levels (requested in prompt 2) | to be recorded here with its findings and the changes made |
 
 ## 3. Prompt log

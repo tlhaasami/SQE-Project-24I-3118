@@ -1,3 +1,5 @@
+> **TEAM PROJECT (SE3002 SQE, 24I-3118, Section B).** This repository is a test-engineering fork of BottleCRM (upstream https://github.com/Django-CRM/Django-CRM @ `f63fe8cf`, MIT). The team's work (tests, scripts, evidence, reports) is described in [`README_SQE.md`](README_SQE.md): layout, one-command reproduction, and the remaining submission steps. Everything below this note is the upstream README.
+
 # BottleCRM: CRM for AI and People
 
 A free, open-source, self-hosted, multi-tenant CRM built with Django REST Framework, SvelteKit and Flutter.
