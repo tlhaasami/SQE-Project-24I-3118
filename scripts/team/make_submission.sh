@@ -52,7 +52,10 @@ if [[ -n "$(git -C "$STAGE/$NAME" status --porcelain --untracked-files=no)" ]]; 
 fi
 
 echo "== secret scan"
+# Allow-listed (upstream baseline 95ab5a7, not ours): two upstream unit-test
+# fixtures whose "private keys" are literal placeholders ("not-a-real-key").
 if grep -rIlE --exclude-dir=.git \
+     --exclude=test_import_hardening.py --exclude=test_push.py \
      -e 'eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}' \
      -e '-----BEGIN [A-Z ]*PRIVATE KEY-----' \
      -e 'gh[pousr]_[A-Za-z0-9]{30,}' -e 'github_pat_[A-Za-z0-9_]{30,}' \
