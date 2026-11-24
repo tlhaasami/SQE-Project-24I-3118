@@ -1,0 +1,21 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_multipart_patch_with_is_converted_false_does_not_convert _________
+unit/test_def_a1_001_is_converted_text.py:38: in test_multipart_patch_with_is_converted_false_does_not_convert
+    assert resp.json()["message"] == "Lead updated Successfully"
+E   AssertionError: assert 'Lead Converted Successfully' == 'Lead updated Successfully'
+E     
+E     - Lead updated Successfully
+E     ?      ^^^^
+E     + Lead Converted Successfully
+E     ?      ^^^^^^
+------------------------------ Captured log call -------------------------------
+WARNING  common.middleware.rls_context:rls_context.py:245 Failed to set RLS context: no such function: set_config
+=============================== warnings summary ===============================
+unit/test_def_a1_001_is_converted_text.py::test_multipart_patch_with_is_converted_false_does_not_convert
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED unit/test_def_a1_001_is_converted_text.py::test_multipart_patch_with_is_converted_false_does_not_convert
+1 failed, 1 warning in 13.85s
