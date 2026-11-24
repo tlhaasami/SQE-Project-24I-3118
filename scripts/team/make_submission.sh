@@ -4,7 +4,7 @@
 #
 #   bash scripts/team/make_submission.sh [OUT_DIR]     # default: ../submission
 #
-# * Content = the files tracked by git at HEAD (git archive) + a copy of .git.
+# * Content = a copy of .git + the files tracked at HEAD (git reset --hard).
 #   Untracked / ignored files never enter the zip: node_modules, .venv*,
 #   __pycache__, *.pyc, Playwright test-results, tests/team/.auth (minted
 #   tokens), .env.docker.local, docker volumes, docs/team/report/build.
@@ -38,10 +38,13 @@ mkdir -p "$STAGE"
 trap 'rm -rf "$STAGE" "$OUT/_verify_extract"' EXIT
 
 echo "== stage HEAD $(git rev-parse --short HEAD) + .git"
-git archive --format=tar --prefix="$NAME/" HEAD | tar -x -C "$STAGE"
+# Copy .git, then let git itself materialise the tracked files of HEAD with the
+# line endings stored in the repository (core.autocrlf=false: LF, so `git
+# status` is clean on Linux and on Windows alike).
+mkdir -p "$STAGE/$NAME"
 cp -a .git "$STAGE/$NAME/.git"
 rm -rf "$STAGE/$NAME/.git/worktrees"
-git -C "$STAGE/$NAME" worktree prune
+git -C "$STAGE/$NAME" -c core.autocrlf=false reset --hard -q HEAD
 if [[ -n "$(git -C "$STAGE/$NAME" status --porcelain --untracked-files=no)" ]]; then
   echo "staged tree differs from HEAD:" >&2
   git -C "$STAGE/$NAME" status --short --untracked-files=no | head -20 >&2
