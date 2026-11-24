@@ -170,6 +170,9 @@ OPERATORS = [
 
 
 def run(src, tests, out_path, pytest_args):
+    if os.path.exists("/app/manage.py"):
+        sys.exit("refusing to run: /app holds a backend that could shadow the mutated copy "
+                 "(run in a throw-away container after `rm -rf /app`)")
     results = []
     for op in OPERATORS:
         tmp = tempfile.mkdtemp(prefix=f"cm-{op.id}-")
@@ -179,7 +182,11 @@ def run(src, tests, out_path, pytest_args):
         )
         # The tests run from a writable copy: Django's file log handlers write
         # server.log / security_audit.log into the working directory.
-        team = os.path.join(tmp, "team")
+        # Layout tmp/backend + tmp/tests/team, so pytest.ini's
+        # `pythonpath = ../../backend /app` puts the MUTATED copy first.
+        # pytest-django imports the apps (django.setup) from that path before
+        # conftest.py runs, so TEAM_BACKEND_DIR alone is not enough.
+        team = os.path.join(tmp, "tests", "team")
         shutil.copytree(tests, team, ignore=shutil.ignore_patterns(
             "__pycache__", "e2e", "node_modules", ".auth", "reports", "*.log", ".coverage"))
         target = os.path.join(backend, op.file)

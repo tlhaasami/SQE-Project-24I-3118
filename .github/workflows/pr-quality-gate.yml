@@ -1,0 +1,201 @@
+# SE3002 team quality gate (Area 1 owner). Runs on every pull request to main
+# and on every push to main. Merge and deployment are blocked unless every job
+# below succeeds: branch protection requires the single status check
+# "merge-gate" (see docs/team/ci_scenarios/README.md). There are no escape
+# hatches: no continue-on-error, no "|| true"; a failing command fails its job.
+#
+# Thresholds (justified from measured evidence in
+# docs/team/results/area1_summary.md):
+#   unit coverage of the business-logic scope   = 100 % statements AND branches
+#   mutation score (mutmut, in-scope functions)  >= MUTATION_MIN (see env)
+#   custom business-rule mutants                 = 100 % killed
+#   SonarQube "Area1 Leads Gate" on the scope    = OK (no bugs / vulns / hotspots,
+#                                                  ratings A, dup <= 3 %, coverage floor)
+name: PR quality gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pr-quality-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.12"
+  DJANGO_SETTINGS_MODULE: crm.test_settings
+  SECRET_KEY: ci-only-not-a-secret
+  ADMIN_EMAIL: admin@test.com
+  # Measured mutmut score on the in-scope functions after test strengthening,
+  # rounded down to a whole percent (docs/team/results/area1_mutation_analysis.md).
+  MUTATION_MIN: "85"
+
+jobs:
+  unit-coverage:
+    name: unit tests + 100% coverage (business logic)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - name: System libraries (WeasyPrint is imported by the backend)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 libffi-dev shared-mime-info
+      - name: Install backend dependencies (locked)
+        working-directory: backend
+        run: uv sync --frozen
+      - name: Unit tests with branch coverage, fail under 100 %
+        working-directory: tests/team
+        run: |
+          ../../backend/.venv/bin/python -m pytest unit -p no:randomly \
+            --cov --cov-config=unit/coverage_scope.cfg --cov-branch \
+            --cov-report=term-missing --cov-report=xml:coverage-scope.xml \
+            --cov-fail-under=100 --junitxml=junit-unit.xml
+      - name: Whole-backend coverage XML for SonarQube
+        working-directory: tests/team
+        run: |
+          ../../backend/.venv/bin/python -m pytest unit -q -p no:randomly \
+            --cov="$GITHUB_WORKSPACE/backend" --cov-branch --cov-report=xml:coverage-all.xml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unit-coverage
+          path: |
+            tests/team/coverage-scope.xml
+            tests/team/coverage-all.xml
+            tests/team/junit-unit.xml
+
+  sonarqube:
+    name: SonarQube analysis + quality gate
+    runs-on: ubuntu-24.04
+    needs: unit-coverage
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: unit-coverage
+          path: cov
+      - name: Place coverage where sonar-project.properties expects it
+        run: cp cov/coverage-all.xml docs/team/results/area1_coverage_all.xml
+      - name: Ephemeral SonarQube server, scan, gate (tools/sonar/run_sonar.sh)
+        # The server lives only inside this job, so no SONAR_TOKEN secret is
+        # needed (a token is minted at run time and dies with the job). The
+        # script exits 1 unless the "Area1 Leads Gate" status is OK.
+        env:
+          GATE_ONLY: "1"
+          SONAR_ADMIN_PASSWORD: Ci-Ephemeral-Sonar-2026!
+        run: bash tools/sonar/run_sonar.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sonar-results
+          path: |
+            docs/team/results/area1_sonar_metrics.json
+            docs/team/results/area1_raw/sonar/
+
+  mutation:
+    name: mutation testing gate (mutmut + custom operators)
+    runs-on: ubuntu-24.04
+    needs: unit-coverage
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - name: System libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 libffi-dev shared-mime-info
+      - name: Install backend dependencies + mutmut
+        working-directory: backend
+        run: |
+          uv sync --frozen
+          uv pip install --python .venv/bin/python "mutmut==3.8.1"
+      - name: mutmut on the in-scope functions
+        env:
+          IN_CONTAINER: "1"
+          SRC: ${{ github.workspace }}
+          OUT: ${{ github.workspace }}/mutation-out
+          MAX_CHILDREN: "4"
+        run: |
+          mkdir -p "$OUT"
+          export PATH="$GITHUB_WORKSPACE/backend/.venv/bin:$PATH"
+          bash tools/mutation/run_mutmut.sh ci
+      - name: Custom business-rule mutation operators
+        run: |
+          backend/.venv/bin/python tools/mutation/custom_mutants.py --src backend \
+            --tests tests/team --out mutation-out/custom_ci.json
+      - name: Mutation score gate
+        run: |
+          backend/.venv/bin/python tools/mutation/check_score.py \
+            --mutmut mutation-out/mutmut_ci_results.txt \
+            --custom mutation-out/custom_ci.json \
+            --min "$MUTATION_MIN" --custom-min 100
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mutation-results
+          path: mutation-out/
+
+  team-suites:
+    name: API / e2e / security suites (scripts/team/ci_*.sh)
+    runs-on: ubuntu-24.04
+    needs: unit-coverage
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run every team CI suite script that exists
+        # Contract with the other areas: each suite that can run on a GitHub
+        # runner provides scripts/team/ci_<suite>.sh, which starts what it
+        # needs (e.g. docker compose up + seed) and exits non-zero on any
+        # failure. Every script found is run and must pass. Finding none is
+        # reported as a notice, not hidden.
+        run: bash scripts/team/run_team_ci_suites.sh
+
+  merge-gate:
+    name: merge-gate
+    runs-on: ubuntu-24.04
+    if: always()
+    needs: [unit-coverage, sonarqube, mutation, team-suites]
+    steps:
+      - name: All required jobs succeeded
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS"
+          python3 - <<'PY'
+          import json, os, sys
+          needs = json.loads(os.environ["RESULTS"])
+          bad = {k: v["result"] for k, v in needs.items() if v["result"] != "success"}
+          if bad:
+              print(f"::error::blocked: {bad}")
+              sys.exit(1)
+          print("all gates passed: merge and deployment allowed")
+          PY
+
+  deploy:
+    name: deploy (main only, after the gate)
+    runs-on: ubuntu-24.04
+    needs: merge-gate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the release image (stand-in for a real deployment)
+        run: docker build -t django-crm-backend:${{ github.sha }} .

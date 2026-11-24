@@ -14,6 +14,7 @@ docker run --rm --cpus "${MUTATION_CPUS:-3}" \
   --mount "type=bind,source=${REPO}/${OUT_REL},target=/out" \
   --entrypoint bash "$IMAGE" -c "
     set -euo pipefail
+    rm -rf /app
     cp -a /src/backend /tmp/base
     rm -rf /tmp/base/staticfiles /tmp/base/media
     python /src/tools/mutation/custom_mutants.py --src /tmp/base --tests /src/tests/team \

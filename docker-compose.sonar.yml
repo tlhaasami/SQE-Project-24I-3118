@@ -1,0 +1,33 @@
+# Area 1: local / CI SonarQube Community Edition (team addition, not upstream).
+# Separate compose project so it never touches the application stack:
+#   docker compose -f docker-compose.sonar.yml -p area1-sonar up -d
+#   bash tools/sonar/run_sonar.sh          # scan + metrics + quality gate
+#   docker compose -f docker-compose.sonar.yml -p area1-sonar down   # (only this project)
+# The embedded H2 database is fine for a throw-away analysis server; nothing
+# here is meant to persist beyond the named volumes.
+services:
+  sonarqube:
+    image: sonarqube:community
+    container_name: area1-sonarqube
+    environment:
+      # Elasticsearch bootstrap checks need vm.max_map_count >= 262144, which
+      # neither Docker Desktop/WSL2 nor GitHub's runners guarantee.
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+      SONAR_TELEMETRY_ENABLE: "false"
+    ports:
+      - "${SONAR_PORT:-9000}:9000"
+    volumes:
+      - sonar_data:/opt/sonarqube/data
+      - sonar_extensions:/opt/sonarqube/extensions
+      - sonar_logs:/opt/sonarqube/logs
+    networks:
+      - area1-sonar-net
+
+volumes:
+  sonar_data:
+  sonar_extensions:
+  sonar_logs:
+
+networks:
+  area1-sonar-net:
+    name: area1-sonar-net
