@@ -1,0 +1,58 @@
+{
+  "label": "after",
+  "chromePath": "C:\\Users\\Talha Sami\\AppData\\Local\\ms-playwright\\chromium-1248\\chrome-win64\\chrome.exe",
+  "run_at": "2026-11-24T19:22:23.674Z",
+  "screens": [
+    {
+      "key": "create",
+      "requested": "http://localhost:5190/leads/new",
+      "final": "http://localhost:5190/leads/new",
+      "lighthouse": "13.6.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "scores": {
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 50
+      },
+      "failed_audits": [
+        "meta-description",
+        "is-crawlable"
+      ],
+      "runtimeError": null
+    },
+    {
+      "key": "detail",
+      "requested": "http://localhost:5190/leads/adca066f-d999-4d17-a0e5-6e469a75d914",
+      "final": "http://localhost:5190/leads/adca066f-d999-4d17-a0e5-6e469a75d914",
+      "lighthouse": "13.6.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "scores": {
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 50
+      },
+      "failed_audits": [
+        "meta-description",
+        "is-crawlable"
+      ],
+      "runtimeError": null
+    },
+    {
+      "key": "edit",
+      "requested": "http://localhost:5190/leads/adca066f-d999-4d17-a0e5-6e469a75d914/edit",
+      "final": "http://localhost:5190/leads/adca066f-d999-4d17-a0e5-6e469a75d914/edit",
+      "lighthouse": "13.6.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "scores": {
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 50
+      },
+      "failed_audits": [
+        "meta-description",
+        "is-crawlable"
+      ],
+      "runtimeError": null
+    }
+  ]
+}

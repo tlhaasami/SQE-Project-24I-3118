@@ -1,0 +1,697 @@
+{
+  "generated_at": "2026-11-24T19:25:04.492Z",
+  "screens": {
+    "create": {
+      "before": {
+        "url_axe": "http://localhost:5181/leads/new",
+        "url_lighthouse": "http://localhost:5181/leads/new",
+        "lighthouse_scores": {
+          "accessibility": 93,
+          "best-practices": 100,
+          "seo": 50
+        },
+        "axe_rules": 3,
+        "axe_nodes": 18,
+        "axe_by_impact": {
+          "serious": 1,
+          "moderate": 17
+        },
+        "lighthouse_failed_audits": [
+          "color-contrast",
+          "landmark-one-main",
+          "meta-description",
+          "is-crawlable"
+        ],
+        "merged_unique_issues": 20,
+        "found_by_both": 2,
+        "axe_only": 16,
+        "lighthouse_only": 2,
+        "issues": [
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "target": "a[aria-current=\"page\"] > .v2-count",
+            "html": "<span class=\"v2-count svelte-1kgy5l5\">18</span>",
+            "summary": "Fix any of the following: Element has insufficient color contrast of 4.39 (foreground color: #78716c, background color: #f5f5f4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "axe": true,
+            "lighthouse": true,
+            "lh_selector": "div.v2-root > nav.v2-nav > a.v2-link > span.v2-count"
+          },
+          {
+            "rule": "landmark-one-main",
+            "impact": "moderate",
+            "target": "html",
+            "html": "<html lang=\"en\">",
+            "summary": "Fix all of the following: Document does not have a main landmark",
+            "axe": true,
+            "lighthouse": true,
+            "lh_selector": "html"
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-field:nth-child(1)",
+            "html": "<div class=\"v2-field svelte-1l9ofd4\"><label for=\"f-first\" class=\"svelte-1l9ofd4\">First name</label> <input id=\"f-first\" name=\"first_name\" class=\"v2-input svelte",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-field:nth-child(2)",
+            "html": "<div class=\"v2-field svelte-1l9ofd4\"><label for=\"f-last\" class=\"svelte-1l9ofd4\">Last name</label> <input id=\"f-last\" name=\"last_name\" class=\"v2-input svelte-1l9",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-field:nth-child(3)",
+            "html": "<div class=\"v2-field svelte-1l9ofd4\"><label for=\"f-company\" class=\"svelte-1l9ofd4\">Company</label> <input id=\"f-company\" name=\"company_name\" class=\"v2-input sve",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-field:nth-child(4)",
+            "html": "<div class=\"v2-field svelte-1l9ofd4\"><label for=\"f-email\" class=\"svelte-1l9ofd4\">Email</label> <input id=\"f-email\" name=\"email\" class=\"v2-input svelte-1l9ofd4\" ",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-field:nth-child(5)",
+            "html": "<div class=\"v2-field svelte-1l9ofd4\">",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-field:nth-child(6)",
+            "html": "<div class=\"v2-field svelte-1l9ofd4\"><label for=\"f-jobtitle\" class=\"svelte-1l9ofd4\">Job title</label> <input id=\"f-jobtitle\" name=\"job_title\" class=\"v2-input sv",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-field:nth-child(7)",
+            "html": "<div class=\"v2-field svelte-1l9ofd4\"><label for=\"f-phone\" class=\"svelte-1l9ofd4\">Phone</label> <input id=\"f-phone\" name=\"phone\" class=\"v2-input svelte-1l9ofd4\">",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-field:nth-child(8)",
+            "html": "<div class=\"v2-field svelte-1l9ofd4\"><label for=\"f-website\" class=\"svelte-1l9ofd4\">Website</label> <input id=\"f-website\" name=\"website\" class=\"v2-input svelte-1",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-field:nth-child(9)",
+            "html": "<div class=\"v2-field svelte-1l9ofd4\">",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-field:nth-child(10)",
+            "html": "<div class=\"v2-field svelte-1l9ofd4\">",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-field:nth-child(11)",
+            "html": "<div class=\"v2-field svelte-1l9ofd4\"><label for=\"f-source-detail\" class=\"svelte-1l9ofd4\">Sub-source</label> <input id=\"f-source-detail\" name=\"source_detail\" cla",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-field:nth-child(12)",
+            "html": "<div class=\"v2-field svelte-1l9ofd4\"><label for=\"f-source-ref\" class=\"svelte-1l9ofd4\">Reference</label> <input id=\"f-source-ref\" name=\"source_ref\" class=\"v2-inp",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-field:nth-child(13)",
+            "html": "<div class=\"v2-field svelte-1l9ofd4\">",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-field:nth-child(14)",
+            "html": "<div class=\"v2-field svelte-1l9ofd4\">",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-field:nth-child(15)",
+            "html": "<div class=\"v2-field svelte-1l9ofd4\"><label for=\"f-notes\" class=\"svelte-1l9ofd4\">Notes</label> <textarea id=\"f-notes\" name=\"description\" class=\"v2-input svelte-",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-btn[href$=\"leads\"]",
+            "html": "<a class=\"v2-btn svelte-1l9ofd4\" href=\"/leads\">Cancel</a>",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "meta-description",
+            "impact": null,
+            "target": "(page)",
+            "html": "",
+            "summary": "Document does not have a meta description",
+            "axe": false,
+            "lighthouse": true
+          },
+          {
+            "rule": "is-crawlable",
+            "impact": null,
+            "target": "head > meta",
+            "html": "<meta name=\"robots\" content=\"noindex\" />",
+            "summary": "Page is blocked from indexing",
+            "axe": false,
+            "lighthouse": true
+          }
+        ]
+      },
+      "after": {
+        "url_axe": "http://localhost:5190/leads/new",
+        "url_lighthouse": "http://localhost:5190/leads/new",
+        "lighthouse_scores": {
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 50
+        },
+        "axe_rules": 0,
+        "axe_nodes": 0,
+        "axe_by_impact": {},
+        "lighthouse_failed_audits": [
+          "meta-description",
+          "is-crawlable"
+        ],
+        "merged_unique_issues": 2,
+        "found_by_both": 0,
+        "axe_only": 0,
+        "lighthouse_only": 2,
+        "issues": [
+          {
+            "rule": "meta-description",
+            "impact": null,
+            "target": "(page)",
+            "html": "",
+            "summary": "Document does not have a meta description",
+            "axe": false,
+            "lighthouse": true
+          },
+          {
+            "rule": "is-crawlable",
+            "impact": null,
+            "target": "head > meta",
+            "html": "<meta name=\"robots\" content=\"noindex\" />",
+            "summary": "Page is blocked from indexing",
+            "axe": false,
+            "lighthouse": true
+          }
+        ]
+      }
+    },
+    "detail": {
+      "before": {
+        "url_axe": "http://localhost:5181/leads/03736787-3acc-4ea4-bc42-556d09820091",
+        "url_lighthouse": "http://localhost:5181/leads/64cfb390-9b6b-482a-ba19-a1f22df48b31",
+        "lighthouse_scores": {
+          "accessibility": 94,
+          "best-practices": 100,
+          "seo": 50
+        },
+        "axe_rules": 3,
+        "axe_nodes": 12,
+        "axe_by_impact": {
+          "serious": 3,
+          "moderate": 9
+        },
+        "lighthouse_failed_audits": [
+          "color-contrast",
+          "landmark-one-main",
+          "meta-description",
+          "is-crawlable"
+        ],
+        "merged_unique_issues": 14,
+        "found_by_both": 4,
+        "axe_only": 8,
+        "lighthouse_only": 2,
+        "issues": [
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "target": "a[aria-current=\"page\"] > .v2-count",
+            "html": "<span class=\"v2-count svelte-1kgy5l5\">17</span>",
+            "summary": "Fix any of the following: Element has insufficient color contrast of 4.39 (foreground color: #78716c, background color: #f5f5f4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "axe": true,
+            "lighthouse": true,
+            "lh_selector": "div.v2-root > nav.v2-nav > a.v2-link > span.v2-count"
+          },
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "target": ".v2-avatar",
+            "html": "<span class=\"v2-avatar\" style=\"width:42px;height:42px;font-size:16.0px\" title=\"Ada Audit 26f9ccf9\" aria-hidden=\"true\">AA</span>",
+            "summary": "Fix any of the following: Element has insufficient color contrast of 3.82 (foreground color: #78716c, background color: #e7e5e4, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "axe": true,
+            "lighthouse": true,
+            "lh_selector": "div.v2-main > header.v2-header > div > span.v2-avatar"
+          },
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "target": ".v2-next-body > .v2-label",
+            "html": "<div class=\"v2-label\" style=\"color:var(--v2-ember)\">Waiting for a reply</div>",
+            "summary": "Fix any of the following: Element has insufficient color contrast of 3.05 (foreground color: #ea580c, background color: #f9ebe4, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "axe": true,
+            "lighthouse": true,
+            "lh_selector": "div.svelte-7rdy29 > div.v2-next > div.v2-next-body > div.v2-label"
+          },
+          {
+            "rule": "landmark-one-main",
+            "impact": "moderate",
+            "target": "html",
+            "html": "<html lang=\"en\">",
+            "summary": "Fix all of the following: Document does not have a main landmark",
+            "axe": true,
+            "lighthouse": true,
+            "lh_selector": "html"
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-pad > div:nth-child(1)",
+            "html": "<div style=\"margin-bottom:18px\" class=\"svelte-7rdy29\">",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-card > div > div",
+            "html": "<div style=\"flex:1;min-width:210px\" class=\"svelte-7rdy29\">",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".act-head",
+            "html": "<div class=\"act-head svelte-7rdy29\"><div class=\"v2-label svelte-7rdy29\">Activity</div> <!--[-1--><!--]--></div>",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".seg",
+            "html": "<div class=\"seg composer-switch svelte-7rdy29\" role=\"group\" aria-label=\"Add to the timeline\"><button aria-pressed=\"true\" class=\"svelte-7rdy29\">Note</button> <bu",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": "textarea",
+            "html": "<textarea name=\"comment\" rows=\"2\" class=\"note-input svelte-7rdy29\" placeholder=\"Write a note…\"></textarea>",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".attach-label",
+            "html": "<span class=\"attach-label svelte-7rdy29\">Attach file</span>",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".tl-day",
+            "html": "<div class=\"tl-day svelte-7rdy29\">Today</div>",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".tl-body",
+            "html": "<div class=\"tl-body svelte-7rdy29\"><!--[-1--><div class=\"tl-text svelte-7rdy29\">Lead created</div><!--]--> <div class=\"tl-meta svelte-7rdy29\">sqe.user@example.c",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "meta-description",
+            "impact": null,
+            "target": "(page)",
+            "html": "",
+            "summary": "Document does not have a meta description",
+            "axe": false,
+            "lighthouse": true
+          },
+          {
+            "rule": "is-crawlable",
+            "impact": null,
+            "target": "head > meta",
+            "html": "<meta name=\"robots\" content=\"noindex\" />",
+            "summary": "Page is blocked from indexing",
+            "axe": false,
+            "lighthouse": true
+          }
+        ]
+      },
+      "after": {
+        "url_axe": "http://localhost:5190/leads/9bc775f8-5e9b-4aef-b99e-2fabc3877317",
+        "url_lighthouse": "http://localhost:5190/leads/adca066f-d999-4d17-a0e5-6e469a75d914",
+        "lighthouse_scores": {
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 50
+        },
+        "axe_rules": 0,
+        "axe_nodes": 0,
+        "axe_by_impact": {},
+        "lighthouse_failed_audits": [
+          "meta-description",
+          "is-crawlable"
+        ],
+        "merged_unique_issues": 2,
+        "found_by_both": 0,
+        "axe_only": 0,
+        "lighthouse_only": 2,
+        "issues": [
+          {
+            "rule": "meta-description",
+            "impact": null,
+            "target": "(page)",
+            "html": "",
+            "summary": "Document does not have a meta description",
+            "axe": false,
+            "lighthouse": true
+          },
+          {
+            "rule": "is-crawlable",
+            "impact": null,
+            "target": "head > meta",
+            "html": "<meta name=\"robots\" content=\"noindex\" />",
+            "summary": "Page is blocked from indexing",
+            "axe": false,
+            "lighthouse": true
+          }
+        ]
+      }
+    },
+    "edit": {
+      "before": {
+        "url_axe": "http://localhost:5181/leads/03736787-3acc-4ea4-bc42-556d09820091/edit",
+        "url_lighthouse": "http://localhost:5181/leads/64cfb390-9b6b-482a-ba19-a1f22df48b31/edit",
+        "lighthouse_scores": {
+          "accessibility": 93,
+          "best-practices": 100,
+          "seo": 50
+        },
+        "axe_rules": 3,
+        "axe_nodes": 17,
+        "axe_by_impact": {
+          "serious": 1,
+          "moderate": 16
+        },
+        "lighthouse_failed_audits": [
+          "color-contrast",
+          "landmark-one-main",
+          "meta-description",
+          "is-crawlable"
+        ],
+        "merged_unique_issues": 19,
+        "found_by_both": 2,
+        "axe_only": 15,
+        "lighthouse_only": 2,
+        "issues": [
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "target": "a[aria-current=\"page\"] > .v2-count",
+            "html": "<span class=\"v2-count svelte-1kgy5l5\">17</span>",
+            "summary": "Fix any of the following: Element has insufficient color contrast of 4.39 (foreground color: #78716c, background color: #f5f5f4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "axe": true,
+            "lighthouse": true,
+            "lh_selector": "div.v2-root > nav.v2-nav > a.v2-link > span.v2-count"
+          },
+          {
+            "rule": "landmark-one-main",
+            "impact": "moderate",
+            "target": "html",
+            "html": "<html lang=\"en\">",
+            "summary": "Fix all of the following: Document does not have a main landmark",
+            "axe": true,
+            "lighthouse": true,
+            "lh_selector": "html"
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-section-label.v2-label:nth-child(1)",
+            "html": "<div class=\"v2-section-label v2-label svelte-ssb9g2\">Person</div>",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".pair:nth-child(2)",
+            "html": "<div class=\"pair svelte-ssb9g2\">",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-field:nth-child(3)",
+            "html": "<div class=\"v2-field svelte-ssb9g2\">",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".pair:nth-child(4)",
+            "html": "<div class=\"pair svelte-ssb9g2\">",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-section-label.v2-label:nth-child(5)",
+            "html": "<div class=\"v2-section-label v2-label svelte-ssb9g2\">Company</div>",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".pair:nth-child(6)",
+            "html": "<div class=\"pair svelte-ssb9g2\">",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-field:nth-child(7)",
+            "html": "<div class=\"v2-field svelte-ssb9g2\"><label for=\"f-website\" class=\"svelte-ssb9g2\">Website</label> <input id=\"f-website\" name=\"website\" class=\"v2-input svelte-ssb",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-section-label.v2-label:nth-child(8)",
+            "html": "<div class=\"v2-section-label v2-label svelte-ssb9g2\">Pipeline</div>",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".pair:nth-child(9)",
+            "html": "<div class=\"pair svelte-ssb9g2\">",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".pair:nth-child(10)",
+            "html": "<div class=\"pair svelte-ssb9g2\">",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".pair:nth-child(11) > .v2-field:nth-child(1)",
+            "html": "<div class=\"v2-field svelte-ssb9g2\"><label for=\"f-amount\" class=\"svelte-ssb9g2\">Estimated value</label> <input id=\"f-amount\" name=\"opportunity_amount\" class=\"v2",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": "label[for=\"f-owner\"]",
+            "html": "<label for=\"f-owner\" class=\"svelte-ssb9g2\">Owner</label>",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": "#f-owner",
+            "html": "<select id=\"f-owner\" name=\"assigned_to\" class=\"v2-input svelte-ssb9g2\">",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-field:nth-child(12)",
+            "html": "<div class=\"v2-field svelte-ssb9g2\"><label for=\"f-notes\" class=\"svelte-ssb9g2\">Notes</label> <textarea id=\"f-notes\" name=\"description\" class=\"v2-input svelte-ss",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "target": ".v2-btn:nth-child(2)",
+            "html": "<a class=\"v2-btn svelte-ssb9g2\" href=\"/leads/03736787-3acc-4ea4-bc42-556d09820091\">Cancel</a>",
+            "summary": "Fix any of the following: Some page content is not contained by landmarks",
+            "axe": true,
+            "lighthouse": false
+          },
+          {
+            "rule": "meta-description",
+            "impact": null,
+            "target": "(page)",
+            "html": "",
+            "summary": "Document does not have a meta description",
+            "axe": false,
+            "lighthouse": true
+          },
+          {
+            "rule": "is-crawlable",
+            "impact": null,
+            "target": "head > meta",
+            "html": "<meta name=\"robots\" content=\"noindex\" />",
+            "summary": "Page is blocked from indexing",
+            "axe": false,
+            "lighthouse": true
+          }
+        ]
+      },
+      "after": {
+        "url_axe": "http://localhost:5190/leads/9bc775f8-5e9b-4aef-b99e-2fabc3877317/edit",
+        "url_lighthouse": "http://localhost:5190/leads/adca066f-d999-4d17-a0e5-6e469a75d914/edit",
+        "lighthouse_scores": {
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 50
+        },
+        "axe_rules": 0,
+        "axe_nodes": 0,
+        "axe_by_impact": {},
+        "lighthouse_failed_audits": [
+          "meta-description",
+          "is-crawlable"
+        ],
+        "merged_unique_issues": 2,
+        "found_by_both": 0,
+        "axe_only": 0,
+        "lighthouse_only": 2,
+        "issues": [
+          {
+            "rule": "meta-description",
+            "impact": null,
+            "target": "(page)",
+            "html": "",
+            "summary": "Document does not have a meta description",
+            "axe": false,
+            "lighthouse": true
+          },
+          {
+            "rule": "is-crawlable",
+            "impact": null,
+            "target": "head > meta",
+            "html": "<meta name=\"robots\" content=\"noindex\" />",
+            "summary": "Page is blocked from indexing",
+            "axe": false,
+            "lighthouse": true
+          }
+        ]
+      }
+    }
+  }
+}

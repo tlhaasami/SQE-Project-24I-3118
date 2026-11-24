@@ -1,0 +1,121 @@
+<testsuites id="" name="" tests="23" failures="0" skipped="0" errors="0" time="825.973654">
+<testsuite name="a11y_axe.spec.ts" timestamp="2026-11-24T19:08:46.371Z" hostname="chromium" tests="3" failures="0" skipped="0" time="96.303" errors="0">
+<testcase name="A11Y axe-core full scan › A11Y-AXE-create UC-01 key screen: New lead form (after)" classname="a11y_axe.spec.ts" time="31.907">
+<properties>
+<property name="axe" value="0 rules / 0 nodes: none">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\..\tests\team\e2e\test-results\a11y_axe-A11Y-axe-core-ful-2ba4d-screen-New-lead-form-after--chromium\attachments\axe-create-json-1ea291a8ba1a6ba2662a2cdea36020779e7ddc3a.json]]
+]]>
+</system-out>
+</testcase>
+<testcase name="A11Y axe-core full scan › A11Y-AXE-detail UC-02 key screen: Lead detail (status + Convert) (after)" classname="a11y_axe.spec.ts" time="33.534">
+<properties>
+<property name="axe" value="0 rules / 0 nodes: none">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\..\tests\team\e2e\test-results\a11y_axe-A11Y-axe-core-ful-00942-etail-status-Convert-after--chromium\attachments\axe-detail-json-af1854931c9ac7293ca7ac19dbe8d41772d5895a.json]]
+]]>
+</system-out>
+</testcase>
+<testcase name="A11Y axe-core full scan › A11Y-AXE-edit UC-02 secondary screen: Edit lead (status select) (after)" classname="a11y_axe.spec.ts" time="30.862">
+<properties>
+<property name="axe" value="0 rules / 0 nodes: none">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\..\tests\team\e2e\test-results\a11y_axe-A11Y-axe-core-ful-06ea6-t-lead-status-select-after--chromium\attachments\axe-edit-json-53c2d141af27c745089cb70ac9fd3c5c091a76f3.json]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="defects.spec.ts" timestamp="2026-11-24T19:08:46.371Z" hostname="chromium" tests="2" failures="0" skipped="0" time="23.886" errors="0">
+<testcase name="DEF-A3A-004 edit form keeps the chosen status after a refused save (no-JS / pre-hydration path)" classname="defects.spec.ts" time="11.849">
+<properties>
+<property name="fail" value="DEF-A3A-004 open: the edit form re-renders from the stored lead, the chosen status is lost">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\..\tests\team\e2e\test-results\defects-DEF-A3A-004-edit-f-beefa-e-no-JS-pre-hydration-path--chromium\error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="DEF-A3A-004 consequence: correcting the e-mail after the refusal saves without converting (no-JS)" classname="defects.spec.ts" time="12.037">
+<properties>
+<property name="fail" value="DEF-A3A-004 open">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\..\tests\team\e2e\test-results\defects-DEF-A3A-004-conseq-d6a7e-s-without-converting-no-JS--chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\..\..\tests\team\e2e\test-results\defects-DEF-A3A-004-conseq-d6a7e-s-without-converting-no-JS--chromium\error-context.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="uc01_create_lead.spec.ts" timestamp="2026-11-24T19:08:46.371Z" hostname="chromium" tests="8" failures="0" skipped="0" time="335.341" errors="0">
+<testcase name="UC-01 Create a lead › UC-01-MF main flow: USER signs in with a magic link and creates a lead" classname="uc01_create_lead.spec.ts" time="71.318">
+</testcase>
+<testcase name="UC-01 Create a lead › UC-01-AF1 alternative: minimal lead with only a last name" classname="uc01_create_lead.spec.ts" time="37.434">
+</testcase>
+<testcase name="UC-01 Create a lead › UC-01-AF2 alternative: fully qualified lead (status, source, value at upper limit, owner = colleague)" classname="uc01_create_lead.spec.ts" time="32.945">
+</testcase>
+<testcase name="UC-01 Create a lead › UC-01-AF3 alternative: user cancels, nothing is stored" classname="uc01_create_lead.spec.ts" time="46.359">
+</testcase>
+<testcase name="UC-01 Create a lead › UC-01-EF1 exception: duplicate e-mail (different case) is refused, nothing stored (BR-04)" classname="uc01_create_lead.spec.ts" time="41.701">
+</testcase>
+<testcase name="UC-01 Create a lead › UC-01-EF2 exception: no name, client check refuses and focuses the field" classname="uc01_create_lead.spec.ts" time="39.886">
+</testcase>
+<testcase name="UC-01 Create a lead › UC-01-EF3 exception: estimated value just below the lower limit (-0.01) is refused (BR-01)" classname="uc01_create_lead.spec.ts" time="32.901">
+</testcase>
+<testcase name="UC-01 Create a lead › UC-01-EF4 exception: estimated value just above the upper limit (10000000000.00) is refused by the server (BR-01)" classname="uc01_create_lead.spec.ts" time="32.797">
+</testcase>
+</testsuite>
+<testsuite name="uc02_status_convert.spec.ts" timestamp="2026-11-24T19:08:46.371Z" hostname="chromium" tests="8" failures="0" skipped="0" time="276.574" errors="0">
+<testcase name="UC-02 Change a lead status / convert it › UC-02-MF main flow: owner changes status Assigned -&gt; In process on the edit form" classname="uc02_status_convert.spec.ts" time="39.1">
+</testcase>
+<testcase name="UC-02 Change a lead status / convert it › UC-02-AF1 alternative: convert from the lead page" classname="uc02_status_convert.spec.ts" time="38.678">
+</testcase>
+<testcase name="UC-02 Change a lead status / convert it › UC-02-AF2 alternative: convert through the edit form (status = Converted)" classname="uc02_status_convert.spec.ts" time="39.987">
+</testcase>
+<testcase name="UC-02 Change a lead status / convert it › UC-02-AF3 alternative: close the lead, then reopen it (closed is reversible)" classname="uc02_status_convert.spec.ts" time="45.048">
+</testcase>
+<testcase name="UC-02 Change a lead status / convert it › UC-02-EF1 exception: converting a lead without an e-mail is refused, lead unchanged (BR-02b)" classname="uc02_status_convert.spec.ts" time="34.424">
+</testcase>
+<testcase name="UC-02 Change a lead status / convert it › UC-02-EF2 exception: an already converted lead cannot be converted again or moved (BR-03)" classname="uc02_status_convert.spec.ts" time="42.044">
+</testcase>
+<testcase name="UC-02 Change a lead status / convert it › UC-02-EF3 exception: a USER cannot open or change another USER&apos;s lead (BR-02a, 404)" classname="uc02_status_convert.spec.ts" time="6.977">
+</testcase>
+<testcase name="UC-02 Change a lead status / convert it › UC-02-EF4 exception: conversion refused when a same-named account exists that the USER cannot open (BR-02b)" classname="uc02_status_convert.spec.ts" time="30.316">
+</testcase>
+</testsuite>
+<testsuite name="usability.spec.ts" timestamp="2026-11-24T19:08:46.371Z" hostname="chromium" tests="2" failures="0" skipped="0" time="71.196" errors="0">
+<testcase name="USAB-W1 keyboard-only lead creation: duplicate e-mail refused with an explanation, corrected, created" classname="usability.spec.ts" time="32.76">
+<properties>
+<property name="metric" value="time on task (focus order checks + 2 submits): 4.3s">
+</property>
+<property name="metric" value="keystrokes: 199">
+</property>
+<property name="metric" value="rejected submits before success: 1 (duplicate e-mail, BR-04)">
+</property>
+<property name="metric" value="focus order observed: f-first &gt; f-last &gt; f-company &gt; f-email &gt; f-owner &gt; f-jobtitle &gt; f-phone &gt; f-website &gt; f-status &gt; f-source &gt; f-source-detail &gt; f-source-ref &gt; f-industry &gt; f-amount &gt; f-notes &gt; button:Create lead">
+</property>
+</properties>
+</testcase>
+<testcase name="USAB-W2 convert on the edit form: missing e-mail refused with an explanation, corrected, converted" classname="usability.spec.ts" time="38.436">
+<properties>
+<property name="metric" value="time on task (edit -&gt; refused -&gt; corrected -&gt; converted): 5.1s">
+</property>
+<property name="metric" value="rejected submits before success: 1 (no e-mail, BR-02b)">
+</property>
+</properties>
+</testcase>
+</testsuite>
+</testsuites>
