@@ -41,7 +41,7 @@ fi
   echo "RAM (host bytes): $(powershell -NoProfile -c '(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory' 2>/dev/null | tr -d '\r')"
   echo "docker: $(docker version --format 'server {{.Server.Version}} client {{.Client.Version}}')"
   echo "docker VM: $(docker info --format 'NCPU {{.NCPU}} MemTotal {{.MemTotal}} {{.OperatingSystem}} kernel {{.KernelVersion}}')"
-  echo "k6 image: $K6_IMG  $(docker run --rm "$K6_IMG" version 2>&1 | head -1)"
+  if [ -n "${K6_BIN:-}" ]; then echo "k6: host binary $K6_BIN  $("$K6_BIN" version 2>&1 | head -1) -> http://localhost:18000"; else echo "k6 image: $K6_IMG  $(docker run --rm "$K6_IMG" version 2>&1 | head -1) -> http://backend:8000 on network area3b_default"; fi
   echo "backend image: $(docker image inspect repo-backend:latest --format '{{.Id}} created {{.Created}}')"
   echo "backend runtime: $("${COMPOSE[@]}" exec -T backend python -c 'import sys,django; print("Python", sys.version.split()[0], "Django", django.get_version())')"
   echo "server: Django runserver (DEBUG=True, CONN_MAX_AGE=0) - documented dev deployment, same as the team stack"
@@ -64,10 +64,17 @@ for spec in $RUNS; do
   TOKEN="$(mint_user_token)"
   docker stats --no-stream --format '{{.Name}} cpu={{.CPUPerc}} mem={{.MemUsage}}' > "$OUT/${RUN}_docker_stats_before.txt" 2>&1
   START=$(date -Is)
-  docker run --rm --network area3b_default \
-    -v "$WIN_ROOT/tests/team/perf:/scripts:ro" -v "$WIN_ROOT/docs/team/results/area3b_raw/perf:/out" \
-    -e BASE_URL=http://backend:8000 -e TOKEN="$TOKEN" -e VUS="$VUS" -e RUN_ID="$RUN" -e OUT_DIR=/out \
-    "$K6_IMG" run /scripts/create_lead.js --out "json=/out/${RUN}_points.json.gz" > "$OUT/${RUN}_k6_stdout.txt" 2>&1
+  if [ -n "${K6_BIN:-}" ]; then
+    # Fallback when the grafana/k6 image cannot be pulled: the official k6 OSS
+    # binary of the same version on the host, against the published port.
+    ( cd "$OUT" && BASE_URL=http://localhost:18000 TOKEN="$TOKEN" VUS="$VUS" RUN_ID="$RUN" OUT_DIR=. \
+      "$K6_BIN" run --quiet "$ROOT/tests/team/perf/create_lead.js" --out "json=${RUN}_points.json.gz" ) > "$OUT/${RUN}_k6_stdout.txt" 2>&1
+  else
+    docker run --rm --network area3b_default \
+      -v "$WIN_ROOT/tests/team/perf:/scripts:ro" -v "$WIN_ROOT/docs/team/results/area3b_raw/perf:/out" \
+      -e BASE_URL=http://backend:8000 -e TOKEN="$TOKEN" -e VUS="$VUS" -e RUN_ID="$RUN" -e OUT_DIR=/out \
+      "$K6_IMG" run --quiet /scripts/create_lead.js --out "json=/out/${RUN}_points.json.gz" > "$OUT/${RUN}_k6_stdout.txt" 2>&1
+  fi
   RC=$?
   log "$RUN k6 exit $RC (99 = a threshold/limit was crossed), $START -> $(date -Is)"
   cat "$OUT/${RUN}_summary.txt" 2>/dev/null | tee -a "$OUT/run_perf_console.txt"

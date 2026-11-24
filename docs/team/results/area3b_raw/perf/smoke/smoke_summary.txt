@@ -1,0 +1,6 @@
+=== area3b k6 smoke (VUs=2, steady window 8s after 2s ramp) ===
+steady requests: 46  (ramp excluded: 4)
+p95: 456.7 ms (limit 1000)  median: 335.2 ms  p99: 491.8 ms  max: 503.1 ms
+throughput: 5.75 req/s
+unexpected failures: 0 % (limit < 1 %)  expected 400 duplicate rejections: 0
+meets limits: true

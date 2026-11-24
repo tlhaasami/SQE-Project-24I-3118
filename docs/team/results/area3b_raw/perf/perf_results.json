@@ -1,0 +1,98 @@
+[
+  {
+    "run": "wl1_runA",
+    "vus": 1,
+    "steady_window_s": 70,
+    "requests": 237,
+    "requests_per_s": 3.39,
+    "p95_ms": 441.7,
+    "median_ms": 279.9,
+    "p99_ms": 520.9,
+    "max_ms": 667.4,
+    "unexpected_failure_pct": 0,
+    "expected_rejections": 0,
+    "created_ok": 237,
+    "ramp_requests_excluded": 0,
+    "p95_limit_ms": 500,
+    "meets_limits": true,
+    "raw_points_steady_count": 237,
+    "raw_points_p95_ms": 441.7,
+    "raw_status_codes": {
+      "200": 237
+    },
+    "first_steady_request": "2026-11-24T19:27:10.15378209Z",
+    "last_steady_request": "2026-11-24T19:28:20.01430687Z"
+  },
+  {
+    "run": "wl1_runB",
+    "vus": 1,
+    "steady_window_s": 70,
+    "requests": 293,
+    "requests_per_s": 4.19,
+    "p95_ms": 288.4,
+    "median_ms": 241.3,
+    "p99_ms": 335.7,
+    "max_ms": 527.2,
+    "unexpected_failure_pct": 0,
+    "expected_rejections": 0,
+    "created_ok": 293,
+    "ramp_requests_excluded": 1,
+    "p95_limit_ms": 500,
+    "meets_limits": true,
+    "raw_points_steady_count": 293,
+    "raw_points_p95_ms": 288.4,
+    "raw_status_codes": {
+      "200": 293
+    },
+    "first_steady_request": "2026-11-24T19:32:05.92650579Z",
+    "last_steady_request": "2026-11-24T19:33:15.555386773Z"
+  },
+  {
+    "run": "wl5_runA",
+    "vus": 5,
+    "steady_window_s": 70,
+    "requests": 589,
+    "requests_per_s": 8.41,
+    "p95_ms": 793.2,
+    "median_ms": 586.3,
+    "p99_ms": 1032.6,
+    "max_ms": 1262.7,
+    "unexpected_failure_pct": 0,
+    "expected_rejections": 0,
+    "created_ok": 589,
+    "ramp_requests_excluded": 45,
+    "p95_limit_ms": 1000,
+    "meets_limits": true,
+    "raw_points_steady_count": 589,
+    "raw_points_p95_ms": 793.2,
+    "raw_status_codes": {
+      "200": 589
+    },
+    "first_steady_request": "2026-11-24T19:29:36.403759445Z",
+    "last_steady_request": "2026-11-24T19:30:45.73638562Z"
+  },
+  {
+    "run": "wl5_runB",
+    "vus": 5,
+    "steady_window_s": 70,
+    "requests": 711,
+    "requests_per_s": 10.16,
+    "p95_ms": 649.8,
+    "median_ms": 479.8,
+    "p99_ms": 794.2,
+    "max_ms": 867.5,
+    "unexpected_failure_pct": 0,
+    "expected_rejections": 0,
+    "created_ok": 711,
+    "ramp_requests_excluded": 71,
+    "p95_limit_ms": 1000,
+    "meets_limits": true,
+    "raw_points_steady_count": 711,
+    "raw_points_p95_ms": 649.8,
+    "raw_status_codes": {
+      "200": 711
+    },
+    "first_steady_request": "2026-11-24T19:34:21.039661631Z",
+    "last_steady_request": "2026-11-24T19:35:30.488642505Z"
+  }
+]

@@ -1,0 +1,16 @@
+zealous_murdock cpu=376.50% mem=409.1MiB / 15.44GiB
+sqe-a3a-fe-5190 cpu=0.00% mem=1.204GiB / 15.44GiB
+quirky_meninsky cpu=99.83% mem=674.1MiB / 15.44GiB
+area3b-backend-1 cpu=8.11% mem=246.4MiB / 15.44GiB
+area3b-db-1 cpu=0.75% mem=25.59MiB / 15.44GiB
+area3b-redis-1 cpu=7.51% mem=4.852MiB / 15.44GiB
+repo-db-1 cpu=70.25% mem=64.07MiB / 15.44GiB
+repo-frontend-1 cpu=24.28% mem=883.1MiB / 15.44GiB
+repo-backend-1 cpu=86.10% mem=499.3MiB / 15.44GiB
+repo-redis-1 cpu=1.40% mem=4.875MiB / 15.44GiB
+supabase_storage_qh-erp cpu=6.66% mem=80.87MiB / 15.44GiB
+supabase_rest_qh-erp cpu=0.14% mem=111.2MiB / 15.44GiB
+supabase_inbucket_qh-erp cpu=0.00% mem=23.13MiB / 15.44GiB
+supabase_auth_qh-erp cpu=0.00% mem=12.25MiB / 15.44GiB
+supabase_kong_qh-erp cpu=0.01% mem=143.6MiB / 15.44GiB
+supabase_db_qh-erp cpu=12.55% mem=228MiB / 15.44GiB

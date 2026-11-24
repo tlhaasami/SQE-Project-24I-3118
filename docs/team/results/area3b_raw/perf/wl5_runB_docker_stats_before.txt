@@ -1,0 +1,16 @@
+cranky_mirzakhani cpu=102.22% mem=67.61MiB / 15.44GiB
+sqe-a3a-fe-5190 cpu=0.00% mem=1.204GiB / 15.44GiB
+quirky_meninsky cpu=144.48% mem=562.2MiB / 15.44GiB
+area3b-backend-1 cpu=14.22% mem=271.3MiB / 15.44GiB
+area3b-db-1 cpu=9.00% mem=26.8MiB / 15.44GiB
+area3b-redis-1 cpu=0.95% mem=6.141MiB / 15.44GiB
+repo-db-1 cpu=81.17% mem=65.69MiB / 15.44GiB
+repo-frontend-1 cpu=38.79% mem=970.8MiB / 15.44GiB
+repo-backend-1 cpu=122.88% mem=651.4MiB / 15.44GiB
+repo-redis-1 cpu=1.06% mem=10.83MiB / 15.44GiB
+supabase_storage_qh-erp cpu=0.00% mem=81.49MiB / 15.44GiB
+supabase_rest_qh-erp cpu=0.22% mem=116.1MiB / 15.44GiB
+supabase_inbucket_qh-erp cpu=10.17% mem=25.54MiB / 15.44GiB
+supabase_auth_qh-erp cpu=0.03% mem=17.31MiB / 15.44GiB
+supabase_kong_qh-erp cpu=0.03% mem=145.9MiB / 15.44GiB
+supabase_db_qh-erp cpu=0.04% mem=232.5MiB / 15.44GiB
