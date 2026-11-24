@@ -1,0 +1,807 @@
+openapi: 3.0.3
+info:
+  title: BottleCRM Leads API (W1 create lead, W2 change status / convert)
+  version: 1.0.0-sqe-a2
+  description: |
+    Team-written contract for the endpoints used by the two selected workflows of
+    BottleCRM (Django-CRM upstream f63fe8cf, team baseline 95ab5a7).
+
+    Written from the code at the baseline (leads/serializer.py LeadCreateSerializer,
+    leads/models.py Lead, leads/views/lead_views.py, common/validators.py) and then
+    CHECKED AGAINST THE RUNNING API (http://localhost:8000): every constraint below
+    was observed (see docs/team/results/area2_api_report.md and
+    docs/team/results/area2_raw_output.txt). Where the real behaviour is weak
+    (lenient or inconsistent) the spec still describes the REAL behaviour and links
+    the weakness with `x-weakness: DEF-A2-NNN`.
+
+    The upstream schemas (repo-root schema.yml and the live drf-spectacular schema
+    served at GET /schema/, saved as openapi/upstream_live_schema.yml) disagree with
+    the real behaviour in several places; see docs/team/results/area2_spec_comparison.md.
+
+    Vendor extensions read by tools/datagen/generate.py:
+      x-blank          accept | reject   how "" (empty string) is treated
+      x-wrong-type     a JSON value of the wrong type used for the wrong-type class
+      x-unique         {scope, case_insensitive}  uniqueness rule (duplicate class)
+      x-required-if    {field, equals, evaluated: body | after-save}
+      x-max-digits / x-decimal-places   DecimalField digits (3-point BVA on decimals)
+      x-out-of-range   {below_min, above_max}: reject | default | clamp (query params)
+      x-unknown-enum   reject | ignore  (query filters drop unknown values)
+      x-business-rules / x-requirements  traceability to BR-xx / FR-xx
+      x-weakness       defect id of a recorded weakness for this element
+      x-datagen        {skip: reason} to exclude an element from generation
+servers:
+  - url: http://localhost:8000
+    description: local Docker stack (docker compose up -d db redis backend frontend)
+security:
+  - jwtAuth: []
+tags:
+  - name: Leads
+paths:
+  /api/leads/:
+    get:
+      operationId: leads_list
+      tags: [Leads]
+      summary: List the caller's visible, non-converted leads (W1/W2 read-back)
+      description: |
+        Visibility = BR-02a (ADMIN: every lead of the org; USER: created by or assigned to
+        the caller). Converted leads are never listed (lead_views.py lead_list_queryset).
+        The result is split into `open_leads` (not closed) and `close_leads` (closed).
+      x-requirements: [FR-03, FR-10]
+      x-business-rules: [BR-02, BR-03]
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/statusFilter'
+        - $ref: '#/components/parameters/sourceFilter'
+        - $ref: '#/components/parameters/emailFilter'
+        - $ref: '#/components/parameters/searchFilter'
+        - $ref: '#/components/parameters/assignedToFilter'
+        - $ref: '#/components/parameters/tagsFilter'
+        - $ref: '#/components/parameters/createdAtGte'
+        - $ref: '#/components/parameters/createdAtLte'
+      responses:
+        '200':
+          description: Lists of visible leads
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/LeadListResponse'}
+        '400':
+          description: A malformed id / date filter (note - NOT the {error, errors} envelope)
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/BareFieldErrors'}
+        '403':
+          $ref: '#/components/responses/NoOrgContext'
+    post:
+      operationId: leads_create
+      tags: [Leads]
+      summary: W1 - create a lead (optionally directly as converted)
+      description: |
+        Any active member (ADMIN or USER) may create. The lead is stored in the caller's
+        org with created_by = caller. Validation happens before any write: a 400 stores
+        nothing. If `status` = `converted` the lead is created and then converted once
+        (Account + Contact + Opportunity), which requires an e-mail (BR-02b, FR-06).
+        An empty JSON object is accepted and creates a lead with no name / e-mail
+        (x-weakness DEF-A2-004). A JSON array body is answered with 500 (DEF-A2-001).
+      x-requirements: [FR-01, FR-02, FR-04, FR-05, FR-06, FR-07]
+      x-business-rules: [BR-01, BR-02, BR-03, BR-04]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/LeadWrite'}
+      responses:
+        '200':
+          description: Created (200, not 201). Converted shape when status = converted.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/LeadCreated'
+                  - $ref: '#/components/schemas/LeadConverted'
+        '400':
+          $ref: '#/components/responses/ValidationFailed'
+        '403':
+          $ref: '#/components/responses/NoOrgContext'
+  /api/leads/{id}/:
+    parameters:
+      - $ref: '#/components/parameters/leadId'
+    get:
+      operationId: leads_retrieve
+      tags: [Leads]
+      summary: Read back one lead
+      x-requirements: [FR-01, FR-03, FR-12]
+      x-business-rules: [BR-02]
+      responses:
+        '200':
+          description: The lead and its related lists
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/LeadDetailResponse'}
+        '403':
+          $ref: '#/components/responses/NoOrgContext'
+        '404':
+          $ref: '#/components/responses/LeadNotFound'
+    patch:
+      operationId: leads_partial_update
+      tags: [Leads]
+      summary: W2 - partial update; status change; conversion
+      description: |
+        Body that converts (`status` = `converted` or truthy `is_converted`) runs the
+        conversion branch; anything else runs leads.updates.update_lead. State machine
+        BR-03 (see x-state-machine). Conversion refusals (BR-02b): already converted,
+        no e-mail after the save, same-named Account the caller cannot open.
+        A refused request changes nothing (validation before write).
+      x-requirements: [FR-08, FR-09, FR-10, FR-11, FR-12]
+      x-business-rules: [BR-01, BR-02, BR-03, BR-04]
+      x-state-machine:
+        states: [assigned, in process, recycled, closed, converted]
+        initial: [assigned, in process, recycled, closed, converted, null]
+        terminal: [converted]
+        allowed: "every pair among {assigned, in process, recycled, closed} in both directions; any of them -> converted (runs the conversion once; needs an e-mail)"
+        refused: "converted -> converted (re-convert) and converted -> any other status: 400 on `status`, nothing changes"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/LeadPatch'}
+      responses:
+        '200':
+          description: Updated, or converted
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/LeadUpdated'
+                  - $ref: '#/components/schemas/LeadConvertedOnUpdate'
+        '400':
+          $ref: '#/components/responses/ValidationFailed'
+        '403':
+          $ref: '#/components/responses/NoOrgContext'
+        '404':
+          $ref: '#/components/responses/LeadNotFound'
+    put:
+      operationId: leads_update
+      tags: [Leads]
+      summary: W2 (alternative) - full update with the create serializer
+      description: |
+        Same serializer as POST (non-partial). Fields that are not sent are kept (all are
+        optional), but `email` becomes required in the body whenever `status` =
+        `converted` is sent, even if the lead already has one (x-weakness DEF-A2-009).
+        Same BR-03 status rules and conversion branch as PATCH.
+      x-requirements: [FR-08, FR-09, FR-10, FR-12]
+      x-business-rules: [BR-01, BR-03, BR-04]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/LeadWrite'}
+      responses:
+        '200':
+          description: Updated, or converted
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/LeadUpdated'
+                  - $ref: '#/components/schemas/LeadConvertedOnUpdate'
+        '400':
+          $ref: '#/components/responses/ValidationFailed'
+        '403':
+          $ref: '#/components/responses/NoOrgContext'
+        '404':
+          $ref: '#/components/responses/LeadNotFound'
+    delete:
+      operationId: leads_destroy
+      tags: [Leads]
+      summary: Delete a lead (ADMIN or creator)
+      description: |
+        ADMIN or the lead's creator -> 200 (not 204). A visible lead the caller may not
+        delete (an assignee) -> 403 with the {error, errors:<string>} envelope. Invisible
+        lead -> 404. Deleting a converted lead leaves its Account / Contact / Opportunity.
+      x-requirements: [FR-13]
+      x-business-rules: [BR-02]
+      responses:
+        '200':
+          description: Deleted
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/LeadDeleted'}
+        '403':
+          description: Visible but not deletable (assignee), or no org context
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/DeleteForbidden'
+                  - $ref: '#/components/schemas/Detail'
+        '404':
+          $ref: '#/components/responses/LeadNotFound'
+  /api/accounts/{id}/:
+    parameters:
+      - $ref: '#/components/parameters/anyId'
+    get:
+      operationId: accounts_retrieve
+      tags: [Leads]
+      summary: Read back the Account created by a conversion (supporting read)
+      x-datagen: {skip: supporting read-back only, not a workflow input}
+      responses:
+        '200':
+          description: account_obj
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [account_obj]
+                properties:
+                  account_obj:
+                    type: object
+                    required: [id, name]
+                    properties:
+                      id: {type: string, format: uuid}
+                      name: {type: string}
+                      email: {type: string, nullable: true}
+        '403': {$ref: '#/components/responses/NoOrgContext'}
+        '404': {$ref: '#/components/responses/LeadNotFound'}
+  /api/contacts/{id}/:
+    parameters:
+      - $ref: '#/components/parameters/anyId'
+    get:
+      operationId: contacts_retrieve
+      tags: [Leads]
+      summary: Read back the Contact created by a conversion (supporting read)
+      x-datagen: {skip: supporting read-back only}
+      responses:
+        '200':
+          description: contact_obj
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [contact_obj]
+                properties:
+                  contact_obj:
+                    type: object
+                    required: [id, email]
+                    properties:
+                      id: {type: string, format: uuid}
+                      email: {type: string, nullable: true}
+                      first_name: {type: string, nullable: true}
+        '403': {$ref: '#/components/responses/NoOrgContext'}
+        '404': {$ref: '#/components/responses/LeadNotFound'}
+  /api/opportunities/{id}/:
+    parameters:
+      - $ref: '#/components/parameters/anyId'
+    get:
+      operationId: opportunities_retrieve
+      tags: [Leads]
+      summary: Read back the Opportunity (deal) created by a conversion (supporting read)
+      x-datagen: {skip: supporting read-back only}
+      responses:
+        '200':
+          description: opportunity_obj
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [opportunity_obj]
+                properties:
+                  opportunity_obj:
+                    type: object
+                    required: [id, account]
+                    properties:
+                      id: {type: string, format: uuid}
+                      name: {type: string}
+                      amount: {type: string, nullable: true}
+                      probability: {type: integer, nullable: true}
+                      account:
+                        type: object
+                        properties:
+                          id: {type: string, format: uuid}
+                          name: {type: string}
+        '403': {$ref: '#/components/responses/NoOrgContext'}
+        '404': {$ref: '#/components/responses/LeadNotFound'}
+components:
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        Org-bound access JWT (1 h). Missing, malformed, refresh-instead-of-access or
+        non-Bearer credentials are answered 403 {"detail": "Organization context is
+        required. Please login again."} with NO WWW-Authenticate header - not 401
+        (x-weakness DEF-A2-002).
+  parameters:
+    leadId:
+      name: id
+      in: path
+      required: true
+      description: Lead UUID. A non-UUID path does not match the URL pattern -> Django HTML 404 page (not JSON; x-weakness DEF-A2-006).
+      schema: {type: string, format: uuid}
+      x-business-rules: [BR-02]
+    anyId:
+      name: id
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+      x-datagen: {skip: supporting read-back}
+    limit:
+      name: limit
+      in: query
+      required: false
+      description: Page size. Default 10. Values < 1 or non-integers silently fall back to the default; values > 1000 are clamped to 1000 (common/pagination.py). x-weakness DEF-A2-010.
+      schema: {type: integer, minimum: 1, maximum: 1000, default: 10}
+      x-out-of-range: {below_min: default, above_max: clamp, wrong_type: default}
+      x-weakness: DEF-A2-010
+    offset:
+      name: offset
+      in: query
+      required: false
+      description: Start index. Negative or non-integer silently -> 0.
+      schema: {type: integer, minimum: 0, default: 0}
+      x-out-of-range: {below_min: default, wrong_type: default}
+      x-weakness: DEF-A2-010
+    statusFilter:
+      name: status
+      in: query
+      required: false
+      description: Repeatable. Unknown values are dropped (no filter), not refused.
+      schema:
+        type: string
+        enum: [assigned, in process, recycled, closed]
+      x-unknown-enum: ignore
+    sourceFilter:
+      name: source
+      in: query
+      required: false
+      description: Exact match on the stored source key; an unknown key simply matches nothing (no 400).
+      schema:
+        type: string
+        enum: [call, email, existing customer, partner, public relations, campaign, other, web form, meta ads, google ads, linkedin ads, directory or marketplace, whatsapp, referral, walk-in]
+      x-unknown-enum: empty
+    emailFilter:
+      name: email
+      in: query
+      required: false
+      description: Case-insensitive substring match on email.
+      schema: {type: string}
+    searchFilter:
+      name: search
+      in: query
+      required: false
+      description: Case-insensitive substring over first/last name, company, email.
+      schema: {type: string}
+    assignedToFilter:
+      name: assigned_to
+      in: query
+      required: false
+      description: 'Repeatable profile UUID. Malformed -> 400 {"assigned_to": ["''x'' is not a valid id."]}.'
+      schema: {type: string, format: uuid}
+    tagsFilter:
+      name: tags
+      in: query
+      required: false
+      description: Repeatable tag UUID. Malformed -> 400.
+      schema: {type: string, format: uuid}
+    createdAtGte:
+      name: created_at__gte
+      in: query
+      required: false
+      description: YYYY-MM-DD (a timestamp is also accepted). Malformed / impossible date -> 400.
+      schema: {type: string, format: date}
+    createdAtLte:
+      name: created_at__lte
+      in: query
+      required: false
+      schema: {type: string, format: date}
+  responses:
+    ValidationFailed:
+      description: |
+        Field validation / business-rule rejection. Serializer and BR errors use the
+        {error: true, errors: {field: [messages]}} envelope; id-list errors
+        (assigned_to, teams, tags, contacts) use a bare {field: [messages]} object;
+        a JSON parse error uses {detail}. Three envelopes for one status code
+        (x-weakness DEF-A2-005).
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/ValidationError'
+              - $ref: '#/components/schemas/BareFieldErrors'
+              - $ref: '#/components/schemas/Detail'
+    NoOrgContext:
+      description: Missing / malformed / wrong-type token (403, not 401; x-weakness DEF-A2-002)
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Detail'}
+          example: {detail: Organization context is required. Please login again.}
+    LeadNotFound:
+      description: Unknown id, or a lead the caller may not open (hidden as 404, BR-02a; upstream docs say 403, x-weakness DEF-A2-007)
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Detail'}
+          example: {detail: No Lead matches the given query.}
+        text/html:
+          schema: {type: string, description: Django 404 page for a non-UUID id}
+  schemas:
+    LeadWrite:
+      type: object
+      description: |
+        Request body of POST /api/leads/ and PUT /api/leads/{id}/ (LeadCreateSerializer).
+        No field is unconditionally required (`email` is required iff status = converted).
+        Unknown properties are ignored.
+      additionalProperties: true
+      x-business-rules: [BR-01, BR-02, BR-03, BR-04]
+      properties:
+        title:
+          type: string
+          nullable: true
+          maxLength: 255
+          x-blank: accept
+          x-wrong-type: [x]
+        salutation:
+          type: string
+          nullable: true
+          maxLength: 64
+          x-blank: accept
+          x-wrong-type: [x]
+        first_name:
+          type: string
+          nullable: true
+          minLength: 1
+          maxLength: 255
+          x-blank: reject
+          x-wrong-type: [x]
+          description: Numbers are coerced to text (123 -> "123"); arrays / booleans are refused.
+        last_name:
+          type: string
+          nullable: true
+          minLength: 1
+          maxLength: 255
+          x-blank: reject
+          x-wrong-type: [x]
+        email:
+          type: string
+          format: email
+          nullable: true
+          maxLength: 254
+          x-blank: accept
+          x-wrong-type: 5
+          x-unique: {scope: org, case_insensitive: true, message: Another lead in this organisation already uses that email address.}
+          x-required-if: {field: status, equals: converted, evaluated: body}
+          x-business-rules: [BR-04, BR-02]
+          x-requirements: [FR-05, FR-06, FR-11]
+          description: |
+            Valid e-mail (Django EmailValidator), <= 254 chars. Unique per org compared
+            case-insensitively (empty exempt) - BR-04. Required when status = converted.
+        phone:
+          type: string
+          nullable: true
+          minLength: 7
+          maxLength: 25
+          pattern: '^[\d\s\-\(\)\+\.]{7,25}$'
+          x-blank: accept
+          x-wrong-type: [x]
+          description: flexible_phone_validator - 7..25 of digits, spaces, - ( ) + . ; "" and null accepted.
+        job_title:
+          type: string
+          nullable: true
+          maxLength: 255
+          x-blank: accept
+          x-wrong-type: [x]
+        website:
+          type: string
+          nullable: true
+          maxLength: 255
+          x-blank: accept
+          x-wrong-type: [x]
+          description: Free text - NOT validated as a URL (x-weakness DEF-A2-008).
+          x-weakness: DEF-A2-008
+        linkedin_url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 500
+          x-blank: accept
+          x-wrong-type: [x]
+        status:
+          type: string
+          nullable: true
+          enum: [assigned, in process, converted, recycled, closed]
+          x-blank: accept
+          x-wrong-type: 1
+          x-business-rules: [BR-03]
+          x-requirements: [FR-06, FR-08, FR-10]
+          description: Case-sensitive. "" and null accepted (stored as given). See x-state-machine on PATCH.
+        source:
+          type: string
+          nullable: true
+          maxLength: 255
+          enum: [call, email, existing customer, partner, public relations, campaign, other, web form, meta ads, google ads, linkedin ads, directory or marketplace, whatsapp, referral, walk-in]
+          x-blank: accept
+          x-wrong-type: 5
+          x-requirements: [FR-07]
+          description: One of the org's ACTIVE lead-source keys (defaults listed) or blank; anything else -> "Choose one of your lead sources." (leads/source_rules.py).
+        source_detail:
+          type: string
+          maxLength: 100
+          x-blank: accept
+          x-wrong-type: [x]
+          description: Not nullable (null -> "This field may not be null.").
+        source_ref:
+          type: string
+          maxLength: 255
+          x-blank: accept
+          x-wrong-type: [x]
+        industry:
+          type: string
+          nullable: true
+          enum: [ADVERTISING, AGRICULTURE, APPAREL & ACCESSORIES, AUTOMOTIVE, BANKING, BIOTECHNOLOGY, BUILDING MATERIALS & EQUIPMENT, CHEMICAL, COMPUTER, EDUCATION, ELECTRONICS, ENERGY, ENTERTAINMENT & LEISURE, FINANCE, FOOD & BEVERAGE, GROCERY, HEALTHCARE, INSURANCE, LEGAL, MANUFACTURING, PUBLISHING, REAL ESTATE, SERVICE, SOFTWARE, SPORTS, TECHNOLOGY, TELECOMMUNICATIONS, TELEVISION, TRANSPORTATION, VENTURE CAPITAL]
+          x-blank: accept
+          x-wrong-type: 7
+        rating:
+          type: string
+          nullable: true
+          enum: [HOT, WARM, COLD]
+          x-blank: accept
+          x-wrong-type: 7
+        opportunity_amount:
+          type: string
+          format: decimal
+          nullable: true
+          minimum: 0
+          maximum: 9999999999.99
+          x-max-digits: 12
+          x-decimal-places: 2
+          x-blank: accept
+          x-wrong-type: true
+          x-business-rules: [BR-01]
+          x-requirements: [FR-04]
+          description: |
+            Decimal >= 0.00, max_digits 12, decimal_places 2 (max 9999999999.99). Sent as a
+            JSON string or number. "" is accepted and stored as null while "" for
+            probability is refused (x-weakness DEF-A2-011). NaN / Infinity refused.
+        currency:
+          type: string
+          nullable: true
+          enum: [USD, EUR, GBP, INR, CAD, AUD, JPY, CNY, CHF, SGD, AED, BRL, MXN, ZAR]
+          x-blank: accept
+          x-wrong-type: 7
+          description: Defaults to the org currency when an amount is set and currency is not.
+        probability:
+          type: integer
+          nullable: true
+          minimum: 0
+          maximum: 100
+          x-blank: reject
+          x-wrong-type: abc
+          x-business-rules: [BR-01]
+          x-requirements: [FR-04]
+          description: Integer 0..100. Integral strings ("50") and 50.0 are coerced; 50.5, true, "" refused.
+        close_date:
+          type: string
+          format: date
+          nullable: true
+          x-blank: reject
+          x-wrong-type: 20261231
+        last_contacted:
+          type: string
+          format: date
+          nullable: true
+          x-blank: reject
+          x-wrong-type: 20261231
+        next_follow_up:
+          type: string
+          format: date
+          nullable: true
+          x-blank: reject
+          x-wrong-type: 20261231
+        address_line:
+          type: string
+          nullable: true
+          maxLength: 255
+          x-blank: accept
+          x-wrong-type: [x]
+        city:
+          type: string
+          nullable: true
+          maxLength: 255
+          x-blank: accept
+          x-wrong-type: [x]
+        state:
+          type: string
+          nullable: true
+          maxLength: 255
+          x-blank: accept
+          x-wrong-type: [x]
+        postcode:
+          type: string
+          nullable: true
+          maxLength: 64
+          x-blank: accept
+          x-wrong-type: [x]
+        country:
+          type: string
+          nullable: true
+          enum: [GB, AF, AX, AL, DZ, AS, AD, AO, AI, AQ, AG, AR, AM, AW, AU, AT, AZ, BS, BH, BD, BB, BY, BE, BZ, BJ, BM, BT, BO, BA, BW, BV, BR, IO, BN, BG, BF, BI, KH, CM, CA, CV, KY, CF, TD, CL, CN, CX, CC, CO, KM, CG, CD, CK, CR, CI, HR, CU, CY, CZ, DK, DJ, DM, DO, EC, EG, SV, GQ, ER, EE, ET, FK, FO, FJ, FI, FR, GF, PF, TF, GA, GM, GE, DE, GH, GI, GR, GL, GD, GP, GU, GT, GG, GN, GW, GY, HT, HM, VA, HN, HK, HU, IS, IN, ID, IR, IQ, IE, IM, IL, IT, JM, JP, JE, JO, KZ, KE, KI, KP, KR, KW, KG, LA, LV, LB, LS, LR, LY, LI, LT, LU, MO, MK, MG, MW, MY, MV, ML, MT, MH, MQ, MR, MU, YT, MX, FM, MD, MC, MN, ME, MS, MA, MZ, MM, NA, NR, NP, NL, AN, NC, NZ, NI, NE, NG, NU, NF, MP, 'NO', OM, PK, PW, PS, PA, PG, PY, PE, PH, PN, PL, PT, PR, QA, RE, RO, RU, RW, BL, SH, KN, LC, MF, PM, VC, WS, SM, ST, SA, SN, RS, SC, SL, SG, SK, SI, SB, SO, ZA, GS, ES, LK, SD, SR, SJ, SZ, SE, CH, SY, TW, TJ, TZ, TH, TL, TG, TK, TO, TT, TN, TR, TM, TC, TV, UG, UA, AE, US, UM, UY, UZ, VU, VE, VN, VG, VI, WF, EH, YE, ZM, ZW]
+          x-blank: accept
+          x-wrong-type: 7
+          description: ISO-3166 alpha-2 (case-sensitive).
+        description:
+          type: string
+          nullable: true
+          x-blank: accept
+          x-wrong-type: [x]
+          description: Unbounded text (no maxLength; 100000 chars accepted).
+        company_name:
+          type: string
+          nullable: true
+          maxLength: 255
+          x-blank: accept
+          x-wrong-type: [x]
+          x-business-rules: [BR-02]
+          description: Becomes the Account name on conversion (BR-02b same-named account check).
+        is_active:
+          type: boolean
+          x-wrong-type: notbool
+          description: Not nullable. DRF truthy/falsy strings ("yes", "true", "1") are accepted.
+        assigned_to:
+          type: array
+          nullable: true
+          items: {type: string, format: uuid}
+          x-runtime-valid: $profile.user2
+          x-requirements: [FR-12, FR-13]
+          description: |
+            Profile ids of the org. Malformed id -> 400 bare {"assigned_to": [...]}; a
+            well-formed id that is not an active profile of the org is silently dropped
+            (x-weakness DEF-A2-003).
+          x-weakness: DEF-A2-003
+        teams:
+          type: array
+          nullable: true
+          items: {type: string, format: uuid}
+          x-runtime-valid: empty
+        tags:
+          type: array
+          nullable: true
+          items: {type: string, format: uuid}
+          x-runtime-valid: empty
+        contacts:
+          type: array
+          nullable: true
+          items: {type: string, format: uuid}
+          x-runtime-valid: empty
+        custom_fields:
+          type: object
+          x-datagen: {skip: "the team org defines no custom fields; any value is accepted and dropped (DEF-A2-012 records the silent acceptance)"}
+          x-weakness: DEF-A2-012
+    LeadPatch:
+      description: PATCH body. Every LeadWrite property (all optional) plus is_converted.
+      allOf:
+        - $ref: '#/components/schemas/LeadWrite'
+        - type: object
+          properties:
+            is_converted:
+              type: boolean
+              description: truthy -> conversion branch (same rules as status = converted).
+              x-datagen: {skip: "covered by the state-transition / decision-table tests (converts the lead)"}
+      x-patch-overrides:
+        email:
+          x-required-if: {field: status, equals: converted, evaluated: after-save}
+    ValidationError:
+      type: object
+      required: [error, errors]
+      properties:
+        error: {type: boolean, enum: [true]}
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items: {type: string}
+    BareFieldErrors:
+      type: object
+      additionalProperties:
+        type: array
+        items: {type: string}
+    Detail:
+      type: object
+      required: [detail]
+      properties:
+        detail: {type: string}
+    DeleteForbidden:
+      type: object
+      required: [error, errors]
+      properties:
+        error: {type: boolean, enum: [true]}
+        errors: {type: string, example: "you don't have permission to delete this lead"}
+    LeadCreated:
+      type: object
+      required: [error, message, id]
+      properties:
+        error: {type: boolean, enum: [false]}
+        message: {type: string, enum: [Lead Created Successfully]}
+        id: {type: string, format: uuid}
+    LeadConverted:
+      type: object
+      required: [error, message, id, account_id, contact_id, opportunity_id]
+      properties:
+        error: {type: boolean, enum: [false]}
+        message: {type: string, enum: [Lead Converted Successfully]}
+        id: {type: string, format: uuid}
+        account_id: {type: string, format: uuid}
+        contact_id: {type: string, format: uuid, nullable: true}
+        opportunity_id: {type: string, format: uuid, nullable: true}
+    LeadUpdated:
+      type: object
+      required: [error, message]
+      properties:
+        error: {type: boolean, enum: [false]}
+        message: {type: string, enum: [Lead updated Successfully]}
+    LeadConvertedOnUpdate:
+      type: object
+      required: [error, message, account_id, contact_id, opportunity_id]
+      properties:
+        error: {type: boolean, enum: [false]}
+        message: {type: string, enum: [Lead Converted Successfully]}
+        account_id: {type: string, format: uuid}
+        contact_id: {type: string, format: uuid, nullable: true}
+        opportunity_id: {type: string, format: uuid, nullable: true}
+    LeadDeleted:
+      type: object
+      required: [error, message]
+      properties:
+        error: {type: boolean, enum: [false]}
+        message: {type: string, enum: [Lead deleted Successfully]}
+    LeadRead:
+      type: object
+      required: [id, status, email, probability, opportunity_amount, created_by, assigned_to]
+      properties:
+        id: {type: string, format: uuid}
+        first_name: {type: string, nullable: true}
+        last_name: {type: string, nullable: true}
+        email: {type: string, nullable: true}
+        status: {type: string, nullable: true}
+        probability: {type: integer, nullable: true}
+        opportunity_amount: {type: string, nullable: true, description: decimal as string with 2 dp}
+        currency: {type: string, nullable: true}
+        company_name: {type: string, nullable: true}
+        created_by:
+          type: object
+          properties:
+            id: {type: string, format: uuid}
+            email: {type: string}
+        assigned_to:
+          type: array
+          items:
+            type: object
+            properties:
+              id: {type: string, format: uuid}
+    LeadDetailResponse:
+      type: object
+      required: [lead_obj]
+      properties:
+        lead_obj: {$ref: '#/components/schemas/LeadRead'}
+    LeadListResponse:
+      type: object
+      required: [open_leads, close_leads]
+      properties:
+        per_page: {type: integer}
+        open_leads:
+          type: object
+          required: [leads_count, open_leads]
+          properties:
+            leads_count: {type: integer}
+            open_leads:
+              type: array
+              items: {$ref: '#/components/schemas/LeadRead'}
+            offset: {type: integer, nullable: true}
+        close_leads:
+          type: object
+          required: [leads_count, close_leads]
+          properties:
+            leads_count: {type: integer}
+            close_leads:
+              type: array
+              items: {$ref: '#/components/schemas/LeadRead'}
+            offset: {type: integer, nullable: true}
