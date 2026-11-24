@@ -1,0 +1,63 @@
+2026-11-25T00:21:46+05:00
+🎉 leads.updates.x_update_lead__mutmut_67
+🎉 leads.updates.x_update_lead__mutmut_68
+🎉 leads.updates.x_update_lead__mutmut_69
+🎉 leads.updates.x_update_lead__mutmut_7
+🎉 leads.updates.x_update_lead__mutmut_70
+🎉 leads.updates.x_update_lead__mutmut_71
+🎉 leads.updates.x_update_lead__mutmut_72
+🎉 leads.updates.x_update_lead__mutmut_73
+🎉 leads.updates.x_update_lead__mutmut_74
+🎉 leads.updates.x_update_lead__mutmut_75
+🎉 leads.updates.x_update_lead__mutmut_76
+🎉 leads.updates.x_update_lead__mutmut_77
+🎉 leads.updates.x_update_lead__mutmut_78
+🎉 leads.updates.x_update_lead__mutmut_79
+🎉 leads.updates.x_update_lead__mutmut_8
+🎉 leads.updates.x_update_lead__mutmut_80
+🎉 leads.updates.x_update_lead__mutmut_81
+🎉 leads.updates.x_update_lead__mutmut_82
+🎉 leads.updates.x_update_lead__mutmut_83
+🎉 leads.updates.x_update_lead__mutmut_84
+🎉 leads.updates.x_update_lead__mutmut_85
+🎉 leads.updates.x_update_lead__mutmut_86
+🎉 leads.updates.x_update_lead__mutmut_87
+🎉 leads.updates.x_update_lead__mutmut_88
+🎉 leads.updates.x_update_lead__mutmut_89
+🎉 leads.updates.x_update_lead__mutmut_9
+🎉 leads.updates.x_update_lead__mutmut_90
+🎉 leads.updates.x_update_lead__mutmut_91
+🎉 leads.updates.x_update_lead__mutmut_92
+🎉 leads.updates.x_update_lead__mutmut_93
+🎉 leads.updates.x_update_lead__mutmut_94
+🎉 leads.updates.x_update_lead__mutmut_95
+🎉 leads.updates.x_update_lead__mutmut_96
+🎉 leads.updates.x_update_lead__mutmut_97
+🎉 leads.updates.x_update_lead__mutmut_98
+🎉 leads.updates.x_update_lead__mutmut_99
+
+mutmut run finished 2026-11-24T19:31:58+00:00 (557 s)
+Saved CI/CD stats to mutants/mutmut-cicd-stats.json
+results: /out/mutmut_after_results.txt
+exit=0
+2026-11-25T00:32:51+05:00
+CM-01 killed     16.3s probability upper bound 100 -> 101 :: ['FAILED unit/test_br01_br04_create_serializer.py::test_probability_bva[P-hi-above]']
+CM-02 killed     18.6s probability lower bound 0 -> -1 :: ['FAILED unit/test_br01_br04_create_serializer.py::test_probability_bva[P-lo-below]']
+CM-03 killed     17.7s amount floor removed :: ['FAILED unit/test_br01_br04_create_serializer.py::test_opportunity_amount_bva[A-lo-below]']
+CM-04 killed     23.5s converted is no longer terminal :: ['FAILED unit/test_br03_status_state_machine.py::test_workflow_sets_are_exactly_the_documented_ones']
+CM-05 killed     19.9s closed becomes terminal :: ['FAILED unit/test_br03_status_state_machine.py::test_workflow_sets_are_exactly_the_documented_ones']
+CM-06 killed     22.6s guard checks target instead of source state :: ['FAILED unit/test_br03_status_state_machine.py::test_allowed_transition[T-assigned->converted]']
+CM-07 killed     16.3s creator compared by Profile id instead of User id (access) :: ['FAILED unit/test_br02_access_mcc.py::test_has_lead_access_mcc[M03] - assert F...']
+CM-08 killed     22.8s swap admin/creator: delete needs admin AND creator :: ['FAILED unit/test_br02_access_mcc.py::test_may_delete_lead_mcc[D2] - assert Fa...']
+CM-09 killed     21.1s assignee may delete :: ['FAILED unit/test_br02_access_mcc.py::test_may_delete_lead_mcc[D1] - assert Tr...']
+CM-10 killed     26.8s superuser flag: truthy instead of literally True :: ['FAILED unit/test_br02_access_mcc.py::test_is_org_admin_equivalence_classes[flag-int-1]']
+CM-11 killed     19.7s e-mail no longer required when creating as converted :: ['FAILED unit/test_br01_br04_create_serializer.py::test_init_email_required_only_when_creating_as_converted[I3-converted]']
+CM-12 killed     19.5s e-mail uniqueness case-sensitive :: ['FAILED unit/test_br01_br04_create_serializer.py::test_dt_e3_duplicate_email_rejected_case_insensitive[E3-upper]']
+CM-13 killed     13.2s update does not exclude the lead itself :: ['FAILED unit/test_br01_br04_create_serializer.py::test_dt_e4_update_keeps_its_own_email']
+CM-14 killed     18.5s uniqueness checked across all orgs :: ['FAILED unit/test_br01_br04_create_serializer.py::test_same_email_in_another_org_is_allowed']
+CM-15 killed     27.8s is_converted flag ignored by converts() :: ['FAILED unit/test_def_a1_001_is_converted_text.py::test_multipart_patch_with_is_converted_false_does_not_convert']
+CM-16 killed     29.2s conversion refusal ignores case of account name :: ['FAILED unit/test_fr10_fr11_services.py::test_refusal_r3_matching_account_not_accessible']
+CM-17 killed     24.8s legacy aliases not applied :: ['FAILED unit/test_fr07_source_rules.py::test_check_source_accepts[S07] - Value...']
+custom operators: 17/17 killed, score 100.0%
+custom_exit=0
+2026-11-25T00:39:35+05:00

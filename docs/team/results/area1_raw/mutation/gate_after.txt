@@ -1,0 +1,4 @@
+mutmut: {'killed': 596, 'survived': 9, 'not checked': 154}
+mutmut score = 596/605 = 98.51% (threshold 98.0%)
+custom operators: killed 17, survived 0, errors 0, score 100.0% (threshold 100.0%)
+MUTATION GATE: PASS

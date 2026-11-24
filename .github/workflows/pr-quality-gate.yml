@@ -32,9 +32,12 @@ env:
   DJANGO_SETTINGS_MODULE: crm.test_settings
   SECRET_KEY: ci-only-not-a-secret
   ADMIN_EMAIL: admin@test.com
-  # Measured mutmut score on the in-scope functions after test strengthening,
-  # rounded down to a whole percent (docs/team/results/area1_mutation_analysis.md).
-  MUTATION_MIN: "85"
+  # Measured mutmut score on the in-scope functions after test strengthening:
+  # 596/605 = 98.51 %, and all 9 survivors are argued equivalent, so 98.51 % is
+  # the ceiling for this code. 98 % (rounded down) tolerates no killable
+  # survivor today and at most ~3 new undetected mutants per ~600
+  # (docs/team/results/area1_mutation_analysis.md section 5).
+  MUTATION_MIN: "98"
 
 jobs:
   unit-coverage:

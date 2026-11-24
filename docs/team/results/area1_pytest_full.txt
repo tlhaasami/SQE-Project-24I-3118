@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.1.1, pluggy-1.7.0
+django: version: 6.1.2, settings: crm.test_settings (from ini)
+rootdir: /tests/team
+configfile: pytest.ini
+plugins: xdist-3.8.0, Faker-40.43.0, django-4.14.0, anyio-4.15.1, cov-7.1.0
+collected 247 items
+
+unit/test_br01_br04_create_serializer.py ............................... [ 12%]
+......................                                                   [ 21%]
+unit/test_br02_access_mcc.py ........................................... [ 38%]
+..                                                                       [ 39%]
+unit/test_br03_status_state_machine.py ................................. [ 53%]
+..xx                                                                     [ 54%]
+unit/test_def_a1_001_is_converted_text.py x                              [ 55%]
+unit/test_fr07_source_rules.py ..........................                [ 65%]
+unit/test_fr08_fr09_updates.py ........xxx.......................        [ 79%]
+unit/test_fr10_fr11_services.py ............................             [ 90%]
+unit/test_mutation_survivor_killers.py ....................              [ 98%]
+unit/test_smoke_env.py ...                                               [100%]
+
+=============================== warnings summary ===============================
+unit/test_def_a1_001_is_converted_text.py::test_multipart_patch_with_is_converted_false_does_not_convert
+  /opt/venv/lib/python3.12/site-packages/weasyprint/text/ffi.py:528: DeprecationWarning: HarfBuzz-Subset will be required by future versions of WeasyPrint. Please install this library with your package manager.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+----------- generated xml file: /tests/team/reports/area1_junit.xml ------------
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                         Stmts   Miss Branch BrPart    Cover   Missing
+--------------------------------------------------------------------------
+/app/common/permissions.py       8      0      4      0  100.00%
+/app/leads/access.py            16      0      6      0  100.00%
+/app/leads/serializer.py        57      0     18      0  100.00%
+/app/leads/services.py          80      0     36      0  100.00%
+/app/leads/source_rules.py      18      0     12      0  100.00%
+/app/leads/updates.py           57      0     24      0  100.00%
+/app/leads/workflow.py           3      0      0      0  100.00%
+--------------------------------------------------------------------------
+TOTAL                          239      0    100      0  100.00%
+Coverage HTML written to dir /tests/team/reports/area1_htmlcov
+Coverage XML written to file /tests/team/reports/area1_coverage_scope.xml
+Required test coverage of 100% reached. Total coverage: 100.00%
+=========================== short test summary info ============================
+XFAIL unit/test_br03_status_state_machine.py::test_blank_or_null_status_is_rejected[empty] - DEF-A1-002: blank/null status is accepted (model blank=True,null=True), FR-06 says status must be one of the five values
+XFAIL unit/test_br03_status_state_machine.py::test_blank_or_null_status_is_rejected[null] - DEF-A1-002: blank/null status is accepted (model blank=True,null=True), FR-06 says status must be one of the five values
+XFAIL unit/test_def_a1_001_is_converted_text.py::test_multipart_patch_with_is_converted_false_does_not_convert - DEF-A1-001: is_converted='false' converts the lead
+XFAIL unit/test_fr08_fr09_updates.py::test_converts_string_false_is_not_a_conversion[false] - DEF-A1-001: converts() uses bool() on is_converted, so the string 'false' (multipart/form PATCH) counts as a conversion request
+XFAIL unit/test_fr08_fr09_updates.py::test_converts_string_false_is_not_a_conversion[False] - DEF-A1-001: converts() uses bool() on is_converted, so the string 'false' (multipart/form PATCH) counts as a conversion request
+XFAIL unit/test_fr08_fr09_updates.py::test_converts_string_false_is_not_a_conversion[0] - DEF-A1-001: converts() uses bool() on is_converted, so the string 'false' (multipart/form PATCH) counts as a conversion request
+============= 241 passed, 6 xfailed, 1 warning in 63.36s (0:01:03) =============
