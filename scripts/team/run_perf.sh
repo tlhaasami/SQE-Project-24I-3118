@@ -81,5 +81,5 @@ for spec in $RUNS; do
   log "after run (cleanup): $(db_state)"
 done
 
-python tests/team/perf/perf_report.py "$OUT" | tee -a "$OUT/run_perf_console.txt"
+python tests/team/perf/perf_report.py "$(cd "$OUT" && (pwd -W 2>/dev/null || pwd))" | tee -a "$OUT/run_perf_console.txt"
 log "done"

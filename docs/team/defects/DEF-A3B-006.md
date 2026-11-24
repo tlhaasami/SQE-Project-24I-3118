@@ -30,7 +30,7 @@ retry {"status": 400, ... "Another lead in this organisation already uses that e
 final state {"rows": [["44bf0686-...", "assigned", "1"]]}
 ```
 
-Final state is correct (exactly one complete lead with its assignee, no duplicate), but the client never received the answer, and the runserver log shows no response line for the hung request even after Redis was back.
+Final state is correct (exactly one complete lead with its assignee, no duplicate), but the client never received the answer. The runserver log of the isolated backend shows no response line for the hung request even after Redis was back: the last `POST /api/leads/` line is the retry at 18:43:28 UTC, and a check about one hour later (after the perf runs) still showed no completion, so the request thread stayed blocked.
 
 ## Root cause
 
