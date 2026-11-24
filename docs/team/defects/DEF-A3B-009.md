@@ -10,7 +10,7 @@
 | Status | Open |
 | Triage decision | Accept; align in the next frontend change |
 | Pareto category | Session management |
-| Linked risk | Product risk "session misuse" (to be linked to its R-id) |
+| Linked risk | **R-09** Authentication / session handling weaknesses (`docs/team/mgmt/03_risk_register.md`) |
 
 ## Verified controls (good)
 

@@ -7,10 +7,10 @@
 | Requirement / rule | Privacy / data minimisation for a self-hosted CRM (no third-party transfer of usage data without consent); not covered by an FR |
 | Severity | Major (privacy: every page view of a self-hosted install, including lead UUIDs in the URL, goes to an analytics property the operator does not own, without consent) |
 | Priority | Medium (P2) |
-| Status | Open, handed to Area 3b (security) for the passive-scan / controls review |
+| Status | Closed: Duplicate of DEF-A3B-003 (test-management triage 2026-11-25; Area 3b confirmed the same Google Analytics snippet in the ZAP passive scan and logged it with the Google Fonts SRI issue). Originally: open, handed to Area 3b |
 | Triage decision | Accept; proposed fix: remove the snippet or load it only when an operator-provided env var (e.g. `PUBLIC_GA_ID`) is set, plus a consent banner |
 | Pareto category | Privacy / third-party script |
-| Linked risk | Product risk "personal / business data disclosed to third parties" (map to register id) |
+| Linked risk | **R-13** Confidential lead data disclosed (third-party scripts, debug pages) (`docs/team/mgmt/03_risk_register.md`) |
 | FR / BR | none (non-functional) |
 
 ## Steps to reproduce

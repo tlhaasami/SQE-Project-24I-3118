@@ -10,7 +10,7 @@
 | Status | Open |
 | Triage decision | Accept for the deployment config; keep for local dev only with a warning |
 | Pareto category | Security configuration (CORS) |
-| Linked risk | Product risk "security misconfiguration" (to be linked to its R-id) |
+| Linked risk | **R-07** Security misconfiguration of the W1/W2 screens (headers, CORS) (`docs/team/mgmt/03_risk_register.md`) |
 
 ## Evidence
 

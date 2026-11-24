@@ -10,7 +10,7 @@
 | Status | Open |
 | Triage decision | Accept; fix in the frontend server hook (no business-logic change) |
 | Pareto category | Security configuration (headers) |
-| Linked risk | Product risk "security misconfiguration exposes users of the W1/W2 screens" (to be linked to its R-id) |
+| Linked risk | **R-07** Security misconfiguration of the W1/W2 screens (headers, CORS) (`docs/team/mgmt/03_risk_register.md`) |
 
 ## Steps to reproduce
 

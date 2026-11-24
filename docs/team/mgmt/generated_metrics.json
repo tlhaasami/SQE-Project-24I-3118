@@ -1,0 +1,229 @@
+{
+ "defects_records": 35,
+ "defects_unique": 34,
+ "by_area": {
+  "A1": 3,
+  "A2": 17,
+  "A3A": 6,
+  "A3B": 9
+ },
+ "by_severity_unique": {
+  "Major": 11,
+  "Minor": 16,
+  "Trivial": 7
+ },
+ "by_status": {
+  "Open": 30,
+  "Fixed": 3,
+  "Closed (duplicate)": 1,
+  "Closed (won't fix)": 1
+ },
+ "open_by_severity": {
+  "Major": 9,
+  "Minor": 15,
+  "Trivial": 6
+ },
+ "open_major_ids": [
+  "DEF-A1-001",
+  "DEF-A2-001",
+  "DEF-A2-013",
+  "DEF-A2-014",
+  "DEF-A3B-001",
+  "DEF-A3B-003",
+  "DEF-A3B-004",
+  "DEF-A3B-006",
+  "DEF-A3B-007"
+ ],
+ "by_risk": {
+  "R-01": 4,
+  "R-03": 6,
+  "R-06": 4,
+  "R-09": 2,
+  "R-02": 1,
+  "R-12": 3,
+  "R-14": 2,
+  "R-05": 1,
+  "R-04": 1,
+  "R-13": 3,
+  "R-10": 4,
+  "R-07": 2,
+  "R-08": 2
+ },
+ "pareto": [
+  {
+   "category": "Input validation & error handling",
+   "count": 8,
+   "pct": 23.5,
+   "cum_pct": 23.5
+  },
+  {
+   "category": "API consistency / HTTP semantics / messages",
+   "count": 7,
+   "pct": 20.6,
+   "cum_pct": 44.1
+  },
+  {
+   "category": "Accessibility & usability (UI)",
+   "count": 5,
+   "pct": 14.7,
+   "cum_pct": 58.8
+  },
+  {
+   "category": "Security configuration & privacy",
+   "count": 4,
+   "pct": 11.8,
+   "cum_pct": 70.6
+  },
+  {
+   "category": "Business rule / state / data mapping",
+   "count": 3,
+   "pct": 8.8,
+   "cum_pct": 79.4
+  },
+  {
+   "category": "Documentation / spec mismatch",
+   "count": 2,
+   "pct": 5.9,
+   "cum_pct": 85.3
+  },
+  {
+   "category": "Transaction / data integrity",
+   "count": 2,
+   "pct": 5.9,
+   "cum_pct": 91.2
+  },
+  {
+   "category": "Vulnerable dependency",
+   "count": 2,
+   "pct": 5.9,
+   "cum_pct": 97.1
+  },
+  {
+   "category": "Session management",
+   "count": 1,
+   "pct": 2.9,
+   "cum_pct": 100.0
+  }
+ ],
+ "reopened": 0,
+ "resolved": 4,
+ "reopen_rate_pct": 0.0,
+ "scope_ncloc": 734,
+ "leads_backend_ncloc": 6280,
+ "defects_in_scope_files": [
+  "DEF-A1-001",
+  "DEF-A1-002",
+  "DEF-A1-003",
+  "DEF-A2-004",
+  "DEF-A2-009",
+  "DEF-A2-011",
+  "DEF-A2-014",
+  "DEF-A2-015",
+  "DEF-A2-016"
+ ],
+ "density_scope_per_kloc": 12.26,
+ "defects_in_leads_backend": [
+  "DEF-A1-001",
+  "DEF-A1-002",
+  "DEF-A1-003",
+  "DEF-A2-003",
+  "DEF-A2-004",
+  "DEF-A2-005",
+  "DEF-A2-008",
+  "DEF-A2-009",
+  "DEF-A2-011",
+  "DEF-A2-012",
+  "DEF-A2-014",
+  "DEF-A2-015",
+  "DEF-A2-016",
+  "DEF-A3B-004",
+  "DEF-A3B-006"
+ ],
+ "density_leads_backend_per_kloc": 2.39,
+ "defects_linked_to_an_fr": 27,
+ "fr_links_per_fr": {
+  "FR-01": 8,
+  "FR-02": 5,
+  "FR-03": 1,
+  "FR-04": 2,
+  "FR-05": 1,
+  "FR-06": 2,
+  "FR-07": 0,
+  "FR-08": 4,
+  "FR-09": 4,
+  "FR-10": 6,
+  "FR-11": 3,
+  "FR-12": 3,
+  "FR-13": 2
+ },
+ "defects_per_fr_avg": 3.15,
+ "req_coverage": "17/17",
+ "effort": {
+  "A1": {
+   "pert_hours": 38.5,
+   "sd_hours": 3.9,
+   "O": 22.0,
+   "M": 36.0,
+   "P": 65.0,
+   "logged_minutes": 152,
+   "logged_rows": 9,
+   "first_start": "2026-11-24 23:13",
+   "last_end": "2026-11-25 01:31"
+  },
+  "A2": {
+   "pert_hours": 35.7,
+   "sd_hours": 3.3,
+   "O": 21.0,
+   "M": 34.0,
+   "P": 57.0,
+   "logged_minutes": 111,
+   "logged_rows": 9,
+   "first_start": "2026-11-24 23:13",
+   "last_end": "2026-11-25 01:01"
+  },
+  "A3A": {
+   "pert_hours": 24.0,
+   "sd_hours": 2.5,
+   "O": 14.0,
+   "M": 23.0,
+   "P": 38.0,
+   "logged_minutes": 107,
+   "logged_rows": 8,
+   "first_start": "2026-11-24 23:13",
+   "last_end": "2026-11-25 00:43"
+  },
+  "A3B": {
+   "pert_hours": 20.2,
+   "sd_hours": 2.2,
+   "O": 11.0,
+   "M": 19.0,
+   "P": 34.0,
+   "logged_minutes": 188,
+   "logged_rows": 11,
+   "first_start": "2026-11-24 23:13",
+   "last_end": "2026-11-25 01:10"
+  },
+  "SETUP": {
+   "pert_hours": 11.0,
+   "sd_hours": 2.3,
+   "O": 6.0,
+   "M": 10.0,
+   "P": 20.0,
+   "logged_minutes": 0,
+   "logged_rows": 0,
+   "first_start": null,
+   "last_end": null
+  },
+  "TM": {
+   "pert_hours": 10.3,
+   "sd_hours": 1.7,
+   "O": 6.0,
+   "M": 10.0,
+   "P": 16.0,
+   "logged_minutes": 31,
+   "logged_rows": 4,
+   "first_start": "2026-11-25 01:32",
+   "last_end": "2026-11-25 02:03"
+  }
+ }
+}

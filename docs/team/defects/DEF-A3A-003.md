@@ -10,7 +10,7 @@
 | Status | Fixed (commit `fix(a11y): ...`), verified by the after-scan (`color-contrast` 0 nodes on all three screens) |
 | Triage decision | Accept, fix now with token-based colours so dark mode keeps working |
 | Pareto category | Accessibility: colour contrast |
-| Linked risk | Product risk "UI not usable with keyboard / assistive technology" (map to register id) |
+| Linked risk | **R-10** UI not usable with keyboard / assistive technology or misleading (`docs/team/mgmt/03_risk_register.md`) |
 | FR / BR | UC-02 key screen (FR-08, FR-10) |
 
 ## Measured (before, axe-core 4.14.1)

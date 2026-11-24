@@ -8,7 +8,7 @@ Everything here was executed on Windows 11 (Git Bash) with Docker Desktop. Comma
 docker compose up -d --build db redis backend frontend && bash scripts/team/reset_db.sh
 ```
 
-* API: http://localhost:8000 (health: `/healthz/`, OpenAPI: `/api/schema/`, Swagger: `/swagger-ui/`)
+* API: http://localhost:8000 (health: `/healthz/`; upstream OpenAPI: `/schema/`, needs `Authorization: Bearer <access token>` (403 without, 200 with; `/api/schema/` is 404); Swagger UI: `/swagger-ui/`; Redoc: `/api/schema/redoc/`; verified 2026-11-25). The upstream schema does not match the API (DEF-A2-013); the test basis is the team spec `openapi/leads_api.yaml`.
 * UI: http://localhost:5181
 * `celery-worker` / `celery-beat` are not needed for W1/W2 (e-mail tasks are only queued).
 * `docker-compose.override.yml` (team addition, auto-loaded) mounts `./tests` -> `/tests` and `./scripts` -> `/scripts` into the backend container.
@@ -79,3 +79,21 @@ Local (host) Python: a venv on the host's Python 3.14 could not install the back
 * `docker-compose.override.yml` added (test mounts).
 * `.gitattributes`: `*.sh text eol=lf`. With `core.autocrlf=true` the upstream `docker/backend/entrypoint.sh` was checked out with CRLF and the backend container exited (`set: -: invalid option`, `$'': command not found`). After adding the attribute the file was re-checked-out with LF and the backend started.
 * First build on this machine took ~1.5 h because of a ~50-90 KB/s link (apt + uv + pnpm downloads); subsequent `up` is seconds.
+
+## Index of team documents
+
+| Document | Content |
+|---|---|
+| `docs/team/00_system_and_scope.md` | system, workflows W1/W2, roles, FR-01..13, BR-01..04, scope of the unit module, setup commands |
+| `docs/team/01_endpoints.md` | endpoints and UI routes of W1/W2 |
+| `docs/team/evidence/` | FR/BR verification against the live API (52 checks), UI probe screenshots |
+| `docs/team/usecases/use_cases.md` | UC-01, UC-02 with flows and flow-to-test traceability |
+| `docs/team/mcc/mcc_tables.md` | MCC and MC/DC tables of the critical module |
+| `docs/team/results/area1_summary.md` | Area 1: SonarQube, CC, unit coverage, mutation, CI gate |
+| `docs/team/results/area2_summary.md` | Area 2: OpenAPI, generator, API tests, regeneration, API defects + RCA |
+| `docs/team/results/area3a_summary.md` | Area 3a: use cases, Playwright, usability, accessibility before/after |
+| `docs/team/results/area3b_summary.md` | Area 3b: access matrix, ZAP, dependency audit, k6, recovery |
+| `docs/team/defects/DEF-*.md` | 35 defect records (severity, priority, status, triage, risk id, RCA) |
+| `docs/team/ci_scenarios/` | documented fix PR and blocked PR (patches, local verification) |
+| `docs/team/mgmt/README.md` | test management documents and the **rubric-to-evidence map** for the PDF |
+| `docs/team/effort_log.csv` | effort log of every area (reconstructed timestamps, see `mgmt/02_estimation.md`) |

@@ -10,7 +10,7 @@
 | Status | Fixed (commit `fix(a11y): ...`); verified by the after-scan: `landmark-one-main` and `region` gone on all three screens |
 | Triage decision | Accept, fix now (part of the one-screen fix; the change sits in the shared layout so all screens benefit) |
 | Pareto category | Accessibility: semantics / landmarks |
-| Linked risk | Product risk "UI not usable with keyboard / assistive technology" (map to register id) |
+| Linked risk | **R-10** UI not usable with keyboard / assistive technology or misleading (`docs/team/mgmt/03_risk_register.md`) |
 | FR / BR | All UC-01 / UC-02 screens (FR-01, FR-08, FR-10) |
 
 ## Steps to reproduce

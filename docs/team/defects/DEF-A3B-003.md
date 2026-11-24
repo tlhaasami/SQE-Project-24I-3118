@@ -8,9 +8,9 @@
 | Severity | **Major (Medium risk)**: a self-hosted CRM sends page views of authenticated pages (URLs with lead ids, page titles, client IP, browser data) to a Google Analytics property that belongs to the upstream project, not to the operator; third-party script runs with full DOM access to lead PII and, with no CSP (DEF-A3B-001), nothing limits it |
 | Priority | Medium |
 | Status | Open |
-| Triage decision | Accept; remove or make opt-in by configuration |
+| Triage decision | Accept; remove or make opt-in by configuration. Master record for the Google Analytics finding: DEF-A3A-005 (Area 3a, same snippet) is closed as its duplicate |
 | Pareto category | Security configuration / third-party components |
-| Linked risk | Product risk "confidential lead data disclosed" (to be linked to its R-id) |
+| Linked risk | **R-13** Confidential lead data disclosed (third-party scripts, debug pages) (`docs/team/mgmt/03_risk_register.md`) |
 
 ## Steps to reproduce
 

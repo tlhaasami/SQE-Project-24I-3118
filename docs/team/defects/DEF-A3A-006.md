@@ -10,7 +10,7 @@
 | Status | Closed: Won't fix (`is-crawlable`: by design); Deferred (`meta-description`) |
 | Triage decision | Rejected as a product defect for `is-crawlable`: the screens are authenticated CRM records and must not be indexed, `noindex` is intentional and correct. `meta-description` is harmless to add but has no user value behind a login; deferred. Both are reported as findings, not fixed. |
 | Pareto category | SEO (not applicable to authenticated pages) |
-| Linked risk | none (low) |
+| Linked risk | **R-10** UI not usable with keyboard / assistive technology or misleading (`docs/team/mgmt/03_risk_register.md`) |
 | FR / BR | none |
 
 ## Evidence

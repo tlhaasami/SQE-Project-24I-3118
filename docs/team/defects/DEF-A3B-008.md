@@ -10,7 +10,7 @@
 | Status | Open |
 | Triage decision | Accept: bump in a dependency PR (`uv lock --upgrade-package pillow --upgrade-package brotli --upgrade-package pyasn1`) |
 | Pareto category | Vulnerable / outdated dependency |
-| Linked risk | Product risk "known-vulnerable third-party component" (to be linked to its R-id) |
+| Linked risk | **R-08** Known-vulnerable third-party components (`docs/team/mgmt/03_risk_register.md`) |
 
 ## Evidence (raw: `pip_audit_backend.json`, `pip_audit_backend_stdout.txt`)
 

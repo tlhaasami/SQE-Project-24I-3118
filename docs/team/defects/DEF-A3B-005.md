@@ -10,7 +10,7 @@
 | Status | Open |
 | Triage decision | Accept; fix with the error-handling clean-up. Not a security hole (access is denied), but it hides outages |
 | Pareto category | Error handling / observability |
-| Linked risk | Project/product risk "dependency outage not detected / users misled" (to be linked to its R-id) |
+| Linked risk | **R-06** Failed or partial write / dependency outage leaves an incomplete record or misleads the user (`docs/team/mgmt/03_risk_register.md`) |
 
 ## Steps to reproduce (automated)
 

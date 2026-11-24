@@ -1,0 +1,529 @@
+[
+ {
+  "defect_id": "DEF-A1-001",
+  "title": "[DEF-A1-001] PATCH with is_converted=false (text) converts the lead",
+  "labels": [
+   "severity:major",
+   "priority:high",
+   "status:open",
+   "area:A1",
+   "risk:R-01",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A1-001.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A1-002",
+  "title": "[DEF-A1-002] blank or null status is accepted on create",
+  "labels": [
+   "severity:minor",
+   "priority:low",
+   "status:open",
+   "area:A1",
+   "risk:R-03",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A1-002.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A1-003",
+  "title": "[DEF-A1-003] a lead's 0 % probability becomes 25 % on the converted deal",
+  "labels": [
+   "severity:minor",
+   "priority:medium",
+   "status:open",
+   "area:A1",
+   "risk:R-01",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A1-003.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A2-001",
+  "title": "[DEF-A2-001] A first + last name longer than 255 characters in total gives HTTP 500. On PATCH the change is still saved, and the lead can no longer be deleted.",
+  "labels": [
+   "severity:major",
+   "priority:high",
+   "status:open",
+   "area:A2",
+   "risk:R-06",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A2-001.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A2-002",
+  "title": "[DEF-A2-002] A request with no token or a malformed token gets 403 instead of 401, and no WWW-Authenticate header",
+  "labels": [
+   "severity:minor",
+   "priority:medium",
+   "status:open",
+   "area:A2",
+   "risk:R-09",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A2-002.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A2-003",
+  "title": "[DEF-A2-003] An unknown or foreign assignee id in assigned_to is silently dropped (200)",
+  "labels": [
+   "severity:minor",
+   "priority:medium",
+   "status:open",
+   "area:A2",
+   "risk:R-02",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A2-003.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A2-004",
+  "title": "[DEF-A2-004] An empty JSON body {} creates an anonymous lead (no name, e-mail, company or title)",
+  "labels": [
+   "severity:minor",
+   "priority:low",
+   "status:open",
+   "area:A2",
+   "risk:R-03",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A2-004.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A2-005",
+  "title": "[DEF-A2-005] Error responses use five different JSON shapes",
+  "labels": [
+   "severity:minor",
+   "priority:low",
+   "status:open",
+   "area:A2",
+   "risk:R-12",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A2-005.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A2-006",
+  "title": "[DEF-A2-006] A non-UUID lead id returns Django's HTML 404 page instead of JSON",
+  "labels": [
+   "severity:trivial",
+   "priority:low",
+   "status:open",
+   "area:A2",
+   "risk:R-12",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A2-006.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A2-007",
+  "title": "[DEF-A2-007] Upstream API docs say 403 for a same-org lead the caller may not open; the API returns 404",
+  "labels": [
+   "severity:minor",
+   "priority:low",
+   "status:open",
+   "area:A2",
+   "risk:R-14",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A2-007.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A2-008",
+  "title": "[DEF-A2-008] website accepts any text, not only URLs",
+  "labels": [
+   "severity:trivial",
+   "priority:low",
+   "status:open",
+   "area:A2",
+   "risk:R-03",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A2-008.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A2-009",
+  "title": "[DEF-A2-009] PUT conversion needs email in the body even when the lead already has one, and the error message is misleading",
+  "labels": [
+   "severity:minor",
+   "priority:low",
+   "status:open",
+   "area:A2",
+   "risk:R-01",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A2-009.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A2-010",
+  "title": "[DEF-A2-010] Invalid limit / offset values are silently replaced by defaults",
+  "labels": [
+   "severity:trivial",
+   "priority:low",
+   "status:open",
+   "area:A2",
+   "risk:R-03",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A2-010.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A2-011",
+  "title": "[DEF-A2-011] \"\" is accepted for opportunity_amount (stored as null) but refused for probability",
+  "labels": [
+   "severity:trivial",
+   "priority:low",
+   "status:open",
+   "area:A2",
+   "risk:R-12",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A2-011.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A2-012",
+  "title": "[DEF-A2-012] custom_fields of any type or with unknown keys is accepted silently",
+  "labels": [
+   "severity:trivial",
+   "priority:low",
+   "status:open",
+   "area:A2",
+   "risk:R-03",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A2-012.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A2-013",
+  "title": "[DEF-A2-013] Upstream OpenAPI documents (schema.yml and the live /schema/) do not match the API: wrong limits, missing PATCH, no error responses",
+  "labels": [
+   "severity:major",
+   "priority:medium",
+   "status:open",
+   "area:A2",
+   "risk:R-14",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A2-013.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A2-014",
+  "title": "[DEF-A2-014] A JSON array body gives HTTP 500 (AttributeError) on POST, PATCH and PUT",
+  "labels": [
+   "severity:major",
+   "priority:high",
+   "status:open",
+   "area:A2",
+   "risk:R-05",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A2-014.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A2-015",
+  "title": "[DEF-A2-015] status can be blanked or nulled on update, which puts the lead in a state outside the BR-03 state machine",
+  "labels": [
+   "severity:minor",
+   "priority:medium",
+   "status:open",
+   "area:A2",
+   "risk:R-03",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A2-015.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A2-016",
+  "title": "[DEF-A2-016] The same duplicate-e-mail rule gives two different messages, and phone errors repeat themselves",
+  "labels": [
+   "severity:trivial",
+   "priority:low",
+   "status:open",
+   "area:A2",
+   "risk:R-04",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A2-016.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A2-017",
+  "title": "[DEF-A2-017] 500 errors return Django debug pages (stack trace, settings, URL patterns) in the local stack",
+  "labels": [
+   "severity:minor",
+   "priority:low",
+   "status:open",
+   "area:A2",
+   "risk:R-13",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A2-017.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A3A-001",
+  "title": "[DEF-A3A-001] Lead page shows a stray \",\" instead of \"\u2014\" for a missing e-mail / phone",
+  "labels": [
+   "severity:minor",
+   "priority:low",
+   "status:fixed",
+   "area:A3A",
+   "risk:R-10",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A3A-001.md",
+  "close_after_create": true,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A3A-002",
+  "title": "[DEF-A3A-002] App shell has no <main> landmark; page content is outside every landmark",
+  "labels": [
+   "severity:major",
+   "priority:high",
+   "status:fixed",
+   "area:A3A",
+   "risk:R-10",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A3A-002.md",
+  "close_after_create": true,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A3A-003",
+  "title": "[DEF-A3A-003] Text below the WCAG AA contrast ratio (nav count, avatar initials, \"next action\" label)",
+  "labels": [
+   "severity:major",
+   "priority:high",
+   "status:fixed",
+   "area:A3A",
+   "risk:R-10",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A3A-003.md",
+  "close_after_create": true,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A3A-004",
+  "title": "[DEF-A3A-004] Edit form drops the chosen status after a refused save (no-JS / pre-hydration path); next save says \"Saved.\" without converting",
+  "labels": [
+   "severity:minor",
+   "priority:medium",
+   "status:open",
+   "area:A3A",
+   "risk:R-01",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A3A-004.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A3A-005",
+  "title": "[DEF-A3A-005] Every signed-in page sends Google Analytics beacons (upstream property) with record URLs",
+  "labels": [
+   "severity:major",
+   "priority:medium",
+   "status:closed",
+   "area:A3A",
+   "risk:R-13",
+   "defect",
+   "duplicate"
+  ],
+  "body_file": "docs/team/defects/DEF-A3A-005.md",
+  "close_after_create": true,
+  "close_reason": "not planned"
+ },
+ {
+  "defect_id": "DEF-A3A-006",
+  "title": "[DEF-A3A-006] Lighthouse SEO 50: no meta description; pages blocked from indexing (noindex)",
+  "labels": [
+   "severity:trivial",
+   "priority:low",
+   "status:closed",
+   "area:A3A",
+   "risk:R-10",
+   "defect",
+   "wontfix"
+  ],
+  "body_file": "docs/team/defects/DEF-A3A-006.md",
+  "close_after_create": true,
+  "close_reason": "not planned"
+ },
+ {
+  "defect_id": "DEF-A3B-001",
+  "title": "[DEF-A3B-001] UI pages of both workflows are served without CSP, X-Frame-Options and X-Content-Type-Options",
+  "labels": [
+   "severity:major",
+   "priority:medium",
+   "status:open",
+   "area:A3B",
+   "risk:R-07",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A3B-001.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A3B-002",
+  "title": "[DEF-A3B-002] API answers any Origin with Access-Control-Allow-Origin:  (CORS allow-all in the shipped Docker env)",
+  "labels": [
+   "severity:minor",
+   "priority:low",
+   "status:open",
+   "area:A3B",
+   "risk:R-07",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A3B-002.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A3B-003",
+  "title": "[DEF-A3B-003] Every CRM page loads Google Analytics (upstream property G-JNWHD22PPN) and Google Fonts without SRI",
+  "labels": [
+   "severity:major",
+   "priority:medium",
+   "status:open",
+   "area:A3B",
+   "risk:R-13",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A3B-003.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A3B-004",
+  "title": "[DEF-A3B-004] Creating a lead is not atomic; a failure after the INSERT leaves a partial lead and the retry is refused",
+  "labels": [
+   "severity:major",
+   "priority:high",
+   "status:open",
+   "area:A3B",
+   "risk:R-06",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A3B-004.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A3B-005",
+  "title": "[DEF-A3B-005] A database outage is reported as 403 \"Organization context is required. Please login again.\"",
+  "labels": [
+   "severity:minor",
+   "priority:medium",
+   "status:open",
+   "area:A3B",
+   "risk:R-06",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A3B-005.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A3B-006",
+  "title": "[DEF-A3B-006] With the Celery broker (Redis) down, creating an assigned lead hangs (> 90 s, client timeout) although the lead is already committed",
+  "labels": [
+   "severity:major",
+   "priority:high",
+   "status:open",
+   "area:A3B",
+   "risk:R-06",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A3B-006.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A3B-007",
+  "title": "[DEF-A3B-007] Frontend ships dependencies with known advisories (@sveltejs/kit 3.0.1, follow-redirects 1.16.0 via axios, @sveltejs/adapter-node 6.0.0)",
+  "labels": [
+   "severity:major",
+   "priority:high",
+   "status:open",
+   "area:A3B",
+   "risk:R-08",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A3B-007.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A3B-008",
+  "title": "[DEF-A3B-008] Backend lockfile pins vulnerable transitive packages (pillow 12.3.0, brotli 1.2.0, pyasn1 0.6.4)",
+  "labels": [
+   "severity:minor",
+   "priority:medium",
+   "status:open",
+   "area:A3B",
+   "risk:R-08",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A3B-008.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
+  "defect_id": "DEF-A3B-009",
+  "title": "[DEF-A3B-009] Session cookies outlive the tokens they carry (refresh cookie 365 days vs 14-day token; access cookie 1 day vs 1-hour token); Secure only when NODE_ENV=production",
+  "labels": [
+   "severity:minor",
+   "priority:low",
+   "status:open",
+   "area:A3B",
+   "risk:R-09",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A3B-009.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ }
+]

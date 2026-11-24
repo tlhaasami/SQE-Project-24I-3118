@@ -10,7 +10,7 @@
 | Status | Open |
 | Triage decision | Accept. Reproduced automatically; kept as a strict `xfail` test until fixed |
 | Pareto category | Transaction / data integrity |
-| Linked risk | Product risk "failed or partial write corrupts the shared Lead record" (risk register: data integrity of the shared record; to be linked to its R-id by the test-management owner) |
+| Linked risk | **R-06** Failed or partial write / dependency outage leaves an incomplete record or misleads the user (`docs/team/mgmt/03_risk_register.md`) |
 
 ## Steps to reproduce (automated)
 

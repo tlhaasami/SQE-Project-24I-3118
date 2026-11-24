@@ -10,7 +10,7 @@
 | Status | Open |
 | Triage decision | Accept: upgrade in a dependency PR; no code change expected |
 | Pareto category | Vulnerable / outdated dependency |
-| Linked risk | Product risk "known-vulnerable third-party component" (to be linked to its R-id) |
+| Linked risk | **R-08** Known-vulnerable third-party components (`docs/team/mgmt/03_risk_register.md`) |
 
 ## Evidence (raw: `docs/team/results/area3b_raw/deps/pnpm_audit_frontend.json`)
 

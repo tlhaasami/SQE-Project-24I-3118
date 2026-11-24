@@ -1,0 +1,22 @@
+requirement,description,unit,api,e2e,usability_a11y,security,perf,recovery,tests_total,levels_covered,status
+FR-01,An authenticated member (ADMIN or USER) can create a lead with POST /api/leads/; the respo,7 (7P),228 (218P/10X),3 (3P),1 (1P),1 (1P),4 (4P),4 (3P/1X),248,7,"PASS, known defect(s) xfail"
+FR-02,A request without a valid JWT (missing or malformed) is refused and nothing is created. Ob,-,41 (36P/5X),-,-,2 (2P),-,-,43,2,"PASS, known defect(s) xfail"
+FR-03,"A new lead is visible to its creator and to every ADMIN of the org, and not to another USE",17 (17P),86 (85P/1X),2 (2P),1 (1P),3 (3P),-,-,109,5,"PASS, known defect(s) xfail"
+FR-04,"Numeric fields are validated: probability integer 0..100, opportunity_amount decimal >= 0 ",21 (21P),96 (94P/2X),2 (2P),-,-,-,-,119,3,"PASS, known defect(s) xfail"
+FR-05,"E-mail is unique per org, case-insensitively; a second lead with the same e-mail (any case",10 (10P),45 (43P/2X),1 (1P),1 (1P),-,-,-,57,4,"PASS, known defect(s) xfail"
+FR-06,"status must be one of assigned, in process, converted, recycled, closed; creating a lead d",15 (13P/2X),69 (67P/2X),1 (1P),-,-,-,-,85,3,"PASS, known defect(s) xfail"
+FR-07,"source must be blank or one of the org's active lead-source keys; anything else is 400 ""Ch",37 (37P),16 (16P),1 (1P),-,-,-,-,54,3,PASS
+FR-08,"A permitted actor can change the status between assigned, in process, recycled and closed ",45 (41P/4X),265 (261P/4X),2 (2P),-,1 (1P),-,-,313,4,"PASS, known defect(s) xfail"
+FR-09,An update that violates a validation rule is refused with 400 and leaves the lead unchange,11 (11P),229 (221P/8X),2 (0P/2X),-,-,-,-,242,3,"PASS, known defect(s) xfail"
+FR-10,"Setting status converted on a non-converted lead converts it: 200 ""Lead Converted Successf",66 (63P/3X),59 (56P/3X),3 (3P),1 (1P),1 (1P),-,3 (3P),133,6,"PASS, known defect(s) xfail"
+FR-11,"Conversion is refused (400) when the lead would have no e-mail after the save, or when the",7 (7P),46 (45P/1X),4 (2P/2X),1 (1P),-,-,-,58,4,"PASS, known defect(s) xfail"
+FR-12,"Only an ADMIN, the lead's creator or one of its assignees may update / convert a lead; any",16 (16P),54 (52P/2X),1 (1P),-,3 (3P),-,-,74,4,"PASS, known defect(s) xfail"
+FR-13,Only an ADMIN or the lead's creator may delete it; an assignee gets 403.,8 (8P),39 (36P/3X),-,-,2 (2P),-,-,49,3,"PASS, known defect(s) xfail"
+BR-01,probability must satisfy 0 <= p <= 100 (integer); opportunity_amount must be >= 0.00 and f,23 (23P),97 (94P/3X),3 (3P),-,-,-,-,123,3,"PASS, known defect(s) xfail"
+BR-02,(a) Access decision for reading / updating / converting a lead: allowed iff is_org_admin(p,53 (53P),111 (109P/2X),5 (3P/2X),1 (1P),-,-,-,170,4,"PASS, known defect(s) xfail"
+BR-03,"Status state machine over {assigned, in process, recycled, closed, converted}: every trans",60 (56P/4X),65 (62P/3X),7 (5P/2X),1 (1P),-,-,3 (3P),136,5,"PASS, known defect(s) xfail"
+BR-04,"At most one lead per e-mail per org, compared case-insensitively; empty e-mail is exempt. ",10 (10P),48 (44P/4X),1 (1P),1 (1P),-,-,4 (3P/1X),64,5,"PASS, known defect(s) xfail"
+NFR-A11Y,"Accessibility of the key screens (axe-core, WCAG 2.1 AA)",-,-,-,3 (3P),-,-,-,3,1,PASS
+NFR-SEC,Session / cookie controls (security),-,-,-,-,5 (3P/2F),-,-,5,1,FAIL
+NFR-PERF,Create-lead response time and failure rate under 1 and 5 users,-,-,-,-,-,4 (4P),-,4,1,PASS
+NFR-REC,No partial / duplicate record after a failed write; retry reaches expected state,-,-,-,-,-,-,7 (6P/1X),7,1,"PASS, known defect(s) xfail"

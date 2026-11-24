@@ -10,7 +10,7 @@
 | Status | Open |
 | Triage decision | Accept. Same root family as DEF-A3B-004 (side effects and writes not ordered/atomic) |
 | Pareto category | Transaction / data integrity (side effect ordering, dependency timeouts) |
-| Linked risk | Product risk "dependency outage corrupts or blocks lead creation" (to be linked to its R-id) |
+| Linked risk | **R-06** Failed or partial write / dependency outage leaves an incomplete record or misleads the user (`docs/team/mgmt/03_risk_register.md`) |
 
 ## Steps to reproduce (automated)
 

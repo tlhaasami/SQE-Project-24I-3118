@@ -1,0 +1,98 @@
+# 10 Viva preparation
+
+Everything below refers to files in this repository; check each answer against the file before relying on it. Prerequisite for all live runs: `docker compose up -d db redis backend frontend && bash scripts/team/reset_db.sh` (API :8000, UI :5181); tokens last 1 h (`bash scripts/team/seed_team_data.sh --tokens`).
+
+## 1. Key numbers
+
+| Topic | Number | Source |
+|---|---|---|
+| Requirements | 13 FR, 4 BR, 2 roles; 17/17 covered, all at >= 2 levels | `00_system_and_scope.md`, `mgmt/05_traceability_matrix.md` |
+| Unit | 247 cases: 241 passed + 6 xfail; 239/239 statements, 100/100 branches | `results/area1_summary.md` |
+| MCC / MC/DC | 16 MCC rows on `has_lead_access` (4 conditions), MC/DC set {M01, M02, M03, M05, M09} | `mcc/mcc_tables.md` |
+| CC | `validate_status`: hand 4, SonarQube 4 (cognitive 3) | `results/area1_cc_handcalc.md` |
+| SonarQube scope | 734 ncloc, complexity 131, dup 0 %, 0 bugs / 0 vulns, ratings A/A/A, gate OK | `results/area1_sonar_analysis.md` |
+| Mutation | 87.93 % -> 98.51 % (605 mutants, 9 equivalent survivors), custom 17/17, gate 98 % | `results/area1_mutation_analysis.md` |
+| API | 958 generated cases (634 EP, 324 BVA); 863 tests: 836 passed, 27 xfail, 0 failed, 946 s | `results/area2_summary.md` |
+| Regeneration | 2 constraints changed -> 30 cases changed, 12/12 predicted failures | `results/area2_regeneration_demo.md` |
+| e2e | 16 flows + 2 usability + 3 axe + 2 repro = 23/23 expected, twice | `results/area3a_summary.md` |
+| Accessibility | Lighthouse a11y 93/94/93 -> 100/100/100; axe 3/18, 3/12, 3/17 rules/nodes -> 0 | `results/area3a_summary.md` |
+| Security | access 12/12; ZAP 15 alert types; 48 Python + 11 npm advisories (5 High) | `results/area3b_summary.md` |
+| Performance | p95 441.7 / 288.4 ms (1 VU, limit 500), 793.2 / 649.8 ms (5 VUs, limit 1000), 0 % failures | `results/area3b_raw/perf/perf_results.md` |
+| Recovery | 7 cases: 6 pass, 1 strict xfail (DEF-A3B-004) | `results/area3b_raw/recovery/` |
+| Defects | 35 records (34 unique): Major 11, Minor 16, Trivial 7; 30 open; 9 open Major | `mgmt/06_defect_log_and_triage.md` |
+| Risks | 13 product + 5 project; highest R-01 (20) | `mgmt/03_risk_register.md` |
+| Decision | HOLD: RC-1 5 vs 0 (not met), RC-2 met, RC-3 5 + 4 vs 0 (not met) | `mgmt/04_exit_criteria.md` |
+
+## 2. Re-running each test (exact commands, from the repo root, Git Bash)
+
+| What | Command |
+|---|---|
+| Unit + coverage gate | `docker compose exec -T backend bash -c "cd /tests/team && pytest unit -p no:randomly --cov --cov-config=/tests/team/unit/coverage_scope.cfg --cov-report=term-missing --cov-fail-under=100"` |
+| One unit test (MCC row) | `docker compose exec -T backend bash -c "cd /tests/team && pytest 'unit/test_br02_access_mcc.py::test_has_lead_access_mcc' -v -p no:randomly"` |
+| DEF-A1-001 reproduction | `docker compose exec -T backend bash -c "cd /tests/team && pytest unit/test_def_a1_001_is_converted_text.py -q --runxfail -p no:randomly"` |
+| Mutation (long) | `bash tools/mutation/run_mutmut.sh after` then `MUTATION_IMAGE=area1-mutmut bash tools/mutation/run_custom.sh after` (gate: `tools/mutation/check_score.py --min 98 --custom-min 100`) |
+| SonarQube | `STEPS=sonar bash scripts/team/run_all_area1.sh` |
+| Everything of area 1 | `bash scripts/team/run_all_area1.sh` (1.5-2.5 h) |
+| API, full | `bash scripts/team/run_api_tests.sh` |
+| API, one rule / one case | `cd tests/team/api && .venv/Scripts/python -m pytest -m BR_01 -q`; `... -m pytest "test_generated_body.py::test_create_ep_bva[leads_create.probability.BVA.maximum.above]" -v` |
+| Regenerate data | `python tools/datagen/generate.py && git diff --stat tools/datagen/out` |
+| e2e, full | `bash scripts/team/run_e2e.sh` (needs `cd tests/team/e2e && npm install` once) |
+| e2e, one flow, visible | `cd tests/team/e2e && npx playwright test specs/uc01_create_lead.spec.ts -g "UC-01-EF1" --headed` |
+| Security (access matrix + ZAP) | `bash scripts/team/run_security.sh` |
+| Performance | `bash scripts/team/run_perf.sh` |
+| Recovery | `bash scripts/team/run_recovery.sh` |
+| Traceability + management artefacts | `python scripts/team/build_traceability.py && python scripts/team/build_mgmt_artifacts.py` |
+
+## 3. Likely questions and short model answers
+
+### Area 1: static analysis, white-box, mutation, CI
+* **Why is `has_lead_access` the critical module?** It decides who may read/change/convert a lead (BR-02a, 4 conditions A role ADMIN, B superuser, C creator, D assignee); a fault leaks data across users (R-02, impact 5).
+* **MCC vs MC/DC?** MCC executes all 2^4 = 16 combinations; with short-circuit OR only 5 distinct evaluation vectors exist. MC/DC needs, per condition, a pair differing only in that condition that flips the outcome: A M01/M09, B M01/M05, C M01/M03, D M01/M02 -> minimal set of 5.
+* **Why 100 % coverage but 87.93 % mutation first?** Coverage proves lines ran; mutation proves assertions detect changed behaviour. 64 survivors were killed by stronger assertions, not new lines.
+* **Equivalent mutant example?** See the 9 classified in `area1_mutation_analysis.md` s.3: they change code but no observable behaviour.
+* **Custom operators?** 17 BR faults mutmut cannot generate (it does not mutate module-level constants), e.g. CM-01 probability bound 100 -> 101, CM-15 `is_converted` ignored.
+* **Gate thresholds?** Coverage 100 % (brief requirement, measured 100 %), mutation 98 % (measured 98.51 % with only equivalent survivors), Sonar gate on the scope (0 bugs/vulns, A ratings, dup 0 %, coverage >= 85 % because Sonar measures whole files). No `continue-on-error`, `merge-gate` needs all jobs.
+* **Why does the blocked PR fail?** Untested new branch in `may_delete_lead` -> coverage 99.42 % -> `--cov-fail-under=100` exits 1 -> `merge-gate` red, `deploy` skipped.
+
+### Area 2: API testing and data generation
+* **How is the data generated?** `generate.py` reads each property's constraints in `openapi/leads_api.yaml` (type, min/max, length, enum, pattern, `x-unique`...) and emits EP classes (one invalid value each) and limit-1/limit/limit+1 values, with the expected outcome; tests are parametrised only from `tools/datagen/out/*.json`.
+* **What is asserted?** Status code, response body against the spec schema (`check_contract`), the field named in errors, and a read-back: rejected -> nothing stored / lead unchanged (whole object incl. `updated_at`); accepted -> stored values.
+* **Why not upstream's schema?** It documents probability as int32, allows negative amounts, lacks PATCH and 4xx responses (DEF-A2-013, `area2_spec_comparison.md`).
+* **Repeated requests?** Same create twice, 6 concurrent creates -> exactly 1 lead; re-convert x3 -> 1 deal; DELETE twice.
+* **Strict xfail?** The test asserts the correct behaviour; the run stays green while the defect is open and fails (XPASS) when it is fixed, forcing the record update.
+
+### Area 3: use cases, usability, accessibility, security, performance
+* **Alternative vs exception flow?** Alternative reaches the goal another way (UC-02-AF1 convert from the lead page); exception ends without the goal and leaves a defined state (UC-02-EF1 no e-mail -> refused, status unchanged).
+* **Postcondition checks?** Each flow reads the lead back through the REST API with the actor's token (and another role where visibility matters) and/or reloads the page.
+* **What did the a11y fix change and how was it verified?** `<div class="v2-main">` -> `<main>`, three contrast colours (3.05, 3.82, 4.39 -> >= 4.5:1), em dash for empty values; axe and Lighthouse rerun on :5190: 0 violations, 100.
+* **Access decisions?** 12 checks, 6 allowed / 6 denied, incl. USER opening ADMIN's lead -> 404, assignee delete -> 403, anonymous POST -> 403.
+* **Why p95 and these limits?** p95 = 95 % of requests finished within the value; 500 ms for one interactive save, 1000 ms at 5 continuous writers on the dev server; failures < 1 %; fixed before the runs (`f612b3e`).
+* **Recovery result?** Conversion is atomic (failure -> nothing; retry -> exactly 1 account/contact/deal). Create is not (DEF-A3B-004: partial lead, retry refused as duplicate).
+
+### Test management
+* **How did the risk level decide technique and depth?** Critical R-01 got every technique at 4 levels incl. MCC-style decision tables, all state pairs and custom mutation operators; Medium R-11 got one tool (k6) at one level (`03_risk_register.md` s.1).
+* **Why HOLD although coverage is 100 %?** Release criteria are about the product, not the tests: 5 open Majors on the write path and 5 High advisories (RC-1, RC-3).
+* **Why are actuals 5-10 % of the estimate?** Estimates are human-equivalent; execution was AI-assisted and parallel; human verification time is not yet spent (`02_estimation.md` s.3).
+* **Defect density meaning?** 9 defects / 0.734 KLOC in the scope = 12.3/KLOC, high because the most intensive tests targeted exactly that code; 2.4/KLOC over the Leads backend.
+
+## 4. Live task A: a business-rule change (example: probability maximum 100 -> 80)
+
+**Predict before changing anything:**
+
+| Where | Fails? | Why |
+|---|---|---|
+| Unit `test_probability_bva[P-hi-below]` (99) and `[P-hi-at]` (100) | yes | expected valid, now rejected |
+| Unit `[P-hi-above]` (101), lower bound cases | no | still invalid / unchanged |
+| Custom mutation operators CM-01, CM-02 | error | their search pattern `min_value=0, max_value=100, ...` no longer matches -> status `error` -> `check_score.py --custom-min 100` fails |
+| API generated cases (spec still says 100): `probability.BVA.maximum.below/at` (99/100) on POST, PATCH, PUT | yes (6) | spec expects accept, API now rejects |
+| e2e | no | the UI does not expose probability |
+| CI | `unit-coverage` red -> `sonarqube`/`mutation` skipped -> `merge-gate` red; `team-suites` (API) red | |
+
+**Do it**: change `max_value=100` -> `80` in `backend/leads/serializer.py` (LeadCreateSerializer probability, line ~148), run the unit command (2 failures), then update the expectations: the BVA table in `tests/team/unit/test_br01_br04_create_serializer.py` (79/80/81), the CM-01/CM-02 patterns in `tools/mutation/custom_mutants.py`, `maximum: 80` in `openapi/leads_api.yaml`, `python tools/datagen/generate.py`, rerun unit + `run_api_tests.sh -k probability`: green again. Keep the doc (`00_system_and_scope.md` BR-01) in step.
+
+## 5. Live task B: an updated API spec
+
+1. Edit `openapi/leads_api.yaml` (e.g. `company_name.maxLength: 100`); validate: `python -c "from openapi_spec_validator import validate; from openapi_spec_validator.readers import read_from_filename as r; validate(r('openapi/leads_api.yaml')[0])"`.
+2. Predict: the generator emits BVA 99/100/101 and EP `too_long` = 200; cases whose expected outcome flips but the API still accepts (101 and 200 chars, API limit 255) fail: 2 per operation x POST/PATCH/PUT = 6 (exactly the executed demo, `area2_regeneration_demo.md`).
+3. `python tools/datagen/generate.py && python tools/datagen/diff_cases.py <old_out> tools/datagen/out` to show the changed cases.
+4. `bash scripts/team/run_api_tests.sh -k company_name`: the predicted ids fail; pipeline gate `team-suites` would block the PR until code and spec agree.

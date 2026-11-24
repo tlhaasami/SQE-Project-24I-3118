@@ -10,7 +10,7 @@
 | Status | Open |
 | Triage decision | Accept, defer: fix in the edit page by seeding the form from `result.values` when present (as the create page does) |
 | Pareto category | Usability: lost user input / misleading feedback |
-| Linked risk | Product risk "conversion done or skipped unintentionally" (W2; map to register id) |
+| Linked risk | **R-01** Conversion done wrongly (unintended, duplicate, wrongly refused or with altered data); irreversible (`docs/team/mgmt/03_risk_register.md`) |
 | FR / BR | FR-09, FR-11, BR-02b, BR-03 |
 
 ## Steps to reproduce (automated: `npx playwright test specs/defects.spec.ts`)

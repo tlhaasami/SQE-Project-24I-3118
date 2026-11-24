@@ -10,7 +10,7 @@
 | Status | Fixed (commit `fix(a11y): ...`, see `docs/team/results/area3a_a11y_fix.patch`) |
 | Triage decision | Accept, fix with the one-screen accessibility fix (same screen, one-character change) |
 | Pareto category | UI content / presentation |
-| Linked risk | Product risk "UI misleads the user about the lead's data" (map to register id) |
+| Linked risk | **R-10** UI not usable with keyboard / assistive technology or misleading (`docs/team/mgmt/03_risk_register.md`) |
 | FR / BR | FR-11 / BR-02b context (the e-mail is the conversion precondition, so its absence must read clearly) |
 
 ## Steps to reproduce
