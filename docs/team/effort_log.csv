@@ -39,4 +39,4 @@ A1,"Area 1 summary, justification docs, effort log",2026-11-25 01:30,2026-11-25 
 TM,"Read brief, all area summaries/detailed results, 35 defect records, effort log, commit history and session transcripts",2026-11-25 01:32,2026-11-25 01:41,9,"AI-agent wall clock from the session transcript (first tool call 01:32)"
 TM,"Traceability script and debugging; R-ids into 35 defect records; duplicate triage; effort-log corrections; risk and estimate CSVs",2026-11-25 01:41,2026-11-25 01:46,5,"verified /schema/ vs /api/schema/ against the running API"
 TM,"build_mgmt_artifacts.py (defect log, Pareto, risk matrix, fishbones, metrics) and create_github_issues.sh",2026-11-25 01:46,2026-11-25 01:50,4,"GitHub issue script prepared, not run"
-TM,"Documents 01-10, mgmt README with rubric map, README_TEAM fixes, cross-checks, commit",2026-11-25 01:50,2026-11-25 02:03,13,"end time = TM commit"
+TM,"Documents 01-10, mgmt README with rubric map, README_TEAM fixes, cross-checks, commit",2026-11-25 01:50,2026-11-25 02:01,11,"end time = TM commit 688a4c3 (02:00) + this correction"

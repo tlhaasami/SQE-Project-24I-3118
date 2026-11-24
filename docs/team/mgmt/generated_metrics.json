@@ -220,10 +220,10 @@
    "O": 6.0,
    "M": 10.0,
    "P": 16.0,
-   "logged_minutes": 31,
+   "logged_minutes": 29,
    "logged_rows": 4,
    "first_start": "2026-11-25 01:32",
-   "last_end": "2026-11-25 02:03"
+   "last_end": "2026-11-25 02:01"
   }
  }
 }

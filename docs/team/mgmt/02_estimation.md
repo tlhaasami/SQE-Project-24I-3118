@@ -42,8 +42,8 @@ Rationale for the most-likely values: the brief's required depth (100 % branch c
 | A2 | 35.7 | 111 (9 rows) | 108 (23:12-01:01) | 1.8 | -33.9 | 5 % |
 | A3a | 24.0 | 107 (8 rows) | 90 (23:12-00:42) | 1.5 | -22.5 | 6 % |
 | A3b | 20.2 | 188 (11 rows) | 117 (23:12-01:10) | 2.0 | -18.2 | 10 % |
-| TM | 10.3 | 31 (4 rows) | 31 (01:32-02:03) | 0.5 | -9.8 | 5 % |
-| **Total** | **139.7** | | **607** | **10.1** | **-129.6** | **7 %** |
+| TM | 10.3 | 29 (4 rows) | 29 (01:32-02:01) | 0.5 | -9.8 | 5 % |
+| **Total** | **139.7** | | **605** | **10.1** | **-129.6** | **7 %** |
 
 The four area agents ran **in parallel** (all started 23:12:56), so the calendar time for areas 1-3 was 23:12 to 01:31 = 139 min, while the agent minutes add up to 454.
 
