@@ -6,6 +6,9 @@
     "test": "playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "1.64.0"
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.64.0",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^13.6.0"
   }
 }
