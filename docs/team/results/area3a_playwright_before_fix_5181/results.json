@@ -1,0 +1,1186 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\playwright.config.ts",
+    "rootDir": "B:/PersonalFolder/University/SQE-Project/solution/repo/tests/team/e2e/specs",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "B:/PersonalFolder/University/SQE-Project/solution/repo/tests/team/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "B:/PersonalFolder/University/SQE-Project/solution/repo/tests/team/e2e/specs",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\specs",
+        "snapshotDir": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\specs",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5181",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 20000,
+          "navigationTimeout": 45000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "B:/PersonalFolder/University/SQE-Project/solution/repo/docs/team/results/area3a_playwright_before_fix_5181/html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "B:/PersonalFolder/University/SQE-Project/solution/repo/docs/team/results/area3a_playwright_before_fix_5181/results.json"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "B:/PersonalFolder/University/SQE-Project/solution/repo/docs/team/results/area3a_playwright_before_fix_5181/junit.xml"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "a11y_axe.spec.ts",
+      "file": "a11y_axe.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "A11Y axe-core full scan",
+          "file": "a11y_axe.spec.ts",
+          "line": 38,
+          "column": 6,
+          "specs": [
+            {
+              "title": "A11Y-AXE-create UC-01 key screen: New lead form (before)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "axe",
+                      "description": "3 rules / 18 nodes: color-contrast(serious,1), landmark-one-main(moderate,1), region(moderate,16)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 39179,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T19:25:51.375Z",
+                      "annotations": [
+                        {
+                          "type": "axe",
+                          "description": "3 rules / 18 nodes: color-contrast(serious,1), landmark-one-main(moderate,1), region(moderate,16)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-create.json",
+                          "contentType": "application/json",
+                          "path": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\test-results\\a11y_axe-A11Y-axe-core-ful-ef7f1-creen-New-lead-form-before--chromium\\attachments\\axe-create-json-53fd052aa21e9f37a2701aef2d9fa8fc02b578c7.json"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c4d8e02d1da33e35672-848e1ddbc2be0ad149ed",
+              "file": "a11y_axe.spec.ts",
+              "line": 49,
+              "column": 9
+            },
+            {
+              "title": "A11Y-AXE-detail UC-02 key screen: Lead detail (status + Convert) (before)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "axe",
+                      "description": "3 rules / 12 nodes: color-contrast(serious,3), landmark-one-main(moderate,1), region(moderate,8)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 37347,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T19:26:31.233Z",
+                      "annotations": [
+                        {
+                          "type": "axe",
+                          "description": "3 rules / 12 nodes: color-contrast(serious,3), landmark-one-main(moderate,1), region(moderate,8)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-detail.json",
+                          "contentType": "application/json",
+                          "path": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\test-results\\a11y_axe-A11Y-axe-core-ful-851e2-tail-status-Convert-before--chromium\\attachments\\axe-detail-json-e0f5b6c90c4ab31ea5bd249d9daf98c6ba66b7f5.json"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c4d8e02d1da33e35672-fc07b795a1886b6aef00",
+              "file": "a11y_axe.spec.ts",
+              "line": 49,
+              "column": 9
+            },
+            {
+              "title": "A11Y-AXE-edit UC-02 secondary screen: Edit lead (status select) (before)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "axe",
+                      "description": "3 rules / 17 nodes: color-contrast(serious,1), landmark-one-main(moderate,1), region(moderate,15)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 40503,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T19:27:08.603Z",
+                      "annotations": [
+                        {
+                          "type": "axe",
+                          "description": "3 rules / 17 nodes: color-contrast(serious,1), landmark-one-main(moderate,1), region(moderate,15)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-edit.json",
+                          "contentType": "application/json",
+                          "path": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\test-results\\a11y_axe-A11Y-axe-core-ful-3319d--lead-status-select-before--chromium\\attachments\\axe-edit-json-d10533e2bb641f6743e1649181e3b6d64a2844ae.json"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0c4d8e02d1da33e35672-44da23b20f3ff53cca18",
+              "file": "a11y_axe.spec.ts",
+              "line": 49,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "defects.spec.ts",
+      "file": "defects.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "DEF-A3A-004 edit form keeps the chosen status after a refused save (no-JS / pre-hydration path)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fail",
+                  "description": "DEF-A3A-004 open: the edit form re-renders from the stored lead, the chosen status is lost",
+                  "location": {
+                    "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\specs\\defects.spec.ts",
+                    "line": 11,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "failed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 17731,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#f-status')\nExpected: \u001b[32m\"\u001b[7mconvert\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7massign\u001b[27med\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" locator('#f-status') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#f-status')\u001b[22m\n\u001b[2m    14 × locator resolved to <select id=\"f-status\" name=\"status\" class=\"v2-input svelte-ssb9g2\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"assigned\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#f-status')\nExpected: \u001b[32m\"\u001b[7mconvert\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7massign\u001b[27med\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" locator('#f-status') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#f-status')\u001b[22m\n\u001b[2m    14 × locator resolved to <select id=\"f-status\" name=\"status\" class=\"v2-input svelte-ssb9g2\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"assigned\"\u001b[22m\n\n    at B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\specs\\defects.spec.ts:33:43",
+                    "location": {
+                      "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\specs\\defects.spec.ts",
+                      "column": 43,
+                      "line": 33
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 31 |\u001b[39m   \u001b[90m// adding an e-mail and saving again stores the e-mail, says \"Saved.\" and\u001b[39m\n \u001b[90m 32 |\u001b[39m   \u001b[90m// does NOT convert.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 33 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#f-status'\u001b[39m))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m'converted'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m5\u001b[39m_000 })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 34 |\u001b[39m   \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m\n \u001b[90m 35 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 36 |\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\specs\\defects.spec.ts",
+                        "column": 43,
+                        "line": 33
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#f-status')\nExpected: \u001b[32m\"\u001b[7mconvert\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7massign\u001b[27med\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" locator('#f-status') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#f-status')\u001b[22m\n\u001b[2m    14 × locator resolved to <select id=\"f-status\" name=\"status\" class=\"v2-input svelte-ssb9g2\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"assigned\"\u001b[22m\n\n\n  31 |   // adding an e-mail and saving again stores the e-mail, says \"Saved.\" and\n  32 |   // does NOT convert.\n> 33 |   await expect(page.locator('#f-status')).toHaveValue('converted', { timeout: 5_000 });\n     |                                           ^\n  34 |   await context.close();\n  35 | });\n  36 |\n    at B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\specs\\defects.spec.ts:33:43"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-24T19:27:49.504Z",
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "DEF-A3A-004 open: the edit form re-renders from the stored lead, the chosen status is lost",
+                      "location": {
+                        "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\specs\\defects.spec.ts",
+                        "line": 11,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\test-results\\defects-DEF-A3A-004-edit-f-beefa-e-no-JS-pre-hydration-path--chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\specs\\defects.spec.ts",
+                    "column": 43,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5cc8e42835e54f421100-ad7cc42d8b6a9e53c8fa",
+          "file": "defects.spec.ts",
+          "line": 10,
+          "column": 5
+        },
+        {
+          "title": "DEF-A3A-004 consequence: correcting the e-mail after the refusal saves without converting (no-JS)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fail",
+                  "description": "DEF-A3A-004 open",
+                  "location": {
+                    "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\specs\\defects.spec.ts",
+                    "line": 38,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "failed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14709,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Converted.\"\u001b[39m\nReceived string:    \u001b[31m\"Saved. Changes to “NoJs2 aedd797b” are on the record.  Back to the lead\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('status') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\u001b[2m    14 × locator resolved to <div role=\"status\" class=\"v2-next svelte-ssb9g2\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Saved. Changes to “NoJs2 aedd797b” are on the record.  Back to the lead\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Converted.\"\u001b[39m\nReceived string:    \u001b[31m\"Saved. Changes to “NoJs2 aedd797b” are on the record.  Back to the lead\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('status') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\u001b[2m    14 × locator resolved to <div role=\"status\" class=\"v2-next svelte-ssb9g2\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Saved. Changes to “NoJs2 aedd797b” are on the record.  Back to the lead\"\u001b[22m\n\n    at B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\specs\\defects.spec.ts:54:42",
+                    "location": {
+                      "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\specs\\defects.spec.ts",
+                      "column": 42,
+                      "line": 54
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 52 |\u001b[39m   \u001b[90m// should at least still show the request). Observed: \"Saved.\" and the lead\u001b[39m\n \u001b[90m 53 |\u001b[39m   \u001b[90m// stays \"assigned\".\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 54 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'status'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Converted.'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m5\u001b[39m_000 })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 55 |\u001b[39m   \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m\n \u001b[90m 56 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 57 |\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\specs\\defects.spec.ts",
+                        "column": 42,
+                        "line": 54
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Converted.\"\u001b[39m\nReceived string:    \u001b[31m\"Saved. Changes to “NoJs2 aedd797b” are on the record.  Back to the lead\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('status') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\u001b[2m    14 × locator resolved to <div role=\"status\" class=\"v2-next svelte-ssb9g2\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Saved. Changes to “NoJs2 aedd797b” are on the record.  Back to the lead\"\u001b[22m\n\n\n  52 |   // should at least still show the request). Observed: \"Saved.\" and the lead\n  53 |   // stays \"assigned\".\n> 54 |   await expect(page.getByRole('status')).toContainText('Converted.', { timeout: 5_000 });\n     |                                          ^\n  55 |   await context.close();\n  56 | });\n  57 |\n    at B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\specs\\defects.spec.ts:54:42"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-24T19:28:07.265Z",
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "DEF-A3A-004 open",
+                      "location": {
+                        "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\specs\\defects.spec.ts",
+                        "line": 38,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\test-results\\defects-DEF-A3A-004-conseq-d6a7e-s-without-converting-no-JS--chromium\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\test-results\\defects-DEF-A3A-004-conseq-d6a7e-s-without-converting-no-JS--chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "B:\\PersonalFolder\\University\\SQE-Project\\solution\\repo\\tests\\team\\e2e\\specs\\defects.spec.ts",
+                    "column": 42,
+                    "line": 54
+                  }
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5cc8e42835e54f421100-85f603025635789736ad",
+          "file": "defects.spec.ts",
+          "line": 37,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "uc01_create_lead.spec.ts",
+      "file": "uc01_create_lead.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "UC-01 Create a lead",
+          "file": "uc01_create_lead.spec.ts",
+          "line": 33,
+          "column": 6,
+          "specs": [
+            {
+              "title": "UC-01-MF main flow: USER signs in with a magic link and creates a lead",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 55054,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T19:28:22.825Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "15e52d6f09a311213c2d-4453e7751409615fda70",
+              "file": "uc01_create_lead.spec.ts",
+              "line": 34,
+              "column": 7
+            },
+            {
+              "title": "UC-01-AF1 alternative: minimal lead with only a last name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 43206,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T19:29:17.921Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "15e52d6f09a311213c2d-45e0f34214799a170319",
+              "file": "uc01_create_lead.spec.ts",
+              "line": 73,
+              "column": 7
+            },
+            {
+              "title": "UC-01-AF2 alternative: fully qualified lead (status, source, value at upper limit, owner = colleague)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 38477,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T19:30:01.169Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "15e52d6f09a311213c2d-f903745d8ed31971b886",
+              "file": "uc01_create_lead.spec.ts",
+              "line": 97,
+              "column": 7
+            },
+            {
+              "title": "UC-01-AF3 alternative: user cancels, nothing is stored",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 35883,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T19:30:39.682Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "15e52d6f09a311213c2d-c5980fbc0daf343ef2f8",
+              "file": "uc01_create_lead.spec.ts",
+              "line": 127,
+              "column": 7
+            },
+            {
+              "title": "UC-01-EF1 exception: duplicate e-mail (different case) is refused, nothing stored (BR-04)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 33794,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T19:31:15.600Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "15e52d6f09a311213c2d-9765052bb9a1c678497f",
+              "file": "uc01_create_lead.spec.ts",
+              "line": 139,
+              "column": 7
+            },
+            {
+              "title": "UC-01-EF2 exception: no name, client check refuses and focuses the field",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 28678,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T19:31:49.432Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "15e52d6f09a311213c2d-c7ec94288fdfa8e2198a",
+              "file": "uc01_create_lead.spec.ts",
+              "line": 161,
+              "column": 7
+            },
+            {
+              "title": "UC-01-EF3 exception: estimated value just below the lower limit (-0.01) is refused (BR-01)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 26918,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T19:32:18.149Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "15e52d6f09a311213c2d-ffca69e57e8c2a06633f",
+              "file": "uc01_create_lead.spec.ts",
+              "line": 181,
+              "column": 7
+            },
+            {
+              "title": "UC-01-EF4 exception: estimated value just above the upper limit (10000000000.00) is refused by the server (BR-01)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 28704,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T19:32:45.108Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "15e52d6f09a311213c2d-6ff75de3d28acb7d606d",
+              "file": "uc01_create_lead.spec.ts",
+              "line": 194,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "uc02_status_convert.spec.ts",
+      "file": "uc02_status_convert.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "UC-02 Change a lead status / convert it",
+          "file": "uc02_status_convert.spec.ts",
+          "line": 37,
+          "column": 6,
+          "specs": [
+            {
+              "title": "UC-02-MF main flow: owner changes status Assigned -> In process on the edit form",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 33428,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T19:33:14.753Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "57ba48d9296f154b0f34-08db28ce292c270782c8",
+              "file": "uc02_status_convert.spec.ts",
+              "line": 42,
+              "column": 7
+            },
+            {
+              "title": "UC-02-AF1 alternative: convert from the lead page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 34808,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T19:33:48.213Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "57ba48d9296f154b0f34-684edf6fe45c30705e84",
+              "file": "uc02_status_convert.spec.ts",
+              "line": 66,
+              "column": 7
+            },
+            {
+              "title": "UC-02-AF2 alternative: convert through the edit form (status = Converted)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 38553,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T19:34:23.059Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "57ba48d9296f154b0f34-165cb894e4e2c8d0ff8e",
+              "file": "uc02_status_convert.spec.ts",
+              "line": 89,
+              "column": 7
+            },
+            {
+              "title": "UC-02-AF3 alternative: close the lead, then reopen it (closed is reversible)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 44569,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T19:35:01.654Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "57ba48d9296f154b0f34-9f8a252a2ec9c0a31f8f",
+              "file": "uc02_status_convert.spec.ts",
+              "line": 112,
+              "column": 7
+            },
+            {
+              "title": "UC-02-EF1 exception: converting a lead without an e-mail is refused, lead unchanged (BR-02b)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 31421,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T19:35:46.262Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "57ba48d9296f154b0f34-9207620166cd7342c3c2",
+              "file": "uc02_status_convert.spec.ts",
+              "line": 136,
+              "column": 7
+            },
+            {
+              "title": "UC-02-EF2 exception: an already converted lead cannot be converted again or moved (BR-03)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 49694,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T19:36:17.725Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "57ba48d9296f154b0f34-8b74fb1f928749d9820c",
+              "file": "uc02_status_convert.spec.ts",
+              "line": 158,
+              "column": 7
+            },
+            {
+              "title": "UC-02-EF3 exception: a USER cannot open or change another USER's lead (BR-02a, 404)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8537,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T19:37:07.452Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "57ba48d9296f154b0f34-4985dc52eaf75132bcc6",
+              "file": "uc02_status_convert.spec.ts",
+              "line": 184,
+              "column": 7
+            },
+            {
+              "title": "UC-02-EF4 exception: conversion refused when a same-named account exists that the USER cannot open (BR-02b)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 28742,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T19:37:16.029Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "57ba48d9296f154b0f34-83fd231ee08bd5fb0f73",
+              "file": "uc02_status_convert.spec.ts",
+              "line": 200,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "usability.spec.ts",
+      "file": "usability.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "USAB-W1 keyboard-only lead creation: duplicate e-mail refused with an explanation, corrected, created",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "metric",
+                  "description": "time on task (focus order checks + 2 submits): 4.3s"
+                },
+                {
+                  "type": "metric",
+                  "description": "keystrokes: 199"
+                },
+                {
+                  "type": "metric",
+                  "description": "rejected submits before success: 1 (duplicate e-mail, BR-04)"
+                },
+                {
+                  "type": "metric",
+                  "description": "focus order observed: f-first > f-last > f-company > f-email > f-owner > f-jobtitle > f-phone > f-website > f-status > f-source > f-source-detail > f-source-ref > f-industry > f-amount > f-notes > button:Create lead"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 26529,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-24T19:37:49.390Z",
+                  "annotations": [
+                    {
+                      "type": "metric",
+                      "description": "time on task (focus order checks + 2 submits): 4.3s"
+                    },
+                    {
+                      "type": "metric",
+                      "description": "keystrokes: 199"
+                    },
+                    {
+                      "type": "metric",
+                      "description": "rejected submits before success: 1 (duplicate e-mail, BR-04)"
+                    },
+                    {
+                      "type": "metric",
+                      "description": "focus order observed: f-first > f-last > f-company > f-email > f-owner > f-jobtitle > f-phone > f-website > f-status > f-source > f-source-detail > f-source-ref > f-industry > f-amount > f-notes > button:Create lead"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d975817c2913cd240bb9-f2922a0f86b6099eb761",
+          "file": "usability.spec.ts",
+          "line": 46,
+          "column": 5
+        },
+        {
+          "title": "USAB-W2 convert on the edit form: missing e-mail refused with an explanation, corrected, converted",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "metric",
+                  "description": "time on task (edit -> refused -> corrected -> converted): 5.5s"
+                },
+                {
+                  "type": "metric",
+                  "description": "rejected submits before success: 1 (no e-mail, BR-02b)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 28632,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-24T19:38:15.953Z",
+                  "annotations": [
+                    {
+                      "type": "metric",
+                      "description": "time on task (edit -> refused -> corrected -> converted): 5.5s"
+                    },
+                    {
+                      "type": "metric",
+                      "description": "rejected submits before success: 1 (no e-mail, BR-02b)"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d975817c2913cd240bb9-0fa63fbc3966266a8865",
+          "file": "usability.spec.ts",
+          "line": 128,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-24T19:25:34.463Z",
+    "duration": 792434.258,
+    "expected": 23,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

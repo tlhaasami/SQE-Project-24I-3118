@@ -1,0 +1,82 @@
+== run_e2e.sh start 2026-11-24T19:25:26Z
+UI=http://localhost:5181 API=http://localhost:8000 A11Y_LABEL=before RUN_TAG=before_fix_5181
+node v24.18.1, playwright Version 1.64.0
+git HEAD 4ffbf06
+== 1. health
+API /healthz/ -> 200
+UI /login -> 200
+== 2. Playwright (global-setup mints fresh JWTs into tests/team/e2e/.auth/tokens.json)
+[global-setup] tokens minted for org SQE Team Org (f3d0101b-66c1-4cff-806d-6de8ad428684) -> B:\PersonalFolder\University\SQE-Project\solution\repo\tests\team\e2e\.auth\tokens.json
+
+Running 23 tests using 1 worker
+
+  ok  1 [chromium] › specs\a11y_axe.spec.ts:49:9 › A11Y axe-core full scan › A11Y-AXE-create UC-01 key screen: New lead form (before) (39.2s)
+  ok  2 [chromium] › specs\a11y_axe.spec.ts:49:9 › A11Y axe-core full scan › A11Y-AXE-detail UC-02 key screen: Lead detail (status + Convert) (before) (37.3s)
+  ok  3 [chromium] › specs\a11y_axe.spec.ts:49:9 › A11Y axe-core full scan › A11Y-AXE-edit UC-02 secondary screen: Edit lead (status select) (before) (40.5s)
+  x   4 [chromium] › specs\defects.spec.ts:10:5 › DEF-A3A-004 edit form keeps the chosen status after a refused save (no-JS / pre-hydration path) (17.7s)
+  x   5 [chromium] › specs\defects.spec.ts:37:5 › DEF-A3A-004 consequence: correcting the e-mail after the refusal saves without converting (no-JS) (14.7s)
+  ok  6 [chromium] › specs\uc01_create_lead.spec.ts:34:7 › UC-01 Create a lead › UC-01-MF main flow: USER signs in with a magic link and creates a lead (55.1s)
+  ok  7 [chromium] › specs\uc01_create_lead.spec.ts:73:7 › UC-01 Create a lead › UC-01-AF1 alternative: minimal lead with only a last name (43.2s)
+  ok  8 [chromium] › specs\uc01_create_lead.spec.ts:97:7 › UC-01 Create a lead › UC-01-AF2 alternative: fully qualified lead (status, source, value at upper limit, owner = colleague) (38.5s)
+  ok  9 [chromium] › specs\uc01_create_lead.spec.ts:127:7 › UC-01 Create a lead › UC-01-AF3 alternative: user cancels, nothing is stored (35.9s)
+  ok 10 [chromium] › specs\uc01_create_lead.spec.ts:139:7 › UC-01 Create a lead › UC-01-EF1 exception: duplicate e-mail (different case) is refused, nothing stored (BR-04) (33.8s)
+  ok 11 [chromium] › specs\uc01_create_lead.spec.ts:161:7 › UC-01 Create a lead › UC-01-EF2 exception: no name, client check refuses and focuses the field (28.7s)
+  ok 12 [chromium] › specs\uc01_create_lead.spec.ts:181:7 › UC-01 Create a lead › UC-01-EF3 exception: estimated value just below the lower limit (-0.01) is refused (BR-01) (26.9s)
+  ok 13 [chromium] › specs\uc01_create_lead.spec.ts:194:7 › UC-01 Create a lead › UC-01-EF4 exception: estimated value just above the upper limit (10000000000.00) is refused by the server (BR-01) (28.7s)
+  ok 14 [chromium] › specs\uc02_status_convert.spec.ts:42:7 › UC-02 Change a lead status / convert it › UC-02-MF main flow: owner changes status Assigned -> In process on the edit form (33.4s)
+  ok 15 [chromium] › specs\uc02_status_convert.spec.ts:66:7 › UC-02 Change a lead status / convert it › UC-02-AF1 alternative: convert from the lead page (34.8s)
+  ok 16 [chromium] › specs\uc02_status_convert.spec.ts:89:7 › UC-02 Change a lead status / convert it › UC-02-AF2 alternative: convert through the edit form (status = Converted) (38.6s)
+  ok 17 [chromium] › specs\uc02_status_convert.spec.ts:112:7 › UC-02 Change a lead status / convert it › UC-02-AF3 alternative: close the lead, then reopen it (closed is reversible) (44.6s)
+  ok 18 [chromium] › specs\uc02_status_convert.spec.ts:136:7 › UC-02 Change a lead status / convert it › UC-02-EF1 exception: converting a lead without an e-mail is refused, lead unchanged (BR-02b) (31.4s)
+  ok 19 [chromium] › specs\uc02_status_convert.spec.ts:158:7 › UC-02 Change a lead status / convert it › UC-02-EF2 exception: an already converted lead cannot be converted again or moved (BR-03) (49.7s)
+  ok 20 [chromium] › specs\uc02_status_convert.spec.ts:184:7 › UC-02 Change a lead status / convert it › UC-02-EF3 exception: a USER cannot open or change another USER's lead (BR-02a, 404) (8.5s)
+  ok 21 [chromium] › specs\uc02_status_convert.spec.ts:200:7 › UC-02 Change a lead status / convert it › UC-02-EF4 exception: conversion refused when a same-named account exists that the USER cannot open (BR-02b) (28.7s)
+  ok 22 [chromium] › specs\usability.spec.ts:46:5 › USAB-W1 keyboard-only lead creation: duplicate e-mail refused with an explanation, corrected, created (26.5s)
+  ok 23 [chromium] › specs\usability.spec.ts:128:5 › USAB-W2 convert on the edit form: missing e-mail refused with an explanation, corrected, converted (28.6s)
+
+  23 passed (13.2m)
+playwright exit code: 0
+== 3. Lighthouse (before)
+{"key":"create","requested":"http://localhost:5181/leads/new","final":"http://localhost:5181/leads/new","lighthouse":"13.6.0","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36","scores":{"accessibility":93,"best-practices":100,"seo":50},"failed_audits":["color-contrast","landmark-one-main","meta-description","is-crawlable"],"runtimeError":null}
+{"key":"detail","requested":"http://localhost:5181/leads/b5829bbe-5f2b-4736-b1bb-075a004e15be","final":"http://localhost:5181/leads/b5829bbe-5f2b-4736-b1bb-075a004e15be","lighthouse":"13.6.0","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36","scores":{"accessibility":94,"best-practices":100,"seo":50},"failed_audits":["color-contrast","landmark-one-main","meta-description","is-crawlable"],"runtimeError":null}
+{"key":"edit","requested":"http://localhost:5181/leads/b5829bbe-5f2b-4736-b1bb-075a004e15be/edit","final":"http://localhost:5181/leads/b5829bbe-5f2b-4736-b1bb-075a004e15be/edit","lighthouse":"13.6.0","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36","scores":{"accessibility":93,"best-practices":100,"seo":50},"failed_audits":["color-contrast","landmark-one-main","meta-description","is-crawlable"],"runtimeError":null}
+lighthouse exit code: 0
+== 4. merge axe + Lighthouse (before/after)
+# Area 3a accessibility: before / after comparison (generated by `tests/team/e2e/tools/a11y_merge.mjs`)
+
+Generated: 2026-11-24T19:41:00.369Z. Raw inputs: `area3a_axe_{before,after}_<screen>.json` and `area3a_lighthouse_{before,after}_<screen>.report.json`.
+
+| Screen | Run | LH accessibility | LH best practices | LH SEO | axe rules / nodes | axe by impact | merged unique issues | both / axe only / LH only |
+|---|---|---|---|---|---|---|---|---|
+| create | before | 93 | 100 | 50 | 3 / 18 | serious:1,moderate:17 | 20 | 2 / 16 / 2 |
+| create | after | 100 | 100 | 50 | 0 / 0 | - | 2 | 0 / 0 / 2 |
+| detail | before | 94 | 100 | 50 | 3 / 12 | serious:3,moderate:9 | 14 | 4 / 8 / 2 |
+| detail | after | 100 | 100 | 50 | 0 / 0 | - | 2 | 0 / 0 / 2 |
+| edit | before | 93 | 100 | 50 | 3 / 17 | serious:1,moderate:16 | 19 | 2 / 15 / 2 |
+| edit | after | 100 | 100 | 50 | 0 / 0 | - | 2 | 0 / 0 / 2 |
+== 5. Playwright totals
+{"expected":23,"unexpected":0,"flaky":0,"skipped":0,"duration_s":792}
+expected   passed   39s  A11Y-AXE-create UC-01 key screen: New lead form (before)
+expected   passed   37s  A11Y-AXE-detail UC-02 key screen: Lead detail (status + Convert) (before)
+expected   passed   41s  A11Y-AXE-edit UC-02 secondary screen: Edit lead (status select) (before)
+expected   failed   18s  DEF-A3A-004 edit form keeps the chosen status after a refused save (no-JS / pre-hydration path)
+expected   failed   15s  DEF-A3A-004 consequence: correcting the e-mail after the refusal saves without converting (no-JS)
+expected   passed   55s  UC-01-MF main flow: USER signs in with a magic link and creates a lead
+expected   passed   43s  UC-01-AF1 alternative: minimal lead with only a last name
+expected   passed   38s  UC-01-AF2 alternative: fully qualified lead (status, source, value at upper limit, owner = colleague)
+expected   passed   36s  UC-01-AF3 alternative: user cancels, nothing is stored
+expected   passed   34s  UC-01-EF1 exception: duplicate e-mail (different case) is refused, nothing stored (BR-04)
+expected   passed   29s  UC-01-EF2 exception: no name, client check refuses and focuses the field
+expected   passed   27s  UC-01-EF3 exception: estimated value just below the lower limit (-0.01) is refused (BR-01)
+expected   passed   29s  UC-01-EF4 exception: estimated value just above the upper limit (10000000000.00) is refused by the server (BR-01)
+expected   passed   33s  UC-02-MF main flow: owner changes status Assigned -> In process on the edit form
+expected   passed   35s  UC-02-AF1 alternative: convert from the lead page
+expected   passed   39s  UC-02-AF2 alternative: convert through the edit form (status = Converted)
+expected   passed   45s  UC-02-AF3 alternative: close the lead, then reopen it (closed is reversible)
+expected   passed   31s  UC-02-EF1 exception: converting a lead without an e-mail is refused, lead unchanged (BR-02b)
+expected   passed   50s  UC-02-EF2 exception: an already converted lead cannot be converted again or moved (BR-03)
+expected   passed    9s  UC-02-EF3 exception: a USER cannot open or change another USER's lead (BR-02a, 404)
+expected   passed   29s  UC-02-EF4 exception: conversion refused when a same-named account exists that the USER cannot open (BR-02b)
+expected   passed   27s  USAB-W1 keyboard-only lead creation: duplicate e-mail refused with an explanation, corrected, created
+expected   passed   29s  USAB-W2 convert on the edit form: missing e-mail refused with an explanation, corrected, converted
+== run_e2e.sh end 2026-11-24T19:41:00Z playwright=0 lighthouse=0 merge=0

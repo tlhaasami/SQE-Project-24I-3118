@@ -1,7 +1,7 @@
 {
   "label": "before",
   "chromePath": "C:\\Users\\Talha Sami\\AppData\\Local\\ms-playwright\\chromium-1248\\chrome-win64\\chrome.exe",
-  "run_at": "2026-11-24T18:47:47.251Z",
+  "run_at": "2026-11-24T19:38:50.262Z",
   "screens": [
     {
       "key": "create",
@@ -24,8 +24,8 @@
     },
     {
       "key": "detail",
-      "requested": "http://localhost:5181/leads/64cfb390-9b6b-482a-ba19-a1f22df48b31",
-      "final": "http://localhost:5181/leads/64cfb390-9b6b-482a-ba19-a1f22df48b31",
+      "requested": "http://localhost:5181/leads/b5829bbe-5f2b-4736-b1bb-075a004e15be",
+      "final": "http://localhost:5181/leads/b5829bbe-5f2b-4736-b1bb-075a004e15be",
       "lighthouse": "13.6.0",
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
       "scores": {
@@ -43,8 +43,8 @@
     },
     {
       "key": "edit",
-      "requested": "http://localhost:5181/leads/64cfb390-9b6b-482a-ba19-a1f22df48b31/edit",
-      "final": "http://localhost:5181/leads/64cfb390-9b6b-482a-ba19-a1f22df48b31/edit",
+      "requested": "http://localhost:5181/leads/b5829bbe-5f2b-4736-b1bb-075a004e15be/edit",
+      "final": "http://localhost:5181/leads/b5829bbe-5f2b-4736-b1bb-075a004e15be/edit",
       "lighthouse": "13.6.0",
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
       "scores": {

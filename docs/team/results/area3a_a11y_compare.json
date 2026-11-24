@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-24T19:25:04.492Z",
+  "generated_at": "2026-11-24T19:41:00.369Z",
   "screens": {
     "create": {
       "before": {
@@ -31,7 +31,7 @@
             "rule": "color-contrast",
             "impact": "serious",
             "target": "a[aria-current=\"page\"] > .v2-count",
-            "html": "<span class=\"v2-count svelte-1kgy5l5\">18</span>",
+            "html": "<span class=\"v2-count svelte-1kgy5l5\">14</span>",
             "summary": "Fix any of the following: Element has insufficient color contrast of 4.39 (foreground color: #78716c, background color: #f5f5f4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
             "axe": true,
             "lighthouse": true,
@@ -254,8 +254,8 @@
     },
     "detail": {
       "before": {
-        "url_axe": "http://localhost:5181/leads/03736787-3acc-4ea4-bc42-556d09820091",
-        "url_lighthouse": "http://localhost:5181/leads/64cfb390-9b6b-482a-ba19-a1f22df48b31",
+        "url_axe": "http://localhost:5181/leads/0fce1ed9-1458-41b3-a416-06b7cfdc8629",
+        "url_lighthouse": "http://localhost:5181/leads/b5829bbe-5f2b-4736-b1bb-075a004e15be",
         "lighthouse_scores": {
           "accessibility": 94,
           "best-practices": 100,
@@ -282,7 +282,7 @@
             "rule": "color-contrast",
             "impact": "serious",
             "target": "a[aria-current=\"page\"] > .v2-count",
-            "html": "<span class=\"v2-count svelte-1kgy5l5\">17</span>",
+            "html": "<span class=\"v2-count svelte-1kgy5l5\">12</span>",
             "summary": "Fix any of the following: Element has insufficient color contrast of 4.39 (foreground color: #78716c, background color: #f5f5f4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
             "axe": true,
             "lighthouse": true,
@@ -292,7 +292,7 @@
             "rule": "color-contrast",
             "impact": "serious",
             "target": ".v2-avatar",
-            "html": "<span class=\"v2-avatar\" style=\"width:42px;height:42px;font-size:16.0px\" title=\"Ada Audit 26f9ccf9\" aria-hidden=\"true\">AA</span>",
+            "html": "<span class=\"v2-avatar\" style=\"width:42px;height:42px;font-size:16.0px\" title=\"Ada Audit 7b9dc05a\" aria-hidden=\"true\">AA</span>",
             "summary": "Fix any of the following: Element has insufficient color contrast of 3.82 (foreground color: #78716c, background color: #e7e5e4, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
             "axe": true,
             "lighthouse": true,
@@ -453,8 +453,8 @@
     },
     "edit": {
       "before": {
-        "url_axe": "http://localhost:5181/leads/03736787-3acc-4ea4-bc42-556d09820091/edit",
-        "url_lighthouse": "http://localhost:5181/leads/64cfb390-9b6b-482a-ba19-a1f22df48b31/edit",
+        "url_axe": "http://localhost:5181/leads/0fce1ed9-1458-41b3-a416-06b7cfdc8629/edit",
+        "url_lighthouse": "http://localhost:5181/leads/b5829bbe-5f2b-4736-b1bb-075a004e15be/edit",
         "lighthouse_scores": {
           "accessibility": 93,
           "best-practices": 100,
@@ -481,7 +481,7 @@
             "rule": "color-contrast",
             "impact": "serious",
             "target": "a[aria-current=\"page\"] > .v2-count",
-            "html": "<span class=\"v2-count svelte-1kgy5l5\">17</span>",
+            "html": "<span class=\"v2-count svelte-1kgy5l5\">13</span>",
             "summary": "Fix any of the following: Element has insufficient color contrast of 4.39 (foreground color: #78716c, background color: #f5f5f4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
             "axe": true,
             "lighthouse": true,
@@ -627,7 +627,7 @@
             "rule": "region",
             "impact": "moderate",
             "target": ".v2-btn:nth-child(2)",
-            "html": "<a class=\"v2-btn svelte-ssb9g2\" href=\"/leads/03736787-3acc-4ea4-bc42-556d09820091\">Cancel</a>",
+            "html": "<a class=\"v2-btn svelte-ssb9g2\" href=\"/leads/0fce1ed9-1458-41b3-a416-06b7cfdc8629\">Cancel</a>",
             "summary": "Fix any of the following: Some page content is not contained by landmarks",
             "axe": true,
             "lighthouse": false

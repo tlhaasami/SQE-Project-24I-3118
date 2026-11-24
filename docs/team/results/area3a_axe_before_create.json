@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-11-24T18:43:07.817Z",
+  "timestamp": "2026-11-24T19:26:29.800Z",
   "url": "http://localhost:5181/leads/new",
   "toolOptions": {
     "runOnly": {
@@ -3433,7 +3433,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"v2-count svelte-1kgy5l5\">1</span>",
+          "html": "<span class=\"v2-count svelte-1kgy5l5\">10</span>",
           "target": [
             "a[href$=\"notifications\"] > .v2-count"
           ]
@@ -7775,7 +7775,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"v2-count svelte-1kgy5l5\">18</span>",
+          "html": "<span class=\"v2-count svelte-1kgy5l5\">14</span>",
           "target": [
             "a[aria-current=\"page\"] > .v2-count"
           ]
@@ -8155,7 +8155,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"v2-count svelte-1kgy5l5\">1</span>",
+          "html": "<span class=\"v2-count svelte-1kgy5l5\">10</span>",
           "target": [
             "a[href$=\"notifications\"] > .v2-count"
           ]
@@ -10511,7 +10511,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"v2-count svelte-1kgy5l5\">18</span>",
+          "html": "<span class=\"v2-count svelte-1kgy5l5\">14</span>",
           "target": [
             "a[aria-current=\"page\"] > .v2-count"
           ],
