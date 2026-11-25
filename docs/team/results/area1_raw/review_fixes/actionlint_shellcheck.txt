@@ -1,0 +1,12 @@
+# 2026-11-25T04:46:38+05:00 actionlint + shellcheck after the review fixes
+1.7.12
+actionlint exit=0
+version: 0.11.0
+
+In tools/sonar/run_sonar.sh line 48:
+for i in $(seq 1 120); do
+^-^ SC2034 (warning): i appears unused. Verify use (or export if used externally).
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2034 -- i appears unused. Verify use (or ...
+shellcheck -S warning exit=1

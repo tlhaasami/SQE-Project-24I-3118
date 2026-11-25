@@ -78,3 +78,30 @@ Created by `tools/sonar/setup_gate.py`; last evaluation: **OK** (`area1_raw/sona
 | new_violations, new_coverage (< 100 %), new_duplicated_lines_density, new_security_hotspots_reviewed | SonarQube "Clean as You Code" defaults (new_coverage tightened from 80 to 100) | 0 new violations | evaluated from the second analysis on (first analysis has no new-code period) |
 
 **CI use.** `.github/workflows/pr-quality-gate.yml` job `sonarqube` starts the same SonarQube container inside the job, runs `tools/sonar/run_sonar.sh` with `GATE_ONLY=1`, and the script exits 1 unless `api/qualitygates/project_status` of `sqe-crm-leads-scope` is `OK`; `merge-gate` needs this job. Because the server is ephemeral, each CI run is a *first* analysis: only the overall-code conditions apply there, and no `SONAR_TOKEN` secret is required (a token is minted at run time). The new-code conditions apply to the persistent local server (as in the run above). Alternative documented for the human: SonarCloud with a `SONAR_TOKEN` secret would keep history and evaluate new-code conditions on PRs.
+
+**Honest statement of the new-code weakness and the compensating control (review fix F5 iv, 2026-11-25).** In CI the gate is evaluated on an *ephemeral* server, so every CI analysis is the project's first analysis and SonarQube has no new-code period: the four new-code conditions above (new_violations, new_coverage, new_duplicated_lines_density, new_security_hotspots_reviewed) are **not applied in CI**; only the overall-code conditions decide there. A green "Area1 Leads Gate" in CI therefore means "the whole scope meets the overall thresholds", not "the PR's new code meets the new-code thresholds". Two controls compensate:
+
+1. `tools/sonar/check_scope_metrics.py`, called by `tools/sonar/run_sonar.sh` after the gate (step 8), reads the scope project's measures directly from `api/measures/component` and fails the job unless **bugs = 0, vulnerabilities = 0, security_hotspots = 0, reliability / security / maintainability rating = A, duplicated_lines_density <= 3 %, coverage >= SCOPE_COVERAGE_MIN**. This does not depend on how the gate was configured or which conditions SonarQube chose to evaluate; its JSON verdict is written to `area1_raw/sonar/scope_metrics_check.json`.
+2. New-code *coverage* is enforced more strictly outside Sonar: the `unit-coverage` job fails below 100 % statement and branch coverage of the scope (coverage.py), so any new uncovered line in the scope blocks the PR regardless of Sonar.
+
+Server and scanner images are pinned by digest (`docker-compose.sonar.yml`: SonarQube Community Build 26.11.0.134175, `sonarqube@sha256:7b2296713a92...`; `run_sonar.sh`: SonarScanner CLI 8.5.0.16571, `sonarsource/sonar-scanner-cli@sha256:8bb84373f003...`), so CI analyses with exactly the versions measured here. The values measured after the scope extension and the floor derived from them (76 %) are in section 6.
+
+## 6. Re-scan after the review fixes (2026-11-25)
+
+Same server version (26.11.0.134175, now pinned by digest), same gate, scope project extended by `backend/leads/views/lead_views.py` (F1). Coverage input: the whole-backend XML of the final unit suite (433 tests). Raw: `area1_raw/sonar/run_sonar_console_review.txt` (full run incl. CC probe), `run_sonar_console_review_gate76.txt` (gate + metric check re-evaluated with the derived floor), `scope_metrics_check.json`, `gate_scope.json`, `area1_sonar_metrics.json`; the pre-fix values are kept in `area1_raw/review_fixes/before_review_fixes/`.
+
+| Metric (scope project) | Before review fixes (7 files) | After (8 files) |
+|---|---|---|
+| ncloc | 734 | 1 685 |
+| cyclomatic / cognitive | 131 / 114 | 235 / 282 |
+| bugs / vulnerabilities / hotspots | 0 / 0 / 0 | 0 / 0 / 0 |
+| code smells | 1 | 1 |
+| duplication | 0.0 % | 1.6 % |
+| ratings reliability / security / maintainability | A / A / A | A / A / A |
+| coverage (Sonar, whole files) | 86.2 % | **76.4 %** |
+| gate "Area1 Leads Gate" | OK | **OK** |
+| explicit metric check (`check_scope_metrics.py`) | (did not exist) | **PASS** |
+
+Whole backend (reported only): coverage 31.1 % -> 31.6 %, everything else unchanged (69 904 ncloc, 18 bugs, 160 vulnerabilities, gate OK).
+
+**New coverage floor: 76 %** (`SCOPE_COVERAGE_MIN`, workflow env and `run_sonar.sh` default; was 85 %). Evidence: Sonar measures *whole files*, and `lead_views.py` is now in the scope project as a whole file; its read side (list, totals, detail context, comment upload: 138 statements, excluded from the unit scope as documented in `area1_uncovered_justification.md`) is not executed by unit tests, so the Sonar figure dropped from 86.2 % to 76.4 % while coverage.py reports 100.00 % on the exact scope. The floor is the measured value rounded down: any PR that removes tests of the scope, or adds untested code to these 8 files, lowers it and fails both this check and the 100 % coverage.py gate. The 1.6 % duplication (under the 3 % limit) is the repeated custom-fields / id-list parsing in `put` and `patch` of `lead_views.py` (upstream code).

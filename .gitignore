@@ -94,3 +94,4 @@ tests/team/reports/
 tests/team/server.log
 tests/team/security_audit.log
 tests/team/.coverage
+.ci_datagen_tmp/

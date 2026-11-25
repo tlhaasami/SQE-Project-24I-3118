@@ -30,3 +30,15 @@ Source: `docs/team/results/area1_raw/sonar/cc_probe_issues.json` (rules python:F
 | backend/leads/source_rules.py | 45 | 10 | 10 |
 | backend/leads/updates.py | 28 | 2 | 1 |
 | backend/leads/updates.py | 36 | 15 | 22 |
+| backend/leads/views/lead_views.py | 70 | 1 (not reported) | 2 |
+| backend/leads/views/lead_views.py | 88 | 2 | 0 (not reported) |
+| backend/leads/views/lead_views.py | 98 | 4 | 3 |
+| backend/leads/views/lead_views.py | 119 | 18 | 18 |
+| backend/leads/views/lead_views.py | 262 | 3 | 2 |
+| backend/leads/views/lead_views.py | 416 | 18 | 43 |
+| backend/leads/views/lead_views.py | 563 | 2 | 2 |
+| backend/leads/views/lead_views.py | 581 | 6 | 9 |
+| backend/leads/views/lead_views.py | 760 | 3 | 2 |
+| backend/leads/views/lead_views.py | 836 | 18 | 42 |
+| backend/leads/views/lead_views.py | 994 | 22 | 44 |
+| backend/leads/views/lead_views.py | 1168 | 2 | 1 |

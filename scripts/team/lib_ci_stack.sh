@@ -38,6 +38,7 @@ SUITE_NAME="$(basename "$0")"
 ci_on_exit() {
   local rc=$?
   set +e   # diagnostics must not change the exit code we return
+  cd "$ROOT" || exit "$rc"   # suites cd into tests/; compose -f paths are repo-relative
   if [[ $rc -ne 0 ]]; then
     echo "::error::${SUITE_NAME} failed (exit $rc); compose state and log tails follow"
     "${COMPOSE[@]}" ps
@@ -60,7 +61,9 @@ ci_up() {   # ci_up <service>...
 ci_wait_http() {   # ci_wait_http <url> <label>
   local url="$1" label="$2" t0
   t0=$(date +%s)
-  until curl -fsS -o /dev/null "$url"; do
+  # shell redirection instead of `-o /dev/null`: portable to a native curl.exe
+  # under Git Bash with MSYS_NO_PATHCONV=1 (local dry runs).
+  until curl -fsS "$url" > /dev/null; do
     if (( $(date +%s) - t0 >= HEALTH_TIMEOUT )); then
       echo "::error::$label ($url) not healthy after ${HEALTH_TIMEOUT}s"
       exit 1

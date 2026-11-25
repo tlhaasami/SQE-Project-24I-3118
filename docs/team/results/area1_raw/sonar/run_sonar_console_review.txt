@@ -1,0 +1,61 @@
+ Container area1-sonarqube Running 
+[23:04:19] waiting for SonarQube at http://localhost:9000
+[23:05:04] SonarQube 26.11.0.134175 is UP
+  condition new_violations                   GT 0
+  condition new_coverage                     LT 100
+  condition new_duplicated_lines_density     GT 3
+  condition new_security_hotspots_reviewed   LT 100
+  condition bugs                             GT 0
+  condition vulnerabilities                  GT 0
+  condition reliability_rating               GT 1
+  condition security_rating                  GT 1
+  condition sqale_rating                     GT 1
+  condition security_hotspots_reviewed       LT 100
+  condition duplicated_lines_density         GT 3
+  condition coverage                         LT 0
+normalised 1126 file entries -> source /usr/src/backend
+[23:05:09] scan 1/2: whole backend (reported, Sonar way gate)
+23:12:21.921 INFO  More about the report processing at http://area1-sonarqube:9000/api/ce/task?id=5511d183-1989-423f-8ab1-bac18f40d338
+23:12:22.290 INFO  Analysis total time: 7:05.100 min
+23:12:22.293 INFO  SonarScanner Engine completed successfully
+23:12:22.355 INFO  EXECUTION SUCCESS
+23:12:22.357 INFO  Total time: 7:11.275s
+[23:12:38] backend analysis task: SUCCESS
+[23:12:38] scan 2/2: business-logic scope (Area1 Leads Gate)
+23:19:35.468 INFO  More about the report processing at http://area1-sonarqube:9000/api/ce/task?id=60b15c83-4217-4ccc-a1fd-082bd65ac3d2
+23:19:35.690 INFO  Analysis total time: 6:50.277 min
+23:19:35.694 INFO  SonarScanner Engine completed successfully
+23:19:35.746 INFO  EXECUTION SUCCESS
+23:19:35.748 INFO  Total time: 6:56.174s
+[23:19:40] scope analysis task: SUCCESS
+wrote docs/team/results/area1_sonar_metrics.json
+sqe-crm-backend {'ncloc': '69904', 'complexity': '10550', 'cognitive_complexity': '9837', 'coverage': '31.6', 'bugs': '18', 'vulnerabilities': '160', 'code_smells': '18', 'security_hotspots': '0', 'duplicated_lines_density': '1.5', 'sqale_index': '250', 'alert_status': 'OK'}
+sqe-crm-leads-scope {'ncloc': '1685', 'complexity': '235', 'cognitive_complexity': '282', 'coverage': '76.4', 'bugs': '0', 'vulnerabilities': '0', 'code_smells': '1', 'security_hotspots': '0', 'duplicated_lines_density': '1.6', 'sqale_index': '10', 'alert_status': 'OK'}
+[23:19:44] CC probe: per-function cyclomatic (S1541>1) and cognitive (S3776>0) on serializer.py
+23:24:46.757 INFO  More about the report processing at http://area1-sonarqube:9000/api/ce/task?id=b6088998-47dc-4ca7-b72a-3f1189238ba9
+23:24:46.992 INFO  Analysis total time: 4:54.488 min
+23:24:46.998 INFO  SonarScanner Engine completed successfully
+23:24:47.108 INFO  EXECUTION SUCCESS
+23:24:47.110 INFO  Total time: 5:00.238s
+[23:24:51] cc probe task: SUCCESS
+[23:24:56] quality gate: sqe-crm-leads-scope=OK (decides), sqe-crm-backend=OK (reported)
+gate status: OK
+  OK    reliability_rating           GT 1  actual=1
+  OK    security_rating              GT 1  actual=1
+  OK    sqale_rating                 GT 1  actual=1
+  OK    coverage                     LT 0  actual=76.4
+  OK    new_duplicated_lines_density GT 3  actual=0.0
+  OK    duplicated_lines_density     GT 3  actual=1.6
+  OK    bugs                         GT 0  actual=0
+  OK    new_violations               GT 0  actual=0
+  OK    vulnerabilities              GT 0  actual=0
+Quality gate passed for sqe-crm-leads-scope
+  bugs                              0  required == 0         OK
+  vulnerabilities                   0  required == 0         OK
+  security_hotspots                 0  required == 0         OK
+  reliability_rating              1.0  required == 1.0 (A)   OK
+  security_rating                 1.0  required == 1.0 (A)   OK
+  sqale_rating                    1.0  required == 1.0 (A)   OK
+  duplicated_lines_density        1.6  required <= 3.0       OK
+  coverage                       76.4  required >= 0.0       OK
+SCOPE METRICS CHECK: PASS

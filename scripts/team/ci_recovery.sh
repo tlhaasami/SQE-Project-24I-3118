@@ -32,12 +32,16 @@ mv -f tests/team/perf/recovery/.junit_ci.xml "$RES/ci_recovery_junit.xml"
 echo "== datagen regeneration check"
 PYBIN="$(command -v python3 || command -v python)"
 "$PYBIN" -m pip install --quiet PyYAML pytest
-TMP="$(mktemp -d)"
+# Inside the checkout (not mktemp): native Windows Python cannot resolve the
+# Git-Bash /tmp of a local dry run; on the Linux runner either works.
+TMP=".ci_datagen_tmp"   # relative to the repo root (lib_ci_stack.sh cd-s there)
+rm -rf "$TMP"
 "$PYBIN" tools/datagen/generate.py --out "$TMP/out"
 if ! diff -r "$TMP/out" tools/datagen/out; then
   echo "::error::tools/datagen/out is not what openapi/leads_api.yaml generates; run python tools/datagen/generate.py and commit"
   exit 1
 fi
+rm -rf "$TMP"
 echo "regenerated data identical to the committed tools/datagen/out/"
 "$PYBIN" -m pytest tools/datagen/tests -q -p no:cacheprovider --junitxml="$RES/ci_datagen_junit.xml"
 echo "ci_recovery.sh: recovery suite and datagen check passed"

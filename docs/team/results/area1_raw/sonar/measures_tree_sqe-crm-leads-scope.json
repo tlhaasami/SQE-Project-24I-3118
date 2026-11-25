@@ -2,7 +2,7 @@
   "paging": {
     "pageIndex": 1,
     "pageSize": 500,
-    "total": 7
+    "total": 8
   },
   "baseComponent": {
     "key": "sqe-crm-leads-scope",
@@ -11,6 +11,52 @@
     "measures": []
   },
   "components": [
+    {
+      "key": "sqe-crm-leads-scope:backend/leads/views/lead_views.py",
+      "name": "lead_views.py",
+      "qualifier": "FIL",
+      "path": "backend/leads/views/lead_views.py",
+      "language": "py",
+      "measures": [
+        {
+          "metric": "branch_coverage",
+          "value": "66.7",
+          "bestValue": false
+        },
+        {
+          "metric": "cognitive_complexity",
+          "value": "168",
+          "bestValue": false
+        },
+        {
+          "metric": "complexity",
+          "value": "104"
+        },
+        {
+          "metric": "coverage",
+          "value": "65.8",
+          "bestValue": false
+        },
+        {
+          "metric": "duplicated_lines_density",
+          "value": "3.4",
+          "bestValue": false
+        },
+        {
+          "metric": "functions",
+          "value": "17"
+        },
+        {
+          "metric": "line_coverage",
+          "value": "65.5",
+          "bestValue": false
+        },
+        {
+          "metric": "ncloc",
+          "value": "951"
+        }
+      ]
+    },
     {
       "key": "sqe-crm-leads-scope:backend/leads/serializer.py",
       "name": "serializer.py",
@@ -102,7 +148,7 @@
       "measures": [
         {
           "metric": "branch_coverage",
-          "value": "38.9",
+          "value": "55.6",
           "bestValue": false
         },
         {
@@ -116,7 +162,7 @@
         },
         {
           "metric": "coverage",
-          "value": "51.7",
+          "value": "61.7",
           "bestValue": false
         },
         {
@@ -125,7 +171,7 @@
         },
         {
           "metric": "line_coverage",
-          "value": "57.1",
+          "value": "64.3",
           "bestValue": false
         },
         {

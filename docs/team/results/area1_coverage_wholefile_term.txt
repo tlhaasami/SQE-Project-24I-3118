@@ -1,12 +1,12 @@
-Name                         Stmts   Miss Branch BrPart   Cover   Missing
--------------------------------------------------------------------------
-/app/common/permissions.py      42     18     18      3  51.67%   66, 72-75, 88-92, 115, 119, 123, 142, 162-166
-/app/leads/access.py            16      0      6      0 100.00%
-/app/leads/serializer.py       180     31     30      0  79.52%   124-127, 390-391, 420, 430-438, 449-454, 484, 487, 519, 528, 531, 563, 572-575, 592-596
-/app/leads/services.py          80      0     36      0 100.00%
-/app/leads/source_rules.py      18      0     12      0 100.00%
-/app/leads/updates.py           57      0     24      0 100.00%
-/app/leads/workflow.py           3      0      0      0 100.00%
--------------------------------------------------------------------------
-TOTAL                          396     49    126      3  86.21%
-241 passed, 6 xfailed, 1 warning in 87.48s (0:01:27)
+Name                             Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------
+/app/common/permissions.py          42     15     18      0    62%   66, 72-75, 88-92, 142, 162-166
+/app/leads/access.py                16      0      6      0   100%
+/app/leads/serializer.py           180     31     30      0    80%   124-127, 390-391, 420, 430-438, 449-454, 484, 487, 519, 528, 531, 563, 572-575, 592-596
+/app/leads/services.py              80      0     36      0   100%
+/app/leads/source_rules.py          18      0     12      0   100%
+/app/leads/updates.py               57      0     24      0   100%
+/app/leads/views/lead_views.py     400    138    144      0    66%   130-195, 251-253, 266-269, 272-326, 388-389, 582-697, 740-742, 761-812
+/app/leads/workflow.py               3      0      0      0   100%
+----------------------------------------------------------------------------
+TOTAL                              796    184    270      0    76%

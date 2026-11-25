@@ -1,6 +1,20 @@
 # Area 1 summary: static analysis, white-box unit testing, mutation, CI
 
-Owner: Area 1. All numbers below come from real runs on 2026-11-24/25 (Windows 11 host, Docker Desktop; Python 3.12.16 / Django 6.1.2 in the backend image). Raw outputs are listed in section 8. Nothing has been run on GitHub Actions yet (no push); see section 6.
+> **Final numbers after the teacher-review fixes (F1-F5, 2026-11-25)** - details, before/after and evidence paths: `area1_review_fixes.md`.
+>
+> | | Before review fixes | **After** |
+> |---|---|---|
+> | Unit scope | 7 files, 239 stmts / 100 branches | **8 files (+ W1/W2 view methods, HasOrgContext), 489 stmts / 202 branches** |
+> | Statement / branch coverage | 100 % / 100 % | **100.00 % / 100.00 %** (single config `unit/coverage_scope.cfg`) |
+> | Unit tests | 241 passed, 6 xfailed | **433 passed, 7 xfailed** (new strict xfail: DEF-A1-004) |
+> | MCC | `has_lead_access` (not on the W1/W2 path) | **conversion precondition P (16 rows) + visibility/delete V (32 rows x PATCH/DELETE) on the real request path**; `has_lead_access`/`may_delete_lead` secondary |
+> | CC hand calc | `validate_status` 4 = Sonar 4 | + **`LeadDetailView.patch`: hand 23 (45 nodes, 66 edges, 22 predicates) vs Sonar 22** (Sonar does not count `except`) |
+> | mutmut | 596/605 = 98.51 % (old scope) | **1483/1506 = 98.47 %** (new scope; 89.44 % before the new killers; 23 survivors, all argued equivalent) |
+> | Custom mutation | 17 single-site "operators" | **17/17 targeted mutants + 5 parametric AST operators: 108/109 = 99.08 %** (1 equivalent) |
+> | Gates | mutmut >= 98, custom 100, Sonar cov >= 85 | **mutmut >= 98, targeted 100, operators >= 99, Sonar gate OK + explicit metric check, Sonar cov >= 76** (76.4 % measured) |
+> | CI suites per PR | API only | **api, e2e, security, recovery** (parallel matrix, explicit REQUIRED list) |
+
+Owner: Area 1. The sections below are the original summary (**before review fixes**) unless marked; all numbers come from real runs on 2026-11-24/25 (Windows 11 host, Docker Desktop; Python 3.12.16 / Django 6.1.2 in the backend image). Raw outputs are listed in section 8. Nothing has been run on GitHub Actions yet (no push); see section 6.
 
 ## 1. White-box unit tests (pytest + coverage.py, branch = True)
 
@@ -35,7 +49,7 @@ Techniques and requirement coverage (from the `req`/`technique` markers, `area1_
 
 (FR-02, the 403 without token, is HTTP-level and covered by Area 2.)
 
-## 2. Critical module: MCC and MC/DC (`leads.access`)
+## 2. Critical module: MCC and MC/DC (before review fixes: `leads.access`; re-anchored on the W2 request path, see `docs/team/mcc/mcc_tables.md`)
 
 | Decision | Conditions | MCC rows (all executed) | Distinct evaluated vectors (short-circuit) | Minimal MC/DC set |
 |---|---|---|---|---|
@@ -72,7 +86,7 @@ Details, CFG (mermaid + ASCII), basis paths: `area1_cc_handcalc.md`.
 
 Triage of the backend's 160 vulnerabilities: 153 pseudo-random in seed/demo code (false positives), certificate-validation CRITICAL false positive (`ssl.create_default_context()`), SHA-1 required by AWS SNS v1 (accepted), **DB password default `"postgres"` in settings (real config risk)**, plus 4 for security review. None in Leads. Full analysis and gate justification: `area1_sonar_analysis.md`; metrics JSON: `area1_sonar_metrics.json`; screenshots: `area1_raw/sonar/screenshots/`.
 
-## 5. Mutation testing (mutmut 3.8.1 in Linux container + 17 custom operators)
+## 5. Mutation testing (before review fixes: mutmut 3.8.1 in Linux container + 17 targeted mutants; after: see banner and `area1_mutation_analysis.md` s.6)
 
 | Run | Mutants run | Killed | Survived | Score | Custom operators |
 |---|---|---|---|---|---|
@@ -90,7 +104,7 @@ Triage of the backend's 160 vulnerabilities: 153 pseudo-random in seed/demo code
 | `unit-coverage` | pytest unit suite, `--cov-config=unit/coverage_scope.cfg --cov-fail-under=100` | any test fails or statement/branch coverage < 100 % on the scope | brief requires 100 %; measured 100 % with no exclusions inside scope |
 | `sonarqube` (needs unit) | ephemeral SonarQube container in the job + `tools/sonar/run_sonar.sh` (no secrets) | "Area1 Leads Gate" status ≠ OK | measured scope values: 0 bugs/vulns, ratings A, dup 0 %, coverage 86.2 % → floor 85 % |
 | `mutation` (needs unit) | mutmut on in-scope functions + custom operators + `check_score.py` | mutmut score < 98 % or any custom operator not killed / errored | measured 98.51 % with only equivalent survivors left |
-| `team-suites` (needs unit) | every `scripts/team/ci_*.sh` of the other areas (`run_team_ci_suites.sh`) | any suite script fails | owned by the respective areas; present: `scripts/team/ci_api.sh` (Area 2). Since 2026-11-25 (packaging) the script starts its own stack (project `sqe-ci`), fails on a health timeout and runs the full API suite; local dry run passed, see `docs/team/ci_scenarios/README.md` s.4 |
+| `team-suites` (needs unit; after review: matrix api / e2e / security / recovery, explicit REQUIRED list) | every `scripts/team/ci_*.sh` of the other areas (`run_team_ci_suites.sh`) | any suite script fails, a required script is missing, or none ran | owned by the respective areas; present: `scripts/team/ci_api.sh` (Area 2). Since 2026-11-25 (packaging) the script starts its own stack (project `sqe-ci`), fails on a health timeout and runs the full API suite; local dry run passed, see `docs/team/ci_scenarios/README.md` s.4 |
 | `merge-gate` | `needs` all four, fails unless every result is `success` | anything failed / cancelled / skipped | single required status check for branch protection |
 | `deploy` | only on push to `main`, `needs: merge-gate`, environment `production` | gate red | blocked deployment |
 
@@ -107,6 +121,7 @@ Prepared, verified locally, **not yet executed on GitHub** (the human runs them 
 | DEF-A1-001 | PATCH with `is_converted=false` (form text) converts the lead | Major / High | Open, fix prepared in `ci_scenarios/fix_pr` |
 | DEF-A1-002 | Blank or null `status` accepted on create (FR-06) | Minor / Low | Open, deferred (spec decision) |
 | DEF-A1-003 | Lead probability 0 % becomes 25 % on the converted deal | Minor / Medium | Open, deferred to product owner |
+| DEF-A1-004 (review fixes) | PUT `status=converted` with blank e-mail converts the lead without e-mail / contact | Major / Medium | Open, strict xfail |
 
 Observations (not logged as defects): Sonar `python:S2068` default DB password, `S8786` super-linear regexes in inbound e-mail parsing (outside Leads; for the security area).
 
@@ -119,5 +134,6 @@ Observations (not logged as defects): Sonar `python:S2068` default DB password, 
 * Sonar: `docker-compose.sonar.yml`, `sonar-project.properties`, `tools/sonar/` (`run_sonar.sh`, `setup_gate.py`, `export_metrics.py`, `normalize_coverage.py`, `cc_probe_table.py`, `print_gate.py`, `screenshots.mjs`), `docs/team/results/area1_sonar_metrics.json`, `area1_sonar_analysis.md`, `area1_raw/sonar/` (logs, API dumps, `gate_scope.json`, `screenshots/*.png`)
 * Mutation: `tools/mutation/` (`Dockerfile`, `mutmut_setup.cfg`, `run_mutmut.sh`, `run_custom.sh`, `custom_mutants.py`, `check_score.py`), `docs/team/results/area1_mutation_analysis.md`, `area1_raw/mutation/` (before/after logs, results, survivors diffs, custom JSON, gate outputs)
 * CI: `.github/workflows/pr-quality-gate.yml`, `docs/team/results/area1_raw/actionlint.txt`, `scripts/team/run_team_ci_suites.sh`, `scripts/team/run_all_area1.sh`, `docs/team/ci_scenarios/` (README, patches, `local_verification.txt`, fix-PR mutation evidence)
-* Defects: `docs/team/defects/DEF-A1-001.md`..`003.md`, reproduction `docs/team/results/area1_def001_repro_raw.txt`
+* Review fixes: `docs/team/results/area1_review_fixes.md`, `area1_raw/review_fixes/`
+* Defects: `docs/team/defects/DEF-A1-001.md`..`004.md`, reproduction `docs/team/results/area1_def001_repro_raw.txt`
 * Effort: `docs/team/effort_log.csv` (rows `A1`)

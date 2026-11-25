@@ -42,16 +42,16 @@ The soft reset deletes the org "SQE Team Org" (cascade removes every lead, accou
 
 ## Running the team's tests
 
-Our tests live in `tests/team/` (never in `backend/*/tests`, which is upstream). Config: `tests/team/pytest.ini` (`DJANGO_SETTINGS_MODULE = crm.test_settings`, i.e. upstream's SQLite in-memory test DB, enough for business-logic unit tests; RLS is Postgres-only and out of the unit scope), `tests/team/conftest.py` (puts the backend on `sys.path`, re-exports upstream fixture helpers from `common.testing`: `org_a`, `admin_client`, `user_client`, ...), `tests/team/.coveragerc` (`branch = True`, includes only the business-logic module).
+Our tests live in `tests/team/` (never in `backend/*/tests`, which is upstream). Config: `tests/team/pytest.ini` (`DJANGO_SETTINGS_MODULE = crm.test_settings`, i.e. upstream's SQLite in-memory test DB, enough for business-logic unit tests; RLS is Postgres-only and out of the unit scope), `tests/team/conftest.py` (puts the backend on `sys.path`, re-exports upstream fixture helpers from `common.testing`: `org_a`, `admin_client`, `user_client`, ...), `tests/team/unit/coverage_scope.cfg` (`branch = True`; the single source of truth of the unit coverage scope = the business-logic module of `00_system_and_scope.md` s.7; the former `tests/team/.coveragerc` was removed in the review fixes because it measured whole files and did not reproduce the gate).
 
 **Working way (verified): inside the backend container** (Python 3.12 + the locked dependencies incl. pytest, pytest-django, pytest-cov):
 
 ```bash
 docker compose exec -T backend bash -c "cd /tests/team && pytest unit"
-docker compose exec -T backend bash -c "cd /tests/team && pytest unit --cov --cov-config=/tests/team/.coveragerc --cov-report=term-missing --cov-report=html:/tests/team/reports/coverage"
+docker compose exec -T backend bash -c "cd /tests/team && pytest unit -p no:randomly --cov --cov-config=unit/coverage_scope.cfg --cov-report=term-missing --cov-report=html:/tests/team/reports/coverage --cov-fail-under=100"
 ```
 
-Notes: use `bash -c`, not `bash -lc` (a login shell drops `/opt/venv/bin` from PATH: `pytest: command not found`). Pass `--cov` **without a path**: `--cov=/app/leads` sets coverage `source`, which overrides the `include` list and reports every file. `pytest.ini` adds `--no-migrations` (schema from models: 3 smoke tests in ~12 s; with `--migrations` the ~400 migrations take ~160 s per session). Observed smoke run: `3 passed`; coverage report lists exactly the 7 in-scope files.
+Notes: use `bash -c`, not `bash -lc` (a login shell drops `/opt/venv/bin` from PATH: `pytest: command not found`). Pass `--cov` **without a path**: `--cov=/app/leads` sets coverage `source`, which overrides the `include` list and reports every file. `pytest.ini` adds `--no-migrations` (schema from models: 3 smoke tests in ~12 s; with `--migrations` the ~400 migrations take ~160 s per session). Observed smoke run: `3 passed`. Observed full run of the documented coverage command (2026-11-25, after the review fixes): 8 in-scope files, **489 statements / 202 branches, 100.00 %**, `Required test coverage of 100% reached` (raw: `docs/team/results/area1_raw/review_fixes/pytest_unit_after.txt`). It is the same command and config as the CI `unit-coverage` job.
 
 HTTP-level API tests (pytest + requests against http://localhost:8000) and Playwright tests run on the host.
 
@@ -88,8 +88,9 @@ Local (host) Python: a venv on the host's Python 3.14 could not install the back
 | `docs/team/01_endpoints.md` | endpoints and UI routes of W1/W2 |
 | `docs/team/evidence/` | FR/BR verification against the live API (52 checks), UI probe screenshots |
 | `docs/team/usecases/use_cases.md` | UC-01, UC-02 with flows and flow-to-test traceability |
-| `docs/team/mcc/mcc_tables.md` | MCC and MC/DC tables of the critical module |
+| `docs/team/mcc/mcc_tables.md` | MCC and MC/DC tables of the real W2 request-path decisions (conversion precondition, visibility / delete) + secondary access decisions |
 | `docs/team/results/area1_summary.md` | Area 1: SonarQube, CC, unit coverage, mutation, CI gate |
+| `docs/team/results/area1_review_fixes.md` | Area 1 teacher-review findings F1-F5: what changed, before/after numbers, evidence |
 | `docs/team/results/area2_summary.md` | Area 2: OpenAPI, generator, API tests, regeneration, API defects + RCA |
 | `docs/team/results/area3a_summary.md` | Area 3a: use cases, Playwright, usability, accessibility before/after |
 | `docs/team/results/area3b_summary.md` | Area 3b: access matrix, ZAP, dependency audit, k6, recovery |

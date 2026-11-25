@@ -1,0 +1,68 @@
+{
+  "project": "sqe-crm-leads-scope",
+  "coverage_floor": 76.0,
+  "measures": {
+    "coverage": "76.4",
+    "bugs": "0",
+    "reliability_rating": "1.0",
+    "duplicated_lines_density": "1.6",
+    "branch_coverage": "74.8",
+    "security_rating": "1.0",
+    "ncloc": "1685",
+    "vulnerabilities": "0",
+    "line_coverage": "76.9",
+    "security_hotspots": "0",
+    "sqale_rating": "1.0"
+  },
+  "checks": [
+    {
+      "metric": "bugs",
+      "value": "0",
+      "threshold": "== 0",
+      "ok": true
+    },
+    {
+      "metric": "vulnerabilities",
+      "value": "0",
+      "threshold": "== 0",
+      "ok": true
+    },
+    {
+      "metric": "security_hotspots",
+      "value": "0",
+      "threshold": "== 0",
+      "ok": true
+    },
+    {
+      "metric": "reliability_rating",
+      "value": "1.0",
+      "threshold": "== 1.0 (A)",
+      "ok": true
+    },
+    {
+      "metric": "security_rating",
+      "value": "1.0",
+      "threshold": "== 1.0 (A)",
+      "ok": true
+    },
+    {
+      "metric": "sqale_rating",
+      "value": "1.0",
+      "threshold": "== 1.0 (A)",
+      "ok": true
+    },
+    {
+      "metric": "duplicated_lines_density",
+      "value": "1.6",
+      "threshold": "<= 3.0",
+      "ok": true
+    },
+    {
+      "metric": "coverage",
+      "value": "76.4",
+      "threshold": ">= 76.0",
+      "ok": true
+    }
+  ],
+  "result": "PASS"
+}

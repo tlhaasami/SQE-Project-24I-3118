@@ -1,0 +1,86 @@
+# Local verification of the CI scenarios AFTER the review fixes (unit gate = same command as the CI unit-coverage job)
+# throw-away container of repo-backend (--tmpfs /app), worktree copied to /tmp/w, TEAM_BACKEND_DIR=/tmp/w/backend
+== wt-fix @ 9c682e6 test(unit): DEF-A1-001 expected behaviour as normal tests (red until fixed) (2026-11-25T04:10:08+05:00)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                       Stmts   Miss Branch BrPart    Cover   Missing
+----------------------------------------------------------------------------------------
+/tmp/w/backend/common/permissions.py          18      0     10      0  100.00%
+/tmp/w/backend/leads/access.py                16      0      6      0  100.00%
+/tmp/w/backend/leads/serializer.py            57      0     18      0  100.00%
+/tmp/w/backend/leads/services.py              80      0     36      0  100.00%
+/tmp/w/backend/leads/source_rules.py          18      0     12      0  100.00%
+/tmp/w/backend/leads/updates.py               57      0     24      0  100.00%
+/tmp/w/backend/leads/views/lead_views.py     240      0     96      0  100.00%
+/tmp/w/backend/leads/workflow.py               3      0      0      0  100.00%
+----------------------------------------------------------------------------------------
+TOTAL                                        489      0    202      0  100.00%
+Required test coverage of 100% reached. Total coverage: 100.00%
+=========================== short test summary info ============================
+FAILED unit/test_def_a1_001_is_converted_text.py::test_multipart_patch_with_is_converted_false_does_not_convert
+FAILED unit/test_fr08_fr09_updates.py::test_converts_string_false_is_not_a_conversion[false]
+FAILED unit/test_fr08_fr09_updates.py::test_converts_string_false_is_not_a_conversion[False]
+FAILED unit/test_fr08_fr09_updates.py::test_converts_string_false_is_not_a_conversion[0]
+FAILED unit/test_fr08_fr09_updates.py::test_converts_string_false_is_not_a_conversion[ false ]
+FAILED unit/test_fr08_fr09_updates.py::test_converts_string_false_is_not_a_conversion[no]
+FAILED unit/test_fr08_fr09_updates.py::test_converts_string_false_is_not_a_conversion[off]
+7 failed, 440 passed, 3 xfailed, 183 warnings in 36.03s
+EXIT=1
+== wt-blocked @ fe999d2 feat(leads): any member may delete sample leads (no tests: expected to be BLOCKED by the gate) (2026-11-25T04:11:48+05:00)
+.......x
+ERROR: Coverage failure: total of 99.71 is less than fail-under=100.00
+                                                                         [100%]
+=============================== warnings summary ===============================
+    mw_instance = middleware(adapted_handler)
+
+unit/test_def_a1_001_is_converted_text.py::test_multipart_patch_with_is_converted_false_does_not_convert
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                       Stmts   Miss Branch BrPart   Cover   Missing
+---------------------------------------------------------------------------------------
+/tmp/w/backend/common/permissions.py          18      0     10      0 100.00%
+/tmp/w/backend/leads/access.py                18      1      8      1  92.31%   42
+/tmp/w/backend/leads/serializer.py            57      0     18      0 100.00%
+/tmp/w/backend/leads/services.py              80      0     36      0 100.00%
+/tmp/w/backend/leads/source_rules.py          18      0     12      0 100.00%
+/tmp/w/backend/leads/updates.py               57      0     24      0 100.00%
+/tmp/w/backend/leads/views/lead_views.py     240      0     96      0 100.00%
+/tmp/w/backend/leads/workflow.py               3      0      0      0 100.00%
+---------------------------------------------------------------------------------------
+TOTAL                                        491      1    204      1  99.71%
+FAIL Required test coverage of 100% not reached. Total coverage: 99.71%
+433 passed, 7 xfailed, 183 warnings in 41.08s
+EXIT=1
+== wt-fix @ cd73f80 fix(leads): is_converted sent as text 'false' no longer converts a lead (DEF-A1-001) (2026-11-25T04:13:37+05:00)
+........................................................................ [ 80%]
+........................................................................ [ 96%]
+.................x                                                       [100%]
+=============================== warnings summary ===============================
+    mw_instance = middleware(adapted_handler)
+
+unit/test_def_a1_001_is_converted_text.py::test_multipart_patch_with_is_converted_false_does_not_convert
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                       Stmts   Miss Branch BrPart    Cover   Missing
+----------------------------------------------------------------------------------------
+/tmp/w/backend/common/permissions.py          18      0     10      0  100.00%
+/tmp/w/backend/leads/access.py                16      0      6      0  100.00%
+/tmp/w/backend/leads/serializer.py            57      0     18      0  100.00%
+/tmp/w/backend/leads/services.py              80      0     36      0  100.00%
+/tmp/w/backend/leads/source_rules.py          18      0     12      0  100.00%
+/tmp/w/backend/leads/updates.py               61      0     26      0  100.00%
+/tmp/w/backend/leads/views/lead_views.py     240      0     96      0  100.00%
+/tmp/w/backend/leads/workflow.py               3      0      0      0  100.00%
+----------------------------------------------------------------------------------------
+TOTAL                                        493      0    204      0  100.00%
+Required test coverage of 100% reached. Total coverage: 100.00%
+447 passed, 3 xfailed, 183 warnings in 34.23s
+EXIT=0

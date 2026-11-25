@@ -49,9 +49,11 @@ env:
   # no new surviving operator mutant. Floors of measured values, not ceilings.
   MUTATION_MIN: "98"
   OPERATORS_MIN: "99"
-  # Sonar overall coverage floor of the scope project (whole files), measured
-  # value rounded down (docs/team/results/area1_sonar_analysis.md s.5).
-  SCOPE_COVERAGE_MIN: "85"
+  # Sonar overall coverage floor of the scope project (whole files): measured
+  # 76.4 % after the scope extension (lead_views.py is a whole file in Sonar,
+  # incl. its out-of-scope read methods), rounded down
+  # (docs/team/results/area1_sonar_analysis.md s.6).
+  SCOPE_COVERAGE_MIN: "76"
 
 jobs:
   unit-coverage:

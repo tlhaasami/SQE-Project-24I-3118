@@ -1,0 +1,783 @@
+{
+  "server": "26.11.0.134175",
+  "projects": {
+    "sqe-crm-backend": {
+      "measures": {
+        "complexity": "10550",
+        "duplicated_lines_density": "1.5",
+        "duplicated_lines": "1516",
+        "functions": "2922",
+        "security_remediation_effort": "1640",
+        "classes": "1216",
+        "statements": "35615",
+        "sqale_index": "250",
+        "sqale_rating": "1.0",
+        "bugs": "18",
+        "lines_to_cover": "34949",
+        "uncovered_conditions": "9621",
+        "branch_coverage": "4.0",
+        "ncloc": "69904",
+        "reliability_remediation_effort": "57",
+        "line_coverage": "38.9",
+        "lines": "98749",
+        "coverage": "31.1",
+        "reliability_rating": "3.0",
+        "code_smells": "18",
+        "security_rating": "4.0",
+        "sqale_debt_ratio": "0.0",
+        "security_hotspots": "0",
+        "security_review_rating": "1.0",
+        "alert_status": "OK",
+        "uncovered_lines": "21369",
+        "cognitive_complexity": "9837",
+        "duplicated_blocks": "80",
+        "files": "420",
+        "vulnerabilities": "160",
+        "conditions_to_cover": "10018",
+        "sqale_rating_letter": "A",
+        "reliability_rating_letter": "C",
+        "security_rating_letter": "D",
+        "security_review_rating_letter": "A"
+      },
+      "issues_total": 196,
+      "issues_by_type": {
+        "CODE_SMELL": 18,
+        "VULNERABILITY": 160,
+        "BUG": 18
+      },
+      "issues_by_severity": {
+        "BLOCKER": 8,
+        "MAJOR": 182,
+        "CRITICAL": 2,
+        "MINOR": 4
+      },
+      "issues_in_leads_and_permissions": [
+        {
+          "rule": "Web:PageWithoutTitleCheck",
+          "type": "BUG",
+          "severity": "MAJOR",
+          "file": "backend/leads/templates/leads/enquired_again_email.html",
+          "line": 6,
+          "message": "Add a <title> tag to this page.",
+          "effort": "5min"
+        },
+        {
+          "rule": "Web:S5254",
+          "type": "BUG",
+          "severity": "MAJOR",
+          "file": "backend/leads/templates/leads/enquired_again_email.html",
+          "line": 6,
+          "message": "Add \"lang\" and/or \"xml:lang\" attributes to the \"<html>\" or \"<body>\" element",
+          "effort": "2min"
+        }
+      ],
+      "hotspots_total": 0,
+      "hotspots": [],
+      "top_complexity_files": {
+        "backend/invoices/api_views.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "251",
+          "complexity": "280",
+          "coverage": "21.9",
+          "functions": "82",
+          "line_coverage": "28.6",
+          "ncloc": "2584"
+        },
+        "backend/invoices/serializer.py": {
+          "branch_coverage": "1.9",
+          "cognitive_complexity": "180",
+          "complexity": "236",
+          "coverage": "38.6",
+          "duplicated_lines_density": "6.1",
+          "functions": "67",
+          "line_coverage": "50.1",
+          "ncloc": "1319"
+        },
+        "backend/cases/serializer.py": {
+          "branch_coverage": "4.6",
+          "cognitive_complexity": "188",
+          "complexity": "223",
+          "coverage": "41.3",
+          "duplicated_lines_density": "1.5",
+          "functions": "63",
+          "line_coverage": "51.7",
+          "ncloc": "1176"
+        },
+        "backend/common/packs/applier.py": {
+          "branch_coverage": "1.3",
+          "cognitive_complexity": "185",
+          "complexity": "172",
+          "coverage": "12.6",
+          "functions": "37",
+          "line_coverage": "16.9",
+          "ncloc": "706"
+        },
+        "backend/automation/validation.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "165",
+          "complexity": "172",
+          "coverage": "12.4",
+          "functions": "32",
+          "line_coverage": "18.6",
+          "ncloc": "394"
+        },
+        "backend/common/packs/schema.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "175",
+          "complexity": "163",
+          "coverage": "9.4",
+          "functions": "25",
+          "line_coverage": "13.9",
+          "ncloc": "667"
+        },
+        "backend/common/packs/planner.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "153",
+          "complexity": "150",
+          "coverage": "17.6",
+          "functions": "40",
+          "line_coverage": "25.1",
+          "ncloc": "440"
+        },
+        "backend/cases/analytics.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "189",
+          "complexity": "147",
+          "coverage": "4.8",
+          "functions": "22",
+          "line_coverage": "7.0",
+          "ncloc": "767"
+        },
+        "backend/common/serializer.py": {
+          "branch_coverage": "4.3",
+          "cognitive_complexity": "120",
+          "complexity": "143",
+          "coverage": "52.9",
+          "functions": "48",
+          "line_coverage": "62.2",
+          "ncloc": "1007"
+        },
+        "backend/cases/signals.py": {
+          "branch_coverage": "1.3",
+          "cognitive_complexity": "139",
+          "complexity": "136",
+          "coverage": "15.7",
+          "duplicated_lines_density": "6.8",
+          "functions": "31",
+          "line_coverage": "22.0",
+          "ncloc": "540"
+        },
+        "backend/leads/intake_presets.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "171",
+          "complexity": "134",
+          "coverage": "16.1",
+          "functions": "21",
+          "line_coverage": "24.2",
+          "ncloc": "408"
+        },
+        "backend/contacts/services/csv_import.py": {
+          "branch_coverage": "0.0",
+          "code_smells": "1",
+          "cognitive_complexity": "170",
+          "complexity": "131",
+          "coverage": "17.2",
+          "duplicated_lines_density": "12.0",
+          "functions": "17",
+          "line_coverage": "25.0",
+          "ncloc": "842",
+          "sqale_index": "20"
+        },
+        "backend/leads/csv_import.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "136",
+          "complexity": "124",
+          "coverage": "15.8",
+          "functions": "21",
+          "line_coverage": "22.8",
+          "ncloc": "566"
+        },
+        "backend/automation/actions.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "109",
+          "complexity": "121",
+          "coverage": "20.0",
+          "functions": "39",
+          "line_coverage": "25.8",
+          "ncloc": "383"
+        },
+        "backend/opportunity/serializer.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "93",
+          "complexity": "121",
+          "coverage": "37.9",
+          "functions": "36",
+          "line_coverage": "48.4",
+          "ncloc": "679"
+        }
+      },
+      "leads_files": {
+        "backend/leads/intake_presets.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "171",
+          "complexity": "134",
+          "coverage": "16.1",
+          "functions": "21",
+          "line_coverage": "24.2",
+          "ncloc": "408"
+        },
+        "backend/leads/csv_import.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "136",
+          "complexity": "124",
+          "coverage": "15.8",
+          "functions": "21",
+          "line_coverage": "22.8",
+          "ncloc": "566"
+        },
+        "backend/leads/intake.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "109",
+          "complexity": "108",
+          "coverage": "17.9",
+          "functions": "21",
+          "line_coverage": "24.9",
+          "ncloc": "338"
+        },
+        "backend/leads/views/lead_views.py": {
+          "branch_coverage": "22.9",
+          "cognitive_complexity": "168",
+          "complexity": "104",
+          "coverage": "34.2",
+          "duplicated_lines_density": "3.4",
+          "functions": "17",
+          "line_coverage": "38.3",
+          "ncloc": "951"
+        },
+        "backend/leads/views/intake_public_views.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "69",
+          "complexity": "78",
+          "coverage": "26.8",
+          "functions": "20",
+          "line_coverage": "34.5",
+          "ncloc": "340"
+        },
+        "backend/leads/views/kanban_views.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "65",
+          "complexity": "64",
+          "coverage": "24.9",
+          "duplicated_lines_density": "2.9",
+          "functions": "17",
+          "line_coverage": "33.6",
+          "ncloc": "607"
+        },
+        "backend/leads/alerts.py": {
+          "branch_coverage": "58.3",
+          "cognitive_complexity": "25",
+          "complexity": "51",
+          "coverage": "69.8",
+          "functions": "19",
+          "line_coverage": "72.2",
+          "ncloc": "156"
+        },
+        "backend/leads/views/intake_views.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "21",
+          "complexity": "43",
+          "coverage": "43.5",
+          "functions": "22",
+          "line_coverage": "50.5",
+          "ncloc": "306"
+        },
+        "backend/leads/serializer.py": {
+          "branch_coverage": "60.0",
+          "cognitive_complexity": "25",
+          "complexity": "42",
+          "coverage": "79.5",
+          "functions": "18",
+          "line_coverage": "82.8",
+          "ncloc": "396"
+        },
+        "backend/leads/services.py": {
+          "branch_coverage": "100.0",
+          "cognitive_complexity": "38",
+          "complexity": "34",
+          "coverage": "100.0",
+          "functions": "4",
+          "line_coverage": "100.0",
+          "ncloc": "160"
+        },
+        "backend/leads/outcomes.py": {
+          "branch_coverage": "54.5",
+          "cognitive_complexity": "22",
+          "complexity": "29",
+          "coverage": "56.5",
+          "functions": "6",
+          "line_coverage": "57.1",
+          "ncloc": "109"
+        },
+        "backend/leads/views/import_views.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "24",
+          "complexity": "28",
+          "coverage": "30.8",
+          "functions": "8",
+          "line_coverage": "40.2",
+          "ncloc": "229"
+        },
+        "backend/leads/views/lead_interactions.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "23",
+          "complexity": "28",
+          "coverage": "33.6",
+          "duplicated_lines_density": "5.9",
+          "functions": "7",
+          "line_coverage": "41.6",
+          "ncloc": "276"
+        },
+        "backend/leads/models.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "11",
+          "complexity": "28",
+          "coverage": "78.8",
+          "functions": "16",
+          "line_coverage": "84.8",
+          "ncloc": "404"
+        },
+        "backend/leads/views/source_views.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "19",
+          "complexity": "27",
+          "coverage": "33.8",
+          "functions": "9",
+          "line_coverage": "42.9",
+          "ncloc": "146"
+        },
+        "backend/leads/tasks.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "29",
+          "complexity": "24",
+          "coverage": "19.6",
+          "functions": "5",
+          "line_coverage": "25.5",
+          "ncloc": "160"
+        },
+        "backend/common/permissions.py": {
+          "branch_coverage": "38.9",
+          "cognitive_complexity": "14",
+          "complexity": "21",
+          "coverage": "51.7",
+          "functions": "7",
+          "line_coverage": "57.1",
+          "ncloc": "42"
+        },
+        "backend/leads/updates.py": {
+          "branch_coverage": "100.0",
+          "cognitive_complexity": "23",
+          "complexity": "17",
+          "coverage": "100.0",
+          "functions": "2",
+          "line_coverage": "100.0",
+          "ncloc": "76"
+        },
+        "backend/leads/response.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "7",
+          "complexity": "14",
+          "coverage": "36.2",
+          "functions": "8",
+          "line_coverage": "39.5",
+          "ncloc": "126"
+        },
+        "backend/leads/views/duplicate_views.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "4",
+          "complexity": "12",
+          "coverage": "72.2",
+          "functions": "5",
+          "line_coverage": "76.5",
+          "ncloc": "69"
+        },
+        "backend/leads/source_rules.py": {
+          "branch_coverage": "100.0",
+          "cognitive_complexity": "10",
+          "complexity": "10",
+          "coverage": "100.0",
+          "functions": "1",
+          "line_coverage": "100.0",
+          "ncloc": "38"
+        },
+        "backend/leads/sources.py": {
+          "branch_coverage": "100.0",
+          "cognitive_complexity": "3",
+          "complexity": "9",
+          "coverage": "95.5",
+          "functions": "4",
+          "line_coverage": "94.4",
+          "ncloc": "40"
+        },
+        "backend/leads/access.py": {
+          "branch_coverage": "100.0",
+          "cognitive_complexity": "4",
+          "complexity": "7",
+          "coverage": "100.0",
+          "functions": "3",
+          "line_coverage": "100.0",
+          "ncloc": "19"
+        },
+        "backend/leads/views/response_views.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "5",
+          "complexity": "7",
+          "coverage": "48.8",
+          "functions": "3",
+          "line_coverage": "57.1",
+          "ncloc": "71"
+        },
+        "backend/leads/signals.py": {
+          "branch_coverage": "0.0",
+          "cognitive_complexity": "2",
+          "complexity": "4",
+          "coverage": "64.3",
+          "functions": "2",
+          "line_coverage": "75.0",
+          "ncloc": "19"
+        },
+        "backend/leads/views/export_views.py": {
+          "cognitive_complexity": "1",
+          "complexity": "3",
+          "coverage": "72.7",
+          "functions": "2",
+          "line_coverage": "72.7",
+          "ncloc": "47"
+        },
+        "backend/leads/views/outcome_views.py": {
+          "complexity": "2",
+          "coverage": "78.9",
+          "functions": "2",
+          "line_coverage": "78.9",
+          "ncloc": "61"
+        },
+        "backend/leads/apps.py": {
+          "complexity": "1",
+          "coverage": "100.0",
+          "functions": "1",
+          "line_coverage": "100.0",
+          "ncloc": "5"
+        },
+        "backend/leads/templates/leads/enquired_again_email.html": {
+          "bugs": "2",
+          "complexity": "1",
+          "ncloc": "25"
+        },
+        "backend/leads/views/__init__.py": {
+          "complexity": "0",
+          "functions": "0",
+          "ncloc": "0"
+        },
+        "backend/leads/__init__.py": {
+          "complexity": "0",
+          "functions": "0",
+          "ncloc": "0"
+        },
+        "backend/leads/admin.py": {
+          "complexity": "0",
+          "coverage": "100.0",
+          "functions": "0",
+          "line_coverage": "100.0",
+          "ncloc": "5"
+        },
+        "backend/leads/public_urls.py": {
+          "complexity": "0",
+          "coverage": "100.0",
+          "functions": "0",
+          "line_coverage": "100.0",
+          "ncloc": "6"
+        },
+        "backend/leads/swagger_params.py": {
+          "complexity": "0",
+          "coverage": "100.0",
+          "functions": "0",
+          "line_coverage": "100.0",
+          "ncloc": "15"
+        },
+        "backend/leads/urls.py": {
+          "complexity": "0",
+          "coverage": "100.0",
+          "functions": "0",
+          "line_coverage": "100.0",
+          "ncloc": "103"
+        },
+        "backend/leads/workflow.py": {
+          "complexity": "0",
+          "coverage": "100.0",
+          "functions": "0",
+          "line_coverage": "100.0",
+          "ncloc": "3"
+        }
+      },
+      "quality_gate": {
+        "status": "OK",
+        "conditions": [
+          {
+            "status": "OK",
+            "metricKey": "new_violations",
+            "comparator": "GT",
+            "errorThreshold": "0",
+            "actualValue": "0"
+          }
+        ],
+        "ignoredConditions": false,
+        "period": {
+          "mode": "PREVIOUS_VERSION",
+          "date": "2026-11-24T20:01:18+0000"
+        },
+        "caycStatus": "compliant"
+      }
+    },
+    "sqe-crm-leads-scope": {
+      "measures": {
+        "complexity": "131",
+        "duplicated_lines_density": "0.0",
+        "duplicated_lines": "0",
+        "functions": "35",
+        "security_remediation_effort": "0",
+        "classes": "26",
+        "statements": "429",
+        "sqale_index": "10",
+        "sqale_rating": "1.0",
+        "bugs": "0",
+        "lines_to_cover": "396",
+        "uncovered_conditions": "23",
+        "branch_coverage": "81.7",
+        "ncloc": "734",
+        "reliability_remediation_effort": "0",
+        "line_coverage": "87.6",
+        "lines": "1302",
+        "coverage": "86.2",
+        "reliability_rating": "1.0",
+        "code_smells": "1",
+        "security_rating": "1.0",
+        "sqale_debt_ratio": "0.0",
+        "security_hotspots": "0",
+        "security_review_rating": "1.0",
+        "alert_status": "OK",
+        "uncovered_lines": "49",
+        "cognitive_complexity": "114",
+        "duplicated_blocks": "0",
+        "files": "7",
+        "vulnerabilities": "0",
+        "conditions_to_cover": "126",
+        "sqale_rating_letter": "A",
+        "reliability_rating_letter": "A",
+        "security_rating_letter": "A",
+        "security_review_rating_letter": "A"
+      },
+      "issues_total": 1,
+      "issues_by_type": {
+        "CODE_SMELL": 1
+      },
+      "issues_by_severity": {
+        "BLOCKER": 1
+      },
+      "issues_in_leads_and_permissions": [],
+      "hotspots_total": 0,
+      "hotspots": [],
+      "top_complexity_files": {
+        "backend/leads/serializer.py": {
+          "branch_coverage": "60.0",
+          "cognitive_complexity": "25",
+          "complexity": "42",
+          "coverage": "79.5",
+          "functions": "18",
+          "line_coverage": "82.8",
+          "ncloc": "396"
+        },
+        "backend/leads/services.py": {
+          "branch_coverage": "100.0",
+          "cognitive_complexity": "38",
+          "complexity": "34",
+          "coverage": "100.0",
+          "functions": "4",
+          "line_coverage": "100.0",
+          "ncloc": "160"
+        },
+        "backend/common/permissions.py": {
+          "branch_coverage": "38.9",
+          "cognitive_complexity": "14",
+          "complexity": "21",
+          "coverage": "51.7",
+          "functions": "7",
+          "line_coverage": "57.1",
+          "ncloc": "42"
+        },
+        "backend/leads/updates.py": {
+          "branch_coverage": "100.0",
+          "cognitive_complexity": "23",
+          "complexity": "17",
+          "coverage": "100.0",
+          "functions": "2",
+          "line_coverage": "100.0",
+          "ncloc": "76"
+        },
+        "backend/leads/source_rules.py": {
+          "branch_coverage": "100.0",
+          "cognitive_complexity": "10",
+          "complexity": "10",
+          "coverage": "100.0",
+          "functions": "1",
+          "line_coverage": "100.0",
+          "ncloc": "38"
+        },
+        "backend/leads/access.py": {
+          "branch_coverage": "100.0",
+          "cognitive_complexity": "4",
+          "complexity": "7",
+          "coverage": "100.0",
+          "functions": "3",
+          "line_coverage": "100.0",
+          "ncloc": "19"
+        },
+        "backend/leads/workflow.py": {
+          "complexity": "0",
+          "coverage": "100.0",
+          "functions": "0",
+          "line_coverage": "100.0",
+          "ncloc": "3"
+        }
+      },
+      "leads_files": {
+        "backend/leads/serializer.py": {
+          "branch_coverage": "60.0",
+          "cognitive_complexity": "25",
+          "complexity": "42",
+          "coverage": "79.5",
+          "functions": "18",
+          "line_coverage": "82.8",
+          "ncloc": "396"
+        },
+        "backend/leads/services.py": {
+          "branch_coverage": "100.0",
+          "cognitive_complexity": "38",
+          "complexity": "34",
+          "coverage": "100.0",
+          "functions": "4",
+          "line_coverage": "100.0",
+          "ncloc": "160"
+        },
+        "backend/common/permissions.py": {
+          "branch_coverage": "38.9",
+          "cognitive_complexity": "14",
+          "complexity": "21",
+          "coverage": "51.7",
+          "functions": "7",
+          "line_coverage": "57.1",
+          "ncloc": "42"
+        },
+        "backend/leads/updates.py": {
+          "branch_coverage": "100.0",
+          "cognitive_complexity": "23",
+          "complexity": "17",
+          "coverage": "100.0",
+          "functions": "2",
+          "line_coverage": "100.0",
+          "ncloc": "76"
+        },
+        "backend/leads/source_rules.py": {
+          "branch_coverage": "100.0",
+          "cognitive_complexity": "10",
+          "complexity": "10",
+          "coverage": "100.0",
+          "functions": "1",
+          "line_coverage": "100.0",
+          "ncloc": "38"
+        },
+        "backend/leads/access.py": {
+          "branch_coverage": "100.0",
+          "cognitive_complexity": "4",
+          "complexity": "7",
+          "coverage": "100.0",
+          "functions": "3",
+          "line_coverage": "100.0",
+          "ncloc": "19"
+        },
+        "backend/leads/workflow.py": {
+          "complexity": "0",
+          "coverage": "100.0",
+          "functions": "0",
+          "line_coverage": "100.0",
+          "ncloc": "3"
+        }
+      },
+      "quality_gate": {
+        "status": "OK",
+        "conditions": [
+          {
+            "status": "OK",
+            "metricKey": "reliability_rating",
+            "comparator": "GT",
+            "errorThreshold": "1",
+            "actualValue": "1"
+          },
+          {
+            "status": "OK",
+            "metricKey": "security_rating",
+            "comparator": "GT",
+            "errorThreshold": "1",
+            "actualValue": "1"
+          },
+          {
+            "status": "OK",
+            "metricKey": "sqale_rating",
+            "comparator": "GT",
+            "errorThreshold": "1",
+            "actualValue": "1"
+          },
+          {
+            "status": "OK",
+            "metricKey": "coverage",
+            "comparator": "LT",
+            "errorThreshold": "85",
+            "actualValue": "86.2"
+          },
+          {
+            "status": "OK",
+            "metricKey": "duplicated_lines_density",
+            "comparator": "GT",
+            "errorThreshold": "3",
+            "actualValue": "0.0"
+          },
+          {
+            "status": "OK",
+            "metricKey": "bugs",
+            "comparator": "GT",
+            "errorThreshold": "0",
+            "actualValue": "0"
+          },
+          {
+            "status": "OK",
+            "metricKey": "new_violations",
+            "comparator": "GT",
+            "errorThreshold": "0",
+            "actualValue": "0"
+          },
+          {
+            "status": "OK",
+            "metricKey": "vulnerabilities",
+            "comparator": "GT",
+            "errorThreshold": "0",
+            "actualValue": "0"
+          }
+        ],
+        "ignoredConditions": false,
+        "period": {
+          "mode": "PREVIOUS_VERSION",
+          "date": "2026-11-24T20:09:55+0000"
+        },
+        "caycStatus": "over-compliant"
+      }
+    }
+  }
+}

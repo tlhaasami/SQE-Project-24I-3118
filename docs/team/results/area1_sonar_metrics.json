@@ -14,13 +14,13 @@
         "sqale_rating": "1.0",
         "bugs": "18",
         "lines_to_cover": "34949",
-        "uncovered_conditions": "9621",
-        "branch_coverage": "4.0",
+        "uncovered_conditions": "9537",
+        "branch_coverage": "4.8",
         "ncloc": "69904",
         "reliability_remediation_effort": "57",
-        "line_coverage": "38.9",
+        "line_coverage": "39.3",
         "lines": "98749",
-        "coverage": "31.1",
+        "coverage": "31.6",
         "reliability_rating": "3.0",
         "code_smells": "18",
         "security_rating": "4.0",
@@ -28,7 +28,7 @@
         "security_hotspots": "0",
         "security_review_rating": "1.0",
         "alert_status": "OK",
-        "uncovered_lines": "21369",
+        "uncovered_lines": "21205",
         "cognitive_complexity": "9837",
         "duplicated_blocks": "80",
         "files": "420",
@@ -245,13 +245,13 @@
           "ncloc": "338"
         },
         "backend/leads/views/lead_views.py": {
-          "branch_coverage": "22.9",
+          "branch_coverage": "66.7",
           "cognitive_complexity": "168",
           "complexity": "104",
-          "coverage": "34.2",
+          "coverage": "65.8",
           "duplicated_lines_density": "3.4",
           "functions": "17",
-          "line_coverage": "38.3",
+          "line_coverage": "65.5",
           "ncloc": "951"
         },
         "backend/leads/views/intake_public_views.py": {
@@ -274,12 +274,12 @@
           "ncloc": "607"
         },
         "backend/leads/alerts.py": {
-          "branch_coverage": "58.3",
+          "branch_coverage": "62.5",
           "cognitive_complexity": "25",
           "complexity": "51",
-          "coverage": "69.8",
+          "coverage": "71.2",
           "functions": "19",
-          "line_coverage": "72.2",
+          "line_coverage": "73.0",
           "ncloc": "156"
         },
         "backend/leads/views/intake_views.py": {
@@ -310,12 +310,12 @@
           "ncloc": "160"
         },
         "backend/leads/outcomes.py": {
-          "branch_coverage": "54.5",
+          "branch_coverage": "59.1",
           "cognitive_complexity": "22",
           "complexity": "29",
-          "coverage": "56.5",
+          "coverage": "58.8",
           "functions": "6",
-          "line_coverage": "57.1",
+          "line_coverage": "58.7",
           "ncloc": "109"
         },
         "backend/leads/views/import_views.py": {
@@ -365,12 +365,12 @@
           "ncloc": "160"
         },
         "backend/common/permissions.py": {
-          "branch_coverage": "38.9",
+          "branch_coverage": "55.6",
           "cognitive_complexity": "14",
           "complexity": "21",
-          "coverage": "51.7",
+          "coverage": "61.7",
           "functions": "7",
-          "line_coverage": "57.1",
+          "line_coverage": "64.3",
           "ncloc": "42"
         },
         "backend/leads/updates.py": {
@@ -386,9 +386,9 @@
           "branch_coverage": "0.0",
           "cognitive_complexity": "7",
           "complexity": "14",
-          "coverage": "36.2",
+          "coverage": "42.6",
           "functions": "8",
-          "line_coverage": "39.5",
+          "line_coverage": "46.5",
           "ncloc": "126"
         },
         "backend/leads/views/duplicate_views.py": {
@@ -523,6 +523,13 @@
         "conditions": [
           {
             "status": "OK",
+            "metricKey": "new_duplicated_lines_density",
+            "comparator": "GT",
+            "errorThreshold": "3",
+            "actualValue": "0.0"
+          },
+          {
+            "status": "OK",
             "metricKey": "new_violations",
             "comparator": "GT",
             "errorThreshold": "0",
@@ -539,24 +546,24 @@
     },
     "sqe-crm-leads-scope": {
       "measures": {
-        "complexity": "131",
-        "duplicated_lines_density": "0.0",
-        "duplicated_lines": "0",
-        "functions": "35",
+        "complexity": "235",
+        "duplicated_lines_density": "1.6",
+        "duplicated_lines": "40",
+        "functions": "52",
         "security_remediation_effort": "0",
-        "classes": "26",
-        "statements": "429",
+        "classes": "30",
+        "statements": "828",
         "sqale_index": "10",
         "sqale_rating": "1.0",
         "bugs": "0",
-        "lines_to_cover": "396",
-        "uncovered_conditions": "23",
-        "branch_coverage": "81.7",
-        "ncloc": "734",
+        "lines_to_cover": "796",
+        "uncovered_conditions": "68",
+        "branch_coverage": "74.8",
+        "ncloc": "1685",
         "reliability_remediation_effort": "0",
-        "line_coverage": "87.6",
-        "lines": "1302",
-        "coverage": "86.2",
+        "line_coverage": "76.9",
+        "lines": "2485",
+        "coverage": "76.4",
         "reliability_rating": "1.0",
         "code_smells": "1",
         "security_rating": "1.0",
@@ -564,12 +571,12 @@
         "security_hotspots": "0",
         "security_review_rating": "1.0",
         "alert_status": "OK",
-        "uncovered_lines": "49",
-        "cognitive_complexity": "114",
-        "duplicated_blocks": "0",
-        "files": "7",
+        "uncovered_lines": "184",
+        "cognitive_complexity": "282",
+        "duplicated_blocks": "2",
+        "files": "8",
         "vulnerabilities": "0",
-        "conditions_to_cover": "126",
+        "conditions_to_cover": "270",
         "sqale_rating_letter": "A",
         "reliability_rating_letter": "A",
         "security_rating_letter": "A",
@@ -586,6 +593,16 @@
       "hotspots_total": 0,
       "hotspots": [],
       "top_complexity_files": {
+        "backend/leads/views/lead_views.py": {
+          "branch_coverage": "66.7",
+          "cognitive_complexity": "168",
+          "complexity": "104",
+          "coverage": "65.8",
+          "duplicated_lines_density": "3.4",
+          "functions": "17",
+          "line_coverage": "65.5",
+          "ncloc": "951"
+        },
         "backend/leads/serializer.py": {
           "branch_coverage": "60.0",
           "cognitive_complexity": "25",
@@ -605,12 +622,12 @@
           "ncloc": "160"
         },
         "backend/common/permissions.py": {
-          "branch_coverage": "38.9",
+          "branch_coverage": "55.6",
           "cognitive_complexity": "14",
           "complexity": "21",
-          "coverage": "51.7",
+          "coverage": "61.7",
           "functions": "7",
-          "line_coverage": "57.1",
+          "line_coverage": "64.3",
           "ncloc": "42"
         },
         "backend/leads/updates.py": {
@@ -649,6 +666,16 @@
         }
       },
       "leads_files": {
+        "backend/leads/views/lead_views.py": {
+          "branch_coverage": "66.7",
+          "cognitive_complexity": "168",
+          "complexity": "104",
+          "coverage": "65.8",
+          "duplicated_lines_density": "3.4",
+          "functions": "17",
+          "line_coverage": "65.5",
+          "ncloc": "951"
+        },
         "backend/leads/serializer.py": {
           "branch_coverage": "60.0",
           "cognitive_complexity": "25",
@@ -668,12 +695,12 @@
           "ncloc": "160"
         },
         "backend/common/permissions.py": {
-          "branch_coverage": "38.9",
+          "branch_coverage": "55.6",
           "cognitive_complexity": "14",
           "complexity": "21",
-          "coverage": "51.7",
+          "coverage": "61.7",
           "functions": "7",
-          "line_coverage": "57.1",
+          "line_coverage": "64.3",
           "ncloc": "42"
         },
         "backend/leads/updates.py": {
@@ -739,15 +766,22 @@
             "status": "OK",
             "metricKey": "coverage",
             "comparator": "LT",
-            "errorThreshold": "85",
-            "actualValue": "86.2"
+            "errorThreshold": "0",
+            "actualValue": "76.4"
+          },
+          {
+            "status": "OK",
+            "metricKey": "new_duplicated_lines_density",
+            "comparator": "GT",
+            "errorThreshold": "3",
+            "actualValue": "0.0"
           },
           {
             "status": "OK",
             "metricKey": "duplicated_lines_density",
             "comparator": "GT",
             "errorThreshold": "3",
-            "actualValue": "0.0"
+            "actualValue": "1.6"
           },
           {
             "status": "OK",

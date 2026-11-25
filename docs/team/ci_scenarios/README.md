@@ -2,7 +2,7 @@
 
 Nothing in this folder has been pushed or run on GitHub Actions yet. The patches were created and **verified locally** with the same commands the workflow runs (results in `local_verification.txt`). Whoever executes them on GitHub must record the real run URLs in the table at the end; do not claim a pipeline ran before it did.
 
-Workflow: `.github/workflows/pr-quality-gate.yml` (jobs `unit-coverage`, `sonarqube`, `mutation`, `team-suites`, `merge-gate`, `deploy`).
+Workflow: `.github/workflows/pr-quality-gate.yml` (jobs `unit-coverage`, `sonarqube`, `mutation`, `team-suites` (matrix: api, e2e, security, recovery), `merge-gate`, `deploy`). The upstream workflows are disabled (`.github/workflows-upstream-disabled/README.md`). **Re-verified after the teacher-review fixes on 2026-11-25** (section 5; raw `local_verification_review.txt`); the numbers of sections 1-2 below are updated, the original ones are kept in `local_verification.txt` (before review fixes).
 
 ## 0. One-time GitHub setup (repository owner)
 
@@ -38,7 +38,7 @@ git am docs/team/ci_scenarios/fix_pr/0002-*.patch
 git push
 # wait: all jobs GREEN, merge-gate passes -> merge. Screenshot + run URL.
 ```
-Expected (verified locally 2026-11-25, `local_verification.txt`): after 0001 `7 failed, 248 passed, 2 xfailed`, exit 1; after 0002 `255 passed, 2 xfailed`, coverage 100 % (243 statements, 102 branches), exit 0; mutation gate on the fixed head: mutmut 600/609 = 98.52 % (>= 98), custom operators 17/17, `MUTATION GATE: PASS` (raw: `fix_pr/mutation_evidence/`). The Sonar job was not run on this branch locally. Then update DEF-A1-001 status to Closed with the PR link.
+Expected (re-verified after the review fixes, 2026-11-25, `local_verification_review.txt`, both patches still apply unchanged on the new HEAD): after 0001 `7 failed, 440 passed, 3 xfailed`, exit 1 (coverage itself is 100 %: the red comes from the 7 regression tests); after 0002 `447 passed, 3 xfailed`, coverage 100 % (493 statements, 204 branches), exit 0. Before review fixes (`local_verification.txt`): after 0001 `7 failed, 248 passed, 2 xfailed`; after 0002 `255 passed, 2 xfailed`, 243 statements / 102 branches; mutation gate on the fixed head (before review fixes, old scope): mutmut 600/609 = 98.52 % (>= 98), targeted mutants 17/17, `MUTATION GATE: PASS` (raw: `fix_pr/mutation_evidence/`); not re-run on the new scope (the fix changes 4 statements of `converts()`; the parametric operators adapt to the changed line automatically, the targeted mutant CM-15 is updated by patch 0002). The Sonar job was not run on this branch locally. Then update DEF-A1-001 status to Closed with the PR link.
 
 ## 2. Pull request blocked by the gate
 
@@ -50,7 +50,7 @@ git am docs/team/ci_scenarios/blocked_pr/0001-*.patch
 git push -u origin feat/sample-leads-deletable
 gh pr create --base main --title "Let any member delete sample leads" --body "Expected to be BLOCKED by the quality gate."
 ```
-Expected: `unit-coverage` fails at `--cov-fail-under=100` (the new `if lead.is_sample:` line and branch are not covered: `access.py` drops below 100 %), so `sonarqube` and `mutation` are skipped (they need it) and `merge-gate` fails -> merge blocked, `deploy` never runs. Leave the PR open (or close it unmerged) as the evidence of a blocked PR. Verified locally: coverage 99.42 % (`access.py` 92.31 %, line 42 and its branch missed), "FAIL Required test coverage of 100% not reached", exit 1; see `local_verification.txt`.
+Expected: `unit-coverage` fails at `--cov-fail-under=100` (the new `if lead.is_sample:` line and branch are not covered: `access.py` drops below 100 %), so `sonarqube` and `mutation` are skipped (they need it) and `merge-gate` fails -> merge blocked, `deploy` never runs. Leave the PR open (or close it unmerged) as the evidence of a blocked PR. Re-verified after the review fixes (larger scope): coverage **99.71 %** (`access.py` 92.31 %, line 42 and its branch missed; 491 statements, 204 branches), "FAIL Required test coverage of 100% not reached", `433 passed, 7 xfailed`, exit 1 (`local_verification_review.txt`). Before review fixes: 99.42 % (`local_verification.txt`). The patch did not need regenerating: an untested rule still trips `--cov-fail-under=100`.
 
 ## 3. Record of real runs (fill in after executing on GitHub)
 
@@ -84,3 +84,10 @@ CI_PROJECT=sqe-ci-dry CI_COMPOSE_FILES="docker-compose.yml docker-compose.overri
 ```
 
 Limits of this evidence: it ran on Windows + Docker Desktop with host Python 3.14.7, not on an `ubuntu-24.04` runner with Python 3.12; the health timeout was raised from 420 s to 600 s after the dry run (the fresh-database start took 259 s here). **The job has not run on GitHub yet (PENDING, H3).**
+
+## 5. Review fixes (2026-11-25): all test families on each PR
+
+* `team-suites` is a **matrix** over `api`, `e2e`, `security`, `recovery` (`scripts/team/ci_<suite>.sh`), each on its own runner with its own compose project, in parallel with `sonarqube` and `mutation`; `run_team_ci_suites.sh <suite>` first checks the explicit REQUIRED list and fails if a script is missing, an unknown suite is named or nothing ran (negative checks: `review_dryrun/run_team_ci_suites_negative.txt`).
+* Local dry runs from a clean worktree under distinct projects `sqe-ci-*-dry` (ports remapped by an uncommitted override, `CI_TEARDOWN=1`, developer stack untouched): recovery exit 0 in 36 s; security 14 passed, exit 0 in 534 s; e2e 23 passed, exit 0 in 1 039 s (logs in `review_dryrun/`). Two script defects found by the first security attempts and fixed (native curl and `-o /dev/null` under `MSYS_NO_PATHCONV`; teardown run from the wrong directory) - details in `docs/team/results/area1_review_fixes.md` (F5).
+* Sonar: images pinned by digest, `check_scope_metrics.py` as explicit metric gate (coverage floor 76 from the 76.4 % measured after the scope extension).
+* Measured local durations for job sizing: unit job ~2 min of tests; mutation ~11.5 min mutmut + ~7 min operators + ~5 min targeted (mutation job timeout raised to 120 min for the slower 4-core runner); e2e and security dominated by image build + fresh-DB migrations (~4 min) plus 13-14 min (e2e) / 3.3 min (security) of tests; all within the 60-min matrix job timeout.

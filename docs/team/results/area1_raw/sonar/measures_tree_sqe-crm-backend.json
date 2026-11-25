@@ -946,7 +946,7 @@
       "measures": [
         {
           "metric": "branch_coverage",
-          "value": "22.9",
+          "value": "66.7",
           "bestValue": false
         },
         {
@@ -960,7 +960,7 @@
         },
         {
           "metric": "coverage",
-          "value": "34.2",
+          "value": "65.8",
           "bestValue": false
         },
         {
@@ -974,7 +974,7 @@
         },
         {
           "metric": "line_coverage",
-          "value": "38.3",
+          "value": "65.5",
           "bestValue": false
         },
         {
@@ -1161,7 +1161,7 @@
       "measures": [
         {
           "metric": "branch_coverage",
-          "value": "12.9",
+          "value": "15.7",
           "bestValue": false
         },
         {
@@ -1175,7 +1175,7 @@
         },
         {
           "metric": "coverage",
-          "value": "74.4",
+          "value": "74.7",
           "bestValue": false
         },
         {
@@ -2773,7 +2773,7 @@
       "measures": [
         {
           "metric": "branch_coverage",
-          "value": "58.3",
+          "value": "62.5",
           "bestValue": false
         },
         {
@@ -2787,7 +2787,7 @@
         },
         {
           "metric": "coverage",
-          "value": "69.8",
+          "value": "71.2",
           "bestValue": false
         },
         {
@@ -2796,7 +2796,7 @@
         },
         {
           "metric": "line_coverage",
-          "value": "72.2",
+          "value": "73.0",
           "bestValue": false
         },
         {
@@ -3038,7 +3038,7 @@
         },
         {
           "metric": "coverage",
-          "value": "52.5",
+          "value": "55.6",
           "bestValue": false
         },
         {
@@ -3047,7 +3047,7 @@
         },
         {
           "metric": "line_coverage",
-          "value": "55.9",
+          "value": "59.1",
           "bestValue": false
         },
         {
@@ -3275,7 +3275,7 @@
       "measures": [
         {
           "metric": "branch_coverage",
-          "value": "25.9",
+          "value": "29.3",
           "bestValue": false
         },
         {
@@ -3289,7 +3289,7 @@
         },
         {
           "metric": "coverage",
-          "value": "45.6",
+          "value": "47.2",
           "bestValue": false
         },
         {
@@ -3298,7 +3298,7 @@
         },
         {
           "metric": "line_coverage",
-          "value": "54.0",
+          "value": "54.7",
           "bestValue": false
         },
         {
@@ -4134,7 +4134,7 @@
         },
         {
           "metric": "coverage",
-          "value": "71.4",
+          "value": "72.4",
           "bestValue": false
         },
         {
@@ -4143,7 +4143,7 @@
         },
         {
           "metric": "line_coverage",
-          "value": "75.6",
+          "value": "76.9",
           "bestValue": false
         },
         {
@@ -4407,7 +4407,7 @@
       "measures": [
         {
           "metric": "branch_coverage",
-          "value": "7.7",
+          "value": "23.1",
           "bestValue": false
         },
         {
@@ -4421,7 +4421,7 @@
         },
         {
           "metric": "coverage",
-          "value": "31.2",
+          "value": "45.4",
           "bestValue": false
         },
         {
@@ -4430,7 +4430,7 @@
         },
         {
           "metric": "line_coverage",
-          "value": "36.5",
+          "value": "50.4",
           "bestValue": false
         },
         {
@@ -4786,7 +4786,7 @@
       "measures": [
         {
           "metric": "branch_coverage",
-          "value": "22.5",
+          "value": "30.0",
           "bestValue": false
         },
         {
@@ -4800,7 +4800,7 @@
         },
         {
           "metric": "coverage",
-          "value": "37.8",
+          "value": "45.2",
           "bestValue": false
         },
         {
@@ -4809,7 +4809,7 @@
         },
         {
           "metric": "line_coverage",
-          "value": "41.9",
+          "value": "49.3",
           "bestValue": false
         },
         {
@@ -4827,7 +4827,7 @@
       "measures": [
         {
           "metric": "branch_coverage",
-          "value": "40.0",
+          "value": "43.3",
           "bestValue": false
         },
         {
@@ -4841,7 +4841,7 @@
         },
         {
           "metric": "coverage",
-          "value": "54.4",
+          "value": "60.0",
           "bestValue": false
         },
         {
@@ -4850,7 +4850,7 @@
         },
         {
           "metric": "line_coverage",
-          "value": "61.7",
+          "value": "68.3",
           "bestValue": false
         },
         {
@@ -5032,7 +5032,7 @@
       "measures": [
         {
           "metric": "branch_coverage",
-          "value": "54.5",
+          "value": "59.1",
           "bestValue": false
         },
         {
@@ -5046,7 +5046,7 @@
         },
         {
           "metric": "coverage",
-          "value": "56.5",
+          "value": "58.8",
           "bestValue": false
         },
         {
@@ -5055,7 +5055,7 @@
         },
         {
           "metric": "line_coverage",
-          "value": "57.1",
+          "value": "58.7",
           "bestValue": false
         },
         {
@@ -6195,7 +6195,7 @@
       "measures": [
         {
           "metric": "branch_coverage",
-          "value": "38.9",
+          "value": "55.6",
           "bestValue": false
         },
         {
@@ -6209,7 +6209,7 @@
         },
         {
           "metric": "coverage",
-          "value": "51.7",
+          "value": "61.7",
           "bestValue": false
         },
         {
@@ -6218,7 +6218,7 @@
         },
         {
           "metric": "line_coverage",
-          "value": "57.1",
+          "value": "64.3",
           "bestValue": false
         },
         {
@@ -6373,7 +6373,7 @@
         },
         {
           "metric": "coverage",
-          "value": "36.5",
+          "value": "38.8",
           "bestValue": false
         },
         {
@@ -6382,7 +6382,7 @@
         },
         {
           "metric": "line_coverage",
-          "value": "42.0",
+          "value": "44.9",
           "bestValue": false
         },
         {
@@ -6733,7 +6733,7 @@
       "measures": [
         {
           "metric": "branch_coverage",
-          "value": "0.0",
+          "value": "11.1",
           "bestValue": false
         },
         {
@@ -6747,7 +6747,7 @@
         },
         {
           "metric": "coverage",
-          "value": "26.2",
+          "value": "38.5",
           "bestValue": false
         },
         {
@@ -6756,7 +6756,7 @@
         },
         {
           "metric": "line_coverage",
-          "value": "36.2",
+          "value": "48.9",
           "bestValue": false
         },
         {
@@ -7937,7 +7937,7 @@
       "measures": [
         {
           "metric": "branch_coverage",
-          "value": "25.0",
+          "value": "31.3",
           "bestValue": false
         },
         {
@@ -7951,7 +7951,7 @@
         },
         {
           "metric": "coverage",
-          "value": "44.1",
+          "value": "45.6",
           "bestValue": false
         },
         {
@@ -7992,7 +7992,7 @@
         },
         {
           "metric": "coverage",
-          "value": "36.2",
+          "value": "42.6",
           "bestValue": false
         },
         {
@@ -8001,7 +8001,7 @@
         },
         {
           "metric": "line_coverage",
-          "value": "39.5",
+          "value": "46.5",
           "bestValue": false
         },
         {
@@ -8142,7 +8142,7 @@
       "measures": [
         {
           "metric": "branch_coverage",
-          "value": "50.0",
+          "value": "60.0",
           "bestValue": false
         },
         {
@@ -8156,7 +8156,7 @@
         },
         {
           "metric": "coverage",
-          "value": "81.0",
+          "value": "84.5",
           "bestValue": false
         },
         {
@@ -8165,7 +8165,7 @@
         },
         {
           "metric": "line_coverage",
-          "value": "87.5",
+          "value": "89.6",
           "bestValue": false
         },
         {
@@ -11696,8 +11696,8 @@
         },
         {
           "metric": "coverage",
-          "value": "94.9",
-          "bestValue": false
+          "value": "100.0",
+          "bestValue": true
         },
         {
           "metric": "functions",
@@ -11705,8 +11705,8 @@
         },
         {
           "metric": "line_coverage",
-          "value": "94.9",
-          "bestValue": false
+          "value": "100.0",
+          "bestValue": true
         },
         {
           "metric": "ncloc",

@@ -1,0 +1,6 @@
+== unknown suite
+::error::unknown suite 'nosuch' (required: api e2e security recovery)
+exit=1
+== required script missing (ci_e2e.sh moved away)
+::error::required CI suite script(s) missing: scripts/team/ci_e2e.sh
+exit=1

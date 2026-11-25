@@ -1,13 +1,13 @@
 {
- "total": 51,
+ "total": 73,
  "p": 1,
  "ps": 500,
  "paging": {
   "pageIndex": 1,
   "pageSize": 500,
-  "total": 51
+  "total": 73
  },
- "effortTotal": 590,
+ "effortTotal": 1010,
  "issues": [
   {
    "key": "736ad05a-6540-4adb-9216-38bdd5d1243b",
@@ -3682,6 +3682,2403 @@
    "fromSonarQubeUpdate": false,
    "internalTags": [],
    "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "c279043a-27c3-4e14-95ec-26d2ed8362c9",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 70,
+   "hash": "179cc874a7959d4059532a69a4fc3994",
+   "textRange": {
+    "startLine": 70,
+    "endLine": 70,
+    "startOffset": 4,
+    "endOffset": 27
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 89,
+        "endLine": 89,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 2 to the 0 allowed.",
+   "effort": "7min",
+   "debt": "7min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "6ad11a3e-8174-4cf2-b5b8-5f088f1cd66f",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 88,
+   "hash": "6ae596f053415428eefd779077a139a1",
+   "textRange": {
+    "startLine": 88,
+    "endLine": 88,
+    "startOffset": 8,
+    "endOffset": 15
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 2 which is greater than 1 authorized.",
+   "effort": "11min",
+   "debt": "11min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "07305405-3750-46df-a703-b41a597ff53e",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 98,
+   "hash": "7bd5b19774fd274f4e746b4392d9d813",
+   "textRange": {
+    "startLine": 98,
+    "endLine": 98,
+    "startOffset": 4,
+    "endOffset": 23
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 4 which is greater than 1 authorized.",
+   "effort": "13min",
+   "debt": "13min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "2da899f0-7d30-4630-8f43-0c2d52297730",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 98,
+   "hash": "7bd5b19774fd274f4e746b4392d9d813",
+   "textRange": {
+    "startLine": 98,
+    "endLine": 98,
+    "startOffset": 4,
+    "endOffset": 23
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 107,
+        "endLine": 107,
+        "startOffset": 42,
+        "endOffset": 44
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 108,
+        "endLine": 108,
+        "startOffset": 4,
+        "endOffset": 7
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 111,
+        "endLine": 111,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 3 to the 0 allowed.",
+   "effort": "8min",
+   "debt": "8min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "3fd92649-9b26-4f74-974f-eec7fc6b9ff6",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 119,
+   "hash": "d864237cf817613a53a91f96ccf11096",
+   "textRange": {
+    "startLine": 119,
+    "endLine": 119,
+    "startOffset": 4,
+    "endOffset": 22
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 18 which is greater than 1 authorized.",
+   "effort": "27min",
+   "debt": "27min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "97686e58-2a7b-4c4e-bf6e-8104ab019226",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 119,
+   "hash": "d864237cf817613a53a91f96ccf11096",
+   "textRange": {
+    "startLine": 119,
+    "endLine": 119,
+    "startOffset": 4,
+    "endOffset": 22
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 133,
+        "endLine": 133,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 138,
+        "endLine": 138,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 140,
+        "endLine": 140,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 143,
+        "endLine": 143,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 152,
+        "endLine": 152,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 155,
+        "endLine": 155,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 157,
+        "endLine": 157,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 159,
+        "endLine": 159,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 161,
+        "endLine": 161,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 163,
+        "endLine": 163,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 172,
+        "endLine": 172,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 175,
+        "endLine": 175,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 178,
+        "endLine": 178,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 181,
+        "endLine": 181,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 186,
+        "endLine": 186,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 189,
+        "endLine": 189,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 191,
+        "endLine": 191,
+        "startOffset": 4,
+        "endOffset": 6
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 193,
+        "endLine": 193,
+        "startOffset": 4,
+        "endOffset": 8
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 18 to the 0 allowed.",
+   "effort": "23min",
+   "debt": "23min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "7befa561-f06d-465b-8d06-d470c120e63c",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 262,
+   "hash": "bd89ee031f9916390b84d67e2ba0df7c",
+   "textRange": {
+    "startLine": 262,
+    "endLine": 262,
+    "startOffset": 8,
+    "endOffset": 20
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 3 which is greater than 1 authorized.",
+   "effort": "12min",
+   "debt": "12min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "9d484283-b06f-4794-b579-5c9d0a5ccf57",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 262,
+   "hash": "bd89ee031f9916390b84d67e2ba0df7c",
+   "textRange": {
+    "startLine": 262,
+    "endLine": 262,
+    "startOffset": 8,
+    "endOffset": 20
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 266,
+        "endLine": 266,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 269,
+        "endLine": 269,
+        "startOffset": 20,
+        "endOffset": 22
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 2 to the 0 allowed.",
+   "effort": "7min",
+   "debt": "7min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "720df97c-be25-49be-abb2-1e721e9bf695",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 416,
+   "hash": "e93f550418fc90f11aaded1fb33ab5a8",
+   "textRange": {
+    "startLine": 416,
+    "endLine": 416,
+    "startOffset": 8,
+    "endOffset": 12
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 18 which is greater than 1 authorized.",
+   "effort": "27min",
+   "debt": "27min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "80bb05ce-62f2-446b-9672-8435f7ef7b0b",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 416,
+   "hash": "e93f550418fc90f11aaded1fb33ab5a8",
+   "textRange": {
+    "startLine": 416,
+    "endLine": 416,
+    "startOffset": 8,
+    "endOffset": 12
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 420,
+        "endLine": 420,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 422,
+        "endLine": 422,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 425,
+        "endLine": 425,
+        "startOffset": 16,
+        "endOffset": 22
+       },
+       "msg": "+3 (incl 2 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 428,
+        "endLine": 428,
+        "startOffset": 35,
+        "endOffset": 37
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 430,
+        "endLine": 430,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 442,
+        "endLine": 442,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 444,
+        "endLine": 444,
+        "startOffset": 16,
+        "endOffset": 18
+       },
+       "msg": "+3 (incl 2 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 455,
+        "endLine": 455,
+        "startOffset": 12,
+        "endOffset": 18
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 456,
+        "endLine": 456,
+        "startOffset": 16,
+        "endOffset": 18
+       },
+       "msg": "+3 (incl 2 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 475,
+        "endLine": 475,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 483,
+        "endLine": 483,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 490,
+        "endLine": 490,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 494,
+        "endLine": 494,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 502,
+        "endLine": 502,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 506,
+        "endLine": 506,
+        "startOffset": 16,
+        "endOffset": 18
+       },
+       "msg": "+3 (incl 2 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 513,
+        "endLine": 513,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 524,
+        "endLine": 524,
+        "startOffset": 16,
+        "endOffset": 18
+       },
+       "msg": "+3 (incl 2 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 540,
+        "endLine": 540,
+        "startOffset": 54,
+        "endOffset": 56
+       },
+       "msg": "+3 (incl 2 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 541,
+        "endLine": 541,
+        "startOffset": 62,
+        "endOffset": 64
+       },
+       "msg": "+3 (incl 2 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 43 to the 0 allowed.",
+   "effort": "48min",
+   "debt": "48min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "173bb76d-3ba7-436e-8198-4022218332e3",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 563,
+   "hash": "1478d0eb01c9f5b157440c116bfec636",
+   "textRange": {
+    "startLine": 563,
+    "endLine": 563,
+    "startOffset": 8,
+    "endOffset": 18
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 572,
+        "endLine": 572,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 577,
+        "endLine": 577,
+        "startOffset": 8,
+        "endOffset": 12
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 2 to the 0 allowed.",
+   "effort": "7min",
+   "debt": "7min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "70e1158a-692e-49ff-a9a3-a55ae0c9e886",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 563,
+   "hash": "1478d0eb01c9f5b157440c116bfec636",
+   "textRange": {
+    "startLine": 563,
+    "endLine": 563,
+    "startOffset": 8,
+    "endOffset": 18
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 2 which is greater than 1 authorized.",
+   "effort": "11min",
+   "debt": "11min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "122869ed-fab4-4f81-956a-beb0e32965c3",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 581,
+   "hash": "5b73d1f4e807d000b997a9971ecfac8a",
+   "textRange": {
+    "startLine": 581,
+    "endLine": 581,
+    "startOffset": 8,
+    "endOffset": 24
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 6 which is greater than 1 authorized.",
+   "effort": "15min",
+   "debt": "15min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "a5c1382f-2eea-4f53-b3fb-18c00b6abf66",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 581,
+   "hash": "5b73d1f4e807d000b997a9971ecfac8a",
+   "textRange": {
+    "startLine": 581,
+    "endLine": 581,
+    "startOffset": 8,
+    "endOffset": 24
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 592,
+        "endLine": 592,
+        "startOffset": 8,
+        "endOffset": 11
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 598,
+        "endLine": 598,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 604,
+        "endLine": 604,
+        "startOffset": 8,
+        "endOffset": 12
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 620,
+        "endLine": 620,
+        "startOffset": 16,
+        "endOffset": 18
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 623,
+        "endLine": 623,
+        "startOffset": 8,
+        "endOffset": 12
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 636,
+        "endLine": 636,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 640,
+        "endLine": 640,
+        "startOffset": 8,
+        "endOffset": 12
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 679,
+        "endLine": 679,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 9 to the 0 allowed.",
+   "effort": "14min",
+   "debt": "14min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "102290a0-7800-425e-a5f8-981a037369c8",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 760,
+   "hash": "ac9898d5f1b7414b420a4d9bae57cabe",
+   "textRange": {
+    "startLine": 760,
+    "endLine": 760,
+    "startOffset": 8,
+    "endOffset": 12
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 3 which is greater than 1 authorized.",
+   "effort": "12min",
+   "debt": "12min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "32a34c0d-1177-4f7a-9e46-53faaa0634bd",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 760,
+   "hash": "ac9898d5f1b7414b420a4d9bae57cabe",
+   "textRange": {
+    "startLine": 760,
+    "endLine": 760,
+    "startOffset": 8,
+    "endOffset": 12
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 769,
+        "endLine": 769,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 785,
+        "endLine": 785,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 2 to the 0 allowed.",
+   "effort": "7min",
+   "debt": "7min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "24571bb9-ad32-4cb6-a787-1dd7e85fb8c2",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 836,
+   "hash": "f836b5c9af52d0b36bb6810cb42cd465",
+   "textRange": {
+    "startLine": 836,
+    "endLine": 836,
+    "startOffset": 8,
+    "endOffset": 11
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 18 which is greater than 1 authorized.",
+   "effort": "27min",
+   "debt": "27min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "6380145c-d14b-4762-a97e-89351b6bafd8",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 836,
+   "hash": "f836b5c9af52d0b36bb6810cb42cd465",
+   "textRange": {
+    "startLine": 836,
+    "endLine": 836,
+    "startOffset": 8,
+    "endOffset": 11
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 851,
+        "endLine": 851,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 853,
+        "endLine": 853,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 855,
+        "endLine": 855,
+        "startOffset": 16,
+        "endOffset": 18
+       },
+       "msg": "+3 (incl 2 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 858,
+        "endLine": 858,
+        "startOffset": 20,
+        "endOffset": 26
+       },
+       "msg": "+4 (incl 3 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 862,
+        "endLine": 862,
+        "startOffset": 31,
+        "endOffset": 33
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 864,
+        "endLine": 864,
+        "startOffset": 57,
+        "endOffset": 59
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 866,
+        "endLine": 866,
+        "startOffset": 16,
+        "endOffset": 18
+       },
+       "msg": "+3 (incl 2 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 880,
+        "endLine": 880,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 882,
+        "endLine": 882,
+        "startOffset": 16,
+        "endOffset": 18
+       },
+       "msg": "+3 (incl 2 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 886,
+        "endLine": 886,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 892,
+        "endLine": 892,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 902,
+        "endLine": 902,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 915,
+        "endLine": 915,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 923,
+        "endLine": 923,
+        "startOffset": 16,
+        "endOffset": 18
+       },
+       "msg": "+3 (incl 2 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 930,
+        "endLine": 930,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 941,
+        "endLine": 941,
+        "startOffset": 16,
+        "endOffset": 18
+       },
+       "msg": "+3 (incl 2 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 957,
+        "endLine": 957,
+        "startOffset": 54,
+        "endOffset": 56
+       },
+       "msg": "+3 (incl 2 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 958,
+        "endLine": 958,
+        "startOffset": 62,
+        "endOffset": 64
+       },
+       "msg": "+3 (incl 2 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 42 to the 0 allowed.",
+   "effort": "47min",
+   "debt": "47min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "280496c8-35af-4dfa-8b13-55d57475a62f",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 994,
+   "hash": "ad4e3da369bffe774560468d0d615de2",
+   "textRange": {
+    "startLine": 994,
+    "endLine": 994,
+    "startOffset": 8,
+    "endOffset": 13
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1004,
+        "endLine": 1004,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1006,
+        "endLine": 1006,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1025,
+        "endLine": 1025,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1046,
+        "endLine": 1046,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1052,
+        "endLine": 1052,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1052,
+        "endLine": 1052,
+        "startOffset": 26,
+        "endOffset": 28
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1066,
+        "endLine": 1066,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1068,
+        "endLine": 1068,
+        "startOffset": 16,
+        "endOffset": 18
+       },
+       "msg": "+3 (incl 2 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1071,
+        "endLine": 1071,
+        "startOffset": 20,
+        "endOffset": 26
+       },
+       "msg": "+4 (incl 3 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1075,
+        "endLine": 1075,
+        "startOffset": 31,
+        "endOffset": 33
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1077,
+        "endLine": 1077,
+        "startOffset": 57,
+        "endOffset": 59
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1079,
+        "endLine": 1079,
+        "startOffset": 16,
+        "endOffset": 18
+       },
+       "msg": "+3 (incl 2 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1091,
+        "endLine": 1091,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1095,
+        "endLine": 1095,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1097,
+        "endLine": 1097,
+        "startOffset": 16,
+        "endOffset": 18
+       },
+       "msg": "+3 (incl 2 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1103,
+        "endLine": 1103,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1108,
+        "endLine": 1108,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1110,
+        "endLine": 1110,
+        "startOffset": 16,
+        "endOffset": 18
+       },
+       "msg": "+3 (incl 2 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1118,
+        "endLine": 1118,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1129,
+        "endLine": 1129,
+        "startOffset": 12,
+        "endOffset": 14
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1144,
+        "endLine": 1144,
+        "startOffset": 50,
+        "endOffset": 52
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1145,
+        "endLine": 1145,
+        "startOffset": 58,
+        "endOffset": 60
+       },
+       "msg": "+2 (incl 1 for nesting)",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 44 to the 0 allowed.",
+   "effort": "49min",
+   "debt": "49min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "ce8e717b-b1ff-4eb5-81e7-b224a392ad5a",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 994,
+   "hash": "ad4e3da369bffe774560468d0d615de2",
+   "textRange": {
+    "startLine": 994,
+    "endLine": 994,
+    "startOffset": 8,
+    "endOffset": 13
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 22 which is greater than 1 authorized.",
+   "effort": "31min",
+   "debt": "31min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "67b0a2fc-06c7-4875-b833-eb7319dcb938",
+   "rule": "python:FunctionComplexity",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 1168,
+   "hash": "449a1af0bccfce7dfc3ef2f15fbe0595",
+   "textRange": {
+    "startLine": 1168,
+    "endLine": 1168,
+    "startOffset": 8,
+    "endOffset": 14
+   },
+   "flows": [],
+   "status": "OPEN",
+   "message": "Function has a complexity of 2 which is greater than 1 authorized.",
+   "effort": "11min",
+   "debt": "11min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "f2e9bec4-530e-4261-ac7c-497fad252d05",
+   "rule": "python:S3776",
+   "severity": "CRITICAL",
+   "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "project": "area1-cc-probe",
+   "line": 1168,
+   "hash": "449a1af0bccfce7dfc3ef2f15fbe0595",
+   "textRange": {
+    "startLine": 1168,
+    "endLine": 1168,
+    "startOffset": 8,
+    "endOffset": 14
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "area1-cc-probe:backend/leads/views/lead_views.py",
+       "textRange": {
+        "startLine": 1173,
+        "endLine": 1173,
+        "startOffset": 8,
+        "endOffset": 10
+       },
+       "msg": "+1",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this function to reduce its Cognitive Complexity from 1 to the 0 allowed.",
+   "effort": "6min",
+   "debt": "6min",
+   "tags": [
+    "brain-overload"
+   ],
+   "creationDate": "2026-11-24T16:09:33+0000",
+   "updateDate": "2026-11-24T23:19:56+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "FOCUSED",
+   "cleanCodeAttributeCategory": "ADAPTABLE",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "HIGH"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
   }
  ],
  "components": [
@@ -3739,6 +6136,14 @@
    "name": "services.py",
    "longName": "backend/leads/services.py",
    "path": "backend/leads/services.py"
+  },
+  {
+   "key": "area1-cc-probe:backend/leads/views/lead_views.py",
+   "enabled": true,
+   "qualifier": "FIL",
+   "name": "lead_views.py",
+   "longName": "backend/leads/views/lead_views.py",
+   "path": "backend/leads/views/lead_views.py"
   }
  ],
  "facets": []
