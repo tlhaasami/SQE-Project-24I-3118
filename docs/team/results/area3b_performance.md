@@ -1,7 +1,9 @@
 # Area 3b - Performance and recovery (Leads W1: `POST /api/leads/`)
 
 All numbers below are copied from raw files produced by the scripts; nothing is estimated.
-Reproduce: `bash scripts/team/run_perf.sh` and `bash scripts/team/run_recovery.sh` (raw output in `docs/team/results/area3b_raw/perf/` and `.../recovery/`).
+Reproduce: `bash scripts/team/run_perf.sh` (set `PERF_OUT=.../area3b_raw/perf_rerun` for the re-run) and `bash scripts/team/run_recovery.sh`.
+
+**Two run sets exist.** Run set 1 (`area3b_raw/perf/`, 2026-11-25 00:26-00:36) was taken while other jobs of this project (mutation testing, CI container, other agents' tests) were loading the CPU; it is kept unchanged and labelled **run set 1 (contended, superseded)**. **Run set 2** (`area3b_raw/perf_rerun/`, 2026-11-25 05:10-05:18) is the re-run on a quiet machine and is the result used for the verdict. Why: `area3b_perf_rerun_note.md`. The limits in `area3b_perf_targets.md` were not changed.
 
 ## 1. Operation and targets (set before testing)
 
@@ -20,9 +22,9 @@ Expected 400 duplicate-e-mail rejections (BR-04) are counted separately and are 
 * **Shape:** `ramping-vus` 0 -> N over 10 s, then N held for **70 s**. Every request is tagged `phase=ramp|steady` by its start time; p95, requests/s and failure % are computed **only for the steady window** (sub-metrics `http_req_duration{phase:steady}`, `http_reqs{phase:steady}`, `unexpected_failures{phase:steady}`; requests/s = steady requests / 70 s). The steady p95 was re-computed independently from the per-request raw points (`--out json`) by `tests/team/perf/perf_report.py`; it matches k6 to 0.1 ms for all four runs.
 * **Isolation:** compose project `area3b` (`tests/team/perf/docker-compose.area3b.yml`): same backend image `repo-backend:latest` (sha256:78d56c1d...), same code (bind mount), same `.env.docker`, own Postgres 16 + Redis, API :18000. k6 runs on the same Docker network and calls `http://backend:8000`. The shared team stack never received load and its data was never touched.
 * **Same starting data:** before each run `tests/team/perf/cleanup_perf_leads.py` deletes all `perf.*` leads; every run started with exactly the 3 seed leads (`leads_total_before: 3, area3b_leads_before: 0` for all four runs, `run_perf_console.txt`). After each run the number of leads created matched k6's count of 200 responses (e.g. wl5_runB: 782 iterations, 782 `perf.*` rows found and deleted), so every 200 corresponds to exactly one stored lead and nothing was lost or duplicated.
-* **Order:** interleaved wl1_runA, wl5_runA, wl1_runB, wl5_runB (2026-11-25 00:26-00:36 +0500) so slow drift of the host affects both workloads alike.
+* **Order:** interleaved wl1_runA, wl5_runA, wl1_runB, wl5_runB, in both run sets (set 1: 00:26-00:36 +0500; set 2: 05:10-05:18 +0500), so slow drift of the host affects both workloads alike. In set 2 nothing else heavy was started by this project during the four runs.
 
-### Environment (`area3b_raw/perf/environment.txt`)
+### Environment (`area3b_raw/perf/environment.txt`; run set 2 is identical: same host, Docker, image sha256:78d56c1d, k6 1.4.2, Python 3.12.16 / Django 6.1.2, see `area3b_raw/perf_rerun/environment.txt`)
 
 | Item | Value |
 |---|---|
@@ -32,9 +34,46 @@ Expected 400 duplicate-e-mail rejections (BR-04) are counted separately and are 
 | k6 | v1.4.2 (go1.25.3, linux/amd64) |
 | DB state | 1 org, 3 users, 3 seed leads, 0 `perf.*` leads at the start of every run |
 
-**Shared-machine caveat (honest):** the host was not quiet. `docker stats` snapshots taken right before each run (`<run>_docker_stats_before.txt`) show other workstreams' containers busy on the same CPU: a mutation-testing container at ~376-396 % CPU (runs A of both workloads and wl1_runB), an unrelated CI container at 28-144 %, and the shared team backend at 86-136 % (other agents' API/browser tests). The isolated stack removes interference in the *database and application process*, but not CPU contention. This is the most likely reason for the run-to-run spread (wl1: p95 441.7 vs 288.4 ms; wl5: 793.2 vs 649.8 ms). Both runs of each workload still met the limits.
+**Run set 1 shared-machine caveat (honest; this is why set 1 is superseded):** the host was not quiet. `docker stats` snapshots taken right before each run (`<run>_docker_stats_before.txt`) show other workstreams' containers busy on the same CPU: a mutation-testing container at ~376-396 % CPU (runs A of both workloads and wl1_runB), an unrelated CI container at 28-144 %, and the shared team backend at 86-136 % (other agents' API/browser tests). The isolated stack removes interference in the *database and application process*, but not CPU contention. This is the most likely reason for the run-to-run spread (wl1: p95 441.7 vs 288.4 ms; wl5: 793.2 vs 649.8 ms). Both runs of each workload still met the limits.
 
-## 3. Results (steady window, raw: `area3b_raw/perf/perf_results.md`, `<run>_summary.json`, `<run>_points.json.gz`)
+## 3. Results
+
+### 3.1 Run set 2 (quiet machine, 2026-11-25 05:10-05:18 +0500) - the result of record
+
+Raw: `area3b_raw/perf_rerun/` (`perf_results.md/json`, `<run>_summary.json`, `<run>_points.json.gz`, `<run>_k6_stdout.txt`, `run_perf_console.txt`, `preflight_quiet_check.txt`, `<run>_host_load_before/during.txt`, `<run>_docker_stats_before/after.txt`, `environment.txt`). Limits from `area3b_perf_targets.md` (unchanged).
+
+| Run | VUs | Steady window | Requests (steady) | Requests/s | **p95 (ms)** | Limit | Median | p99 | Max | **Unexpected failures** | Expected 400 dup. | Meets limits |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| WL-1 run A | 1 | 70 s | 507 | **7.24** | **163.8** | <= 500 | 132.1 | 183.7 | 267.5 | **0 %** (0/507) | 0 | **YES** |
+| WL-1 run B | 1 | 70 s | 497 | **7.10** | **175.4** | <= 500 | 135.6 | 192.0 | 219.2 | **0 %** (0/497) | 0 | **YES** |
+| WL-5 run A | 5 | 70 s | 1346 | **19.23** | **327.8** | <= 1000 | 255.5 | 441.8 | 492.0 | **0 %** (0/1346) | 0 | **YES** |
+| WL-5 run B | 5 | 70 s | 1325 | **18.93** | **328.0** | <= 1000 | 259.4 | 435.8 | 568.0 | **0 %** (0/1325) | 0 | **YES** |
+
+* p95 independently recomputed from the per-request points (`--out json`, linear interpolation, `perf_report.py`) equals the k6 value to 0.1 ms in all four runs, with identical request counts; all steady responses were HTTP 200.
+* **Data integrity:** each run started with 3 seed leads and 0 `perf.*` leads. After each run the `perf.*` rows found and deleted equal the number of successful POSTs: wl1_runA 508 rows = 507 steady + 1 ramp POST; wl1_runB 498 = 497 + 1; wl5_runA 1467 = 1346 + 121; wl5_runB 1439 = 1325 + 114 (`all_phases_requests` is one higher because of the single setup GET). After cleanup the DB was back to 3 leads every time (`run_perf_console.txt`).
+* k6 exit code 0 in all four runs (no threshold crossed).
+
+**Run-to-run variance (A vs B, same build, machine, data):**
+
+| Workload | p95 A / B (ms) | Spread (ms) | Spread (% of mean) | Requests/s A / B | Run set 1 p95 spread (for comparison) |
+|---|---|---|---|---|---|
+| WL-1 | 163.8 / 175.4 | 11.6 | 6.8 % | 7.24 / 7.10 | 153.3 ms (441.7 / 288.4) |
+| WL-5 | 327.8 / 328.0 | 0.2 | 0.1 % | 19.23 / 18.93 | 143.4 ms (793.2 / 649.8) |
+
+**Comparison with the limits:** WL-1 worst p95 175.4 ms = 35 % of the 500 ms limit; WL-5 worst p95 328.0 ms = 33 % of the 1000 ms limit; unexpected failures 0 % of 3 675 steady requests against < 1 %. **Both limits are met in all four runs with a wide margin; the p99 values (max 441.8 ms for WL-5, 192.0 ms for WL-1) are also below the respective p95 limits.**
+
+**Environment note for run set 2 (honest):** the machine was quieter but not empty. Verified by `preflight_quiet_check.txt` and the per-run files:
+* No project container of this work was running: `area1-sonarqube` had already exited; no mutmut, sqe-ci or recov containers existed. The isolated stack `area3b` (db, redis, backend) and k6 were the only workload containers.
+* Running and **not stopped** (not part of this work / not mine to stop): the main team stack `repo-*` (idle: backend 1-8 %, db 0-5 %, redis < 1 %, frontend 0 % in `docker stats`) and the unrelated Supabase local stack `*_qh-erp` (0-5 % each; one 15 % snapshot of `kong` in the pre-flight check). Small but not zero.
+* Host CPU (Win32_Processor LoadPercentage, one sample before and every 15 s during each run): wl1_runA 31 before, 43-56 % during; wl1_runB 44 before, 43-59 % during; wl5_runA 5 before, 65-76 % during; wl5_runB 4 before, 67-80 % during. The WL-1 runs started at 31-44 % host load from non-container host processes (pre-flight top list: `dllhost` ~22 %, `vmmemwsl` ~22 % (the Docker VM itself), Windows Defender `msmpeng` ~9 %, VS Code, browser); this background activity was present for both WL-1 runs and is part of the measurement, and the 15-second PowerShell sampling itself adds a little CPU. The WL-5 rise to 65-80 % is the test load itself (5 VUs + backend + Postgres).
+* I cannot prove zero interference; what can be said is that the CPU-hungry mutation container (~380-400 % in set 1) was absent and that A and B agree to 0.2 ms (WL-5) and 11.6 ms (WL-1), versus 143-153 ms in set 1.
+
+### 3.2 Run set 1 (contended, superseded) - kept unchanged
+
+Raw: `area3b_raw/perf/perf_results.md`, `<run>_summary.json`, `<run>_points.json.gz` (2026-11-25 00:26-00:36 +0500; contention described in the caveat in section 2). **Superseded by run set 2**; shown for transparency only.
+
+
+**Run set 1 (contended, superseded):**
 
 | Run | VUs | Steady window | Requests (steady) | Requests/s | **p95 (ms)** | Limit | Median | p99 | Max | **Unexpected failures** | Expected 400 dup. | Meets limits |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -46,6 +85,17 @@ Expected 400 duplicate-e-mail rejections (BR-04) are counted separately and are 
 All steady-window responses were HTTP 200 (`raw_status_codes`). Ramp-up requests excluded from the table: 0, 1, 45 and 71 respectively.
 
 ## 4. Interpretation against the targets
+
+### 4.1 Run set 2 (quiet machine; the verdict)
+
+* **All four runs meet both limits with a wide margin** (WL-1 p95 164-175 ms vs 500 ms; WL-5 p95 328 ms vs 1000 ms; 0 unexpected failures in 3 675 steady requests; no BR-04 false rejection under 5 concurrent writers).
+* **Repeatability:** A and B agree closely (WL-5 0.2 ms, WL-1 11.6 ms), so the number is a property of the build rather than of luck; the large spread of set 1 (143-153 ms) was caused by CPU contention.
+* **Contention in set 1 was the dominant effect:** on the quiet machine the same build gives roughly half the p95 for WL-1 (164-175 vs 288-442 ms) and for WL-5 (328 vs 650-793 ms) and 1.9-2.3x the throughput (WL-5 19 vs 8-10 req/s; WL-1 7.1-7.2 vs 3.4-4.2). Set 1 under-stated what the system can do; the PASS verdict did not change.
+* **Scaling:** 5x the users gave 2.6x the throughput (7.2 -> 19.1 req/s) and about 1.9x the median (134 -> 257 ms): the single-process development server (`runserver`, GIL) with a new Postgres connection per request (`CONN_MAX_AGE=0`) and RLS `set_config` round-trips queues requests, so throughput scaling is sub-linear; latency stays far inside the limits at this load. Production-grade serving (gunicorn workers, persistent connections) was not measured and is not claimed.
+* **Correctness under load:** DB row counts equal the number of successful creates in all four runs.
+* **Decision for the release criterion "create-lead performance": PASS** on this build and machine (development server, one host, synthetic data). Limits of the claim: one operation (`POST /api/leads/`), 70 s windows, 2 runs per workload, residual host background load as described.
+
+### 4.2 Run set 1 (contended, superseded) - original interpretation, kept for the record
 
 * **All four runs meet both limits.** WL-1 p95 is 288-442 ms (limit 500 ms), WL-5 p95 650-793 ms (limit 1000 ms); 0 unexpected failures in 1 830 steady-window requests, and no duplicate-e-mail rejection (the unique-e-mail design worked).
 * **Margin is thin for WL-1 run A** (441.7 ms, 88 % of the limit) and its p99 (520.9 ms) is already above 500 ms; under a busier host the single-user target could be missed. WL-5 run A's p99 (1032.6 ms) also crosses 1 s. The limits are on p95, so these are observations, not failures, but they mean ~1 % of saves already feel slow under load.
@@ -96,4 +146,4 @@ Raw: `isolated_stack_pytest_output.txt` (`2 passed`), `isolated_stack_recovery_l
 | DEF-A3B-004 | Create not atomic: partial lead after mid-write failure, retry refused | Major | autocommit on non-converting create; relations written after the committed INSERT | one transaction per create; side effects `on_commit` |
 | DEF-A3B-005 | DB outage answered as 403 "Please login again" | Minor | `except Exception` in JWT middleware swallows `OperationalError` | catch only token errors; 503 for DB errors |
 | DEF-A3B-006 | Broker outage: create hangs > 90 s although committed | Major | synchronous `.delay()` after commit, no publish timeout | publish `on_commit` with bounded retry; e-mail best-effort |
-| (observation) | p99 above the p95 limit in WL-1 run A and WL-5 run A; sub-linear scaling | - | dev server, per-request DB connections, shared CPU | measure on gunicorn + persistent connections before release |
+| (observation) | Run set 1 (contended, superseded): p99 above the p95 limit in WL-1 run A and WL-5 run A. Run set 2 (quiet): no p99 above a limit; sub-linear scaling (5x users, 2.6x throughput) | - | dev server, per-request DB connections; set 1 additionally shared CPU | measure on gunicorn + persistent connections before release |

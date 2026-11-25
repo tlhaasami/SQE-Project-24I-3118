@@ -1,0 +1,33 @@
+TEAM_SEED_JSON_BEGIN
+{
+  "org": {
+    "id": "bd196fa0-6651-4f11-83dd-9b52f4d0b791",
+    "name": "SQE Team Org"
+  },
+  "users": {
+    "admin": {
+      "email": "sqe.admin@example.com",
+      "role": "ADMIN",
+      "user_id": "01f5eb3f-7c20-49ff-a0f6-5fe04b658593",
+      "profile_id": "51a0880d-1a36-42bb-a72b-73c65e07339b",
+    },
+    "user": {
+      "email": "sqe.user@example.com",
+      "role": "USER",
+      "user_id": "69ecb84e-b492-4021-8845-519b279d1e14",
+      "profile_id": "447f9156-a2b1-49d5-bddc-92f453da41d9",
+    },
+    "user2": {
+      "email": "sqe.user2@example.com",
+      "role": "USER",
+      "user_id": "3e938b7b-112e-4ae2-83c1-8f0649047d74",
+      "profile_id": "154e884c-7f01-44af-9717-8f6733915abf",
+    }
+  },
+  "leads": {
+    "lead_admin": "a2f00d64-a978-4a43-9bff-25b747c29a70",
+    "lead_user": "9f26e5cc-552c-464a-8649-d73c2269c30f",
+    "lead_user_noemail": "9febc4ef-4313-42d7-9d2d-52d4896384d6"
+  }
+}
+TEAM_SEED_JSON_END

@@ -59,3 +59,7 @@ A1fix,"F5: ci_e2e/ci_security/ci_recovery + lib_ci_stack, REQUIRED list, matrix 
 A1fix,"F4: classify 159 survivors, test_mutation_view_killers.py (37 tests), mutmut review_after (683 s), operators (404 s), targeted 17/17, thresholds 98/99",2026-11-25 04:05,2026-11-25 04:25,20,""
 A1fix,"F3 + Sonar re-scan (pinned images, CC probe: patch 22/44), floor 76; fix/blocked PR re-verification; CI dry runs recovery/security/e2e and two script fixes",2026-11-25 04:25,2026-11-25 05:05,40,"e2e dry run 1039 s; security dry run needed 3 attempts (curl/-o /dev/null under MSYS_NO_PATHCONV; teardown cwd)"
 A1fix,"Docs: area1_review_fixes.md, summary, mutation analysis s.6, CC s.5, Sonar s.6, uncovered justification, scope s.7, ci_scenarios, DEF-A1-001/004, commits",2026-11-25 04:40,2026-11-25 05:10,30,"overlaps the dry runs (written while containers ran)"
+
+A3Bfix,"Perf re-run prep: quiet-machine check (docker ps, host CPU, docker stats), run_perf.sh PERF_OUT + host-load sampling",2026-11-25 05:00,2026-11-25 05:10,10,no project containers were running; area1-sonarqube already exited
+A3Bfix,"Run set 2: 4 k6 runs (wl1 A/B, wl5 A/B), perf_report, DB row-count check",2026-11-25 05:10,2026-11-25 05:18,8,unattended script; 4 x ~90 s runs
+A3Bfix,"Docs: area3b_performance.md, area3b_summary.md (run set 1 labelled superseded), area3b_perf_rerun_note.md, effort rows, commit",2026-11-25 05:18,2026-11-25 05:35,17,

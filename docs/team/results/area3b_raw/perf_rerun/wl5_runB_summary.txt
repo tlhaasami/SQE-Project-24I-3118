@@ -1,0 +1,6 @@
+=== area3b k6 wl5_runB (VUs=5, steady window 70s after 10s ramp) ===
+steady requests: 1325  (ramp excluded: 114)
+p95: 328.0 ms (limit 1000)  median: 259.4 ms  p99: 435.8 ms  max: 568.0 ms
+throughput: 18.93 req/s
+unexpected failures: 0 % (limit < 1 %)  expected 400 duplicate rejections: 0
+meets limits: true

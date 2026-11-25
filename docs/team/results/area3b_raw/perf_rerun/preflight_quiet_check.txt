@@ -1,0 +1,50 @@
+== time 2026-11-25T05:07:47+05:00
+area1-sonarqube Exited (130) 42 minutes ago
+repo-frontend-1 Up 3 hours
+area3b-backend-1 Exited (0) 4 hours ago
+area3b-db-1 Exited (0) 4 hours ago
+area3b-redis-1 Exited (0) 4 hours ago
+repo-db-1 Up 6 hours (healthy)
+repo-backend-1 Up 6 hours
+repo-redis-1 Up 6 hours (healthy)
+supabase_edge_runtime_qh-erp Exited (255) 35 hours ago
+supabase_storage_qh-erp Up 10 hours (healthy)
+supabase_rest_qh-erp Up 10 hours
+supabase_inbucket_qh-erp Up 10 hours (healthy)
+supabase_auth_qh-erp Up 10 hours (healthy)
+supabase_kong_qh-erp Up 10 hours (healthy)
+supabase_db_qh-erp Up 10 hours (healthy)
+== docker stats
+repo-frontend-1 cpu=0.00% mem=797.1MiB / 15.44GiB
+repo-db-1 cpu=5.69% mem=65.12MiB / 15.44GiB
+repo-backend-1 cpu=1.18% mem=372.8MiB / 15.44GiB
+repo-redis-1 cpu=0.82% mem=13.63MiB / 15.44GiB
+supabase_storage_qh-erp cpu=0.02% mem=84.55MiB / 15.44GiB
+supabase_rest_qh-erp cpu=0.12% mem=121.5MiB / 15.44GiB
+supabase_inbucket_qh-erp cpu=0.00% mem=26.37MiB / 15.44GiB
+supabase_auth_qh-erp cpu=0.03% mem=20.54MiB / 15.44GiB
+supabase_kong_qh-erp cpu=15.32% mem=152.4MiB / 15.44GiB
+supabase_db_qh-erp cpu=0.93% mem=351.8MiB / 15.44GiB
+== host CPU samples (Win32_Processor.LoadPercentage, 1 s apart)
+2026-11-25T05:07:49+05:00 6
+2026-11-25T05:07:52+05:00 36
+2026-11-25T05:07:55+05:00 18
+2026-11-25T05:07:58+05:00 2
+2026-11-25T05:08:01+05:00 7
+2026-11-25T05:08:03+05:00 2
+2026-11-25T05:08:06+05:00 1
+2026-11-25T05:08:09+05:00 
+== top host processes by current CPU
+
+InstanceName    pct_of_one_core
+------------    ---------------
+dllhost                    21.6
+vmmemwsl                   21.6
+system                     12.3
+msmpeng                     9.3
+code                        4.6
+spotifylauncher             3.1
+code                        3.1
+docker desktop              1.5
+
+

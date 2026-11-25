@@ -1,0 +1,13 @@
+repo-frontend-1 cpu=0.00% mem=797.1MiB / 15.44GiB
+area3b-backend-1 cpu=8.01% mem=231.6MiB / 15.44GiB
+area3b-db-1 cpu=0.10% mem=37.41MiB / 15.44GiB
+area3b-redis-1 cpu=0.71% mem=5.02MiB / 15.44GiB
+repo-db-1 cpu=0.00% mem=63.77MiB / 15.44GiB
+repo-backend-1 cpu=8.40% mem=372.8MiB / 15.44GiB
+repo-redis-1 cpu=0.88% mem=13.78MiB / 15.44GiB
+supabase_storage_qh-erp cpu=0.00% mem=83.3MiB / 15.44GiB
+supabase_rest_qh-erp cpu=0.10% mem=121.5MiB / 15.44GiB
+supabase_inbucket_qh-erp cpu=0.00% mem=25.72MiB / 15.44GiB
+supabase_auth_qh-erp cpu=4.13% mem=20.7MiB / 15.44GiB
+supabase_kong_qh-erp cpu=0.01% mem=151.7MiB / 15.44GiB
+supabase_db_qh-erp cpu=0.02% mem=351MiB / 15.44GiB

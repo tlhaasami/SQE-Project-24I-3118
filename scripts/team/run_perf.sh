@@ -13,7 +13,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
 export MSYS_NO_PATHCONV=1
-OUT="$ROOT/docs/team/results/area3b_raw/perf"
+OUT="${PERF_OUT:-$ROOT/docs/team/results/area3b_raw/perf}"   # rerun: PERF_OUT=.../area3b_raw/perf_rerun
 mkdir -p "$OUT"
 K6_IMG="${K6_IMG:-grafana/k6:1.4.2}"
 COMPOSE=(docker compose -p area3b -f tests/team/perf/docker-compose.area3b.yml)
@@ -64,6 +64,10 @@ for spec in $RUNS; do
   TOKEN="$(mint_user_token)"
   docker stats --no-stream --format '{{.Name}} cpu={{.CPUPerc}} mem={{.MemUsage}}' > "$OUT/${RUN}_docker_stats_before.txt" 2>&1
   START=$(date -Is)
+  # host load sampling (rerun): CPU % every 15 s while k6 runs
+  ( while true; do echo "$(date -Is) host_cpu_pct=$(powershell -NoProfile -c '(Get-CimInstance Win32_Processor).LoadPercentage' 2>/dev/null | tr -d '')" >> "$OUT/${RUN}_host_load_during.txt"; sleep 15; done ) &
+  SAMPLER=$!
+  echo "$(date -Is) host_cpu_pct=$(powershell -NoProfile -c '(Get-CimInstance Win32_Processor).LoadPercentage' 2>/dev/null | tr -d '')" > "$OUT/${RUN}_host_load_before.txt"
   if [ -n "${K6_BIN:-}" ]; then
     # Fallback when the grafana/k6 image cannot be pulled: the official k6 OSS
     # binary of the same version on the host, against the published port.
@@ -71,11 +75,12 @@ for spec in $RUNS; do
       "$K6_BIN" run --quiet "$ROOT/tests/team/perf/create_lead.js" --out "json=${RUN}_points.json.gz" ) > "$OUT/${RUN}_k6_stdout.txt" 2>&1
   else
     docker run --rm --network area3b_default \
-      -v "$WIN_ROOT/tests/team/perf:/scripts:ro" -v "$WIN_ROOT/docs/team/results/area3b_raw/perf:/out" \
+      -v "$WIN_ROOT/tests/team/perf:/scripts:ro" -v "$(cd "$OUT" && (pwd -W 2>/dev/null || pwd)):/out" \
       -e BASE_URL=http://backend:8000 -e TOKEN="$TOKEN" -e VUS="$VUS" -e RUN_ID="$RUN" -e OUT_DIR=/out \
       "$K6_IMG" run --quiet /scripts/create_lead.js --out "json=/out/${RUN}_points.json.gz" > "$OUT/${RUN}_k6_stdout.txt" 2>&1
   fi
   RC=$?
+  kill $SAMPLER 2>/dev/null; docker stats --no-stream --format '{{.Name}} cpu={{.CPUPerc}} mem={{.MemUsage}}' > "$OUT/${RUN}_docker_stats_after.txt" 2>&1
   log "$RUN k6 exit $RC (99 = a threshold/limit was crossed), $START -> $(date -Is)"
   cat "$OUT/${RUN}_summary.txt" 2>/dev/null | tee -a "$OUT/run_perf_console.txt"
   log "after run (cleanup): $(db_state)"

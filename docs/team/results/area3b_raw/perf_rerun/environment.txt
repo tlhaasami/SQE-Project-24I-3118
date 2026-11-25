@@ -1,0 +1,25 @@
+date: 2026-11-25T05:09:54+05:00
+app git commit: c80066b6bfa74078b4e4e8903ba1535af4075a11  (baseline upstream f63fe8cf)
+host OS: Microsoft Windows 11 Home 10.0.26300
+CPU: 13th Gen Intel(R) Core(TM) i5-13420H | cores 8 | logical 12
+RAM (host bytes): 33970917376
+docker: server 29.7.2 client 29.7.2
+docker VM: NCPU 12 MemTotal 16576557056 Docker Desktop kernel 6.18.33.2-microsoft-standard-WSL2
+k6 image: grafana/k6:1.4.2  k6 v1.4.2+dirty (commit/5b725e8a6a-dirty, go1.25.3, linux/amd64) -> http://backend:8000 on network area3b_default
+backend image: sha256:78d56c1d3f11331747db253621d2c2899aef040311f9189053bfb7b1ec3a4119 created 2026-11-24T17:40:42.967689499Z
+backend runtime: Python 3.12.16 Django 6.1.2
+server: Django runserver (DEBUG=True, CONN_MAX_AGE=0) - documented dev deployment, same as the team stack
+other containers running on the host during the runs:
+repo-frontend-1 (repo-frontend) Up 3 hours
+area3b-backend-1 (repo-backend:latest) Up About a minute
+area3b-db-1 (postgres:16-alpine) Up About a minute (healthy)
+area3b-redis-1 (redis:7-alpine) Up About a minute (healthy)
+repo-db-1 (postgres:16-alpine) Up 6 hours (healthy)
+repo-backend-1 (repo-backend) Up 6 hours
+repo-redis-1 (redis:7-alpine) Up 6 hours (healthy)
+supabase_storage_qh-erp (public.ecr.aws/supabase/storage-api:v1.90.1) Up 10 hours (healthy)
+supabase_rest_qh-erp (public.ecr.aws/supabase/postgrest:v16.5) Up 10 hours
+supabase_inbucket_qh-erp (public.ecr.aws/supabase/mailpit:v1.31.3) Up 10 hours (healthy)
+supabase_auth_qh-erp (public.ecr.aws/supabase/gotrue:v2.197.0) Up 10 hours (healthy)
+supabase_kong_qh-erp (public.ecr.aws/supabase/kong:2.8.1) Up 10 hours (healthy)
+supabase_db_qh-erp (public.ecr.aws/supabase/postgres:17.11.0.018) Up 10 hours (healthy)

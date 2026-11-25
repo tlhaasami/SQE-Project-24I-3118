@@ -61,7 +61,20 @@ Evidence: `area3b_raw/security/access_checks.{md,json}`, `AC-*.png`, `playwright
 
 ## E. Performance: `POST /api/leads/` (k6 1.4.2, isolated stack, 70 s steady window after 10 s ramp)
 
-Targets committed before the runs (`f612b3e`, 2026-11-24 23:22): WL-1 p95 <= 500 ms, WL-5 p95 <= 1000 ms, unexpected failures < 1 % for both.
+Targets committed before the runs (`f612b3e`, 2026-11-24 23:22, unchanged): WL-1 p95 <= 500 ms, WL-5 p95 <= 1000 ms, unexpected failures < 1 % for both.
+
+**Run set 2 (quiet machine, re-run 2026-11-25 05:10-05:18; result of record; raw `area3b_raw/perf_rerun/`):**
+
+| Run | VUs | p95 (ms) | Limit | Requests/s | Unexpected failures | Steady requests | Meets |
+|---|---|---|---|---|---|---|---|
+| WL-1 A | 1 | 163.8 | 500 | 7.24 | 0.00 % | 507 | YES |
+| WL-1 B | 1 | 175.4 | 500 | 7.10 | 0.00 % | 497 | YES |
+| WL-5 A | 5 | 327.8 | 1000 | 19.23 | 0.00 % | 1346 | YES |
+| WL-5 B | 5 | 328.0 | 1000 | 18.93 | 0.00 % | 1325 | YES |
+
+Run-to-run variance (A vs B p95): WL-1 11.6 ms (6.8 %), WL-5 0.2 ms (0.1 %). Worst p95 is 35 % (WL-1) and 33 % (WL-5) of the limit; DB rows created = successful POSTs in all runs; p95 recomputed from raw points matches k6 to 0.1 ms. Environment: Windows 11 Home 10.0.26300, i5-13420H 8C/12T, 32 GB, Docker 29.7.2 (VM 12 CPU / 15.4 GiB), app `4ffbf06`, Django 6.1.2 `runserver`, Postgres 16; same 3 seed leads at the start of every run. Honest note: no mutmut / Sonar / CI container ran; the idle main stack (`repo-*`, backend <= 8 % CPU) and the unrelated `qh-erp` Supabase containers (<= 5 %) were left running; host background load before the WL-1 runs was 31-44 % CPU (Windows, Docker VM, Defender, VS Code, browser), host CPU 65-80 % during WL-5 (the test itself). Why the re-run: `area3b_perf_rerun_note.md`.
+
+**Run set 1 (contended, superseded; raw `area3b_raw/perf/`)** - taken while a mutation-testing container used ~380-400 % CPU and other jobs ran:
 
 | Run | VUs | p95 (ms) | Limit | Requests/s | Unexpected failures | Steady requests | Meets |
 |---|---|---|---|---|---|---|---|
@@ -70,7 +83,7 @@ Targets committed before the runs (`f612b3e`, 2026-11-24 23:22): WL-1 p95 <= 500
 | WL-5 A | 5 | 793.2 | 1000 | 8.41 | 0.00 % | 589 | YES |
 | WL-5 B | 5 | 649.8 | 1000 | 10.16 | 0.00 % | 711 | YES |
 
-Environment: Windows 11 Home 10.0.26300, i5-13420H 8C/12T, 32 GB, Docker 29.7.2 (VM 12 CPU / 15.4 GiB), app `4ffbf06` on Django 6.1.2 `runserver`, Postgres 16; each run started with the same 3 seed leads. Caveat: other workstreams' containers loaded the host CPU during the runs (mutation testing ~380-400 % CPU), which explains the A/B spread; p99 exceeded the p95 limit in WL-1 A (520.9 ms) and WL-5 A (1032.6 ms).
+Set 1 spread A vs B was 153 ms (WL-1) and 143 ms (WL-5) and p99 exceeded the p95 limit in WL-1 A (520.9 ms) and WL-5 A (1032.6 ms); on the quiet machine none of this occurs. The verdict (limits met) is the same in both sets.
 
 ## F. Recovery
 
@@ -100,10 +113,10 @@ Pareto categories: Security configuration (001, 002, 003), Vulnerable dependency
 
 ## H. Evidence files
 
-* Scripts: `scripts/team/run_security.sh`, `scripts/team/run_perf.sh`, `scripts/team/run_recovery.sh`
+* Scripts: `scripts/team/run_security.sh`, `scripts/team/run_perf.sh`, `scripts/team/run_recovery.sh`, `docs/team/results/area3b_perf_rerun_note.md`
 * Tests: `tests/team/security/` (Playwright: `access_matrix.spec.ts`, `session_controls.spec.ts`, `playwright.config.ts`, `global-setup.ts`, `lib.ts`, `zap_summary.py`), `tests/team/perf/` (`create_lead.js`, `docker-compose.area3b.yml`, `cleanup_perf_leads.py`, `perf_report.py`, `recovery/test_recovery_test_double.py`, `isolated/recovery_isolated_stack.py`)
 * Security raw: `area3b_raw/security/` - `access_checks.{md,json}`, `session_controls.{md,json}`, `session_set_cookie_headers.json`, `security_headers.json`, `rls_policies_isolated_db.txt`, `AC-*.png`, `playwright-report/`, `playwright_results.json`, `playwright_console.txt`, `zap_report.{html,json,md}`, `zap_alerts.json.gz`, `zap_alerts_summary.md`, `zap_meta.json`, `zap_urls_seen.json`, `zap_passive_scanners.json`, `zap_container_log.txt`, `run_security_console.txt` (+ `attempt1..3_*` consoles of earlier attempts)
 * Dependency raw: `area3b_raw/deps/` - `backend_requirements_uv_export.txt`, `backend_requirements_runtime_only.txt`, `pip_audit_backend.json`, `pip_audit_backend_stdout.txt`, `pnpm_audit_frontend.json`, `pnpm_audit_frontend_stderr.txt`, `frontend_direct_dependencies.txt`, `tool_versions.txt`
-* Performance raw: `area3b_raw/perf/` - `environment.txt`, `run_perf_console.txt`, `perf_results.{md,json}`, `<run>_summary.{json,txt}`, `<run>_points.json.gz`, `<run>_k6_stdout.txt`, `<run>_docker_stats_before.txt`, `smoke/` (pre-run script check, not a measured run)
+* Performance raw: `area3b_raw/perf/` (run set 1, contended, superseded) and `area3b_raw/perf_rerun/` (run set 2, quiet; additionally `preflight_quiet_check.txt`, `<run>_host_load_before/during.txt`, `<run>_docker_stats_after.txt`) - `environment.txt`, `run_perf_console.txt`, `perf_results.{md,json}`, `<run>_summary.{json,txt}`, `<run>_points.json.gz`, `<run>_k6_stdout.txt`, `<run>_docker_stats_before.txt`, `smoke/` (pre-run script check, not a measured run)
 * Recovery raw: `area3b_raw/recovery/` - `test_double_pytest_output.txt`, `test_double_junit.xml`, `isolated_stack_pytest_output.txt`, `isolated_stack_junit.xml`, `isolated_stack_recovery_log.json`, `isolated_backend_log_tail.txt`, `run_recovery_console.txt`, `attempt1_*`
 * Effort: `docs/team/effort_log.csv` (rows `A3B`)

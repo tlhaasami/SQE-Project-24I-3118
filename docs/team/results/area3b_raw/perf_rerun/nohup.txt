@@ -1,0 +1,54 @@
+[2026-11-25 05:09:42] isolated stack healthy: 200
+[2026-11-25 05:09:54] isolated stack seeded
+[2026-11-25 05:10:01] environment recorded
+[2026-11-25 05:10:01] === wl1_runA (VUs=1) ===
+[2026-11-25 05:10:10] before (cleanup): AREA3B_DB_STATE {"org": "SQE Team Org", "leads_total_before": 3, "area3b_leads_before": 0, "rows_deleted_incl_cascade": 0, "leads_total_after": 3, "area3b_leads_after": 0}
+[2026-11-25 05:11:47] wl1_runA k6 exit 0 (99 = a threshold/limit was crossed), 2026-11-25T05:10:21+05:00 -> 2026-11-25T05:11:47+05:00
+=== area3b k6 wl1_runA (VUs=1, steady window 70s after 10s ramp) ===
+steady requests: 507  (ramp excluded: 1)
+p95: 163.8 ms (limit 500)  median: 132.1 ms  p99: 183.7 ms  max: 267.5 ms
+throughput: 7.24 req/s
+unexpected failures: 0 % (limit < 1 %)  expected 400 duplicate rejections: 0
+meets limits: true
+[2026-11-25 05:11:57] after run (cleanup): AREA3B_DB_STATE {"org": "SQE Team Org", "leads_total_before": 511, "area3b_leads_before": 508, "rows_deleted_incl_cascade": 508, "leads_total_after": 3, "area3b_leads_after": 0}
+[2026-11-25 05:11:58] === wl5_runA (VUs=5) ===
+[2026-11-25 05:12:05] before (cleanup): AREA3B_DB_STATE {"org": "SQE Team Org", "leads_total_before": 3, "area3b_leads_before": 0, "rows_deleted_incl_cascade": 0, "leads_total_after": 3, "area3b_leads_after": 0}
+[2026-11-25 05:13:42] wl5_runA k6 exit 0 (99 = a threshold/limit was crossed), 2026-11-25T05:12:15+05:00 -> 2026-11-25T05:13:42+05:00
+=== area3b k6 wl5_runA (VUs=5, steady window 70s after 10s ramp) ===
+steady requests: 1346  (ramp excluded: 121)
+p95: 327.8 ms (limit 1000)  median: 255.5 ms  p99: 441.8 ms  max: 492.0 ms
+throughput: 19.23 req/s
+unexpected failures: 0 % (limit < 1 %)  expected 400 duplicate rejections: 0
+meets limits: true
+[2026-11-25 05:13:57] after run (cleanup): AREA3B_DB_STATE {"org": "SQE Team Org", "leads_total_before": 1470, "area3b_leads_before": 1467, "rows_deleted_incl_cascade": 1467, "leads_total_after": 3, "area3b_leads_after": 0}
+[2026-11-25 05:13:57] === wl1_runB (VUs=1) ===
+[2026-11-25 05:14:05] before (cleanup): AREA3B_DB_STATE {"org": "SQE Team Org", "leads_total_before": 3, "area3b_leads_before": 0, "rows_deleted_incl_cascade": 0, "leads_total_after": 3, "area3b_leads_after": 0}
+[2026-11-25 05:15:43] wl1_runB k6 exit 0 (99 = a threshold/limit was crossed), 2026-11-25T05:14:16+05:00 -> 2026-11-25T05:15:43+05:00
+=== area3b k6 wl1_runB (VUs=1, steady window 70s after 10s ramp) ===
+steady requests: 497  (ramp excluded: 1)
+p95: 175.4 ms (limit 500)  median: 135.6 ms  p99: 192.0 ms  max: 219.2 ms
+throughput: 7.1 req/s
+unexpected failures: 0 % (limit < 1 %)  expected 400 duplicate rejections: 0
+meets limits: true
+[2026-11-25 05:15:53] after run (cleanup): AREA3B_DB_STATE {"org": "SQE Team Org", "leads_total_before": 501, "area3b_leads_before": 498, "rows_deleted_incl_cascade": 498, "leads_total_after": 3, "area3b_leads_after": 0}
+[2026-11-25 05:15:53] === wl5_runB (VUs=5) ===
+[2026-11-25 05:16:01] before (cleanup): AREA3B_DB_STATE {"org": "SQE Team Org", "leads_total_before": 3, "area3b_leads_before": 0, "rows_deleted_incl_cascade": 0, "leads_total_after": 3, "area3b_leads_after": 0}
+[2026-11-25 05:17:38] wl5_runB k6 exit 0 (99 = a threshold/limit was crossed), 2026-11-25T05:16:12+05:00 -> 2026-11-25T05:17:38+05:00
+=== area3b k6 wl5_runB (VUs=5, steady window 70s after 10s ramp) ===
+steady requests: 1325  (ramp excluded: 114)
+p95: 328.0 ms (limit 1000)  median: 259.4 ms  p99: 435.8 ms  max: 568.0 ms
+throughput: 18.93 req/s
+unexpected failures: 0 % (limit < 1 %)  expected 400 duplicate rejections: 0
+meets limits: true
+[2026-11-25 05:17:52] after run (cleanup): AREA3B_DB_STATE {"org": "SQE Team Org", "leads_total_before": 1442, "area3b_leads_before": 1439, "rows_deleted_incl_cascade": 1439, "leads_total_after": 3, "area3b_leads_after": 0}
+# k6 results - POST /api/leads/ (steady window only)
+
+Generated 2026-11-25T05:17:53 from the raw files in this folder.
+
+| Run | VUs | Steady window | Requests | Req/s | p95 (ms) | p95 limit | Median | p99 | Max | Unexpected failures | Expected 400 dup. | Meets limits | Raw-points p95 / count | Status codes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| wl1_runA | 1 | 70 s | 507 | 7.24 | **163.8** | 500 | 132.1 | 183.7 | 267.5 | 0 % | 0 | YES | 163.8 / 507 | {'200': 507} |
+| wl1_runB | 1 | 70 s | 497 | 7.1 | **175.4** | 500 | 135.6 | 192.0 | 219.2 | 0 % | 0 | YES | 175.4 / 497 | {'200': 497} |
+| wl5_runA | 5 | 70 s | 1346 | 19.23 | **327.8** | 1000 | 255.5 | 441.8 | 492.0 | 0 % | 0 | YES | 327.8 / 1346 | {'200': 1346} |
+| wl5_runB | 5 | 70 s | 1325 | 18.93 | **328.0** | 1000 | 259.4 | 435.8 | 568.0 | 0 % | 0 | YES | 328.0 / 1325 | {'200': 1325} |
+[2026-11-25 05:17:53] done
