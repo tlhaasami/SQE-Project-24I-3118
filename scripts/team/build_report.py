@@ -675,18 +675,16 @@ def build_body(M: dict, L: Links) -> tuple[Doc, str]:
     D.md("docs/team/mgmt/01_test_plan.md", shift=1)
     D.h2("Three-point estimation vs actual effort")
     D.md("docs/team/mgmt/02_estimation.md", shift=1)
-    D.h2("Area ownership (solo: all three areas)")
+    D.h2("Area ownership (solo: all three areas; group-size approval PENDING, section 11)")
     e = M["gm"]["effort"]
     pend = '<span class="pending">PENDING</span>'
-    D.add(table(["Area (brief s.6)", "Owner", "PERT estimate (h)", "Logged AI-assisted effort (min)", "Review-fix effort (min)", "Student verification (h)", "Results section"], [
+    D.add(table(["Area (brief s.6)", "Owner", "PERT estimate (h, generated_metrics.json)", "Logged AI-assisted effort (min)", "Review-fix effort (min)", "Student verification (h)", "Results section"], [
         ["(1) Static analysis, white-box, mutation, CI", ROLL, e["A1"]["pert_hours"], e["A1"]["logged_minutes"], e.get("A1FIX", {}).get("logged_minutes", 0), pend, "5"],
         ["(2) API testing and data generation", ROLL, e["A2"]["pert_hours"], e["A2"]["logged_minutes"], f'{e.get("A2FIX", {}).get("logged_minutes", 0)} (incl. 3a/3b counts)', pend, "6"],
         ["(3) Use cases, usability, accessibility (3a)", ROLL, e["A3A"]["pert_hours"], e["A3A"]["logged_minutes"], "in A2fix", pend, "7"],
         ["(3) Security, performance, recovery (3b)", ROLL, e["A3B"]["pert_hours"], e["A3B"]["logged_minutes"], e.get("A3BFIX", {}).get("logged_minutes", 0), pend, "8"],
         ["Test management (shared)", ROLL, e["TM"]["pert_hours"], e["TM"]["logged_minutes"], "-", pend, "2-4, 9, 10"],
     ]))
-    D.add("<p>Values from <code>docs/team/mgmt/generated_metrics.json</code> (effort section). The student is the only member and is examined on every area; "
-          "the brief asks for groups of two to three, so the solo arrangement must be confirmed with the instructor (section 11 and the submission checklist).</p>")
 
     # 3 risk + exit
     D.add('<div class="landscape">')  # heading inside the landscape page: no near-blank portrait page before it
