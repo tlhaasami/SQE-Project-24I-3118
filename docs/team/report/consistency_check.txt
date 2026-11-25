@@ -1,0 +1,38 @@
+PDF: Project_24I-3118_B.pdf (82 pages)
+
+OK   expected  unit tests                       /440 tests: 433 passed, 7 strict xfail/  -> '440 tests: 433 passed, 7 strict xfail'
+OK   expected  statement coverage               /statement 489/489/  -> 'statement 489/489'
+OK   expected  branch coverage                  /branch 202/202/  -> 'branch 202/202'
+OK   expected  coverage 100 %                   /= 100 % on the scope/  -> '= 100 % on the scope'
+OK   expected  mutmut score                     /mutmut 1483/1506 = 98\.47 %/  -> 'mutmut 1483/1506 = 98.47 %'
+OK   expected  targeted mutants                 /targeted mutants 17/17/  -> 'targeted mutants 17/17'
+OK   expected  rule operators                   /rule operators 108/109 = 99\.08 %/  -> 'rule operators 108/109 = 99.08 %'
+OK   expected  API tests                        /\b1[  ]?181\b tests: \b1[  ]?129\b passed, 52 strict xfail/  -> '1181 tests: 1129 passed, 52 strict xfail'
+OK   expected  API failed                       /0 failed; generator/  -> '0 failed; generator'
+OK   expected  generated cases                  /generator \b1[  ]?041\b cases/  -> 'generator 1041 cases'
+OK   expected  perf p95 run set 2               /k6 run set 2 \(quiet machine\) p95 163\.8, 175\.4, 327\.8, 328\.0 ms/  -> 'k6 run set 2 (quiet machine) p95 163.8, 175.4, 327.8, 328.0 ms'
+OK   expected  RC-2 actual                      /max p95 175\.4 ms \(1 VU\), 328\.0 ms \(5 VUs\)/  -> 'max p95 175.4 ms (1 VU), 328.0 ms (5 VUs)'
+OK   expected  access counts                    /5 allowed, 6 denied, 1 mixed/  -> '5 allowed, 6 denied, 1 mixed'
+OK   expected  defect records                   /37 defect records \(36 unique\)/  -> '37 defect records (36 unique)'
+OK   expected  open defects                     /32 open \(10 Major\)/  -> '32 open (10 Major)'
+OK   expected  defect density                   /density 10\.09/KLOC/  -> 'density 10.09/KLOC'
+OK   expected  requirements coverage            /requirements coverage 17/17/  -> 'requirements coverage 17/17'
+OK   expected  RC-1 count                       /6 open Major defects on R-01/R-05/R-06/  -> '6 open Major defects on R-01/R-05/R-06'
+OK   expected  RC-1 id DEF-A1-001               /DEF\-A1\-001/  -> 'DEF-A1-001'
+OK   expected  RC-1 id DEF-A1-004               /DEF\-A1\-004/  -> 'DEF-A1-004'
+OK   expected  RC-1 id DEF-A2-001               /DEF\-A2\-001/  -> 'DEF-A2-001'
+OK   expected  RC-1 id DEF-A2-014               /DEF\-A2\-014/  -> 'DEF-A2-014'
+OK   expected  RC-1 id DEF-A3B-004              /DEF\-A3B\-004/  -> 'DEF-A3B-004'
+OK   expected  RC-1 id DEF-A3B-006              /DEF\-A3B\-006/  -> 'DEF-A3B-006'
+OK   expected  Sonar backend                    /18 bugs, 160 vulnerabilities/  -> '18 bugs, 160 vulnerabilities'
+OK   expected  Sonar scope                      /8 files, 1685 ncloc\): 0 bugs, 0 vulnerabilities/  -> '8 files, 1685 ncloc): 0 bugs, 0 vulnerabilities'
+OK   expected  decision                         /Decision: HOLD/  -> 'Decision: HOLD'
+OK   expected  student verification pending     /Student verification status: PENDING/  -> 'Student verification status: PENDING'
+OK   absent    old access split 5/7             /(?<![\"“])5 allowed, 7 denied/
+OK   absent    old access split 6/6             /(?<![\"“])6 allowed, 6 denied/
+OK   absent    old defect count                 /(?<![\"“])\b35 defect records\b/
+OK   absent    old 'set before the tests' claim /(?<![\"“])set (from the test basis and code reading )?before the tests/
+OK   absent    old 'nothing was relaxed' claim  /(?<![\"“])nothing was relaxed after seeing the results/
+OK   absent    truncated root cause             /\w \.\.\. \| /
+
+RESULT: PASS (0 problem(s))
