@@ -77,7 +77,8 @@ Local (host) Python: a venv on the host's Python 3.14 could not install the back
 
 * `frontend/pnpm-workspace.yaml`: added `fetchTimeout: 600000`, `fetchRetries: 5`, `networkConcurrency: 4`. The first `docker compose up --build` failed at `pnpm install --frozen-lockfile` with `TimeoutError: The operation was aborted due to timeout` on a slow network. Install behaviour only; no product change.
 * `docker-compose.override.yml` added (test mounts).
-* `.gitattributes`: `*.sh text eol=lf`. With `core.autocrlf=true` the upstream `docker/backend/entrypoint.sh` was checked out with CRLF and the backend container exited (`set: -: invalid option`, `$'': command not found`). After adding the attribute the file was re-checked-out with LF and the backend started.
+* `.gitattributes`: `*.sh text eol=lf`. With `core.autocrlf=true` the upstream `docker/backend/entrypoint.sh` was checked out with CRLF and the backend container exited (`set: -: invalid option`, `$'
+': command not found`). After adding the attribute the file was re-checked-out with LF and the backend started.
 * First build on this machine took ~1.5 h because of a ~50-90 KB/s link (apt + uv + pnpm downloads); subsequent `up` is seconds.
 
 ## Index of team documents
@@ -94,7 +95,7 @@ Local (host) Python: a venv on the host's Python 3.14 could not install the back
 | `docs/team/results/area2_summary.md` | Area 2: OpenAPI, generator, API tests, regeneration, API defects + RCA |
 | `docs/team/results/area3a_summary.md` | Area 3a: use cases, Playwright, usability, accessibility before/after |
 | `docs/team/results/area3b_summary.md` | Area 3b: access matrix, ZAP, dependency audit, k6, recovery |
-| `docs/team/defects/DEF-*.md` | 35 defect records (severity, priority, status, triage, risk id, RCA) |
+| `docs/team/defects/DEF-*.md` | 37 defect records, 36 unique (severity, priority, status, triage, risk id, RCA) |
 | `docs/team/ci_scenarios/` | documented fix PR and blocked PR (patches, local verification) |
 | `docs/team/mgmt/README.md` | test management documents and the **rubric-to-evidence map** for the PDF |
 | `docs/team/effort_log.csv` | effort log of every area (reconstructed timestamps, see `mgmt/02_estimation.md`) |

@@ -30,7 +30,10 @@ HOST_PATH="$( (pwd -W 2>/dev/null) || pwd)"   # Docker Desktop on Windows needs 
 export MSYS_NO_PATHCONV=1
 PORT="${SONAR_PORT:-9000}"
 URL="http://localhost:${PORT}"
-ADMIN_PW="${SONAR_ADMIN_PASSWORD:-Area1-Local-Sonar-2026!}"
+# Default is a placeholder for a fresh, local, throw-away server; set SONAR_ADMIN_PASSWORD to reuse an
+# existing server volume. (The value used on 2026-11-24/25 was a local-only throw-away for the now-stopped
+# area1-sonar container; it was replaced by this placeholder on 2026-11-25 and is still in git history.)
+ADMIN_PW="${SONAR_ADMIN_PASSWORD:-Local-Only-Placeholder-Sonar-1!}"
 OUT="docs/team/results"
 RAW="$OUT/area1_raw/sonar"
 mkdir -p "$RAW"

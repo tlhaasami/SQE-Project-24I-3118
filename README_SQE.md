@@ -23,7 +23,7 @@ Roll number **24I-3118**, Section **B** (solo). System under test: **BottleCRM (
 | `openapi/leads_api.yaml`, `tools/datagen/` | team OpenAPI spec; EP/BVA test-data generator and its output |
 | `tools/mutation/`, `tools/sonar/` | mutmut setup + 17 custom operators + score gate; SonarQube scan scripts |
 | `scripts/team/` | runners: `seed_team_data.sh`, `reset_db.sh`, `run_all_area1.sh`, `run_api_tests.sh`, `run_e2e.sh`, `run_security.sh`, `run_perf.sh`, `run_recovery.sh`, `ci_api.sh`, `build_traceability.py`, `build_mgmt_artifacts.py`, `build_report.py`, `make_submission.sh`, `reproduce_all.sh` |
-| `.github/workflows/pr-quality-gate.yml` | PR quality gate: unit + 100 % coverage, SonarQube gate, mutation >= 98 %, API suite, `merge-gate`, deploy |
+| `.github/workflows/pr-quality-gate.yml` | PR quality gate: unit + 100 % coverage, SonarQube gate + scope metric check, mutation (mutmut >= 98 %, targeted 100 %, rule operators >= 99 %), team suites api / e2e / security / recovery (matrix, REQUIRED list), `merge-gate`, deploy |
 | `docker-compose.override.yml`, `docker-compose.sonar.yml` | team compose additions (test mounts; SonarQube server) |
 
 ## Reproduce

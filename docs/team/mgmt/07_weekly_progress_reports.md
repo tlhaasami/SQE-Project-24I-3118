@@ -1,5 +1,7 @@
 # 07 Progress reports against the plan (per period) and GQM metrics
 
+> **Retrospective document.** These period reports were written on 2026-11-25 after execution (first commit `688a4c3`), from the commit history, the session transcript and `effort_log.csv`, and extended after the review round. They are not contemporaneous weekly reports. Section "Remaining-work weekly log" at the end is the forward-looking, dated log for the work still open; it is empty (**PENDING**) until the student fills it.
+
 **Honest framing.** The brief asks for weekly reports. This project was **not executed over weeks**: all test work happened in one compressed window on 2026-11-24/25 (session start 20:46, last area commit 01:31, +05:00), driven by AI workstreams running in parallel. Weekly reports would have to be invented, so the reports below are **per execution period**, derived from the commit history (`git log --date=iso`), the Claude Code session transcript (agent first/last tool calls) and `docs/team/effort_log.csv`. "Planned" = the scope given in the workstream briefs (`prompts/`) and the reconstructed baseline in `01_test_plan.md` s.6.
 
 | Period | Window (+05:00) | Commits | Focus |
@@ -8,7 +10,10 @@
 | P1 | 21:10-23:12 | 4 (`009bad3`..`20ef4ac`) | environment, scope, FR/BR verification |
 | P2 | 23:12-00:10 | 17 (`f612b3e`..`36e7a6a`) | build all four test areas in parallel, first runs |
 | P3 | 00:10-01:31 | 16 (`145a321`..`7a0ef7f`) | final runs, analysis, CI scenarios, SonarQube, documents |
-| P4 | 01:32-end | TM commit(s) | test management consolidation (this folder) |
+| P4 | 01:32-02:01 | 2 (`688a4c3`, `cff515b`) | test management consolidation (this folder) |
+| P5 | 02:01-02:40 | 7 (`9c0ac49`..`e60e5ea`) | packaging: CI stack-start fix + dry run, tool versions, PDF and zip |
+| P6 | 02:40-05:20 | 9 (`82f2c06`..`ec6b041`) | three teacher-agent reviews (read-only), then review fixes (Area 1, Area 2/3a/3b) and the quiet-machine perf re-run |
+| P7 | 05:20-end | this pass | final documentation and packaging pass (regenerated metrics, PDF, zip) |
 
 ## P0 + P1 report (20:46-23:12): setup and scope
 
@@ -48,18 +53,40 @@
 |---|---|---|
 | Deliverables | plan, estimates, risk register, exit criteria, traceability, defect log + RCA + Pareto, reports, AI-use record, viva prep | `docs/team/mgmt/01..10`, `03_risk_register.csv`, `05_traceability_*.csv`, `06_defect_log.csv`, images, GitHub-issues import + script |
 | Deviations found | | 9 effort-log rows outside the agents' real session windows; README pointed to `/api/schema/` (404) instead of `/schema/`; Area 1 summary said no `ci_*.sh` suite existed although `ci_api.sh` did; `ci_api.sh` assumes a stack the CI job does not start (R-17) |
-| Control actions | | rows clamped with notes; README fixed (verified: `/schema/` 403 without and 200 with a JWT, `/api/schema/` 404); CI gap documented as a pending human step with the fix; duplicate GA defect closed; R-ids written into all 35 records |
+| Control actions | | rows clamped with notes; README fixed (verified: `/schema/` 403 without and 200 with a JWT, `/api/schema/` 404); CI gap documented as a pending human step with the fix; duplicate GA defect closed; R-ids written into all 35 records of that time |
 
-## GQM: goals, questions, metrics (values as of P4)
+## P5 + P6 report (02:01-05:20): packaging, teacher reviews, review fixes
+
+| | Planned | Actual |
+|---|---|---|
+| Deliverables | PDF + zip; then (student prompt 2) three teacher-agent reviews and fixing their findings | CI `team-suites` stack start fixed and dry-run (863 API tests, 0 failed); PDF 78 pages + zip; reviews: lenient 111/120, moderate about 91/120, strict about 76/120 (`reviews/`) |
+| Deviations found (by the reviews) | | unit 100 % excluded the view-resident W2 rules; critical module `has_lead_access` not on the request path; some "equivalent" mutants killable, "operators" were single-site mutants; CI ran only the API suite and "no suite" passed; 233 generated PUT cases not run, `is_converted` / `custom_fields` not generated, loose xfails; perf runs contaminated by CPU contention; access-decision counts inconsistent (5/7 vs 6/6); retrospective documents claimed "set before the tests"; layout problems |
+| Control actions (real) | | unit scope extended to the W1/W2 view rules (489 / 202, 100 %), MCC on P and V, **DEF-A1-004 found**; 6 mutants re-classified and killed, mutmut re-run on the new scope (98.47 %), 5 parametric rule operators (99.08 %); CI matrix of 4 suites with a REQUIRED list, digests pinned, upstream workflows disabled; all 1041 generated cases run (1181 tests, 1129 passed, 52 strict xfail, 0 failed, two identical runs), **DEF-A2-018 found**; Lighthouse like-for-like on :5181 (100/100/100); access counts corrected (5 allowed / 6 denied / 1 mixed); k6 repeated on a quiet machine (p95 163.8 / 175.4 / 327.8 / 328.0 ms); documents relabelled retrospective (P7) |
+| Not fixable by AI | | public repository, GitHub Actions runs (fix PR, blocked PR), GitHub Issues, registration row, instructor approval for solo work, student verification and viva rehearsal (`11_submission_checklist.md`) |
+
+## GQM: goals, questions, metrics (values as of P7, after the review fixes)
 
 | Goal | Question | Metric | Value | Reading in context | Evidence |
 |---|---|---|---|---|---|
-| G1 Judge whether W1/W2 are fit to release | Q1.1 How defect-dense is the code under test? | defect density | 12.3 / KLOC (business-logic scope, 9 / 734 ncloc); 2.4 / KLOC (Leads backend, 15 / 6 280) | High in the scope because the most intensive techniques were aimed at exactly those lines and most records are weaknesses, not crashes; module-level density is moderate | `06_defect_log_and_triage.md` s.4 |
-| | Q1.2 How severe is what is still open? | open defects by severity | 9 Major, 15 Minor, 6 Trivial open; 0 Critical | 5 of the Majors sit on the W1/W2 write path (RC-1) -> HOLD | `generated_metrics.json` |
-| | Q1.3 Are the non-functional targets met? | p95 / failure %, axe/Lighthouse, advisories | perf met (max p95 793.2 ms vs 1000); a11y met (0 violations, 100); 5 High advisories | security misses its target | `04_exit_criteria.md` |
+| G1 Judge whether W1/W2 are fit to release | Q1.1 How defect-dense is the code under test? | defect density | 10.09 / KLOC (business-logic scope, 17 / 1 685 ncloc; before the review fixes 12.26 = 9 / 734); 2.71 / KLOC (Leads backend, 17 / 6 280) | High in the scope because the most intensive techniques were aimed at exactly those lines and most records are weaknesses, not crashes; module-level density is moderate | `06_defect_log_and_triage.md` s.4 |
+| | Q1.2 How severe is what is still open? | open defects by severity | 10 Major, 16 Minor, 6 Trivial open; 0 Critical | 6 of the Majors sit on the W1/W2 rule and write path (RC-1) -> HOLD | `generated_metrics.json` |
+| | Q1.3 Are the non-functional targets met? | p95 / failure %, axe/Lighthouse, advisories | perf met (run set 2, max p95 328.0 ms vs 1000; run set 1 contended, superseded); a11y met (0 violations, 100 like-for-like on :5181); 5 High advisories | security misses its target | `04_exit_criteria.md` |
 | G2 Judge how thoroughly the requirements were tested | Q2.1 Is every requirement tested? | requirements coverage | 17/17 = 100 %; 17/17 at >= 2 levels | coverage is complete; 16/17 requirements also carry an expected-fail test, i.e. open defects touch almost every requirement | `05_traceability_matrix.md` |
-| | Q2.2 Would the tests detect faults in the rules? | mutation score; stmt/branch coverage | 98.51 % (custom BR operators 17/17); 100 % / 100 % | coverage was already 100 % before mutation (87.93 %): the 64 extra kills came from stronger assertions | `results/area1_mutation_analysis.md` |
+| | Q2.2 Would the tests detect faults in the rules? | mutation score; stmt/branch coverage | mutmut 98.47 % (1483/1506), targeted 17/17, rule operators 99.08 % (108/109); 100 % / 100 % on 489 / 202 | on the new scope coverage was already 100 % when mutmut gave 89.44 %: the 136 extra kills came from stronger assertions and missing tests (37 killer tests) | `results/area1_mutation_analysis.md` |
 | G3 Judge the defect process | Q3.1 Do fixes hold? | reopen rate | 0 % (0 / 4 resolved) | not meaningful yet: only 3 fixes, all in one commit; re-measure after the DEF-A1-001 PR and the transaction fix | `06_defect_log.csv` |
-| | Q3.2 Are defects actionable? | records with reproduction + risk + fix | 35/35 have severity, priority, status, triage decision, category, risk id and evidence; 29/35 use the full "steps / expected / actual" headings, the other 6 (DEF-A3A-003, A3A-006, A3B-002, A3B-007, A3B-008, A3B-009: scan/audit findings) give the evidence as element or advisory tables | every record can be turned into a GitHub issue body as is | `defects/` |
-| G4 Judge the stability of the test process | Q4.1 Are results repeatable? | pass rate of final runs; flaky count | unit 241/247 passed + 6 xfail; API 1129/1181 + 52 strict xfail (review-fix run; before 836/863 + 27); e2e 21/23 + 2 xfail in two runs; 0 unexpected, 0 flaky | stable after the control actions (run 3 discarded, race test split, mutation re-run) | `05_traceability_matrix.md` s.2 |
-| | Q4.2 Did the plan hold? | elapsed vs PERT | about 10 h agent elapsed vs 139.7 h PERT (human-equivalent) | not comparable 1:1 (AI execution); human verification not yet spent | `02_estimation.md` |
+| | Q3.2 Are defects actionable? | records with reproduction + risk + fix | 37/37 have severity, priority, status, triage decision, category, risk id and evidence; 31/37 use the full "steps / expected / actual" headings, the other 6 (DEF-A3A-003, A3A-006, A3B-002, A3B-007, A3B-008, A3B-009: scan/audit findings) give the evidence as element or advisory tables | every record can be turned into a GitHub issue body as is | `defects/` |
+| G4 Judge the stability of the test process | Q4.1 Are results repeatable? | pass rate of final runs; flaky count | unit 433/440 passed + 7 strict xfail; API 1129/1181 + 52 strict xfail in two identical runs (before the review fixes 836/863 + 27); e2e 21/23 + 2 xfail in two runs; perf A/B spread 11.6 ms (WL-1) and 0.2 ms (WL-5) on the quiet machine; 0 unexpected, 0 flaky | stable after the control actions (run 3 discarded, race test split, mutation re-run) | `05_traceability_matrix.md` s.2 |
+| | Q4.2 Did the plan hold? | elapsed vs PERT | about 10 h agent elapsed for the planned scope vs 139.7 h PERT (human-equivalent), plus 295 logged minutes of unplanned review rework | not comparable 1:1 (AI execution); human verification **PENDING** | `02_estimation.md` |
+
+## Remaining-work weekly log (to be filled by the student) - PENDING
+
+Forward-looking, dated weekly reports for the work that is still open after the AI-assisted execution. **Nothing below has happened yet**; every row is empty until the student does the work and writes what really happened (no back-filling, no invented entries). Planned items come from `11_submission_checklist.md`; recompute the GQM values above after any change (`python scripts/team/build_traceability.py && python scripts/team/build_mgmt_artifacts.py`).
+
+| Week (dates) | Planned (from the checklist) | Actual (what was done, with evidence) | Effort (h, also in `effort_log.csv`, area `HUMAN`) | Deviation from plan | Control action taken | GQM metric changed |
+|---|---|---|---|---|---|---|
+| W48 (2026-11-23 to 2026-11-29) | instructor approval for solo work; public repo + push; branch protection; fix PR (red -> green) and blocked PR runs | PENDING | PENDING | PENDING | PENDING | PENDING |
+| W49 (2026-11-30 to 2026-12-06) | GitHub Issues (37); close DEF-A1-001 after the fix PR merges; registration row; verification of areas 1 and 2 (`09_ai_use_record.md` s.5) | PENDING | PENDING | PENDING | PENDING | PENDING |
+| W50 (2026-12-07 to 2026-12-13) | verification of area 3 and test management; rebuild PDF + zip with real links; viva rehearsal incl. both live tasks | PENDING | PENDING | PENDING | PENDING | PENDING |
+| W51 (2026-12-14 to 2026-12-20) | buffer / viva | PENDING | PENDING | PENDING | PENDING | PENDING |
+
+**Control-action template** (one per deviation): *Trigger* (what metric or event showed the deviation) -> *Decision* (what was changed: scope, order, effort, tool) -> *Owner and date* -> *Check* (how the effect was verified, which file shows it).

@@ -99,13 +99,16 @@ def collect() -> dict:
     cov = ET.parse(RES / "area1_coverage_scope.xml").getroot()
     M["cov"] = {k: cov.get(k) for k in ("lines-valid", "lines-covered", "branches-valid", "branches-covered", "line-rate", "branch-rate")}
     # mutation
-    g = rd(RES / "area1_raw" / "mutation" / "gate_after.txt")
+    # review-fix scope (8 files incl. the W1/W2 view methods): gate_review_after.txt
+    g = rd(RES / "area1_raw" / "mutation" / "gate_review_after.txt")
     m = re.search(r"mutmut score = (\d+)/(\d+) = ([\d.]+)%", g)
-    c = re.search(r"custom operators: killed (\d+), survived (\d+)", g)
+    c = re.search(r"targeted mutants[^:]*: killed (\d+), survived (\d+)", g)
+    o = re.search(r"rule operators: (\d+)/(\d+) detected.*?score ([\d.]+)%", g)
     M["mut"] = {"killed": int(m.group(1)), "total": int(m.group(2)), "score": float(m.group(3)),
                 "custom_killed": int(c.group(1)), "custom_total": int(c.group(1)) + int(c.group(2)),
+                "ops_killed": int(o.group(1)), "ops_total": int(o.group(2)), "ops_score": float(o.group(3)),
                 "gate": "PASS" if "MUTATION GATE: PASS" in g else "FAIL"}
-    gb = rd(RES / "area1_raw" / "mutation" / "gate_before.txt")
+    gb = rd(RES / "area1_raw" / "mutation" / "gate_review_before.txt")
     mb = re.search(r"mutmut score = (\d+)/(\d+) = ([\d.]+)%", gb)
     M["mut"]["before"] = float(mb.group(3)) if mb else None
     # sonar
@@ -147,8 +150,11 @@ def collect() -> dict:
     ac = json.loads(rd(RES / "area3b_raw" / "security" / "access_checks.json"))["checks"]
     M["access"] = {"total": len(ac), "pass": sum(1 for x in ac if x["result"] == "PASS"),
                    "allowed": sum(1 for x in ac if x["expected"].lower().startswith("allowed")),
-                   "denied": sum(1 for x in ac if not x["expected"].lower().startswith("allowed")),
+                   "denied": sum(1 for x in ac if x["expected"].lower().startswith("denied")),
+                   "anonymous": sum(1 for x in ac if x["role"].lower().startswith("anonymous")),
                    "roles": sorted({x["role"] for x in ac})}
+    M["access"]["mixed"] = M["access"]["total"] - M["access"]["allowed"] - M["access"]["denied"]
+    M["access"]["role_decisions"] = M["access"]["total"] - M["access"]["anonymous"]
     M["zap"] = json.loads(rd(RES / "area3b_raw" / "security" / "zap_meta.json"))
     zsum = rd(RES / "area3b_summary.md")
     sec_c = zsum[zsum.index("## C."):zsum.index("## D.")]
@@ -163,7 +169,12 @@ def collect() -> dict:
     M["pip"] = {"packages": len(pa["dependencies"]), "vulns": sum(len(x.get("vulns", [])) for x in pa["dependencies"]),
                 "affected": sorted(x["name"] for x in pa["dependencies"] if x.get("vulns"))}
     # performance + recovery
-    M["perf"] = json.loads(rd(RES / "area3b_raw" / "perf" / "perf_results.json"))
+    # run set 2 (quiet machine) is the result of record; run set 1 (contended) is kept as superseded
+    M["perf"] = json.loads(rd(RES / "area3b_raw" / "perf_rerun" / "perf_results.json"))
+    M["perf1"] = json.loads(rd(RES / "area3b_raw" / "perf" / "perf_results.json"))
+    ll = json.loads(rd(RES / "area3a_a11y_compare_5181_like_for_like.json"))["screens"]
+    M["lh_5181"] = {k: (v["before"]["lighthouse_scores"]["accessibility"], v["after_restart_5181"]["lighthouse_scores"]["accessibility"],
+                        v["before"]["axe_rules"], v["after_restart_5181"]["axe_rules"]) for k, v in ll.items()}
     M["rec_td"] = junit(RES / "area3b_raw" / "recovery" / "test_double_junit.xml")
     M["rec_iso"] = junit(RES / "area3b_raw" / "recovery" / "isolated_stack_junit.xml")
     # management
@@ -197,7 +208,7 @@ def cross_check(M: dict) -> None:
     """Numbers written by hand in 04/08 must match what the raw files say."""
     ec = rd(MG / "04_exit_criteria.md")
     rc = M["rc"]
-    for needle in [f"{rc['rc2_p95_1']}", f"{rc['rc2_p95_5']}", f"{M['mut']['score']:.2f} %",
+    for needle in [f"{rc['rc2_p95_1']}", f"{rc['rc2_p95_5']}", f"{M['mut']['score']:.2f} %", f"{M['mut']['ops_score']:.2f} %",
                    f"{M['mut']['killed']}/{M['mut']['total']}", f"{M['access']['pass']}/{M['access']['total']}",
                    f"{M['api']['passed']} passed", f"{rc['rc3_high']} High", f"{rc['rc3_zap']}** valid Medium"]:
         if needle not in ec:
@@ -261,6 +272,59 @@ def md_inline(text: str) -> str:
     return re.sub(r"^<p>(.*)</p>$", r"\1", h.strip(), flags=re.S)
 
 
+HTML_TAGS = ("br", "img", "a", "b", "i", "em", "strong", "sup", "sub", "span", "div", "code", "kbd", "details", "summary",
+             "p", "ul", "ol", "li", "table", "thead", "tbody", "tr", "td", "th", "hr", "pre", "small", "u", "s", "main")
+_TAG_RE = re.compile(r"<(?!/?(?:" + "|".join(HTML_TAGS) + r")\b[^<>]*>)(?![!?])(?!https?:)")
+
+
+def escape_placeholders(text: str) -> str:
+    """Keep `<name>`-style placeholders visible: escape '<' that does not start a real HTML tag,
+    outside fenced blocks and code spans (markdown already escapes inside those)."""
+    out = []
+    for i, block in enumerate(re.split(r"(^```.*?^```[ \t]*$)", text, flags=re.S | re.M)):
+        if i % 2:
+            out.append(block)
+            continue
+        parts = re.split(r"(`+[^`\n]*?`+)", block)
+        out.append("".join(p if k % 2 else _TAG_RE.sub("&lt;", p) for k, p in enumerate(parts)))
+    return "".join(out)
+
+
+_URL_RE = re.compile(r"(?<![\"'=/>])(https?://[^\s<>\"')|]+[^\s<>\"')|.,;:])")
+
+
+_ID_RE = re.compile(r"\b(?:DEF-A\d[AB]?-\d{3}|(?:R|EC|RC|FR|BR|AC|SC|UC|NFR)-\d{1,2}[ab]?|UC-0\d-(?:MF|AF\d|EF\d))\b")
+
+
+def finish_html(html_text: str) -> str:
+    """Final pass over the whole body:
+    * bare http(s) URLs in text (not inside <a>, <code>, <pre>) become clickable links;
+    * ids such as R-01, EC-12, DEF-A3B-004 never break across lines (no 'R-' / '01' splits);
+    * inside inline <code> (not <pre>) a soft break opportunity follows '/' and '_', so long
+      repository paths wrap at path separators instead of mid-word."""
+    out, link, code, pre = [], 0, 0, 0
+    for tok in re.split(r"(<[^>]+>)", html_text):
+        if tok.startswith("<"):
+            t = re.match(r"<(/?)\s*([a-zA-Z0-9]+)", tok)
+            if t:
+                d = -1 if t.group(1) else (0 if tok.endswith("/>") else 1)
+                name = t.group(2).lower()
+                link += d if name == "a" else 0
+                code += d if name == "code" else 0
+                pre += d if name == "pre" else 0
+            out.append(tok)
+            continue
+        if pre > 0:
+            out.append(tok)
+        elif code > 0:
+            out.append(re.sub(r"([/_])(?=[^\s])", r"\1<wbr>", tok))
+        else:
+            if link == 0:
+                tok = _URL_RE.sub(lambda m: f'<a href="{m.group(1)}">{m.group(1)}</a>', tok)
+            out.append(_ID_RE.sub(lambda m: f'<span class="nw">{m.group(0)}</span>', tok) if "<a " not in tok else tok)
+    return "".join(out)
+
+
 def include_md(path: Path, L: Links, shift: int, drop_title: bool = True) -> str:
     """Markdown file -> HTML fragment: headings shifted by `shift`, relative images
     embedded by absolute file URI, relative links rewritten to repo paths."""
@@ -268,7 +332,7 @@ def include_md(path: Path, L: Links, shift: int, drop_title: bool = True) -> str
     if drop_title:
         text = re.sub(r"\A\s*# [^\n]*\n", "", text, count=1)
     base = path.parent
-    body = markdown.markdown(text, extensions=MD_EXT)
+    body = markdown.markdown(escape_placeholders(text), extensions=MD_EXT)
 
     def img(m):
         src = m.group(2)
@@ -370,6 +434,14 @@ def clip(text: str, n: int = 330) -> str:
     return text
 
 
+def flat(text: str) -> str:
+    """Whole section on one line (no truncation): fenced code -> inline code, images dropped."""
+    text = re.sub(r"```[a-zA-Z]*\n(.*?)```", lambda m: "`" + " ".join(m.group(1).split()).replace("`", "'") + "`", text, flags=re.S)
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
+    text = re.sub(r"^\s*[-*] ", " - ", text, flags=re.M)
+    return re.sub(r"\s+", " ", text).strip()
+
+
 def area2_fix_table() -> dict:
     s = rd(RES / "area2_summary.md")
     sec = s[s.index("## 5."):s.index("## 6.")]
@@ -408,8 +480,8 @@ def findings_rows(M: dict, L: Links) -> list[list]:
             esc(d["title"]),
             f'{esc(d["severity"])} / {esc(d["priority"])}<br><span class="small">{esc(d["status"])}</span>',
             risk,
-            md_inline(esc_md(clip(rc))) if rc else "see record",
-            md_inline(esc_md(clip(fix, 260))),
+            md_inline(esc_md(flat(rc))) if rc else "see record",
+            md_inline(esc_md(flat(fix))),
             (f'<a href="{esc(issue)}">issue</a>' if issue else '<span class="pending">PENDING</span>') + "<br>" + L.path(f"docs/team/defects/{d['id']}.md").replace("docs/team/defects/", ""),
         ])
     return rows
@@ -441,7 +513,7 @@ def k6_chart(M: dict) -> Path:
         ax.hlines(r["p95_limit_ms"], b.get_x() - 0.08, b.get_x() + b.get_width() + 0.08, colors="#c0392b", linestyles="--", linewidth=1.2)
     ax.set_ylabel("p95 (ms)")
     ax.set_ylim(0, max(max(r["p95_limit_ms"] for r in runs), max(r["p95_ms"] for r in runs)) * 1.3)
-    ax.set_title("k6: POST /api/leads/ p95 per run (dashed red = limit set before the runs)", fontsize=9)
+    ax.set_title("k6 run set 2 (quiet machine): POST /api/leads/ p95 per run (dashed red = limit committed before the runs)", fontsize=9)
     ax.spines[["top", "right"]].set_visible(False)
     ax.tick_params(labelsize=8)
     fig.tight_layout()
@@ -457,7 +529,7 @@ def cover(D: Doc, M: dict, L: Links) -> None:
     for r in tv:
         c = [x.strip() for x in r.split("|")[1:-1]]
         if len(c) >= 3 and c[0] not in ("Host tooling", "Report build"):
-            tools.append(f"{c[1]} {c[2].split(' (')[0]}")
+            tools.append(f"{c[1]} {c[2].split(' (')[0]}".replace("`", ""))
     D.add(f"""
 <section class="cover">
   <div class="cover-top">SE3002 Software Quality Engineering - Final Project - Fall 2026</div>
@@ -488,18 +560,36 @@ def exec_summary(D: Doc, M: dict, L: Links) -> None:
     axa = sum(v[0] for v in M["axe"]["after"].values())
     sc = M["sonar"]["sqe-crm-leads-scope"]
     perf = M["perf"]
+    sb = M["sonar"]["sqe-crm-backend"]
+    l1 = M["lh_5181"]
+    perf1 = M["perf1"]
+    acc = M["access"]
     rows = [
-        ["Static analysis", f"SonarQube {M['sonar_server']}: scope {sc['ncloc']} ncloc, {sc['bugs']} bugs, {sc['vulnerabilities']} vulnerabilities, {sc['code_smells']} smell, dup {sc['duplicated_lines_density']} %, ratings A, gate {M['sonar_gate']['sqe-crm-leads-scope']}; hand CC of <code>validate_status</code> = 4 = Sonar", "done"],
-        ["White-box unit + MCC/MC-DC", f"{u['tests']} tests: {u['passed']} passed, {u['skipped']} xfail; statement {c['lines-covered']}/{c['lines-valid']}, branch {c['branches-covered']}/{c['branches-valid']} (100 %); MCC 16/16 + MC/DC pairs", "done"],
-        ["Mutation + CI gate", f"mutmut {mu['killed']}/{mu['total']} = {mu['score']} % (gate 98 %), custom BR operators {mu['custom_killed']}/{mu['custom_total']}; CI job dry-run locally green; <b>GitHub runs PENDING</b>", "partly pending"],
-        ["API + EP/BVA", f"{api['tests']} tests: {api['passed']} passed, {api['skipped']} xfail (recorded defects), {api['failures']} failed; generator {M['gen']['cases']} cases (EP {M['gen']['EP']}, BVA {M['gen']['BVA']}) from the spec", "done"],
+        ["Static analysis", f"SonarQube {M['sonar_server']}. <b>Whole backend</b> (project <code>sqe-crm-backend</code>, {sb['files']} files, {sb['ncloc']} ncloc): "
+         f"{sb['bugs']} bugs, {sb['vulnerabilities']} vulnerabilities, {sb['security_hotspots']} hotspots, reliability {sb['reliability_rating_letter']}, "
+         f"security {sb['security_rating_letter']}, maintainability {sb['sqale_rating_letter']}, coverage {sb['coverage']} % (upstream code, mostly untested by us), "
+         f"gate {M['sonar_gate']['sqe-crm-backend']}. <b>Business-logic scope</b> (project <code>sqe-crm-leads-scope</code>, {sc['files']} files, {sc['ncloc']} ncloc): "
+         f"{sc['bugs']} bugs, {sc['vulnerabilities']} vulnerabilities, {sc['security_hotspots']} hotspots, ratings {sc['reliability_rating_letter']}/{sc['security_rating_letter']}/{sc['sqale_rating_letter']}, "
+         f"dup {sc['duplicated_lines_density']} %, coverage {sc['coverage']} % (whole files), gate {M['sonar_gate']['sqe-crm-leads-scope']}. "
+         "Hand CC: <code>validate_status</code> 4 = Sonar 4; <code>LeadDetailView.patch</code> 23 vs Sonar 22", "done"],
+        ["White-box unit + MCC/MC-DC", f"{u['tests']} tests: {u['passed']} passed, {u['skipped']} strict xfail (open defects); statement {c['lines-covered']}/{c['lines-valid']}, "
+         f"branch {c['branches-covered']}/{c['branches-valid']} = 100 % on the scope (definition below); MCC of the conversion precondition (16 rows) and of the visibility/delete decision (32 rows x PATCH/DELETE) with MC/DC pairs", "done"],
+        ["Mutation + CI gate", f"mutmut {mu['killed']}/{mu['total']} = {mu['score']} % (gate 98 %; {mu['before']} % before the killer tests), targeted mutants {mu['custom_killed']}/{mu['custom_total']}, "
+         f"rule operators {mu['ops_killed']}/{mu['ops_total']} = {mu['ops_score']} % (gate 99 %); gate {mu['gate']}; 4 team suites dry-run locally; <b>GitHub runs PENDING</b>", "partly pending"],
+        ["API + EP/BVA", f"{api['tests']} tests: {api['passed']} passed, {api['skipped']} strict xfail (recorded defects), {api['failures']} failed; generator {M['gen']['cases']} cases "
+         f"(EP {M['gen']['EP']}, BVA {M['gen']['BVA']}) from the spec, all executed", "done"],
         ["Data generation demo", f"2 constraints changed, regenerate: {M['regen']['failures']} predicted failures observed ({M['regen']['passed']} passed)", "done"],
         ["Use cases + e2e", f"2 UCs, 16 flows + usability/axe/defect specs: {e2a['expected']}/{e2a['expected'] + e2a['unexpected'] + e2a['flaky']} expected (after), {e2b['expected']}/{e2b['expected'] + e2b['unexpected'] + e2b['flaky']} (before), 0 flaky", "done"],
-        ["Usability / accessibility", f"Lighthouse a11y {lhb} -> {lha}; axe violations {axb} -> {axa} rules on 3 screens; keyboard test passes", "done"],
-        ["Security", f"access decisions {M['access']['pass']}/{M['access']['total']} ({M['access']['allowed']} allowed, {M['access']['denied']} denied); ZAP passive {M['zap']['messages_proxied']} messages, {M['zap_medium_valid']} valid Medium alert types; pnpm {M['pnpm']['high']} High; pip-audit {M['pip']['vulns']} advisories in {len(M['pip']['affected'])} packages", "findings open"],
-        ["Performance", "k6 p95 " + ", ".join(f"{r['p95_ms']}" for r in perf) + " ms (limits 500 / 1000), 0 % failures", "met"],
+        ["Usability / accessibility", f"Lighthouse a11y {lhb} -> {lha}; like-for-like on :5181 " + ", ".join(f"{k} {v[0]}->{v[1]}" for k, v in l1.items())
+         + f"; axe violations {axb} -> {axa} rules on 3 screens; keyboard test passes", "done"],
+        ["Security", f"access checks {acc['pass']}/{acc['total']} PASS: {acc['allowed']} allowed, {acc['denied']} denied, {acc['mixed']} mixed list check "
+         f"({acc['role_decisions']} ADMIN/USER role decisions + {acc['anonymous']} anonymous; no denied case for ADMIN); ZAP passive {M['zap']['messages_proxied']} messages, "
+         f"{M['zap_medium_valid']} valid Medium alert types; pnpm {M['pnpm']['high']} High; pip-audit {M['pip']['vulns']} advisories in {len(M['pip']['affected'])} packages", "findings open"],
+        ["Performance", "k6 run set 2 (quiet machine) p95 " + ", ".join(f"{r['p95_ms']}" for r in perf) + " ms (limits 500 / 1000), 0 % failures; "
+         "run set 1 (" + ", ".join(f"{r['p95_ms']}" for r in perf1) + " ms) ran under CPU contention and is superseded", "met"],
         ["Recovery", f"test double {M['rec_td']['passed']}/{M['rec_td']['tests']} + 1 strict xfail (DEF-A3B-004); real outages {M['rec_iso']['passed']}/{M['rec_iso']['tests']}", "1 finding"],
-        ["Test management", f"requirements coverage {gm['req_coverage']}; {gm['defects_records']} defect records ({gm['defects_unique']} unique), {sum(gm['open_by_severity'].values())} open ({gm['open_by_severity']['Major']} Major); density {gm['density_scope_per_kloc']}/KLOC (scope); reopen rate {gm['reopen_rate_pct']} %", "done"],
+        ["Test management", f"requirements coverage {gm['req_coverage']}; {gm['defects_records']} defect records ({gm['defects_unique']} unique), {sum(gm['open_by_severity'].values())} open "
+         f"({gm['open_by_severity']['Major']} Major); density {gm['density_scope_per_kloc']}/KLOC (scope); reopen rate {gm['reopen_rate_pct']} %; plan, estimates, risk register and exit criteria are retrospective", "done"],
     ]
     D.add('<section class="exec">')
     i = uid("executive-summary")
@@ -509,11 +599,20 @@ def exec_summary(D: Doc, M: dict, L: Links) -> None:
 W1 creates a lead (validation, limits, unique e-mail per org); W2 changes its status and converts it into Account/Contact/Opportunity. The shared record is the
 <b>Lead</b> (W1 writes it, W2 reads and changes it). 13 functional requirements, 4 business rules (limit, two-condition decision, state machine, uniqueness), roles ADMIN and USER.
 Testing was risk-based (18 risks, 5 x 5 matrix) across every level the brief names.</p>""")
+    D.add(f"""<p><b>Which coverage number is which.</b> The 100 % statement/branch figure is coverage.py on the <b>unit scope</b> defined by one config,
+{L.path('tests/team/unit/coverage_scope.cfg')} (used identically by the CI job, the runner and the README command): <code>workflow.py</code>, <code>access.py</code>,
+<code>updates.py</code>, <code>services.py</code>, <code>source_rules.py</code>, <code>LeadCreateSerializer</code>, <code>is_org_admin</code> + <code>HasOrgContext</code> and the W1/W2
+write path of <code>lead_views.py</code> (<code>LeadListView.post</code>, <code>LeadDetailView.get_object/put/patch/delete</code>, conversion guards). Out of scope, excluded as whole
+blocks: the read side of the views, comment upload, schema-only serializers and permissions not used by W1/W2, because they are not part of the two workflows' business rules
+(justification: {L.path('docs/team/results/area1_uncovered_justification.md')}, scope table in {L.path('docs/team/00_system_and_scope.md')} s.7). SonarQube's {sc['coverage']} % for the
+same 8 files is measured on whole files, so it includes those excluded blocks; the whole-backend {sb['coverage']} % covers upstream code outside the project scope.</p>
+<p><b>Performance caveat.</b> The first four k6 runs (run set 1) shared the host CPU with a mutation-testing container; they were repeated on a quiet machine (run set 2, the result of record,
+{L.path('docs/team/results/area3b_perf_rerun_note.md')}). Both sets meet the limits; all runs used the development server (<code>runserver</code>, DEBUG on).</p>""")
     D.add(table(["Activity", "Headline result (read from the result files)", "Status"], rows, "exec-t"))
     D.add(f"""<p><b>Decision: <span class="bad">{M['decision']}</span>.</b> Test depth is complete, but two of three release criteria fail on measured evidence:
 RC-1 functional integrity ({len(rc['rc1_ids'])} open Major defects on R-01/R-05/R-06: {', '.join(rc['rc1_ids'])}) and RC-3 security ({rc['rc3_high']} High dependency advisories,
 {rc['rc3_zap']} valid Medium passive-scan alert types). RC-2 performance is met (max p95 {rc['rc2_p95_1']} ms at 1 VU, {rc['rc2_p95_5']} ms at 5 VUs, {rc['rc2_fail']} % failures).
-<b>Pending human steps</b> (clearly marked in this report): public GitHub repository, the two pull-request runs on GitHub Actions, GitHub Issues, the student's verification of the AI-assisted work (section 11), registration row.</p>""")
+<b>Pending human steps</b> (marked PENDING in this report): public GitHub repository, the two pull-request runs on GitHub Actions, GitHub Issues, the student's verification of the AI-assisted work (section 11), instructor approval for solo work, registration row.</p>""")
     D.add("</section>")
 
 
@@ -578,20 +677,23 @@ def build_body(M: dict, L: Links) -> tuple[Doc, str]:
     D.md("docs/team/mgmt/02_estimation.md", shift=1)
     D.h2("Area ownership (solo: all three areas)")
     e = M["gm"]["effort"]
-    D.add(table(["Area (brief s.6)", "Owner", "PERT estimate (h)", "Logged AI-assisted effort (min)", "Results section"], [
-        ["(1) Static analysis, white-box, mutation, CI", ROLL, e["A1"]["pert_hours"], e["A1"]["logged_minutes"], "5"],
-        ["(2) API testing and data generation", ROLL, e["A2"]["pert_hours"], e["A2"]["logged_minutes"], "6"],
-        ["(3) Use cases, usability, accessibility (3a)", ROLL, e["A3A"]["pert_hours"], e["A3A"]["logged_minutes"], "7"],
-        ["(3) Security, performance, recovery (3b)", ROLL, e["A3B"]["pert_hours"], e["A3B"]["logged_minutes"], "8"],
-        ["Test management (shared)", ROLL, e["TM"]["pert_hours"], e["TM"]["logged_minutes"], "2-4, 9, 10"],
+    pend = '<span class="pending">PENDING</span>'
+    D.add(table(["Area (brief s.6)", "Owner", "PERT estimate (h)", "Logged AI-assisted effort (min)", "Review-fix effort (min)", "Student verification (h)", "Results section"], [
+        ["(1) Static analysis, white-box, mutation, CI", ROLL, e["A1"]["pert_hours"], e["A1"]["logged_minutes"], e.get("A1FIX", {}).get("logged_minutes", 0), pend, "5"],
+        ["(2) API testing and data generation", ROLL, e["A2"]["pert_hours"], e["A2"]["logged_minutes"], f'{e.get("A2FIX", {}).get("logged_minutes", 0)} (incl. 3a/3b counts)', pend, "6"],
+        ["(3) Use cases, usability, accessibility (3a)", ROLL, e["A3A"]["pert_hours"], e["A3A"]["logged_minutes"], "in A2fix", pend, "7"],
+        ["(3) Security, performance, recovery (3b)", ROLL, e["A3B"]["pert_hours"], e["A3B"]["logged_minutes"], e.get("A3BFIX", {}).get("logged_minutes", 0), pend, "8"],
+        ["Test management (shared)", ROLL, e["TM"]["pert_hours"], e["TM"]["logged_minutes"], "-", pend, "2-4, 9, 10"],
     ]))
     D.add("<p>Values from <code>docs/team/mgmt/generated_metrics.json</code> (effort section). The student is the only member and is examined on every area; "
           "the brief asks for groups of two to three, so the solo arrangement must be confirmed with the instructor (section 11 and the submission checklist).</p>")
 
     # 3 risk + exit
+    D.add('<div class="landscape">')  # heading inside the landscape page: no near-blank portrait page before it
     D.h1("Risk register and exit criteria")
     D.h2("Risk register")
     D.md("docs/team/mgmt/03_risk_register.md", shift=1)
+    D.add('</div>')
     D.h2("Exit criteria and release criteria")
     D.md("docs/team/mgmt/04_exit_criteria.md", shift=1)
 
@@ -601,11 +703,14 @@ def build_body(M: dict, L: Links) -> tuple[Doc, str]:
 
     # 5 area 1
     D.h1("Results: static analysis, white-box unit testing, mutation, CI (Area 1)")
+    sc_cur = M["sonar"]["sqe-crm-leads-scope"]
     D.h2("SonarQube metrics and hand-calculated cyclomatic complexity")
     D.md("docs/team/results/area1_sonar_analysis.md", shift=1)
-    D.fig(RES / "area1_raw/sonar/screenshots/01_scope_overview.png", "SonarQube: scope project overview", None, "half")
-    D.fig(RES / "area1_raw/sonar/screenshots/08_quality_gate.png", "SonarQube: quality gate 'Area1 Leads Gate'", None, "half")
-    D.fig(RES / "area1_raw/sonar/screenshots/05_backend_overview.png", "SonarQube: whole backend overview", None, "half")
+    D.fig(RES / "area1_raw/sonar/screenshots/01_scope_overview.png", "SonarQube: scope project overview, screenshot of the FIRST scan (2026-11-25 01:30, 7-file scope: 734 lines, "
+          f"coverage 86.2 %). The current scope after the review fixes is {sc_cur['files']} files / {sc_cur['ncloc']} ncloc, coverage {sc_cur['coverage']} %, gate "
+          f"{M['sonar_gate']['sqe-crm-leads-scope']} (re-scan values in area1_sonar_metrics.json; the server was stopped afterwards, no new screenshot)", None, "")
+    D.fig(RES / "area1_raw/sonar/screenshots/05_backend_overview.png", "SonarQube: whole backend overview (first scan; backend values unchanged in the metrics file)", None, "")
+    D.fig(RES / "area1_raw/sonar/screenshots/08_quality_gate.png", "SonarQube: quality gate 'Area1 Leads Gate' (first scan; the coverage floor is now 76, area1_sonar_analysis.md)", None, "")
     D.add('<h3>Cyclomatic complexity by hand</h3>')
     D.md("docs/team/results/area1_cc_handcalc.md", shift=2)
     D.h2("White-box unit tests, coverage, MCC and MC/DC")
@@ -649,13 +754,10 @@ def build_body(M: dict, L: Links) -> tuple[Doc, str]:
     D.fig(IMG / "playwright_report_e2e.png", "Playwright HTML report, final e2e run (23/23 expected)", "docs/team/results/area3a_playwright_after_fix_5190/html/index.html")
     D.h2("Usability and accessibility before / after")
     D.md("docs/team/results/area3a_a11y_findings.md", shift=1)
-    D.add('<div class="pair">')
-    D.fig(IMG / "lighthouse_before_detail.png", "Lighthouse BEFORE, lead detail (fixed screen)", "docs/team/results/area3a_lighthouse_before_detail.report.html")
-    D.fig(IMG / "lighthouse_after_detail.png", "Lighthouse AFTER, lead detail", "docs/team/results/area3a_lighthouse_after_detail.report.html")
-    D.add("</div><div class=\"pair\">")
-    D.fig(IMG / "axe_before_detail.png", "axe-core BEFORE, lead detail", "docs/team/results/area3a_axe_before_detail.html")
-    D.fig(IMG / "axe_after_detail.png", "axe-core AFTER, lead detail", "docs/team/results/area3a_axe_after_detail.html")
-    D.add("</div>")
+    D.fig(IMG / "lighthouse_before_detail.png", "Lighthouse BEFORE, lead detail (fixed screen)", "docs/team/results/area3a_lighthouse_before_detail.report.html", "wide")
+    D.fig(IMG / "lighthouse_after_detail.png", "Lighthouse AFTER, lead detail", "docs/team/results/area3a_lighthouse_after_detail.report.html", "wide")
+    D.fig(IMG / "axe_before_detail.png", "axe-core BEFORE, lead detail", "docs/team/results/area3a_axe_before_detail.html", "wide")
+    D.fig(IMG / "axe_after_detail.png", "axe-core AFTER, lead detail", "docs/team/results/area3a_axe_after_detail.html", "wide")
     rs = M["axe_restart"]
     D.add(f"<p>Shared stack after the frontend-only restart (2026-11-25): axe violations on :5181 = "
           + ", ".join(f"{k} {v[0]}" for k, v in sorted(rs.items())) + "; <code>landmark-one-main</code> passes on "
@@ -665,14 +767,15 @@ def build_body(M: dict, L: Links) -> tuple[Doc, str]:
     D.h1("Results: security, performance and recovery (Area 3b)")
     D.h2("Defensive security")
     D.md("docs/team/results/area3b_summary.md", shift=1, note="tables A-H (security, performance, recovery, findings)")
-    D.fig(IMG / "zap_report.png", "OWASP ZAP passive scan report (summary)", "docs/team/results/area3b_raw/security/zap_report.html")
+    D.fig(IMG / "zap_report.png", "OWASP ZAP passive scan report (summary)", "docs/team/results/area3b_raw/security/zap_report.html", "wide")
     D.fig(IMG / "playwright_report_security.png", "Playwright report of the access-matrix checks run through ZAP", "docs/team/results/area3b_raw/security/playwright-report/index.html")
     D.fig(RES / "area3b_raw/security/AC-03_user_opens_admin_lead.png", "Access check AC-03: USER opens an ADMIN lead (denied)", None, "half")
     D.h2("Performance (k6)")
     D.md("docs/team/results/area3b_perf_targets.md", shift=1, note="targets committed before the runs")
-    D.fig(k6_chart(M), "k6 p95 per run against the limits (chart generated from perf_results.json)", "docs/team/results/area3b_raw/perf/perf_results.json")
-    k6 = rd(RES / "area3b_raw/perf/wl5_runA_summary.txt")
-    D.add(f'<p class="src">k6 run summary (raw, {L.path("docs/team/results/area3b_raw/perf/wl5_runA_summary.txt")}):</p><pre class="code">{esc(k6)}</pre>')
+    D.md("docs/team/results/area3b_perf_rerun_note.md", shift=1, note="why the runs were repeated")
+    D.fig(k6_chart(M), "k6 p95 per run of run set 2 (quiet machine) against the limits (chart generated from perf_rerun/perf_results.json)", "docs/team/results/area3b_raw/perf_rerun/perf_results.json")
+    k6 = rd(RES / "area3b_raw/perf_rerun/wl5_runA_summary.txt")
+    D.add(f'<p class="src">k6 run summary, run set 2 (raw, {L.path("docs/team/results/area3b_raw/perf_rerun/wl5_runA_summary.txt")}):</p><pre class="code">{esc(k6)}</pre>')
     D.md("docs/team/results/area3b_performance.md", shift=1)
     D.h2("Recovery")
     D.add(f"<p>Recovery results are table F of section 8.1 (test double: {M['rec_td']['passed']} passed + {M['rec_td']['skipped']} strict xfail; "
@@ -680,6 +783,7 @@ def build_body(M: dict, L: Links) -> tuple[Doc, str]:
           f"{L.path('docs/team/results/area3b_raw/recovery/test_double_junit.xml')}, {L.path('docs/team/results/area3b_raw/recovery/isolated_stack_junit.xml')}.</p>")
 
     # 9 defects
+    D.add('<div class="landscape">')
     D.h1("Findings, defect management and root cause analysis")
     D.h2("Findings register: root cause, severity, risk and fix")
     D.add(f"<p>Generated from {L.path('docs/team/mgmt/06_defect_log.csv')} (severity, priority, status, risk id), the risk register CSV (risk name, likelihood x impact) "
@@ -688,6 +792,7 @@ def build_body(M: dict, L: Links) -> tuple[Doc, str]:
           f"Performance produced no finding (RC-2 met). GitHub issue links: <span class=\"pending\">{PENDING}</span> unless shown.</p>")
     D.add(table(["Id", "Finding", "Sev. / prio.<br>status", "Risk (register)", "Root cause", "Fix / corrective action", "Issue / record"],
                 findings_rows(M, L), "findings"))
+    D.add('</div>')
     D.h2("Defect log, triage, Pareto and RCA")
     D.md("docs/team/mgmt/06_defect_log_and_triage.md", shift=1)
 
@@ -702,9 +807,10 @@ def build_body(M: dict, L: Links) -> tuple[Doc, str]:
 
     # 11 AI use
     D.h1("AI-use record")
-    D.add('<div class="callout"><b>Student verification status: PENDING.</b> The record below discloses all generative-AI use (tool, purpose, output, prompts). '
-          'Section 5 of the record ("what the student must check, change if needed, and be able to explain") has <b>not yet been completed</b>; the student must '
-          'fill it in honestly, with dates and what was changed, before submitting. This PDF must be rebuilt after that (one command, see section 12).</div>')
+    D.add('<div class="callout"><b>Student verification status: PENDING.</b> The record below discloses all generative-AI use (tools, models per agent, commit-trailer counts, purpose, '
+          'output, prompts, the three teacher-agent reviews and what was fixed). Sections 5 and 6 of the record (what the student must check, with the commands and expected numbers) '
+          'have <b>not yet been completed</b>; the student must fill them in honestly, with dates and what was changed, before submitting. This PDF must be rebuilt after that '
+          '(one command, section 12).</div>')
     D.md("docs/team/mgmt/09_ai_use_record.md", shift=1)
     D.add(f"<p>Verbatim prompts and agent briefs: {L.path('docs/team/mgmt/prompts')}. <b>Group size:</b> the brief asks for groups of two to three students; this is a solo "
           "submission, and the exemption must be confirmed with the instructor (submission checklist, step 0).</p>")
@@ -719,12 +825,15 @@ def build_body(M: dict, L: Links) -> tuple[Doc, str]:
         ("Runnable scripts", "scripts/team"), ("All result files", "docs/team/results"), ("Defect records", "docs/team/defects"),
         ("Test management documents", "docs/team/mgmt"), ("Rubric-to-evidence map", "docs/team/mgmt/README.md"),
         ("Submission checklist (pending human steps)", "docs/team/mgmt/11_submission_checklist.md"), ("Links used by this PDF", "docs/team/links.yaml"),
+        ("Teacher-agent reviews (verbatim)", "docs/team/mgmt/reviews"), ("Agent briefs (verbatim)", "docs/team/mgmt/prompts"),
+        ("PDF consistency check (script + output)", "scripts/team/check_report_consistency.py"),
     ]
     D.add(table(["Evidence", "Repository path", "GitHub URL"], [[esc(a), f"<code>{esc(p)}</code>", L.url_or_pending(L.gh(p))] for a, p in ev]))
     D.add("<p><b>Reproduce</b> (details in <code>README_SQE.md</code>): <code>docker compose up -d db redis backend frontend</code>; "
           "<code>bash scripts/team/seed_team_data.sh</code>; per area <code>bash scripts/team/run_all_area1.sh</code>, <code>run_api_tests.sh</code>, <code>run_e2e.sh</code>, "
           "<code>run_security.sh</code>, <code>run_perf.sh</code>, <code>run_recovery.sh</code>; management artefacts <code>python scripts/team/build_traceability.py && python scripts/team/build_mgmt_artifacts.py</code>; "
-          "this PDF <code>python scripts/team/build_report.py</code>; the zip <code>bash scripts/team/make_submission.sh</code>.</p>")
+          "this PDF <code>python scripts/team/build_report.py</code>; its consistency with the result files <code>python scripts/team/check_report_consistency.py</code>; "
+          "the zip <code>bash scripts/team/make_submission.sh</code>.</p>")
     D.md("docs/team/tool_versions.md", shift=1)
 
     # LAST: release decision
@@ -737,7 +846,7 @@ def build_body(M: dict, L: Links) -> tuple[Doc, str]:
         ["<b>RC-2 Performance</b>: <code>POST /api/leads/</code> p95 and unexpected failures in all 4 k6 runs",
          f"p95 &le; {rc['rc2_lim_1']} ms (1 VU), &le; {rc['rc2_lim_5']} ms (5 VUs); failures &lt; 1 %",
          f"max p95 {rc['rc2_p95_1']} ms (1 VU), {rc['rc2_p95_5']} ms (5 VUs); max failures {rc['rc2_fail']} %",
-         "<code>docs/team/results/area3b_raw/perf/perf_results.json</code>", ok(rc["rc2_met"])],
+         "<code>docs/team/results/area3b_raw/perf_rerun/perf_results.json</code> (run set 2)", ok(rc["rc2_met"])],
         ["<b>RC-3 Security</b>: High/Critical advisories in runtime dependencies + valid Medium+ passive-scan alert types", "0 and 0",
          f"{rc['rc3_high']} High (pnpm audit) and {rc['rc3_zap']} valid Medium alert types (of {M['zap_medium_types']} Medium reported)",
          "<code>pnpm_audit_frontend.json</code>, <code>area3b_summary.md</code> C", ok(rc["rc3_met"])],
@@ -750,7 +859,7 @@ def build_body(M: dict, L: Links) -> tuple[Doc, str]:
           f"<p><b>Conditions for a release</b>: {md_inline(cond)}</p></div>")
     if WARNINGS:
         D.add('<div class="callout"><b>Build warnings</b><ul>' + "".join(f"<li>{esc(w)}</li>" for w in WARNINGS) + "</ul></div>")
-    return D, "\n".join(D.parts)
+    return D, finish_html("\n".join(D.parts))
 
 
 CSS = r"""
@@ -763,7 +872,8 @@ h2 { font-size: 13.5pt; border-bottom: 1px solid #c9d6e3; padding-bottom: 2px; m
 h3 { font-size: 11.2pt; margin: 14px 0 6px; } h4 { font-size: 10pt; margin: 12px 0 4px; } h5, h6 { font-size: 9.4pt; margin: 10px 0 4px; }
 p { margin: 4px 0 7px; } ul, ol { margin: 3px 0 7px 18px; padding-left: 6px; } li { margin: 1px 0; }
 a { color: #1d4f91; text-decoration: none; }
-code { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 0.9em; background: #f1f4f8; padding: 0 2px; border-radius: 2px; overflow-wrap: anywhere; word-break: break-word; }
+code { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 0.9em; background: #f1f4f8; padding: 0 2px; border-radius: 2px; overflow-wrap: break-word; word-break: normal; }
+.nw { white-space: nowrap; }
 pre { background: #f6f8fa; border: 1px solid #dde3ea; padding: 6px 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 7.6pt; line-height: 1.3; }
 pre code { background: none; padding: 0; }
 pre.small { font-size: 6.8pt; break-inside: auto; }
@@ -772,12 +882,17 @@ table { border-collapse: collapse; width: 100%; margin: 5px 0 10px; font-size: 7
 th, td { border: 1px solid #c4ced8; padding: 2.5px 4px; vertical-align: top; text-align: left; overflow-wrap: break-word; word-break: normal; }
 th { background: #e6edf4; font-weight: 600; }
 tr { break-inside: avoid; page-break-inside: avoid; }
+td code, th code { overflow-wrap: break-word; word-break: normal; }
 thead { display: table-header-group; }
 tbody tr:nth-child(even) td { background: #fafbfc; }
 img { max-width: 100%; }
 figure { margin: 8px 0 12px; text-align: center; break-inside: avoid; page-break-inside: avoid; }
 figure img { max-width: 100%; max-height: 205mm; border: 1px solid #d0d7de; }
 figure.half img { max-width: 78%; max-height: 120mm; }
+figure.wide img { width: 100%; max-height: 240mm; object-fit: contain; }
+@page wide { size: A4 landscape; margin: 12mm 12mm 15mm 12mm; }
+.landscape { page: wide; }
+.landscape table { font-size: 7.4pt; }
 figcaption { font-size: 7.8pt; color: #4a5560; margin-top: 3px; }
 .pair { display: flex; gap: 8px; } .pair figure { flex: 1; } .pair figure img { max-height: 110mm; }
 p.src { font-size: 7.6pt; color: #56606b; margin: 0 0 6px; font-style: italic; }
@@ -801,7 +916,8 @@ p.src { font-size: 7.6pt; color: #56606b; margin: 0 0 6px; font-style: italic; }
 .exec p { font-size: 8.9pt; margin: 3px 0 5px; }
 table.exec-t { font-size: 7.9pt; } table.exec-t td:first-child { width: 26mm; font-weight: 600; } table.exec-t td:last-child { width: 19mm; }
 table.rubric td:nth-child(2), table.rubric td:nth-child(3) { width: 14mm; text-align: center; }
-table.findings { font-size: 6.9pt; } table.findings td:first-child { width: 17mm; } table.findings td:nth-child(3) { width: 17mm; } table.findings td:nth-child(4) { width: 30mm; } table.findings td:last-child { width: 20mm; }
+table.findings { font-size: 6.9pt; } table.findings td:first-child { width: 19mm; } table.findings td:nth-child(2) { width: 38mm; } table.findings td:nth-child(3) { width: 17mm; } table.findings td:nth-child(4) { width: 34mm; } table.findings td:last-child { width: 20mm; }
+table.findings tr { break-inside: auto; page-break-inside: auto; }
 table.rc { font-size: 8.4pt; }
 /* toc */
 .toc { break-before: page; }

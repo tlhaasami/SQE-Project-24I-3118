@@ -1,6 +1,6 @@
 # Tool versions
 
-Collected with `bash scripts/team/tool_versions.sh` on 2026-11-25 (Windows 11 host, Git Bash, Docker Desktop / WSL2). Every value below is copied from the verbatim command output in [`results/tool_versions_raw.txt`](results/tool_versions_raw.txt); re-run the script to refresh it. All tools are free and open source.
+Collected with `bash scripts/team/tool_versions.sh` on 2026-11-25 (last run in the final packaging pass; values unchanged from the earlier run) (Windows 11 host, Git Bash, Docker Desktop / WSL2). Every value below is copied from the verbatim command output in [`results/tool_versions_raw.txt`](results/tool_versions_raw.txt); re-run the script to refresh it. All tools are free and open source.
 
 | Activity | Tool | Version | Where it runs |
 |---|---|---|---|
@@ -8,9 +8,10 @@ Collected with `bash scripts/team/tool_versions.sh` on 2026-11-25 (Windows 11 ho
 | Dependency manager | uv | 0.11.33 | backend image |
 | Unit tests | pytest | 9.1.1 | backend container |
 | Coverage (statement + branch) | coverage.py | 7.16.2 (C extension) | backend container |
-| Static analysis | SonarQube Community Build | 26.11.0.134175 | `sonarqube:community` container (stopped after the evidence was saved) |
-| Static analysis | SonarScanner CLI | 8.5.0.16571 | `sonarsource/sonar-scanner-cli` container |
+| Static analysis | SonarQube Community Build | 26.11.0.134175 (server API and the image's `SONAR_VERSION`) | `sonarqube@sha256:7b2296713a92...` container, pinned by digest (stopped after the evidence was saved) |
+| Static analysis | SonarScanner CLI | 8.5.0.16571 | `sonarsource/sonar-scanner-cli@sha256:8bb84373f003...` container, pinned by digest |
 | Mutation | mutmut | 3.8.1 (Python 3.12.16) | `area1-mutmut` image (`tools/mutation/Dockerfile`) |
+| Mutation (custom) | targeted mutants + 5 parametric rule operators (Python `ast`) | team code: `tools/mutation/custom_mutants.py`, `rule_operators.py` | `area1-mutmut` image |
 | CI lint | actionlint | 1.7.12 | `rhysd/actionlint` container |
 | CI lint | ShellCheck | 0.11.0 | `koalaman/shellcheck-alpine:stable` container |
 | API tests, data generator, management scripts | Python (host) | 3.14.7 | host |
@@ -29,4 +30,4 @@ Collected with `bash scripts/team/tool_versions.sh` on 2026-11-25 (Windows 11 ho
 | Host tooling | Docker / Docker Compose | 29.7.2 / v5.5.1 | host |
 | Report build | python-markdown, PyMuPDF, pypdf; Chromium via Playwright | see `scripts/team/build_report.py` header | host |
 
-CI (GitHub Actions, `ubuntu-24.04` runners) uses Python 3.12 (`actions/setup-python` / `astral-sh/setup-uv`), the locked backend dependencies (`backend/uv.lock`), mutmut 3.8.1 and the `sonarqube:community` image; see `.github/workflows/pr-quality-gate.yml`.
+CI (GitHub Actions, `ubuntu-24.04` runners) uses Python 3.12 (`actions/setup-python` / `astral-sh/setup-uv`), the locked backend dependencies (`backend/uv.lock`), mutmut 3.8.1 and the SonarQube / scanner images pinned by the digests above; see `.github/workflows/pr-quality-gate.yml`.

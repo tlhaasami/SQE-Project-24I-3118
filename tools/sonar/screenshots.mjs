@@ -10,7 +10,8 @@ const require = createRequire(path.resolve("tests/team/e2e/package.json"));
 const { chromium } = require("@playwright/test");
 
 const URL = process.env.SONAR_URL || "http://localhost:9000";
-const PW = process.env.SONAR_ADMIN_PASSWORD || "Area1-Local-Sonar-2026!";
+// placeholder default for a fresh local server (see tools/sonar/run_sonar.sh); set SONAR_ADMIN_PASSWORD otherwise
+const PW = process.env.SONAR_ADMIN_PASSWORD || "Local-Only-Placeholder-Sonar-1!";
 const OUT = "docs/team/results/area1_raw/sonar/screenshots";
 mkdirSync(OUT, { recursive: true });
 

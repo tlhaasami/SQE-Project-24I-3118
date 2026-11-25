@@ -9,12 +9,13 @@ of tests/team/api to read the FR/BR markers, no API needed) and writes
   docs/team/mgmt/05_traceability_matrix.md   the matrix + coverage metrics
 
 Sources (all under docs/team/ unless noted):
-  unit      results/area1_req_trace.csv              (req markers + outcome of 247 unit cases)
+  unit      results/area1_req_trace.csv              (req markers + outcome of every unit case: 440 after the review fixes)
   api       tests/team/api markers (pytest --collect-only) + results/area2_api_junit.xml outcomes
   e2e       results/area3a_playwright_after_fix_5190/results.json + usecases/use_cases.md flow table
   usab/a11y same Playwright run (USAB-*, A11Y-AXE-*)
   security  results/area3b_raw/security/access_checks.json, session_controls.json
-  perf      results/area3b_raw/perf/perf_results.json  (POST /api/leads/ = FR-01)
+  perf      results/area3b_raw/perf_rerun/perf_results.json  (run set 2, quiet machine; POST /api/leads/ = FR-01;
+            run set 1 in area3b_raw/perf/ is contended and superseded, see results/area3b_perf_rerun_note.md)
   recovery  results/area3b_raw/recovery/test_double_junit.xml, isolated_stack_junit.xml
 
 Usage (repo root):  python scripts/team/build_traceability.py
@@ -199,7 +200,7 @@ def security_rows():
 
 
 def perf_rows():
-    f = RES / "area3b_raw" / "perf" / "perf_results.json"
+    f = RES / "area3b_raw" / "perf_rerun" / "perf_results.json"  # run set 2 (quiet machine)
     for r in json.loads(f.read_text(encoding="utf-8")):
         out = "passed" if r["meets_limits"] else "failed"
         tid = f"{r['run']} ({r['vus']} VU) p95 {r['p95_ms']} ms <= {r['p95_limit_ms']}, fail {r['unexpected_failure_pct']} %"
@@ -295,7 +296,7 @@ def main():
     L.append("| Level | Tests | Passed | Expected-fail (open defect) | Failed | Source |\n|---|---|---|---|---|---|")
     src = {"unit": "results/area1_req_trace.csv", "api": "results/area2_api_junit.xml + markers",
            "e2e": "results/area3a_playwright_after_fix_5190/results.json", "usability_a11y": "same Playwright run (USAB-*, A11Y-AXE-*)",
-           "security": "area3b_raw/security/access_checks.json, session_controls.json", "perf": "area3b_raw/perf/perf_results.json",
+           "security": "area3b_raw/security/access_checks.json, session_controls.json", "perf": "area3b_raw/perf_rerun/perf_results.json (run set 2)",
            "recovery": "area3b_raw/recovery/*_junit.xml"}
     for lvl in LEVELS:
         t = totals[lvl]
@@ -319,7 +320,7 @@ def main():
     L.append("* **e2e**: Playwright test title prefix = flow id (UC-01-MF ...), FR/BR from the flow-to-test table of `usecases/use_cases.md` (BR-02a/b counted as BR-02); DEF-A3A-004 repro tests use the FR/BR of the defect record.")
     L.append("* **usability_a11y**: USAB-W1 = flows UC-01-EF1 + UC-01-MF, USAB-W2 = UC-02-EF1 + UC-02-AF2; axe scans -> NFR-A11Y. Lighthouse runs are not test cases (scores in `area3a_summary.md`).")
     L.append("* **security**: the `requirement` field of each access check (AC-01..12); session controls (SC-*) -> NFR-SEC.")
-    L.append("* **perf**: the 4 measured k6 runs of `POST /api/leads/` -> FR-01 + NFR-PERF (pass = meets the limits fixed in `area3b_perf_targets.md`).")
+    L.append("* **perf**: the 4 measured k6 runs of run set 2 (quiet machine, `area3b_raw/perf_rerun/`; run set 1 contended and superseded) of `POST /api/leads/` -> FR-01 + NFR-PERF (pass = meets the limits fixed in `area3b_perf_targets.md`).")
     L.append("* **recovery**: conversion cases -> FR-10, BR-03; create cases -> FR-01, BR-04; all -> NFR-REC.")
     (OUT / "05_traceability_matrix.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"requirements covered {len(covered)}/{len(fr_br)}; multi-level {len(multi)}; rows {len(rows)}")

@@ -45,6 +45,21 @@
   "close_reason": "completed"
  },
  {
+  "defect_id": "DEF-A1-004",
+  "title": "[DEF-A1-004] PUT with status=converted and a blank e-mail converts the lead without an e-mail",
+  "labels": [
+   "severity:major",
+   "priority:medium",
+   "status:open",
+   "area:A1",
+   "risk:R-01",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A1-004.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
   "defect_id": "DEF-A2-001",
   "title": "[DEF-A2-001] A first + last name longer than 255 characters in total gives HTTP 500. On PATCH the change is still saved, and the lead can no longer be deleted.",
   "labels": [
@@ -106,7 +121,7 @@
  },
  {
   "defect_id": "DEF-A2-005",
-  "title": "[DEF-A2-005] Error responses use five different JSON shapes",
+  "title": "[DEF-A2-005] Error responses use six different JSON shapes",
   "labels": [
    "severity:minor",
    "priority:low",
@@ -300,6 +315,21 @@
   "close_reason": "completed"
  },
  {
+  "defect_id": "DEF-A2-018",
+  "title": "[DEF-A2-018] A form-encoded or multipart PUT that does not send is_active deactivates the lead",
+  "labels": [
+   "severity:minor",
+   "priority:low",
+   "status:open",
+   "area:A2",
+   "risk:R-03",
+   "defect"
+  ],
+  "body_file": "docs/team/defects/DEF-A2-018.md",
+  "close_after_create": false,
+  "close_reason": "completed"
+ },
+ {
   "defect_id": "DEF-A3A-001",
   "title": "[DEF-A3A-001] Lead page shows a stray \",\" instead of \"\u2014\" for a missing e-mail / phone",
   "labels": [
@@ -408,7 +438,7 @@
  },
  {
   "defect_id": "DEF-A3B-002",
-  "title": "[DEF-A3B-002] API answers any Origin with Access-Control-Allow-Origin:  (CORS allow-all in the shipped Docker env)",
+  "title": "[DEF-A3B-002] API answers any Origin with Access-Control-Allow-Origin: * (CORS allow-all in the shipped Docker env)",
   "labels": [
    "severity:minor",
    "priority:low",

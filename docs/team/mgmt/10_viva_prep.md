@@ -7,30 +7,30 @@ Everything below refers to files in this repository; check each answer against t
 | Topic | Number | Source |
 |---|---|---|
 | Requirements | 13 FR, 4 BR, 2 roles; 17/17 covered, all at >= 2 levels | `00_system_and_scope.md`, `mgmt/05_traceability_matrix.md` |
-| Unit | 247 cases: 241 passed + 6 xfail; 239/239 statements, 100/100 branches | `results/area1_summary.md` |
-| MCC / MC/DC | 16 MCC rows on `has_lead_access` (4 conditions), MC/DC set {M01, M02, M03, M05, M09} | `mcc/mcc_tables.md` |
-| CC | `validate_status`: hand 4, SonarQube 4 (cognitive 3) | `results/area1_cc_handcalc.md` |
-| SonarQube scope | 734 ncloc, complexity 131, dup 0 %, 0 bugs / 0 vulns, ratings A/A/A, gate OK | `results/area1_sonar_analysis.md` |
-| Mutation | 87.93 % -> 98.51 % (605 mutants, 9 equivalent survivors), custom 17/17, gate 98 % | `results/area1_mutation_analysis.md` |
+| Unit | 440 cases: 433 passed + 7 strict xfail; 489/489 statements, 202/202 branches on 8 files (single config `coverage_scope.cfg`; before the review fixes 247 / 239 / 100) | `results/area1_summary.md`, `area1_review_fixes.md` |
+| MCC / MC/DC | P (conversion precondition, 4 conditions K, E, M, X): 16 rows, pairs K P05/P13, E P05/P01, M P05/P07, X P08/P07; V (visibility/delete, O and (A or B or C or D)): 32 rows x PATCH/DELETE + pairs; `has_lead_access` 16 rows kept as secondary | `mcc/mcc_tables.md` |
+| CC | `validate_status`: hand 4, SonarQube 4 (cognitive 3); `LeadDetailView.patch`: hand 23 (66 edges, 45 nodes, 22 predicates), SonarQube 22 (cognitive 44) | `results/area1_cc_handcalc.md` |
+| SonarQube | scope: 8 files, 1 685 ncloc, complexity 235, dup 1.6 %, 0 bugs / 0 vulns / 0 hotspots, ratings A/A/A, coverage 76.4 % (whole files), gate OK; whole backend: 69 904 ncloc, 18 bugs, 160 vulnerabilities, reliability C, security D, maintainability A, coverage 31.6 %, gate OK | `results/area1_sonar_metrics.json` |
+| Mutation | new scope: mutmut 89.44 % -> 98.47 % (1483/1506, 23 equivalent survivors); targeted 17/17; rule operators 99.08 % (108/109); gate 98 / 100 / 99 (old scope: 87.93 % -> 98.51 %, 605 mutants) | `results/area1_mutation_analysis.md` s.6 |
 | API | 1041 generated cases (711 EP, 330 BVA), all run; 1181 tests: 1129 passed, 52 strict xfail, 0 failed, 783 s (review-fix run, identical in 2 runs; before: 958 generated, 863 tests, 836 passed, 27 xfail) | `results/area2_summary.md` |
 | Regeneration | 2 constraints changed -> 30 cases changed, 12/12 predicted failures | `results/area2_regeneration_demo.md` |
 | e2e | 16 flows + 2 usability + 3 axe + 2 repro = 23/23 expected, twice | `results/area3a_summary.md` |
 | Accessibility | Lighthouse a11y 93/94/93 -> 100/100/100; axe 3/18, 3/12, 3/17 rules/nodes -> 0 | `results/area3a_summary.md` |
-| Security | access 12/12; ZAP 15 alert types; 48 Python + 11 npm advisories (5 High) | `results/area3b_summary.md` |
-| Performance | p95 441.7 / 288.4 ms (1 VU, limit 500), 793.2 / 649.8 ms (5 VUs, limit 1000), 0 % failures | `results/area3b_raw/perf/perf_results.md` |
+| Security | access 12/12: 5 allowed, 6 denied, 1 mixed (10 role decisions + 2 anonymous; no ADMIN denial); ZAP 15 alert types, 4 valid Medium; 48 Python + 11 npm advisories (5 High) | `results/area3b_summary.md` |
+| Performance | run set 2 (quiet machine): p95 163.8 / 175.4 ms (1 VU, limit 500), 327.8 / 328.0 ms (5 VUs, limit 1000), 0 % failures; run set 1 (contended, superseded) 441.7 / 288.4 and 793.2 / 649.8 ms | `results/area3b_raw/perf_rerun/perf_results.md` |
 | Recovery | 7 cases: 6 pass, 1 strict xfail (DEF-A3B-004) | `results/area3b_raw/recovery/` |
-| Defects | 35 records (34 unique): Major 11, Minor 16, Trivial 7; 30 open; 9 open Major | `mgmt/06_defect_log_and_triage.md` |
+| Defects | 37 records (36 unique): Major 12, Minor 17, Trivial 7; 32 open; 10 open Major | `mgmt/06_defect_log_and_triage.md` |
 | Risks | 13 product + 5 project; highest R-01 (20) | `mgmt/03_risk_register.md` |
-| Decision | HOLD: RC-1 5 vs 0 (not met), RC-2 met, RC-3 5 + 4 vs 0 (not met) | `mgmt/04_exit_criteria.md` |
+| Decision | HOLD: RC-1 6 vs 0 (not met), RC-2 met (175.4 / 328.0 ms), RC-3 5 + 4 vs 0 (not met) | `mgmt/04_exit_criteria.md` |
 
 ## 2. Re-running each test (exact commands, from the repo root, Git Bash)
 
 | What | Command |
 |---|---|
 | Unit + coverage gate | `docker compose exec -T backend bash -c "cd /tests/team && pytest unit -p no:randomly --cov --cov-config=/tests/team/unit/coverage_scope.cfg --cov-report=term-missing --cov-fail-under=100"` |
-| One unit test (MCC row) | `docker compose exec -T backend bash -c "cd /tests/team && pytest 'unit/test_br02_access_mcc.py::test_has_lead_access_mcc' -v -p no:randomly"` |
+| MCC of the request-path decisions | `docker compose exec -T backend bash -c "cd /tests/team && pytest unit/test_w2_mcc_request_path.py -v -p no:randomly"` (95 passed, 1 xfailed) |
 | DEF-A1-001 reproduction | `docker compose exec -T backend bash -c "cd /tests/team && pytest unit/test_def_a1_001_is_converted_text.py -q --runxfail -p no:randomly"` |
-| Mutation (long) | `bash tools/mutation/run_mutmut.sh after` then `MUTATION_IMAGE=area1-mutmut bash tools/mutation/run_custom.sh after` (gate: `tools/mutation/check_score.py --min 98 --custom-min 100`) |
+| Mutation (long) | `bash tools/mutation/run_mutmut.sh review_after`, `MUTATION_IMAGE=area1-mutmut bash tools/mutation/run_operators.sh review_after`, `MUTATION_IMAGE=area1-mutmut bash tools/mutation/run_custom.sh review_after` (gate: `check_score.py` with `--min 98 --custom-min 100 --operators-min 99`, `area1_mutation_analysis.md` s.6) |
 | SonarQube | `STEPS=sonar bash scripts/team/run_all_area1.sh` |
 | Everything of area 1 | `bash scripts/team/run_all_area1.sh` (1.5-2.5 h) |
 | API, full | `bash scripts/team/run_api_tests.sh` |
@@ -46,13 +46,14 @@ Everything below refers to files in this repository; check each answer against t
 ## 3. Likely questions and short model answers
 
 ### Area 1: static analysis, white-box, mutation, CI
-* **Why is `has_lead_access` the critical module?** It decides who may read/change/convert a lead (BR-02a, 4 conditions A role ADMIN, B superuser, C creator, D assignee); a fault leaks data across users (R-02, impact 5).
-* **MCC vs MC/DC?** MCC executes all 2^4 = 16 combinations; with short-circuit OR only 5 distinct evaluation vectors exist. MC/DC needs, per condition, a pair differing only in that condition that flips the outcome: A M01/M09, B M01/M05, C M01/M03, D M01/M02 -> minimal set of 5.
-* **Why 100 % coverage but 87.93 % mutation first?** Coverage proves lines ran; mutation proves assertions detect changed behaviour. 64 survivors were killed by stronger assertions, not new lines.
-* **Equivalent mutant example?** See the 9 classified in `area1_mutation_analysis.md` s.3: they change code but no observable behaviour.
-* **Custom operators?** 17 BR faults mutmut cannot generate (it does not mutate module-level constants), e.g. CM-01 probability bound 100 -> 101, CM-15 `is_converted` ignored.
-* **Gate thresholds?** Coverage 100 % (brief requirement, measured 100 %), mutation 98 % (measured 98.51 % with only equivalent survivors), Sonar gate on the scope (0 bugs/vulns, A ratings, dup 0 %, coverage >= 85 % because Sonar measures whole files). No `continue-on-error`, `merge-gate` needs all jobs.
-* **Why does the blocked PR fail?** Untested new branch in `may_delete_lead` -> coverage 99.42 % -> `--cov-fail-under=100` exits 1 -> `merge-gate` red, `deploy` skipped.
+* **Which decisions are critical, and where do they run?** The conversion precondition P in `LeadDetailView.patch` (accept = not K and E and (not M or X): already converted, e-mail after save, same-named account exists, caller may open it) and the visibility/delete decision V in `get_object` -> `visible_leads_qs` (O and (A or B or C or D)). Both run on every W2 request. `has_lead_access` is only called by the kanban serializer, so it was demoted to a secondary decision after the strict review (S-06).
+* **MCC vs MC/DC?** MCC executes all combinations (16 for P, 32 for V); with short-circuit evaluation fewer distinct vectors exist (measured with call-counting spies, and for V by inspecting the SQL `WHERE`). MC/DC needs, per condition, a pair differing only in that condition that flips the outcome (P: K P05/P13, E P05/P01, M P05/P07, X P08/P07; minimal set N+1 = 5).
+* **What did the MCC find?** DEF-A1-004: the PUT path converts with `email: ""`, because only PATCH has the after-save e-mail check.
+* **Why 100 % coverage but 89.44 % mutation first (new scope)?** Coverage proves lines ran; mutation proves assertions detect changed behaviour. 136 killable survivors were killed by 37 new tests (missing tests and weak assertions), leaving 23 equivalent ones.
+* **Equivalent mutant example, and which were not?** See `area1_mutation_analysis.md` s.6. #2 (exception type observable), #21/#23/#25/#27 (duplicate-UUID / cross-org data) and #34 (lost update) were wrongly called equivalent before the review and are now killed.
+* **Targeted mutants vs operators?** 17 targeted mutants are single-site BR faults; the 5 rule operators (BoundaryFlip, CaseSensitivity, RoleCondition, StatusTerminalRule, RefusalGuardDrop) are AST transformations applied at every matching site (109 mutants).
+* **Gate thresholds?** Coverage 100 % (brief requirement), mutmut >= 98, targeted 100, operators >= 99: floors of the measured values, not ceilings; Sonar scope check (0 bugs/vulns/hotspots, A ratings, dup <= 3 %, coverage >= 76 because Sonar measures whole files incl. the out-of-scope read side of `lead_views.py`). No `continue-on-error`; `merge-gate` needs all jobs; `team-suites` runs api, e2e, security, recovery and fails if a required suite is missing.
+* **Why does the blocked PR fail?** Untested new branch in `may_delete_lead` -> coverage 99.71 % (`access.py` 92.31 %) -> `--cov-fail-under=100` exits 1 -> `merge-gate` red, `deploy` skipped (`ci_scenarios/local_verification_review.txt`).
 
 ### Area 2: API testing and data generation
 * **How is the data generated?** `generate.py` reads each property's constraints in `openapi/leads_api.yaml` (type, min/max, length, enum, pattern, `x-unique`...) and emits EP classes (one invalid value each) and limit-1/limit/limit+1 values, with the expected outcome; tests are parametrised only from `tools/datagen/out/*.json`.
@@ -64,16 +65,18 @@ Everything below refers to files in this repository; check each answer against t
 ### Area 3: use cases, usability, accessibility, security, performance
 * **Alternative vs exception flow?** Alternative reaches the goal another way (UC-02-AF1 convert from the lead page); exception ends without the goal and leaves a defined state (UC-02-EF1 no e-mail -> refused, status unchanged).
 * **Postcondition checks?** Each flow reads the lead back through the REST API with the actor's token (and another role where visibility matters) and/or reloads the page.
-* **What did the a11y fix change and how was it verified?** `<div class="v2-main">` -> `<main>`, three contrast colours (3.05, 3.82, 4.39 -> >= 4.5:1), em dash for empty values; axe and Lighthouse rerun on :5190: 0 violations, 100.
+* **What did the a11y fix change and how was it verified?** `<div class="v2-main">` -> `<main>`, three contrast colours (3.05, 3.82, 4.39 -> >= 4.5:1), em dash for empty values; axe and Lighthouse rerun on :5190 and, like-for-like, on :5181 after the frontend restart: 0 violations, 100/100/100.
 * **Access decisions?** 12 checks: 5 allowed / 6 denied / 1 mixed list check (AC-08); 10 are ADMIN/USER role decisions, 2 are anonymous, incl. USER opening ADMIN's lead -> 404, assignee delete -> 403, anonymous POST -> 403.
 * **Why p95 and these limits?** p95 = 95 % of requests finished within the value; 500 ms for one interactive save, 1000 ms at 5 continuous writers on the dev server; failures < 1 %; fixed before the runs (`f612b3e`).
+* **Why two run sets?** Run set 1 ran while a mutation container used ~380-400 % CPU (A/B spread 153 ms); that breaks suspension criterion S4, so all 4 runs were repeated on a quiet machine (spread 11.6 / 0.2 ms). Set 1 is kept, labelled superseded.
 * **Recovery result?** Conversion is atomic (failure -> nothing; retry -> exactly 1 account/contact/deal). Create is not (DEF-A3B-004: partial lead, retry refused as duplicate).
 
 ### Test management
-* **How did the risk level decide technique and depth?** Critical R-01 got every technique at 4 levels incl. MCC-style decision tables, all state pairs and custom mutation operators; Medium R-11 got one tool (k6) at one level (`03_risk_register.md` s.1).
-* **Why HOLD although coverage is 100 %?** Release criteria are about the product, not the tests: 5 open Majors on the write path and 5 High advisories (RC-1, RC-3).
+* **How did the risk level decide technique and depth?** Critical R-01 got every technique at 4 levels incl. MCC of the conversion precondition, all state pairs, targeted mutants and rule operators; Medium R-11 got one tool (k6) at one level (`03_risk_register.md` s.1). Project risks get a mitigation and a contingency, not test techniques.
+* **Were the plan and the risk register written before testing?** No. They are retrospective (written 2026-11-25 after execution, labelled so); only the perf targets were committed before their measurement. Say this plainly.
+* **Why HOLD although coverage is 100 %?** Release criteria are about the product, not the tests: 6 open Majors on the rule and write path (incl. DEF-A1-004 found in the review round) and 5 High advisories (RC-1, RC-3).
 * **Why are actuals 5-10 % of the estimate?** Estimates are human-equivalent; execution was AI-assisted and parallel; human verification time is not yet spent (`02_estimation.md` s.3).
-* **Defect density meaning?** 9 defects / 0.734 KLOC in the scope = 12.3/KLOC, high because the most intensive tests targeted exactly that code; 2.4/KLOC over the Leads backend.
+* **Defect density meaning?** 17 defects / 1.685 KLOC in the scope = 10.09/KLOC (before the scope grew: 9 / 0.734 = 12.26), high because the most intensive tests targeted exactly that code; 2.71/KLOC over the Leads backend.
 
 ## 4. Live task A: a business-rule change (example: probability maximum 100 -> 80)
 
@@ -83,7 +86,7 @@ Everything below refers to files in this repository; check each answer against t
 |---|---|---|
 | Unit `test_probability_bva[P-hi-below]` (99) and `[P-hi-at]` (100) | yes | expected valid, now rejected |
 | Unit `[P-hi-above]` (101), lower bound cases | no | still invalid / unchanged |
-| Custom mutation operators CM-01, CM-02 | error | their search pattern `min_value=0, max_value=100, ...` no longer matches -> status `error` -> `check_score.py --custom-min 100` fails |
+| Targeted mutants CM-01, CM-02 | error | their search pattern `min_value=0, max_value=100, ...` no longer matches -> status `error` -> `check_score.py --custom-min 100` fails (the parametric BoundaryFlip operator adapts: it mutates whatever bound is in the code) |
 | API generated cases (spec still says 100): `probability.BVA.maximum.below/at` (99/100) on POST, PATCH, PUT | yes (6) | spec expects accept, API now rejects |
 | e2e | no | the UI does not expose probability |
 | CI | `unit-coverage` red -> `sonarqube`/`mutation` skipped -> `merge-gate` red; `team-suites` (API) red | |

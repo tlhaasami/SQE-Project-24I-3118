@@ -1,30 +1,31 @@
 {
- "defects_records": 35,
- "defects_unique": 34,
+ "defects_records": 37,
+ "defects_unique": 36,
  "by_area": {
-  "A1": 3,
-  "A2": 17,
+  "A1": 4,
+  "A2": 18,
   "A3A": 6,
   "A3B": 9
  },
  "by_severity_unique": {
-  "Major": 11,
-  "Minor": 16,
+  "Major": 12,
+  "Minor": 17,
   "Trivial": 7
  },
  "by_status": {
-  "Open": 30,
+  "Open": 32,
   "Fixed": 3,
   "Closed (duplicate)": 1,
   "Closed (won't fix)": 1
  },
  "open_by_severity": {
-  "Major": 9,
-  "Minor": 15,
+  "Major": 10,
+  "Minor": 16,
   "Trivial": 6
  },
  "open_major_ids": [
   "DEF-A1-001",
+  "DEF-A1-004",
   "DEF-A2-001",
   "DEF-A2-013",
   "DEF-A2-014",
@@ -35,8 +36,8 @@
   "DEF-A3B-007"
  ],
  "by_risk": {
-  "R-01": 4,
-  "R-03": 6,
+  "R-01": 5,
+  "R-03": 7,
   "R-06": 4,
   "R-09": 2,
   "R-02": 1,
@@ -53,79 +54,94 @@
   {
    "category": "Input validation & error handling",
    "count": 8,
-   "pct": 23.5,
-   "cum_pct": 23.5
+   "pct": 22.2,
+   "cum_pct": 22.2
   },
   {
    "category": "API consistency / HTTP semantics / messages",
    "count": 7,
-   "pct": 20.6,
-   "cum_pct": 44.1
+   "pct": 19.4,
+   "cum_pct": 41.7
   },
   {
    "category": "Accessibility & usability (UI)",
    "count": 5,
-   "pct": 14.7,
-   "cum_pct": 58.8
+   "pct": 13.9,
+   "cum_pct": 55.6
+  },
+  {
+   "category": "Business rule / state / data mapping",
+   "count": 5,
+   "pct": 13.9,
+   "cum_pct": 69.4
   },
   {
    "category": "Security configuration & privacy",
    "count": 4,
-   "pct": 11.8,
-   "cum_pct": 70.6
-  },
-  {
-   "category": "Business rule / state / data mapping",
-   "count": 3,
-   "pct": 8.8,
-   "cum_pct": 79.4
+   "pct": 11.1,
+   "cum_pct": 80.6
   },
   {
    "category": "Documentation / spec mismatch",
    "count": 2,
-   "pct": 5.9,
-   "cum_pct": 85.3
+   "pct": 5.6,
+   "cum_pct": 86.1
   },
   {
    "category": "Transaction / data integrity",
    "count": 2,
-   "pct": 5.9,
-   "cum_pct": 91.2
+   "pct": 5.6,
+   "cum_pct": 91.7
   },
   {
    "category": "Vulnerable dependency",
    "count": 2,
-   "pct": 5.9,
-   "cum_pct": 97.1
+   "pct": 5.6,
+   "cum_pct": 97.2
   },
   {
    "category": "Session management",
    "count": 1,
-   "pct": 2.9,
+   "pct": 2.8,
    "cum_pct": 100.0
   }
  ],
  "reopened": 0,
  "resolved": 4,
  "reopen_rate_pct": 0.0,
- "scope_ncloc": 734,
+ "scope_ncloc": 1685,
  "leads_backend_ncloc": 6280,
+ "scope_files": 8,
  "defects_in_scope_files": [
   "DEF-A1-001",
   "DEF-A1-002",
   "DEF-A1-003",
+  "DEF-A1-004",
+  "DEF-A2-002",
+  "DEF-A2-003",
   "DEF-A2-004",
+  "DEF-A2-005",
   "DEF-A2-009",
   "DEF-A2-011",
+  "DEF-A2-012",
   "DEF-A2-014",
   "DEF-A2-015",
-  "DEF-A2-016"
+  "DEF-A2-016",
+  "DEF-A2-018",
+  "DEF-A3B-004",
+  "DEF-A3B-006"
  ],
- "density_scope_per_kloc": 12.26,
+ "density_scope_per_kloc": 10.09,
+ "density_scope_before_review_fixes": {
+  "defects": 9,
+  "ncloc": 734,
+  "per_kloc": 12.26
+ },
  "defects_in_leads_backend": [
   "DEF-A1-001",
   "DEF-A1-002",
   "DEF-A1-003",
+  "DEF-A1-004",
   "DEF-A2-003",
   "DEF-A2-004",
   "DEF-A2-005",
@@ -136,11 +152,12 @@
   "DEF-A2-014",
   "DEF-A2-015",
   "DEF-A2-016",
+  "DEF-A2-018",
   "DEF-A3B-004",
   "DEF-A3B-006"
  ],
- "density_leads_backend_per_kloc": 2.39,
- "defects_linked_to_an_fr": 27,
+ "density_leads_backend_per_kloc": 2.71,
+ "defects_linked_to_an_fr": 29,
  "fr_links_per_fr": {
   "FR-01": 8,
   "FR-02": 5,
@@ -149,14 +166,14 @@
   "FR-05": 1,
   "FR-06": 2,
   "FR-07": 0,
-  "FR-08": 4,
-  "FR-09": 4,
+  "FR-08": 5,
+  "FR-09": 5,
   "FR-10": 6,
-  "FR-11": 3,
+  "FR-11": 4,
   "FR-12": 3,
   "FR-13": 2
  },
- "defects_per_fr_avg": 3.15,
+ "defects_per_fr_avg": 3.38,
  "req_coverage": "17/17",
  "effort": {
   "A1": {
@@ -170,6 +187,17 @@
    "first_start": "2026-11-24 23:13",
    "last_end": "2026-11-25 01:31"
   },
+  "A1FIX": {
+   "pert_hours": null,
+   "sd_hours": null,
+   "O": null,
+   "M": null,
+   "P": null,
+   "logged_minutes": 160,
+   "logged_rows": 8,
+   "first_start": "2026-11-25 02:55",
+   "last_end": "2026-11-25 05:10"
+  },
   "A2": {
    "pert_hours": 35.7,
    "sd_hours": 3.3,
@@ -180,6 +208,17 @@
    "logged_rows": 9,
    "first_start": "2026-11-24 23:13",
    "last_end": "2026-11-25 01:01"
+  },
+  "A2FIX": {
+   "pert_hours": null,
+   "sd_hours": null,
+   "O": null,
+   "M": null,
+   "P": null,
+   "logged_minutes": 100,
+   "logged_rows": 11,
+   "first_start": "2026-11-25 02:50",
+   "last_end": "2026-11-25 04:10"
   },
   "A3A": {
    "pert_hours": 24.0,
@@ -202,6 +241,28 @@
    "logged_rows": 11,
    "first_start": "2026-11-24 23:13",
    "last_end": "2026-11-25 01:10"
+  },
+  "A3BFIX": {
+   "pert_hours": null,
+   "sd_hours": null,
+   "O": null,
+   "M": null,
+   "P": null,
+   "logged_minutes": 35,
+   "logged_rows": 3,
+   "first_start": "2026-11-25 05:00",
+   "last_end": "2026-11-25 05:35"
+  },
+  "FINAL": {
+   "pert_hours": null,
+   "sd_hours": null,
+   "O": null,
+   "M": null,
+   "P": null,
+   "logged_minutes": 49,
+   "logged_rows": 3,
+   "first_start": "2026-11-25 05:20",
+   "last_end": "2026-11-25 05:55"
   },
   "SETUP": {
    "pert_hours": 11.0,

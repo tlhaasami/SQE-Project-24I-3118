@@ -1,5 +1,5 @@
-# Tool versions collected 2026-11-25 02:11:10 +0500 on MINGW64_NT-10.0-26300 by scripts/team/tool_versions.sh
-# git HEAD 9c0ac49
+# Tool versions collected 2026-11-25 05:41:33 +0500 on MINGW64_NT-10.0-26300 by scripts/team/tool_versions.sh
+# git HEAD ec6b041
 
 ## host python (API tests, generator, mgmt scripts)
 $ python --version
@@ -59,12 +59,29 @@ Python 3.12.16
 $ cat docs/team/results/area1_raw/sonar/server_version.txt
 26.11.0.134175
 
-## SonarScanner CLI
-$ docker run --rm --entrypoint sonar-scanner sonarsource/sonar-scanner-cli:latest --version
-21:11:26.622 INFO  Scanner configuration file: /opt/sonar-scanner/conf/sonar-scanner.properties
-21:11:26.627 INFO  Project root configuration file: NONE
-21:11:26.656 INFO  SonarScanner CLI 8.5.0.16571
-21:11:26.667 INFO  Linux 6.18.33.2-microsoft-standard-WSL2 amd64
+## SonarQube image (pinned digest, SONAR_VERSION env)
+$ docker image inspect --format {{range .Config.Env}}{{println .}}{{end}} sonarqube@sha256:7b2296713a92b8ea0dd7a083a25faadc59376c9a1e6daf2744a89711c54ea1ba
+PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+JAVA_HOME=/opt/java/openjdk
+LANG=en_US.UTF-8
+LANGUAGE=en_US:en
+LC_ALL=en_US.UTF-8
+JAVA_VERSION=jdk-25.0.5.1+2
+DOCKER_RUNNING=true
+SONARQUBE_HOME=/opt/sonarqube
+SONAR_VERSION=26.11.0.134175
+SQ_DATA_DIR=/opt/sonarqube/data
+SQ_EXTENSIONS_DIR=/opt/sonarqube/extensions
+SQ_LOGS_DIR=/opt/sonarqube/logs
+SQ_TEMP_DIR=/opt/sonarqube/temp
+ES_TMPDIR=/opt/sonarqube/temp
+
+## SonarScanner CLI (pinned digest)
+$ docker run --rm --entrypoint sonar-scanner sonarsource/sonar-scanner-cli@sha256:8bb84373f00346f9a579adb7ccb2999f8cd050ab7167fa9ae08a16069de03c84 --version
+00:41:48.542 INFO  Scanner configuration file: /opt/sonar-scanner/conf/sonar-scanner.properties
+00:41:48.547 INFO  Project root configuration file: NONE
+00:41:48.567 INFO  SonarScanner CLI 8.5.0.16571
+00:41:48.576 INFO  Linux 6.18.33.2-microsoft-standard-WSL2 amd64
 
 ## OWASP ZAP
 $ docker run --rm zaproxy/zap-stable:latest sh -c ls /zap | grep -E '^zap-[0-9].*\.jar$'
@@ -102,7 +119,7 @@ axe-core 4.14.1
 
 ## host python packages (API tests / mgmt / report build)
 $ python -c import importlib.metadata as m
-for p in ('pytest','requests','PyYAML','jsonschema','openapi-spec-validator','matplotlib','markdown','playwright','pypdf','PyMuPDF'):
+for p in ('pytest','requests','PyYAML','jsonschema','openapi-spec-validator','matplotlib','Markdown','playwright','pypdf','PyMuPDF'):
     try: print(p, m.version(p))
     except Exception: print(p, 'not installed')
 pytest 9.1.1
@@ -111,7 +128,7 @@ PyYAML 6.0.3
 jsonschema 4.26.0
 openapi-spec-validator 0.9.0
 matplotlib 3.11.2
-markdown not installed
+Markdown not installed
 playwright not installed
 pypdf 6.18.1
 PyMuPDF 2.1

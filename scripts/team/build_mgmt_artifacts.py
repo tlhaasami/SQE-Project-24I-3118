@@ -48,7 +48,7 @@ CATEGORY = {
                                                     "DEF-A2-011", "DEF-A2-016", "DEF-A3B-005"],
     "Accessibility & usability (UI)": ["DEF-A3A-001", "DEF-A3A-002", "DEF-A3A-003", "DEF-A3A-004", "DEF-A3A-006"],
     "Security configuration & privacy": ["DEF-A2-017", "DEF-A3A-005", "DEF-A3B-001", "DEF-A3B-002", "DEF-A3B-003"],
-    "Business rule / state / data mapping": ["DEF-A1-002", "DEF-A1-003", "DEF-A2-015", "DEF-A2-018"],
+    "Business rule / state / data mapping": ["DEF-A1-002", "DEF-A1-003", "DEF-A1-004", "DEF-A2-015", "DEF-A2-018"],
     "Transaction / data integrity": ["DEF-A3B-004", "DEF-A3B-006"],
     "Vulnerable dependency": ["DEF-A3B-007", "DEF-A3B-008"],
     "Documentation / spec mismatch": ["DEF-A2-007", "DEF-A2-013"],
@@ -56,11 +56,17 @@ CATEGORY = {
 }
 CAT_OF = {d: c for c, ds in CATEGORY.items() for d in ds}
 
-# Where the defect sits in code, for defect density (from each record's Component field).
-IN_SCOPE_734 = {"DEF-A1-001", "DEF-A1-002", "DEF-A1-003", "DEF-A2-004", "DEF-A2-009", "DEF-A2-011",
-                "DEF-A2-014", "DEF-A2-015", "DEF-A2-016"}  # files of sqe-crm-leads-scope
-IN_LEADS_BACKEND = IN_SCOPE_734 | {"DEF-A2-003", "DEF-A2-005", "DEF-A2-008", "DEF-A2-012", "DEF-A3B-004",
-                                   "DEF-A3B-006", "DEF-A2-018"}  # backend/leads/**
+# Where the defect sits in code, for defect density (first-named file of each record's Component field).
+# Unit / Sonar scope after the review fixes (tests/team/unit/coverage_scope.cfg, Sonar project
+# sqe-crm-leads-scope, 8 files): workflow, access, updates, services, source_rules, serializer,
+# common/permissions (is_org_admin + HasOrgContext) and the W1/W2 write path of lead_views.py.
+# Before the review fixes the scope was 7 files / 734 ncloc with 9 defects (12.26 / KLOC).
+IN_SCOPE = {"DEF-A1-001", "DEF-A1-002", "DEF-A1-003", "DEF-A1-004",       # updates, serializer, services, put
+            "DEF-A2-002",                                                 # HasOrgContext (common/permissions.py)
+            "DEF-A2-003", "DEF-A2-005", "DEF-A2-012", "DEF-A2-018",       # LeadListView.post / put / errors by hand
+            "DEF-A2-004", "DEF-A2-009", "DEF-A2-011", "DEF-A2-014", "DEF-A2-015", "DEF-A2-016",
+            "DEF-A3B-004", "DEF-A3B-006"}                                 # LeadListView.post (non-atomic create)
+IN_LEADS_BACKEND = (IN_SCOPE - {"DEF-A2-002"}) | {"DEF-A2-008"}  # files under backend/leads/**
 
 
 def level(score: int) -> str:
@@ -70,6 +76,12 @@ def level(score: int) -> str:
 def first_word(value: str, words):
     hits = [(m.start(), w) for w in words for m in [re.search(rf"\b{w}\b", value, re.I)] if m]
     return min(hits)[1] if hits else (value.split()[0] if value else "")  # earliest word wins
+
+
+def _plain(text: str) -> str:
+    """Drop markdown emphasis markers and backticks, keep a literal '*' (e.g. 'Access-Control-Allow-Origin: *')."""
+    text = re.sub(r"\*\*(.+?)\*\*", r"\1", text)
+    return text.replace("`", "").strip()
 
 
 def parse_defects():
@@ -86,11 +98,11 @@ def parse_defects():
         reqs = sorted({f"{a}-{b}" for a, b in REQ_RE.findall(fields.get("Requirement / rule", "") + " " + fields.get("FR / BR", ""))})
         risk = re.search(r"R-\d{2}", fields.get("Linked risk", ""))
         out.append({
-            "id": did, "title": re.sub(r"[`*]", "", title), "area": did.split("-")[1],
+            "id": did, "title": _plain(title), "area": did.split("-")[1],
             "severity": first_word(fields.get("Severity", ""), ["Critical", "Major", "Minor", "Trivial"]),
             "priority": first_word(fields.get("Priority", ""), ["High", "Medium", "Low"]),
-            "status": status, "status_detail": re.sub(r"[`*]", "", status_raw)[:160],
-            "triage": re.sub(r"[`*]", "", fields.get("Triage decision", ""))[:200],
+            "status": status, "status_detail": _plain(status_raw),
+            "triage": _plain(fields.get("Triage decision", "")),
             "category": CAT_OF[did], "category_original": fields.get("Pareto category", ""),
             "risk": risk.group(0) if risk else "", "fr_br": " ".join(reqs),
             "evidence": f"docs/team/defects/{did}.md",
@@ -258,10 +270,11 @@ def effort():
         b["start"] = min(b["start"] or s, s)
         b["end"] = max(b["end"] or e, e)
     est = list(csv.DictReader((MGMT / "02_estimates.csv").open(encoding="utf-8")))
-    pert = defaultdict(lambda: {"O": 0.0, "M": 0.0, "P": 0.0, "E": 0.0, "var": 0.0})
+    pert = {}
     for r in est:
         o, m, p = float(r["optimistic_h"]), float(r["most_likely_h"]), float(r["pessimistic_h"])
         a = r["area"].upper()
+        pert.setdefault(a, {"O": 0.0, "M": 0.0, "P": 0.0, "E": 0.0, "var": 0.0})
         pert[a]["O"] += o
         pert[a]["M"] += m
         pert[a]["P"] += p
@@ -270,12 +283,128 @@ def effort():
     out = {}
     for a in sorted(set(by) | set(pert)):
         b = by.get(a, {})
-        out[a] = {"pert_hours": round(pert[a]["E"], 1), "sd_hours": round(pert[a]["var"] ** 0.5, 1),
-                  "O": pert[a]["O"], "M": pert[a]["M"], "P": pert[a]["P"],
+        estimated = a in pert
+        out[a] = {"pert_hours": round(pert[a]["E"], 1) if estimated else None,
+                  "sd_hours": round(pert[a]["var"] ** 0.5, 1) if estimated else None,
+                  "O": pert[a]["O"] if estimated else None, "M": pert[a]["M"] if estimated else None,
+                  "P": pert[a]["P"] if estimated else None,
                   "logged_minutes": b.get("minutes", 0), "logged_rows": b.get("rows", 0),
                   "first_start": b["start"].strftime(fmt) if b.get("start") else None,
                   "last_end": b["end"].strftime(fmt) if b.get("end") else None}
     return out
+
+
+SHORT_SEV = {"Critical": "Crit", "Major": "Maj", "Minor": "Min", "Trivial": "Triv"}
+SHORT_ST = {"Open": "open", "Fixed": "fixed", "Closed (duplicate)": "dup", "Closed (won't fix)": "won't fix"}
+BEGIN, END = "<!-- BEGIN GENERATED REGISTER (build_mgmt_artifacts.py) -->", "<!-- END GENERATED REGISTER -->"
+
+
+def risk_markdown(risks, defects):
+    """Readable register for 03_risk_register.md: evidence paths and defects as short ids + legends."""
+    by_risk = defaultdict(list)
+    for d in defects:
+        by_risk[d["risk"]].append(d)
+    ev_ids, legend = {}, []
+    for r in risks:
+        for path in [x.strip() for x in r["evidence"].split(";") if x.strip()]:
+            if path not in ev_ids:
+                ev_ids[path] = f"E{len(ev_ids) + 1:02d}"
+                legend.append((ev_ids[path], path))
+    lv = lambda L, I: f"{L * I} {level(L * I)}"
+    def dlist(rid):
+        ds = by_risk.get(rid, [])
+        return ", ".join(f"{d['id'].replace('DEF-', '')} ({SHORT_SEV.get(d['severity'], d['severity'])}, {SHORT_ST[d['status']]})" for d in ds) or "none"
+    out = [BEGIN, "", "### 2.1 Product risks: assessment", "",
+           "| ID | Risk and description | Linked FR/BR | L | I | Inherent | Residual L x I | Residual |", "|---|---|---|---|---|---|---|---|"]
+    prod = [r for r in risks if r["type"] == "Product"]
+    proj = [r for r in risks if r["type"] != "Product"]
+    for r in prod:
+        L, I, rl, ri = int(r["likelihood"]), int(r["impact"]), int(r["residual_likelihood"]), int(r["residual_impact"])
+        out.append(f"| **{r['id']}** | **{r['title']}**: {r['description']} | {r['fr_br']} | {L} | {I} | {lv(L, I)} | {rl} x {ri} | {lv(rl, ri)} |")
+    out += ["", "### 2.2 Product risks: treatment (technique and depth from the level), evidence, defects, residual note", "",
+            "| ID | Technique and depth | Evidence | Linked defects | Residual note |", "|---|---|---|---|---|"]
+    for r in prod:
+        ev = ", ".join(ev_ids[x.strip()] for x in r["evidence"].split(";") if x.strip())
+        out.append(f"| **{r['id']}** | {r['technique_depth']} | {ev} | {dlist(r['id'])} | {r['residual_note']} |")
+    out += ["", "### 2.3 Project risks: mitigation and contingency (not test techniques)", "",
+            "| ID | Risk and description | L | I | Inherent | Mitigation and contingency | Evidence | Residual | Residual note |",
+            "|---|---|---|---|---|---|---|---|---|"]
+    for r in proj:
+        L, I, rl, ri = int(r["likelihood"]), int(r["impact"]), int(r["residual_likelihood"]), int(r["residual_impact"])
+        ev = ", ".join(ev_ids[x.strip()] for x in r["evidence"].split(";") if x.strip())
+        mit = r["technique_depth"].replace("Mitigation: ", "**Mitigation:** ").replace("Contingency: ", "**Contingency:** ")
+        out.append(f"| **{r['id']}** | **{r['title']}**: {r['description']} | {L} | {I} | {lv(L, I)} | {mit} | {ev} | {rl} x {ri} = {lv(rl, ri)} | {r['residual_note']} |")
+    out += ["", "Legend, defects: id without the `DEF-` prefix (severity Maj/Min/Triv, status). Records: `docs/team/defects/DEF-*.md`.", "",
+            "**Legend, evidence ids** (paths relative to `docs/team/`):", "",
+            "| Id | Evidence file or folder | Id | Evidence file or folder | Id | Evidence file or folder |", "|---|---|---|---|---|---|"]
+    per = (len(legend) + 2) // 3  # three id/path pairs per row, filled column by column
+    for k in range(per):
+        cells = []
+        for col in range(3):
+            j = col * per + k
+            cells += [legend[j][0], f"`{legend[j][1]}`"] if j < len(legend) else ["", ""]
+        out.append("| " + " | ".join(cells) + " |")
+    for title, lk, ik in (("Inherent", "likelihood", "impact"), ("Residual", "residual_likelihood", "residual_impact")):
+        cells = defaultdict(list)
+        for r in risks:
+            cells[(int(r[lk]), int(r[ik]))].append(r["id"])
+        out += ["", f"**{title} 5 x 5 matrix** (rows = likelihood, columns = impact; cell = score / level / risks)", "",
+                "| L \\ I | 1 | 2 | 3 | 4 | 5 |", "|---|---|---|---|---|---|"]
+        for L in range(5, 0, -1):
+            row = [f"**{L}**"]
+            for I in range(1, 6):
+                ids = cells.get((L, I))
+                row.append(f"{L * I} {level(L * I)[0]}" + (f": **{', '.join(ids)}**" if ids else ""))
+            out.append("| " + " | ".join(row) + " |")
+    out += ["", END]
+    f = MGMT / "03_risk_register.md"
+    text = f.read_text(encoding="utf-8")
+    if BEGIN in text and END in text:
+        text = text[:text.index(BEGIN)] + "\n".join(out) + text[text.index(END) + len(END):]
+        with f.open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+    else:
+        print("WARNING: 03_risk_register.md has no generated-register markers; register not written")
+
+
+DBEGIN, DEND = "<!-- BEGIN GENERATED LOG (build_mgmt_artifacts.py) -->", "<!-- END GENERATED LOG -->"
+PBEGIN, PEND = "<!-- BEGIN GENERATED PARETO (build_mgmt_artifacts.py) -->", "<!-- END GENERATED PARETO -->"
+
+
+def _replace_block(path, begin, end, lines):
+    text = path.read_text(encoding="utf-8")
+    if begin not in text or end not in text:
+        print(f"WARNING: {path.name} has no markers {begin}")
+        return
+    text = text[:text.index(begin)] + "\n".join([begin, ""] + lines + ["", end]) + text[text.index(end) + len(end):]
+    with path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
+
+def defect_markdown(defects, p_rows, n_unique):
+    md_cell = lambda t: t.replace("|", "\\|").replace("<", "&lt;").replace(">", "&gt;")
+    lines = ["| ID | Title | Sev. | Prio. | Status | Triage decision | Category (normalised) | Risk | FR/BR | Area |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
+    for d in defects:
+        lines.append(f"| {d['id']} | {md_cell(d['title'])} | {d['severity']} | {d['priority']} | {d['status']} | "
+                     f"{md_cell(d['triage'])} | {d['category']} | {d['risk']} | {d['fr_br'] or '-'} | {d['area']} |")
+    unique = [d for d in defects if d["status"] != "Closed (duplicate)"]
+    sev = Counter(d["severity"] for d in unique)
+    st = Counter(d["status"] for d in defects)
+    om = [d["id"] for d in unique if d["status"] == "Open" and d["severity"] in ("Critical", "Major")]
+    by_area = Counter(d["area"] for d in defects)
+    lines += ["", f"Counts (`generated_metrics.json`): **{len(defects)} records, {n_unique} unique** (1 duplicate). By area: "
+              + ", ".join(f"{a} {n}" for a, n in sorted(by_area.items())) + ". Unique by severity: "
+              + ", ".join(f"{k} {sev.get(k, 0)}" for k in ("Critical", "Major", "Minor", "Trivial")) + ". Status: "
+              + ", ".join(f"{k} {v}" for k, v in st.items()) + f". **Open Critical/Major ({len(om)})**: {', '.join(om)}."]
+    _replace_block(MGMT / "06_defect_log_and_triage.md", DBEGIN, DEND, lines)
+    ids = defaultdict(list)
+    for d in unique:
+        ids[d["category"]].append(d["id"].replace("DEF-", ""))
+    pl = ["| # | Category | Defects | % | Cumulative % | Defect ids |", "|---|---|---|---|---|---|"]
+    for i, r in enumerate(p_rows, 1):
+        pl.append(f"| {i} | {r['category']} | {r['count']} | {r['pct']} | {r['cum_pct']} | {', '.join(ids[r['category']])} |")
+    _replace_block(MGMT / "06_defect_log_and_triage.md", PBEGIN, PEND, pl)
 
 
 def main():
@@ -310,7 +439,9 @@ def main():
             w.writerow([i["defect_id"], i["title"], ",".join(i["labels"]), i["body_file"], i["close_after_create"], i["close_reason"]])
 
     p_rows, n_unique = pareto(defects)
+    defect_markdown(defects, p_rows, n_unique)
     risk_matrix(risks)
+    risk_markdown(risks, defects)
     for did, (effect, causes) in FISHBONES.items():
         fishbone(did, effect, causes)
 
@@ -341,8 +472,10 @@ def main():
         "reopened": 0, "resolved": len(resolved),
         "reopen_rate_pct": 0.0 if resolved else None,
         "scope_ncloc": scope_ncloc, "leads_backend_ncloc": leads_ncloc,
-        "defects_in_scope_files": sorted(IN_SCOPE_734),
-        "density_scope_per_kloc": round(len(IN_SCOPE_734) / (scope_ncloc / 1000), 2),
+        "scope_files": int(sonar["projects"]["sqe-crm-leads-scope"]["measures"]["files"]),
+        "defects_in_scope_files": sorted(IN_SCOPE),
+        "density_scope_per_kloc": round(len(IN_SCOPE) / (scope_ncloc / 1000), 2),
+        "density_scope_before_review_fixes": {"defects": 9, "ncloc": 734, "per_kloc": 12.26},
         "defects_in_leads_backend": sorted(IN_LEADS_BACKEND),
         "density_leads_backend_per_kloc": round(len(IN_LEADS_BACKEND) / (leads_ncloc / 1000), 2),
         "defects_linked_to_an_fr": sum(1 for d in unique if any(r.startswith("FR") for r in d["fr_br"].split())),

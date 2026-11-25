@@ -5,6 +5,8 @@ Basis: requirements and business rules in `docs/team/00_system_and_scope.md` (FR
 
 Automation: `tests/team/e2e/specs/uc01_create_lead.spec.ts` and `tests/team/e2e/specs/uc02_status_convert.spec.ts`. Test titles start with the flow id (`UC-01-MF`, `UC-01-AF1`, ..., `UC-02-EF4`). Every test checks (a) the result shown in the browser and (b) the postcondition read back through the REST API with the actor's own token (and another role's token when the rule is about who can see what), plus a page reload where the result must survive one.
 
+**Document history (honest order).** This specification was first committed in `588ff71` (2026-11-24 23:51 +05:00), **after** the UC-01 flows had been automated in `d24dc2d` (23:32); the UC-02 flows were committed together with it. The flows were not written as a separate specification before automation: the Area 3a agent derived both the specification and the tests from the requirements in `00_system_and_scope.md` and the observed UI, as its brief instructed (`docs/team/mgmt/prompts/04_area3a_brief.md`, task 1: flows "derived from the requirements and the real UI behaviour"; task 2: automate every flow). The flow-to-test mapping below was checked against the committed specs; the specification therefore documents the tested behaviour rather than preceding it.
+
 Actors (seeded, synthetic): **USER** `sqe.user@example.com`, **USER2** `sqe.user2@example.com` (role USER), **ADMIN** `sqe.admin@example.com`, org "SQE Team Org".
 
 ---
