@@ -93,4 +93,5 @@ Tests: `tests/team/unit/coverage_scope.cfg`, `test_w1_w2_views.py`, `test_w2_mcc
 * Nothing ran on GitHub Actions (no push, as instructed); runner times are local measurements on Windows + Docker Desktop.
 * The mutation gate was not re-run on the fix-PR head with the new scope (the unit gate was); the old-scope evidence remains in `fix_pr/mutation_evidence/`.
 * A real PostgreSQL concurrency test of the conversion lock and of the lost-update case remains an integration-level item; the unit tests pin the decisions deterministically.
+* Commit hygiene: three of these changes were committed by a concurrent workstream that staged shared files: the `git mv` of the upstream workflows (in `82f2c06`) and the edits of `docs/team/00_system_and_scope.md` s.7 and `docs/team/defects/DEF-A1-001.md` (in `f6a7ec0`). Their content is exactly as described here.
 * `ci_api.sh` was not re-dry-run (unchanged, Area 2's file, Area 2 was editing `tests/team/api` concurrently).
