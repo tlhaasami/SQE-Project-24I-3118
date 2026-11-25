@@ -1,4 +1,4 @@
-PDF: Project_24I-3118_B.pdf (82 pages)
+PDF: Project_24I-3118_B.pdf (81 pages)
 
 OK   expected  unit tests                       /440 tests: 433 passed, 7 strict xfail/  -> '440 tests: 433 passed, 7 strict xfail'
 OK   expected  statement coverage               /statement 489/489/  -> 'statement 489/489'
