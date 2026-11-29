@@ -148,7 +148,7 @@ OPERATORS = [
     Operator(
         "CM-15", "FR-10", "is_converted flag ignored by converts()",
         "leads/updates.py",
-        'return data.get("status") == "converted" or bool(data.get("is_converted"))',
+        'return data.get("status") == "converted" or bool(flag)',
         'return data.get("status") == "converted"',
         "PATCH {is_converted: true} would bypass the conversion refusal.",
     ),

@@ -13,6 +13,7 @@ up through `leads.access.visible_leads_qs`.
 import json
 
 from django.db import transaction
+from rest_framework import serializers
 
 from common.custom_fields import validate_payload as validate_custom_fields_payload
 from common.models import Profile, Tags, Teams
@@ -25,12 +26,28 @@ from leads.tasks import send_email_to_assigned_user
 CONVERSION_REFUSED = "A lead is converted from its page, not by an edit."
 
 
+# `is_converted` is read the way DRF's BooleanField reads it. A form or
+# multipart body carries every value as text, so "false" must not count as a
+# request (DEF-A1-001); "" and null mean "not sent".
+_CONVERTED_FLAG = serializers.BooleanField(allow_null=True)
+
+
 def converts(data):
     """Whether a write with this body converts the lead.
 
-    PATCH also takes `is_converted`.
+    PATCH also takes `is_converted`, as a JSON boolean or as text from a form.
+    A value that is not a boolean raises DRF's ``ValidationError`` (a 400 on
+    ``is_converted``) instead of taking the irreversible conversion path.
     """
-    return data.get("status") == "converted" or bool(data.get("is_converted"))
+    flag = data.get("is_converted")
+    if isinstance(flag, str):
+        flag = flag.strip()
+    if flag is not None:
+        try:
+            flag = _CONVERTED_FLAG.to_internal_value(flag)
+        except serializers.ValidationError as exc:
+            raise serializers.ValidationError({"is_converted": exc.detail}) from exc
+    return data.get("status") == "converted" or bool(flag)
 
 
 def update_lead(request, lead, data):

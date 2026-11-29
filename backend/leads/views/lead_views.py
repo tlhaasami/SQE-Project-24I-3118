@@ -67,6 +67,16 @@ from leads.updates import converts, update_lead
 from leads.workflow import IRREVERSIBLE_STATUSES
 
 
+def _converting(data):
+    """`converts`, except that a non-boolean ``is_converted`` counts as no
+    conversion here: PATCH refuses it with a 400 inside the method (DEF-A1-001),
+    and PUT / POST ignore the field, as they always have."""
+    try:
+        return converts(data)
+    except serializers.ValidationError:
+        return False
+
+
 def _atomic_when_converting(method):
     """Run a converting write in one transaction, with the lead row locked.
 
@@ -86,7 +96,7 @@ def _atomic_when_converting(method):
 
     @functools.wraps(method)
     def wrapper(self, request, *args, **kwargs):
-        if not converts(request.data):
+        if not _converting(request.data):
             return method(self, request, *args, **kwargs)
         with transaction.atomic():
             self._lock_for_conversion = True
