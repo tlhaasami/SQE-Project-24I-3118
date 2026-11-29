@@ -1,6 +1,6 @@
 # CI scenarios: a documented fix and a blocked pull request
 
-Nothing in this folder has been pushed or run on GitHub Actions yet. The patches were created and **verified locally** with the same commands the workflow runs (results in `local_verification.txt`). Whoever executes them on GitHub must record the real run URLs in the table at the end; do not claim a pipeline ran before it did.
+**Executed on GitHub Actions on 2026-11-29** in the public repository https://github.com/tlhaasami/SQE-Project-24I-3118 (real run URLs in section 3, first-run fixes in section 6, branch protection in `branch_protection.json`, raw logs in `github_evidence/`). The patches were first created and verified locally with the same commands the workflow runs (`local_verification.txt`); the fix PR on GitHub extends the prepared fix (section 3).
 
 Workflow: `.github/workflows/pr-quality-gate.yml` (jobs `unit-coverage`, `sonarqube`, `mutation`, `team-suites` (matrix: api, e2e, security, recovery), `merge-gate`, `deploy`). The upstream workflows are disabled (`.github/workflows-upstream-disabled/README.md`). **Re-verified after the teacher-review fixes on 2026-11-25** (section 5; raw `local_verification_review.txt`); the numbers of sections 1-2 below are updated, the original ones are kept in `local_verification.txt` (before review fixes).
 
@@ -52,13 +52,22 @@ gh pr create --base main --title "Let any member delete sample leads" --body "Ex
 ```
 Expected: `unit-coverage` fails at `--cov-fail-under=100` (the new `if lead.is_sample:` line and branch are not covered: `access.py` drops below 100 %), so `sonarqube` and `mutation` are skipped (they need it) and `merge-gate` fails -> merge blocked, `deploy` never runs. Leave the PR open (or close it unmerged) as the evidence of a blocked PR. Re-verified after the review fixes (larger scope): coverage **99.71 %** (`access.py` 92.31 %, line 42 and its branch missed; 491 statements, 204 branches), "FAIL Required test coverage of 100% not reached", `433 passed, 7 xfailed`, exit 1 (`local_verification_review.txt`). Before review fixes: 99.42 % (`local_verification.txt`). The patch did not need regenerating: an untested rule still trips `--cov-fail-under=100`.
 
-## 3. Record of real runs (fill in after executing on GitHub)
+## 3. Record of real runs (GitHub Actions, 2026-11-29)
 
-| Scenario | Commit | Run URL | Result | Screenshot |
-|---|---|---|---|---|
-| Fix PR, step 1 (tests only) | | | | |
-| Fix PR, step 2 (fix) | | | | |
-| Blocked PR | | | | |
+Repository: https://github.com/tlhaasami/SQE-Project-24I-3118. Branch protection on `main` (`branch_protection.json`): required status check `merge-gate` (strict, branch must be up to date), pull request required (0 approvals, solo), **enforced for administrators**, no force pushes, no deletions. Environment `production` (protected branches only) for the `deploy` job.
+
+| Scenario | Commit | Run URL | Result |
+|---|---|---|---|
+| First push of `main` (before fixes) | `0ba6925` | https://github.com/tlhaasami/SQE-Project-24I-3118/actions/runs/46276129798 | RED: all jobs green except `team suite recovery` (datagen hash, fix 1 in s.6) -> `merge-gate` failed |
+| `main` after fix 1 | `c2a636b` | https://github.com/tlhaasami/SQE-Project-24I-3118/actions/runs/46277553559 | see `links.yaml` / s.6 |
+| Fix PR #36, step 1 (tests only) | `42a9f91` | https://github.com/tlhaasami/SQE-Project-24I-3118/actions/runs/46278065580 | RED: `unit-coverage` 16 failed, 440 passed, 3 xfailed; sonarqube / mutation / team suites skipped; `merge-gate` failed (`github_evidence/run_46278065580_failed.log`) |
+| Fix PR #36, step 2 (fix) | `0f12cc9` | https://github.com/tlhaasami/SQE-Project-24I-3118/actions/runs/46278354100 | RED (genuine regression caught by the gate): unit 100 % and Sonar, recovery, security green, but `team suite api` failed 2 tests, 1137 passed, 42 xfailed: `test_put_ep_bva[leads_update.is_converted.EP.wrong_type_string_word / wrong_type_array]`, PUT answered 400 "Must be a valid boolean." although PUT ignores `is_converted` by contract (`_atomic_when_converting` also calls `converts()` on PUT / POST). Run superseded (cancelled by the next push) (`github_evidence/run_46278354100_api_failed_summary.txt`) |
+| Fix PR #36, step 3 (regression fix) | `a534477` | https://github.com/tlhaasami/SQE-Project-24I-3118/actions/runs/46279366301 | GREEN (all jobs); PR merged (merge commit), issue #1 closed by "Fixes #1" |
+| Blocked PR #21 | `f1fdfdb` | https://github.com/tlhaasami/SQE-Project-24I-3118/actions/runs/46277932072 | RED: coverage 99.71 % (`access.py` 92.31 %, line 42 missed), "FAIL Required test coverage of 100% not reached", 433 passed, 7 xfailed; `merge-gate` failed; `mergeStateStatus: BLOCKED`; `gh pr merge` and `gh pr merge --admin` both refused (`github_evidence/blocked_pr21_merge_refused.txt`). Left open with an explanatory comment. |
+
+Pull requests: fix https://github.com/tlhaasami/SQE-Project-24I-3118/pull/36, blocked https://github.com/tlhaasami/SQE-Project-24I-3118/pull/21.
+
+**Fix PR differs from the prepared patches.** Rebased on the current `main`. Commit 1 additionally (a) requires a 400 on `is_converted` for values that are not booleans (unit + request level) and (b) removes DEF-A1-001 from `tests/team/api/a2lib.py::KNOWN_DEFECTS`: with only the prepared text fix, the 6 text-"false" API cases would XPASS (strict) and turn the API suite red, while "abc", [1], -1 and 2 would still convert the lead, so the defect could not honestly be closed. Commit 2 therefore uses DRF `BooleanField(allow_null=True)` semantics and raises a 400 for any other value. Locally before the push (throw-away container from the backend image, scratch worktree): 456 passed, 3 xfailed, 100 % statements (499) and branches (206). The unit tests did not cover PUT with an invalid flag; the generated API suite on GitHub did (step 2 RED), so commit 3 makes the wrapper treat a non-boolean flag as "no conversion" (PATCH still answers 400 inside the method) and adds a unit test (PUT with an invalid flag: 200, unchanged, no row lock); locally 458 passed, 3 xfailed, 100 % (504 statements, 206 branches).
 
 ## 4. `team-suites` job: stack start fixed and dry-run locally (2026-11-25)
 
@@ -83,7 +92,7 @@ Dry-run command (Git Bash, from a worktree; `ci-dryrun.override.yml` only remapp
 CI_PROJECT=sqe-ci-dry CI_COMPOSE_FILES="docker-compose.yml docker-compose.override.yml ci-dryrun.override.yml"   A2_API=http://localhost:18100 CI_TEARDOWN=1 bash scripts/team/ci_api.sh
 ```
 
-Limits of this evidence: it ran on Windows + Docker Desktop with host Python 3.14.7, not on an `ubuntu-24.04` runner with Python 3.12; the health timeout was raised from 420 s to 600 s after the dry run (the fresh-database start took 259 s here). **The job has not run on GitHub yet (PENDING, H3).**
+Limits of this evidence: it ran on Windows + Docker Desktop with host Python 3.14.7, not on an `ubuntu-24.04` runner with Python 3.12; the health timeout was raised from 420 s to 600 s after the dry run (the fresh-database start took 259 s here). **The job ran on GitHub on 2026-11-29** (section 3 and 6: `team suite api` passed on the first run).
 
 ## 5. Review fixes (2026-11-25): all test families on each PR
 
@@ -91,3 +100,13 @@ Limits of this evidence: it ran on Windows + Docker Desktop with host Python 3.1
 * Local dry runs from a clean worktree under distinct projects `sqe-ci-*-dry` (ports remapped by an uncommitted override, `CI_TEARDOWN=1`, developer stack untouched): recovery exit 0 in 36 s; security 14 passed, exit 0 in 534 s; e2e 23 passed, exit 0 in 1 039 s (logs in `review_dryrun/`). Two script defects found by the first security attempts and fixed (native curl and `-o /dev/null` under `MSYS_NO_PATHCONV`; teardown run from the wrong directory) - details in `docs/team/results/area1_review_fixes.md` (F5).
 * Sonar: images pinned by digest, `check_scope_metrics.py` as explicit metric gate (coverage floor 76 from the 76.4 % measured after the scope extension).
 * Measured local durations for job sizing: unit job ~2 min of tests; mutation ~11.5 min mutmut + ~7 min operators + ~5 min targeted (mutation job timeout raised to 120 min for the slower 4-core runner); e2e and security dominated by image build + fresh-DB migrations (~4 min) plus 13-14 min (e2e) / 3.3 min (security) of tests; all within the 60-min matrix job timeout.
+
+## 6. GitHub first-run fixes (2026-11-29)
+
+The pipeline had never run on GitHub before. First run on `main`: https://github.com/tlhaasami/SQE-Project-24I-3118/actions/runs/46276129798 (14 min 17 s). Results: `unit-coverage`, `sonarqube` (ephemeral SonarQube container, gate + metric check), `mutation` (12.8 min), `team suite api` (7.8 min), `e2e` (6.5 min), `security` (4.2 min) all **passed on the first attempt**; only `team suite recovery` failed. No threshold, timeout or job structure had to change.
+
+| # | Failure (run, job) | Root cause | Fix (commit) | Verified by |
+|---|---|---|---|---|
+| 1 | 46276129798, `team suite recovery`: "tools/datagen/out is not what openapi/leads_api.yaml generates" - every `out/*.json` differed only in `spec_sha256_16` (`7e2f91c44f930b18` on the runner vs `3a99dc88a8c3bb0a` committed) | `tools/datagen/generate.py::spec_fingerprint` hashed the raw bytes of the spec. The committed data had been generated on a Windows checkout (`core.autocrlf=true`, CRLF), the runner checks out LF. A genuine portability defect of the generator, not of the test | Normalise CRLF to LF before hashing, regenerate `tools/datagen/out` (only the hash line changes): `a559864` | run 46277553559 on `main` (`team suite recovery` passed) and the fix-PR runs |
+
+No `continue-on-error`, `|| true`, skipped job or lowered threshold was added.

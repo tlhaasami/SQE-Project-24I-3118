@@ -13,18 +13,17 @@
   "Trivial": 7
  },
  "by_status": {
-  "Open": 32,
-  "Fixed": 3,
+  "Fixed": 4,
+  "Open": 31,
   "Closed (duplicate)": 1,
   "Closed (won't fix)": 1
  },
  "open_by_severity": {
-  "Major": 10,
   "Minor": 16,
+  "Major": 9,
   "Trivial": 6
  },
  "open_major_ids": [
-  "DEF-A1-001",
   "DEF-A1-004",
   "DEF-A2-001",
   "DEF-A2-013",
@@ -107,7 +106,7 @@
   }
  ],
  "reopened": 0,
- "resolved": 4,
+ "resolved": 5,
  "reopen_rate_pct": 0.0,
  "scope_ncloc": 1685,
  "leads_backend_ncloc": 6280,

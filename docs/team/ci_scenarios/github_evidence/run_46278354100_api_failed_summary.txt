@@ -1,0 +1,23 @@
+987:60 passed in 0.20s
+1024:FAILED test_generated_body.py::test_put_ep_bva[leads_update.is_converted.EP.wrong_type_string_word] - AssertionError: <PUT http://localhost:8000/api/leads/1b265c66-4a71-4be6-8b1c-3735ecad6b6e/ -> 400 {"is_converted": ["Must be a valid boolean."]}>
+1027:FAILED test_generated_body.py::test_put_ep_bva[leads_update.is_converted.EP.wrong_type_array] - AssertionError: <PUT http://localhost:8000/api/leads/1ce467db-8c0e-4ed3-b972-e1e7d2ccec13/ -> 400 {"is_converted": ["Must be a valid boolean."]}>
+1030:2 failed, 1137 passed, 42 xfailed in 205.79s (0:03:25)
+1031:##[error]ci_api.sh failed (exit 1); compose state and backend log tail follow
+1236:##[error]Process completed with exit code 1.
+________ test_put_ep_bva[leads_update.is_converted.EP.wrong_type_array] ________
+test_generated_body.py:130: in test_put_ep_bva
+    _run_update(case, "PUT", w2_lead, user, admin, tracker, resolve)
+test_generated_body.py:95: in _run_update
+    assert r.status == 200, r
+E   AssertionError: <PUT http://localhost:8000/api/leads/1ce467db-8c0e-4ed3-b972-e1e7d2ccec13/ -> 400 {"is_converted": ["Must be a valid boolean."]}>
+E   assert 400 == 200
+E    +  where 400 = <PUT http://localhost:8000/api/leads/1ce467db-8c0e-4ed3-b972-e1e7d2ccec13/ -> 400 {"is_converted": ["Must be a valid boolean."]}>.status
+=========================== short test summary info ============================
+FAILED test_generated_body.py::test_put_ep_bva[leads_update.is_converted.EP.wrong_type_string_word] - AssertionError: <PUT http://localhost:8000/api/leads/1b265c66-4a71-4be6-8b1c-3735ecad6b6e/ -> 400 {"is_converted": ["Must be a valid boolean."]}>
+assert 400 == 200
+ +  where 400 = <PUT http://localhost:8000/api/leads/1b265c66-4a71-4be6-8b1c-3735ecad6b6e/ -> 400 {"is_converted": ["Must be a valid boolean."]}>.status
+FAILED test_generated_body.py::test_put_ep_bva[leads_update.is_converted.EP.wrong_type_array] - AssertionError: <PUT http://localhost:8000/api/leads/1ce467db-8c0e-4ed3-b972-e1e7d2ccec13/ -> 400 {"is_converted": ["Must be a valid boolean."]}>
+assert 400 == 200
+ +  where 400 = <PUT http://localhost:8000/api/leads/1ce467db-8c0e-4ed3-b972-e1e7d2ccec13/ -> 400 {"is_converted": ["Must be a valid boolean."]}>.status
+2 failed, 1137 passed, 42 xfailed in 205.79s (0:03:25)
+##[error]ci_api.sh failed (exit 1); compose state and backend log tail follow

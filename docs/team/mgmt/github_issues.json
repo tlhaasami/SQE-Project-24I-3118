@@ -5,14 +5,14 @@
   "labels": [
    "severity:major",
    "priority:high",
-   "status:open",
+   "status:fixed",
    "category:input-validation",
    "area:A1",
    "risk:R-01",
    "defect"
   ],
   "body_file": "docs/team/defects/DEF-A1-001.md",
-  "close_after_create": false,
+  "close_after_create": true,
   "close_reason": "completed"
  },
  {

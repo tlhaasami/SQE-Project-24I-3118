@@ -1,0 +1,12 @@
+# gh pr view 21 --json mergeStateStatus,mergeable,statusCheckRollup  (2026-11-29T15:27:54Z)
+{"checks":[{"conclusion":"FAILURE","name":"unit tests + 100% coverage (business logic)"},{"conclusion":"SKIPPED","name":"SonarQube analysis + quality gate + metric check"},{"conclusion":"SKIPPED","name":"mutation testing gate (mutmut + targeted mutants + rule operators)"},{"conclusion":"SKIPPED","name":"team suite ${{ matrix.suite }} (scripts/team/ci_${{ matrix.suite }}.sh)"},{"conclusion":"FAILURE","name":"merge-gate"},{"conclusion":"SKIPPED","name":"deploy (main only, after the gate)"}],"mergeStateStatus":"BLOCKED","mergeable":"MERGEABLE","number":21,"state":"OPEN"}
+
+# gh pr merge 21 --merge
+X Pull request tlhaasami/SQE-Project-24I-3118#21 is not mergeable: the base branch policy prohibits the merge.
+To have the pull request merged after all the requirements have been met, add the `--auto` flag.
+To use administrator privileges to immediately merge the pull request, add the `--admin` flag.
+exit code: 1
+
+# gh pr merge 21 --merge --admin (admin bypass attempt; enforce_admins=true)
+GraphQL: Required status check "merge-gate" is failing. (mergePullRequest)
+exit code: 1

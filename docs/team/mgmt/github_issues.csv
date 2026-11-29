@@ -1,5 +1,5 @@
 defect_id,title,labels,body_file,close_after_create,close_reason
-DEF-A1-001,[DEF-A1-001] PATCH with is_converted=false (text) converts the lead,"severity:major,priority:high,status:open,category:input-validation,area:A1,risk:R-01,defect",docs/team/defects/DEF-A1-001.md,False,completed
+DEF-A1-001,[DEF-A1-001] PATCH with is_converted=false (text) converts the lead,"severity:major,priority:high,status:fixed,category:input-validation,area:A1,risk:R-01,defect",docs/team/defects/DEF-A1-001.md,True,completed
 DEF-A1-002,[DEF-A1-002] blank or null status is accepted on create,"severity:minor,priority:low,status:open,category:business-rule,area:A1,risk:R-03,defect",docs/team/defects/DEF-A1-002.md,False,completed
 DEF-A1-003,[DEF-A1-003] a lead's 0 % probability becomes 25 % on the converted deal,"severity:minor,priority:medium,status:open,category:business-rule,area:A1,risk:R-01,defect",docs/team/defects/DEF-A1-003.md,False,completed
 DEF-A1-004,[DEF-A1-004] PUT with status=converted and a blank e-mail converts the lead without an e-mail,"severity:major,priority:medium,status:open,category:business-rule,area:A1,risk:R-01,defect",docs/team/defects/DEF-A1-004.md,False,completed

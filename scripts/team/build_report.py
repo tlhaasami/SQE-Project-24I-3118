@@ -575,7 +575,7 @@ def exec_summary(D: Doc, M: dict, L: Links) -> None:
         ["White-box unit + MCC/MC-DC", f"{u['tests']} tests: {u['passed']} passed, {u['skipped']} strict xfail (open defects); statement {c['lines-covered']}/{c['lines-valid']}, "
          f"branch {c['branches-covered']}/{c['branches-valid']} = 100 % on the scope (definition below); MCC of the conversion precondition (16 rows) and of the visibility/delete decision (32 rows x PATCH/DELETE) with MC/DC pairs", "done"],
         ["Mutation + CI gate", f"mutmut {mu['killed']}/{mu['total']} = {mu['score']} % (gate 98 %; {mu['before']} % before the killer tests), targeted mutants {mu['custom_killed']}/{mu['custom_total']}, "
-         f"rule operators {mu['ops_killed']}/{mu['ops_total']} = {mu['ops_score']} % (gate 99 %); gate {mu['gate']}; 4 team suites dry-run locally; <b>GitHub runs PENDING</b>", "partly pending"],
+         f"rule operators {mu['ops_killed']}/{mu['ops_total']} = {mu['ops_score']} % (gate 99 %); gate {mu['gate']}; 4 team suites dry-run locally and run on GitHub Actions (fix PR red -> green, blocked PR refused; section 12)", "done"],
         ["API + EP/BVA", f"{api['tests']} tests: {api['passed']} passed, {api['skipped']} strict xfail (recorded defects), {api['failures']} failed; generator {M['gen']['cases']} cases "
          f"(EP {M['gen']['EP']}, BVA {M['gen']['BVA']}) from the spec, all executed", "done"],
         ["Data generation demo", f"2 constraints changed, regenerate: {M['regen']['failures']} predicted failures observed ({M['regen']['passed']} passed)", "done"],
@@ -612,7 +612,7 @@ same 8 files is measured on whole files, so it includes those excluded blocks; t
     D.add(f"""<p><b>Decision: <span class="bad">{M['decision']}</span>.</b> Test depth is complete, but two of three release criteria fail on measured evidence:
 RC-1 functional integrity ({len(rc['rc1_ids'])} open Major defects on R-01/R-05/R-06: {', '.join(rc['rc1_ids'])}) and RC-3 security ({rc['rc3_high']} High dependency advisories,
 {rc['rc3_zap']} valid Medium passive-scan alert types). RC-2 performance is met (max p95 {rc['rc2_p95_1']} ms at 1 VU, {rc['rc2_p95_5']} ms at 5 VUs, {rc['rc2_fail']} % failures).
-<b>Pending human steps</b> (marked PENDING in this report): public GitHub repository, the two pull-request runs on GitHub Actions, GitHub Issues, the student's verification of the AI-assisted work (section 11), instructor approval for solo work, registration row.</p>""")
+<b>Done on 2026-11-29:</b> public GitHub repository, the pipeline on GitHub Actions (fix PR red -> green and merged, blocked PR refused by branch protection), 37 GitHub Issues, instructor approval for solo work. <b>Pending human steps</b> (marked PENDING in this report): the student's verification of the AI-assisted work (section 11), effort and weekly log, registration row.</p>""")
     D.add("</section>")
 
 
@@ -787,7 +787,7 @@ def build_body(M: dict, L: Links) -> tuple[Doc, str]:
     D.add(f"<p>Generated from {L.path('docs/team/mgmt/06_defect_log.csv')} (severity, priority, status, risk id), the risk register CSV (risk name, likelihood x impact) "
           f"and each defect record in {L.path('docs/team/defects')} (root cause, corrective action; for API records without one, the fix column of "
           f"<code>area2_summary.md</code> s.5, else the triage decision). Covers every API (A2), accessibility (A3A), security/reliability (A3B) and unit (A1) finding. "
-          f"Performance produced no finding (RC-2 met). GitHub issue links: <span class=\"pending\">{PENDING}</span> unless shown.</p>")
+          f"Performance produced no finding (RC-2 met). GitHub issue links: one per record, column \"issue\" ({L.path('docs/team/mgmt/github_issue_urls.tsv')}).</p>")
     D.add(table(["Id", "Finding", "Sev. / prio.<br>status", "Risk (register)", "Root cause", "Fix / corrective action", "Issue / record"],
                 findings_rows(M, L), "findings"))
     D.add('</div>')

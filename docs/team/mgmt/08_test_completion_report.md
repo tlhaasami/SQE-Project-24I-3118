@@ -36,8 +36,8 @@
 | Business logic on Postgres at unit level | unit DB is SQLite (fast, upstream's test settings); varchar limits and RLS invisible there | covered at API/recovery level on Postgres (DEF-A2-001 was found there) |
 | SonarQube job and mutation gate on the fix-PR branch with the new scope | not run (the unit gate was re-verified on the new scope; old-scope mutation evidence in `fix_pr/mutation_evidence/`) | |
 | A real PostgreSQL concurrency test of the conversion lock / lost update | unit tests pin the decisions deterministically; an integration-level test remains open | R-01 |
-| **GitHub Actions runs, blocked PR, fix PR on GitHub** | **pending human step**: no remote, nothing pushed | R-17 Critical |
-| **GitHub Issues** | **pending human step**: prepared (`github_issues.json`, `scripts/team/create_github_issues.sh`) | |
+| **GitHub Actions runs, blocked PR, fix PR on GitHub** | **done 2026-11-29** (https://github.com/tlhaasami/SQE-Project-24I-3118): fix PR #36 RED -> GREEN and merged, blocked PR #21 RED and refused by branch protection; one first-run portability fix (`ci_scenarios/README.md` s.3, s.6) | R-17 residual 4 Low |
+| **GitHub Issues** | **done 2026-11-29**: 37 issues (https://github.com/tlhaasami/SQE-Project-24I-3118/issues), labels severity / priority / status / category / area / risk; fixed / duplicate / won't-fix records closed with a triage comment; DEF-A1-001 (#1) closed by PR #36 (`mgmt/github_issue_urls.tsv`) | |
 
 ## 3. Deviations from the plan
 
@@ -65,7 +65,7 @@
 
 | Risk | Inherent | Residual | Why (evidence) |
 |---|---|---|---|
-| R-01 Conversion done wrongly | 20 Critical | 20 Critical | DEF-A1-001 open (fix ready, not merged; JSON clients sending "false"/"0" affected too) and DEF-A1-004 open (PUT converts without e-mail/Contact); everything else in BR-03 passes at 4 levels |
+| R-01 Conversion done wrongly | 20 Critical | 20 Critical | DEF-A1-001 fixed and closed 2026-11-29 (PR #36: text and invalid values no longer convert) and DEF-A1-004 open (PUT converts without e-mail/Contact); everything else in BR-03 passes at 4 levels |
 | R-02 Access-control leak | 15 High | 5 Medium | MCC of V 32 rows x PATCH/DELETE, DT-1 24/24, access 12/12, RLS on, OP-AUTH 39/39 killed; gap: no ADMIN denial in the access matrix (EC-5 Partly) |
 | R-03 Invalid data accepted | 12 High | 6 Medium | limits correct; 7 Minor/Trivial weaknesses open (incl. DEF-A2-018) |
 | R-04 Duplicate leads | 12 High | 4 Low | 6 concurrent creates -> 1 lead; no duplicate in recovery retries |
@@ -81,7 +81,7 @@
 | R-14 Test basis (project) | 12 High | 6 Medium | basis verified against the API, own spec |
 | R-15 Solo / compressed (project) | 20 Critical | 15 High | until the student has verified and rehearsed every artefact |
 | R-16 Environment (project) | 15 High | 6 Medium | worked around, documented; contended perf runs repeated |
-| R-17 CI not proven (project) | 16 Critical | 16 Critical | not run on GitHub (H1, H3); all 4 team suites dry-run locally from clean worktrees (recovery, security, e2e in the review fixes; API in packaging) |
+| R-17 CI not proven (project) | 16 Critical | 4 Low | proven on GitHub 2026-11-29: first run found one portability defect (fixed), fix PR red -> green, blocked PR refused (`ci_scenarios/README.md` s.3, s.6) |
 | R-18 Flaky evidence (project) | 9 Medium | 6 Medium | final runs stable, 0 flaky; two identical full API runs |
 
 ## 6. Inconsistencies found and corrected by test management
@@ -102,22 +102,22 @@
 
 | Release criterion | Target | Actual | Result |
 |---|---|---|---|
-| RC-1 Functional integrity: open Critical/Major defects on the W1/W2 rule and write path (R-01, R-05, R-06) | 0 | 6 (DEF-A1-001, DEF-A1-004, DEF-A2-001, DEF-A2-014, DEF-A3B-004, DEF-A3B-006) | **NOT MET** |
+| RC-1 Functional integrity: open Critical/Major defects on the W1/W2 rule and write path (R-01, R-05, R-06) | 0 | 5 (DEF-A1-001 closed 2026-11-29; DEF-A1-004, DEF-A2-001, DEF-A2-014, DEF-A3B-004, DEF-A3B-006) | **NOT MET** |
 | RC-2 Performance: `POST /api/leads/` p95, failures, all 4 runs (run set 2, quiet machine) | <= 500 ms (1 VU), <= 1000 ms (5 VUs), < 1 % | 175.4 ms max (1 VU), 328.0 ms max (5 VUs), 0 % | **MET** |
 | RC-3 Security: High advisories in runtime deps + valid Medium+ ZAP alert types | 0 and 0 | 5 and 4 | **NOT MET** |
 
 **Justification.** Coverage and test depth are complete (17/17 requirements, 100 % statement and branch coverage on the 8-file scope, mutmut 98.47 %, 0 unexpected failures), so the hold is not caused by missing testing: it is caused by what the tests found. Two of the three release criteria fail on measured evidence. A user can irreversibly convert a lead with a request that says "not converted", from a form or a JSON client (DEF-A1-001, R-01, the highest product risk), and a PUT can convert a lead without the e-mail the rule requires (DEF-A1-004); a failed create leaves a partial lead that cannot be completed by retrying (DEF-A3B-004/006); a malformed body crashes the endpoint (DEF-A2-014); and the UI server runs a framework version with High advisories. Performance is not a reason to hold.
 
-**Conditions for a release (re-test plan).** (1) Merge the prepared DEF-A1-001 fix PR (expected: unit gate green, already verified locally on the new scope) and apply the PATCH after-save e-mail check to PUT (DEF-A1-004). (2) Make create/update atomic with `on_commit` side effects (DEF-A3B-004, DEF-A3B-006, DEF-A2-001) and add the body type guard (DEF-A2-014); the strict xfails will XPASS and must become normal tests. (3) Upgrade `@sveltejs/kit` >= 3.1.1, `@sveltejs/adapter-node` >= 6.0.1, axios/follow-redirects >= 1.16.2 and add CSP / X-Frame-Options / nosniff in the SvelteKit `handle` hook (DEF-A3B-007, DEF-A3B-001); remove or make the GA snippet opt-in (DEF-A3B-003). (4) Re-run `run_api_tests.sh`, `run_e2e.sh`, `run_security.sh`, `run_recovery.sh`, and the PR quality gate on GitHub. Release when RC-1 = 0 and RC-3 = 0 with RC-2 still met. Until then a **conditional internal demo** on synthetic data is acceptable; production use is not.
+**Conditions for a release (re-test plan).** (1) ~~Merge the DEF-A1-001 fix PR~~ done 2026-11-29 (PR #36, all gates green); apply the PATCH after-save e-mail check to PUT (DEF-A1-004). (2) Make create/update atomic with `on_commit` side effects (DEF-A3B-004, DEF-A3B-006, DEF-A2-001) and add the body type guard (DEF-A2-014); the strict xfails will XPASS and must become normal tests. (3) Upgrade `@sveltejs/kit` >= 3.1.1, `@sveltejs/adapter-node` >= 6.0.1, axios/follow-redirects >= 1.16.2 and add CSP / X-Frame-Options / nosniff in the SvelteKit `handle` hook (DEF-A3B-007, DEF-A3B-001); remove or make the GA snippet opt-in (DEF-A3B-003). (4) Re-run `run_api_tests.sh`, `run_e2e.sh`, `run_security.sh`, `run_recovery.sh`, and the PR quality gate on GitHub. Release when RC-1 = 0 and RC-3 = 0 with RC-2 still met. Until then a **conditional internal demo** on synthetic data is acceptable; production use is not.
 
 ## 8. Pending human steps (not done; do not claim them as done)
 
 | # | Step | Why it matters |
 |---|---|---|
-| H1 | Create the public GitHub repository, add it as `origin`, push `main` and the two `ci-scenario/*` branches; put the public link in the PDF | brief s.6; CI and issues depend on it |
+| H1 | ~~Create the public GitHub repository, push, link in the PDF~~ **Done 2026-11-29**: https://github.com/tlhaasami/SQE-Project-24I-3118 (main + scenario branches) | brief s.6 |
 | H2 | ~~Close the CI gap in the `team-suites` job~~ **Done 2026-11-25**: `ci_api.sh` starts its own stack (packaging; dry run 836 passed, 27 xfailed, 0 failed), and the review fixes added `ci_e2e.sh`, `ci_security.sh`, `ci_recovery.sh` as a matrix with a REQUIRED list (dry runs: 23, 14 and 4 + 1 xfail passed; `ci_scenarios/review_dryrun/`). Still to prove on GitHub (H3) | R-17 |
-| H3 | Configure branch protection (`merge-gate` required, no bypass) and the `production` environment; run the fix PR (step 1 red, step 2 green) and the blocked PR; record run URLs and screenshots in `ci_scenarios/README.md` s.3 | EC-12, rubric "correctly blocked pull request" |
-| H4 | Run `bash scripts/team/create_github_issues.sh` (after `gh auth login`); paste `github_issue_urls.tsv` into the PDF; close DEF-A1-001 after the fix PR merges | brief s.2 "Defects: GitHub Issues" |
+| H3 | ~~Branch protection, `production` environment, fix PR and blocked PR~~ **Done 2026-11-29**: `merge-gate` required (strict, enforced for admins, no force push / deletion; `ci_scenarios/branch_protection.json`); fix PR #36 red -> green -> merged; blocked PR #21 red, merge refused; run URLs in `ci_scenarios/README.md` s.3. Screenshots: not taken (the run URLs and saved logs are the evidence) | EC-12 met |
+| H4 | ~~Create the GitHub Issues~~ **Done 2026-11-29**: 37 issues, `mgmt/github_issue_urls.tsv`; DEF-A1-001 closed by the merged PR | brief s.2 |
 | H5 | Verify every artefact and rehearse the viva (`09_ai_use_record.md` s.5 and the "Student actions before submission" table, `10_viva_prep.md`); log that effort in `effort_log.csv` (area `HUMAN`) | brief s.7; R-15 |
 | H7 | ~~Written instructor approval for a solo submission~~ **Done 2026-11-29: the instructor approved the solo submission** (reported by the student); still open: registration row in the Section B sheet (student) | brief s.6, rubric "registered repository" |
 | H6 | ~~Restart the stack frontend~~ **Done 2026-11-25 (packaging)**: only the `frontend` service was recreated; :5181 now serves the a11y fix, axe 0 violations on 3/3 screens, `<main>` present (`results/area3a_axe_after_frontend_restart_5181/`) | deviation 2 |
