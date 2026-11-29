@@ -9,18 +9,18 @@
 # Never put a URL here for something that has not happened.
 
 # Public GitHub repository of this project, e.g. https://github.com/<user>/<repo>
-repo_url: ""
+repo_url: "https://github.com/tlhaasami/SQE-Project-24I-3118"
 # Branch the evidence links point to
 branch: main
 
 # GitHub Actions run URLs (docs/team/ci_scenarios/README.md s.3)
 ci_runs:
-  fix_pr_url: ""            # the pull request itself
-  fix_pr_step1_run: ""      # tests only -> RED (unit-coverage fails, merge-gate blocks)
-  fix_pr_step2_run: ""      # with the fix -> GREEN
-  blocked_pr_url: ""        # the PR the gate blocked
-  blocked_pr_run: ""        # its red run
-  main_push_run: ""         # first green run on main (optional)
+  fix_pr_url: "https://github.com/tlhaasami/SQE-Project-24I-3118/pull/36"            # the pull request itself
+  fix_pr_step1_run: "https://github.com/tlhaasami/SQE-Project-24I-3118/actions/runs/46278065580"      # tests only -> RED (unit-coverage fails, merge-gate blocks)
+  fix_pr_step2_run: "https://github.com/tlhaasami/SQE-Project-24I-3118/actions/runs/46279366301"      # with the fix -> GREEN
+  blocked_pr_url: "https://github.com/tlhaasami/SQE-Project-24I-3118/pull/21"        # the PR the gate blocked
+  blocked_pr_run: "https://github.com/tlhaasami/SQE-Project-24I-3118/actions/runs/46277932072"        # its red run
+  main_push_run: "https://github.com/tlhaasami/SQE-Project-24I-3118/actions/runs/46277553559"         # first green run on main (optional)
 
 # GitHub Issues: written by scripts/team/create_github_issues.sh. If the file
 # exists, its "DEF-id <tab> url" rows are shown next to each defect.
@@ -28,4 +28,5 @@ github_issue_urls_tsv: docs/team/mgmt/github_issue_urls.tsv
 
 # Registration (Section B tab of the shared sheet)
 registration:
+  # The student registers the row in the Section B sheet; not done by the agents.
   sheet_row_done: false

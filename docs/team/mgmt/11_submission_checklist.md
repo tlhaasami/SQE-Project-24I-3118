@@ -1,6 +1,6 @@
 # 11 Submission checklist: remaining HUMAN steps
 
-Everything below must be done by the student. None of it has been done by the AI agents, and nothing in the repository or the PDF may claim it before it happens. The PDF shows each missing item as **"PENDING - to be filled before submission"**. Work top to bottom; tick each box with the date.
+**Update 2026-11-29 (GitHub execution, AI agent with the student's authorisation):** items 3-7 were executed on GitHub in https://github.com/tlhaasami/SQE-Project-24I-3118 (account tlhaasami): push, branch protection (`ci_scenarios/branch_protection.json`), the first pipeline runs and one CI fix (`ci_scenarios/README.md` s.6), fix PR #36 red -> green -> merged, blocked PR #21 refused, 37 GitHub Issues, PDF + zip rebuilt. Items 2, 8 and 9 remain the student's. Everything else below must be done by the student. Apart from that update, none of it has been done by the AI agents, and nothing in the repository or the PDF may claim it before it happens. The PDF shows each missing item as **"PENDING - to be filled before submission"**. Work top to bottom; tick each box with the date.
 
 State at hand-over (2026-11-25, after the teacher-review round): all tests and documents committed; three teacher-agent reviews recorded (`reviews/`, `09_ai_use_record.md` s.2.2) and their AI-fixable findings fixed; all four team CI suites dry-run locally (`ci_scenarios/review_dryrun/`); SonarQube container stopped; shared-stack frontend serves the a11y fix; PDF and zip rebuilt in `../submission/` from the current `main`; `scripts/team/check_report_consistency.py` PASS.
 
@@ -10,11 +10,11 @@ State at hand-over (2026-11-25, after the teacher-review round): all tests and d
 |---|---|---|---|
 | 1 | ~~Written instructor approval for a solo submission~~ **done 2026-11-29: approved** | M-05, S-02, L-11 | 0 |
 | 2 | Verify every AI output and record it (`09` s.5 and s.6), log HUMAN effort, fill the weekly log of `07` | M-03, S-01, L-03, M-09 | 1 |
-| 3 | Public GitHub repository, link in the PDF | M-02, S-04, L-05 | 2 |
-| 4 | Branch protection on `main` requiring `merge-gate` (recommended, also makes the blocked PR really blocked) | S-03 | 3 |
-| 5 | Fix PR red -> green and blocked PR on GitHub Actions, URLs + screenshots | M-01, S-03, L-01 | 4 |
-| 6 | GitHub Issues for the 37 records; close DEF-A1-001 via the merged PR | M-04, L-02 | 5 |
-| 7 | Rebuild PDF + zip with the real links | M-02 | 6 |
+| 3 | ~~Public GitHub repository, link in the PDF~~ **done 2026-11-29** | M-02, S-04, L-05 | 2 |
+| 4 | ~~Branch protection on `main` requiring `merge-gate`~~ **done 2026-11-29** | S-03 | 3 |
+| 5 | ~~Fix PR red -> green and blocked PR on GitHub Actions, URLs~~ **done 2026-11-29** (screenshots optional, not taken) | M-01, S-03, L-01 | 4 |
+| 6 | ~~GitHub Issues for the 37 records; close DEF-A1-001 via the merged PR~~ **done 2026-11-29** | M-04, L-02 | 5 |
+| 7 | ~~Rebuild PDF + zip with the real links~~ **done 2026-11-29** (rebuild again after your own verification edits) | M-02 | 6 |
 | 8 | Registration row in the Section B sheet | M-05, S-02 | 7 |
 | 9 | Rehearse the viva incl. both live tasks | S-01 (15 hard questions in `reviews/teacher_review_strict.md`) | 8 |
 
@@ -91,7 +91,7 @@ Columns of the tab: Member 1 Roll Number | Member 2 Roll Number | Member 3 Roll 
 |---|---|---|---|---|
 | 24I-3118 | | | https://github.com/Django-CRM/Django-CRM | BottleCRM (Django-CRM) is an open-source, multi-tenant CRM (Django REST Framework, SvelteKit, PostgreSQL; MIT) and our chosen MIS. The selected module is Leads, with two related workflows: (1) create a lead and (2) change a lead's status / convert it into an Account, Contact and Opportunity. The Lead record created by workflow 1 is read and changed by workflow 2. |
 
-- [ ] Registered (the sheet asks for the *original* upstream URL; your own public repository link goes into the PDF via `links.yaml`). Set `registration.sheet_row_done: true` in `links.yaml`.
+- [ ] Registered (the sheet asks for the *original* upstream URL; your own public repository https://github.com/tlhaasami/SQE-Project-24I-3118 is already in the PDF via `links.yaml`). Then set `registration.sheet_row_done: true` in `links.yaml` and rebuild the PDF. **Still open (student).**
 
 ## 8. Viva preparation
 

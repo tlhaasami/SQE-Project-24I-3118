@@ -27,7 +27,7 @@ Generated from `06_defect_log.csv` by `build_mgmt_artifacts.py` (titles and tria
 
 | ID | Title | Sev. | Prio. | Status | Triage decision | Category (normalised) | Risk | FR/BR | Area |
 |---|---|---|---|---|---|---|---|---|---|
-| DEF-A1-001 | PATCH with is_converted=false (text) converts the lead | Major | High | Open | Accept: fix in the scoped module via a pull request (the "documented fix" scenario); test kept as strict xfail on main until the fix lands | Input validation & error handling | R-01 | BR-03 FR-08 FR-10 | A1 |
+| DEF-A1-001 | PATCH with is_converted=false (text) converts the lead | Major | High | Fixed | Accept: fix in the scoped module via a pull request (the "documented fix" scenario); the strict xfails (unit x4, generated API cases x10) became normal tests in the fix PR | Input validation & error handling | R-01 | BR-03 FR-08 FR-10 | A1 |
 | DEF-A1-002 | blank or null status is accepted on create | Minor | Low | Open | Deferred: needs a product decision (upstream may intend "no status yet" as a valid state; then FR-06 / BR-03 must document a 6th state). Kept as strict xfail so a change in behaviour is noticed | Business rule / state / data mapping | R-03 | BR-03 FR-06 | A1 |
 | DEF-A1-003 | a lead's 0 % probability becomes 25 % on the converted deal | Minor | Medium | Open | Deferred to product owner: either carry 0 through (pass None only when the lead had no value) or document that conversion applies the stage default | Business rule / state / data mapping | R-01 | BR-01 FR-10 | A1 |
 | DEF-A1-004 | PUT with status=converted and a blank e-mail converts the lead without an e-mail | Major | Medium | Open | Accept. Test kept as strict xfail on main (tests/team/unit/test_w2_mcc_request_path.py::test_put_conversion_with_blank_email_is_refused) until fixed. | Business rule / state / data mapping | R-01 | BR-02 FR-11 | A1 |
@@ -65,7 +65,7 @@ Generated from `06_defect_log.csv` by `build_mgmt_artifacts.py` (titles and tria
 | DEF-A3B-008 | Backend lockfile pins vulnerable transitive packages (pillow 12.3.0, brotli 1.2.0, pyasn1 0.6.4) | Minor | Medium | Open | Accept: bump in a dependency PR (uv lock --upgrade-package pillow --upgrade-package brotli --upgrade-package pyasn1) | Vulnerable dependency | R-08 | - | A3B |
 | DEF-A3B-009 | Session cookies outlive the tokens they carry (refresh cookie 365 days vs 14-day token; access cookie 1 day vs 1-hour token); Secure only when NODE_ENV=production | Minor | Low | Open | Accept; align in the next frontend change | Session management | R-09 | - | A3B |
 
-Counts (`generated_metrics.json`): **37 records, 36 unique** (1 duplicate). By area: A1 4, A2 18, A3A 6, A3B 9. Unique by severity: Critical 0, Major 12, Minor 17, Trivial 7. Status: Open 32, Fixed 3, Closed (duplicate) 1, Closed (won't fix) 1. **Open Critical/Major (10)**: DEF-A1-001, DEF-A1-004, DEF-A2-001, DEF-A2-013, DEF-A2-014, DEF-A3B-001, DEF-A3B-003, DEF-A3B-004, DEF-A3B-006, DEF-A3B-007.
+Counts (`generated_metrics.json`): **37 records, 36 unique** (1 duplicate). By area: A1 4, A2 18, A3A 6, A3B 9. Unique by severity: Critical 0, Major 12, Minor 17, Trivial 7. Status: Fixed 4, Open 31, Closed (duplicate) 1, Closed (won't fix) 1. **Open Critical/Major (9)**: DEF-A1-004, DEF-A2-001, DEF-A2-013, DEF-A2-014, DEF-A3B-001, DEF-A3B-003, DEF-A3B-004, DEF-A3B-006, DEF-A3B-007.
 
 <!-- END GENERATED LOG -->
 
