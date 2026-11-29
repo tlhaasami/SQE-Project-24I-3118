@@ -249,11 +249,8 @@ KNOWN_DEFECTS = {
     # by common/signals.py get_entity_name -> DataError -> HTTP 500.
     r"^leads_(create|partial_update|update)\.(first_name|last_name)\.BVA\.maxLength\.(below|at)$":
         ("DEF-A2-001", "spec says accept, API answers 500"),
-    # leads.updates.converts() uses bool(value): every non-empty string
-    # ("false", "0", "abc"), [1], -1 and 2 take the irreversible conversion branch.
-    r"^leads_partial_update\.is_converted\.(EP\.((form_|multipart_)?text_false\.(false|0)"
-    r"|wrong_type_(string_word|array))|BVA\.(minimum\.below|maximum\.above))$":
-        ("DEF-A1-001", "is_converted read with bool(): a 'false' / invalid value converts the lead"),
+    # DEF-A1-001 (is_converted read with bool()) was removed from this table by
+    # the fix PR: its 10 generated PATCH cases are now normal tests.
     # validate_payload is called with `payload or {}` and a non-JSON string is
     # turned into None: "not-an-object", [] and false are accepted silently.
     r"^leads_(create|partial_update|update)\.custom_fields\.EP\.wrong_type_(string_not_json|empty_array|boolean_false)$":

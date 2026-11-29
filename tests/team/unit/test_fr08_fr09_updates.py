@@ -10,6 +10,7 @@ newly-assigned e-mail queued only for new recipients.
 import pytest
 
 import leads.updates as updates
+from rest_framework.exceptions import ValidationError
 from leads.models import Lead
 from leads.updates import CONVERSION_REFUSED, converts, update_lead
 
@@ -39,14 +40,28 @@ def test_converts_decision_table(row, data, expected):
 
 @pytest.mark.req("BR-03", "FR-08", "FR-10")
 @pytest.mark.technique("EP")
-@pytest.mark.xfail(
-    strict=True,
-    reason="DEF-A1-001: converts() uses bool() on is_converted, so the string "
-    "'false' (multipart/form PATCH) counts as a conversion request",
-)
-@pytest.mark.parametrize("text", ["false", "False", "0"])
+@pytest.mark.parametrize("text", ["false", "False", "0", " false ", "no", "off", ""])
 def test_converts_string_false_is_not_a_conversion(text):
+    """DEF-A1-001: a form/multipart body carries the flag as text."""
     assert converts({"is_converted": text}) is False
+
+
+@pytest.mark.req("BR-03", "FR-10")
+@pytest.mark.technique("EP")
+@pytest.mark.parametrize("text", ["true", "TRUE", " True ", "1", "yes", "on"])
+def test_converts_string_true_is_a_conversion(text):
+    assert converts({"is_converted": text}) is True
+
+
+@pytest.mark.req("BR-03", "FR-08", "FR-10")
+@pytest.mark.technique("EP")
+@pytest.mark.parametrize("value", ["abc", "2", [1], -1, 2], ids=["word", "text-2", "array", "int-minus-1", "int-2"])
+def test_converts_invalid_flag_is_refused(value):
+    """DEF-A1-001 (API cases wrong_type_* / BVA -1, 2): a value that is not a
+    boolean is a 400 on ``is_converted``, never an irreversible conversion."""
+    with pytest.raises(ValidationError) as exc:
+        converts({"is_converted": value})
+    assert exc.value.detail == {"is_converted": ["Must be a valid boolean."]}
 
 
 # ---------------------------------------------------------------- update_lead()
