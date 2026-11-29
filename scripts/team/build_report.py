@@ -536,7 +536,7 @@ def cover(D: Doc, M: dict, L: Links) -> None:
   <h1 class="title">Automated Testing of an Open-Source MIS:<br>BottleCRM (Django-CRM), Leads module</h1>
   <p class="subtitle">Workflow W1 "create a lead" and workflow W2 "change a lead's status / convert it"</p>
   <table class="kv">
-    <tr><th>Roll number</th><td><b>{ROLL}</b> (solo submission; see the group-size note in section 11)</td></tr>
+    <tr><th>Roll number</th><td><b>{ROLL}</b> (solo submission, <b>approved by the instructor</b> on 2026-11-29; section 11)</td></tr>
     <tr><th>Section</th><td><b>{SECTION}</b></td></tr>
     <tr><th>Public repository</th><td>{L.url_or_pending(L.repo or None)}</td></tr>
     <tr><th>Upstream</th><td><a href="{esc(M['upstream_url'])}">{esc(M['upstream_url'])}</a>, licence {esc(M['licence'])}</td></tr>
@@ -675,7 +675,7 @@ def build_body(M: dict, L: Links) -> tuple[Doc, str]:
     D.md("docs/team/mgmt/01_test_plan.md", shift=1)
     D.h2("Three-point estimation vs actual effort")
     D.md("docs/team/mgmt/02_estimation.md", shift=1)
-    D.h2("Area ownership (solo: all three areas; group-size approval PENDING, section 11)")
+    D.h2("Area ownership (solo: all three areas; solo submission approved by the instructor 2026-11-29)")
     e = M["gm"]["effort"]
     pend = '<span class="pending">PENDING</span>'
     D.add(table(["Area (brief s.6)", "Owner", "PERT estimate (h, generated_metrics.json)", "Logged AI-assisted effort (min)", "Review-fix effort (min)", "Student verification (h)", "Results section"], [
@@ -811,7 +811,7 @@ def build_body(M: dict, L: Links) -> tuple[Doc, str]:
           '(one command, section 12).</div>')
     D.md("docs/team/mgmt/09_ai_use_record.md", shift=1)
     D.add(f"<p>Verbatim prompts and agent briefs: {L.path('docs/team/mgmt/prompts')}. <b>Group size:</b> the brief asks for groups of two to three students; this is a solo "
-          "submission, and the exemption must be confirmed with the instructor (submission checklist, step 0).</p>")
+          "submission, and the instructor <b>approved the solo submission</b> (granted 2026-11-29, as reported by the student; submission checklist, step 0).</p>")
 
     # 12 evidence links (placed before the closing decision)
     D.h1("Evidence links, reproduction and tool versions")

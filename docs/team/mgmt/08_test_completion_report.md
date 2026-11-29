@@ -119,5 +119,5 @@
 | H3 | Configure branch protection (`merge-gate` required, no bypass) and the `production` environment; run the fix PR (step 1 red, step 2 green) and the blocked PR; record run URLs and screenshots in `ci_scenarios/README.md` s.3 | EC-12, rubric "correctly blocked pull request" |
 | H4 | Run `bash scripts/team/create_github_issues.sh` (after `gh auth login`); paste `github_issue_urls.tsv` into the PDF; close DEF-A1-001 after the fix PR merges | brief s.2 "Defects: GitHub Issues" |
 | H5 | Verify every artefact and rehearse the viva (`09_ai_use_record.md` s.5 and the "Student actions before submission" table, `10_viva_prep.md`); log that effort in `effort_log.csv` (area `HUMAN`) | brief s.7; R-15 |
-| H7 | Written instructor approval for a solo submission; registration row in the Section B sheet | brief s.6, rubric "registered repository" |
+| H7 | ~~Written instructor approval for a solo submission~~ **Done 2026-11-29: the instructor approved the solo submission** (reported by the student); still open: registration row in the Section B sheet (student) | brief s.6, rubric "registered repository" |
 | H6 | ~~Restart the stack frontend~~ **Done 2026-11-25 (packaging)**: only the `frontend` service was recreated; :5181 now serves the a11y fix, axe 0 violations on 3/3 screens, `<main>` present (`results/area3a_axe_after_frontend_restart_5181/`) | deviation 2 |

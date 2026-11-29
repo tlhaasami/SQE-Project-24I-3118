@@ -8,7 +8,7 @@ State at hand-over (2026-11-25, after the teacher-review round): all tests and d
 
 | # | Item | Reviewer ids | Section |
 |---|---|---|---|
-| 1 | Written instructor approval for a solo submission | M-05, S-02, L-11 | 0 |
+| 1 | ~~Written instructor approval for a solo submission~~ **done 2026-11-29: approved** | M-05, S-02, L-11 | 0 |
 | 2 | Verify every AI output and record it (`09` s.5 and s.6), log HUMAN effort, fill the weekly log of `07` | M-03, S-01, L-03, M-09 | 1 |
 | 3 | Public GitHub repository, link in the PDF | M-02, S-04, L-05 | 2 |
 | 4 | Branch protection on `main` requiring `merge-gate` (recommended, also makes the blocked PR really blocked) | S-03 | 3 |
@@ -22,7 +22,7 @@ State at hand-over (2026-11-25, after the teacher-review round): all tests and d
 
 ## 0. Group size (do this first)
 
-- [ ] The brief says "Groups of two to three students" and the Section B registration tab says **"Groups must have 2 or 3 members. No exemptions."** This project is solo (24I-3118). **Ask the instructor in writing whether a solo submission is accepted** (or whether you must join a group), keep the reply, and do not register until it is answered. If you join a group, the file names, the area ownership (brief s.6: each member owns an area, pairs split area 3) and the commit history requirement ("every member commits their own work") change.
+- [x] **Done 2026-11-29: the instructor approved the solo submission** (as reported by the student, Talha Sami, 24I-3118, on 2026-11-29). Background: the brief says "Groups of two to three students" and the Section B registration tab says "Groups must have 2 or 3 members. No exemptions."; the student asked the instructor, who granted the exemption for this solo project. Keep the instructor's reply (message / e-mail) with your records so it can be shown in the viva. File names (`Project_24I-3118_B.*`) and the solo area ownership (one person owns areas 1, 2, 3 and test management) stay as they are.
 
 ## 1. Verify the AI-assisted work (brief s.7: "check every output")
 

@@ -55,6 +55,19 @@ CATEGORY = {
     "Session management": ["DEF-A3B-009"],
 }
 CAT_OF = {d: c for c, ds in CATEGORY.items() for d in ds}
+# Short GitHub label per Pareto category (labels: category:<slug>).
+CATEGORY_LABEL = {
+    "Input validation & error handling": "input-validation",
+    "API consistency / HTTP semantics / messages": "api-consistency",
+    "Accessibility & usability (UI)": "accessibility",
+    "Security configuration & privacy": "security-config",
+    "Business rule / state / data mapping": "business-rule",
+    "Transaction / data integrity": "data-integrity",
+    "Vulnerable dependency": "vulnerable-dependency",
+    "Documentation / spec mismatch": "spec-mismatch",
+    "Session management": "session-management",
+}
+assert set(CATEGORY_LABEL) == set(CATEGORY)
 
 # Where the defect sits in code, for defect density (first-named file of each record's Component field).
 # Unit / Sonar scope after the review fixes (tests/team/unit/coverage_scope.cfg, Sonar project
@@ -423,7 +436,8 @@ def main():
     issues = []
     for d in defects:
         labels = [f"severity:{d['severity'].lower()}", f"priority:{d['priority'].lower()}",
-                  "status:" + d["status"].split(" ")[0].lower(), f"area:{d['area']}", f"risk:{d['risk']}", "defect"]
+                  "status:" + d["status"].split(" ")[0].lower(), f"category:{CATEGORY_LABEL[d['category']]}",
+                  f"area:{d['area']}", f"risk:{d['risk']}", "defect"]
         if d["status"] == "Closed (duplicate)":
             labels.append("duplicate")
         if d["status"] == "Closed (won't fix)":
