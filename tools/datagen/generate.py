@@ -99,7 +99,10 @@ def flatten_schema(spec, schema):
 
 
 def spec_fingerprint(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:16]
+    # Line endings normalised to LF: the repository stores the spec with LF, but a
+    # Windows checkout (core.autocrlf=true) has CRLF, which gave a different hash
+    # than the Linux CI runner (GitHub first run, docs/team/ci_scenarios/README.md s.6).
+    return hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16]
 
 
 # ------------------------------------------------------------- value makers
