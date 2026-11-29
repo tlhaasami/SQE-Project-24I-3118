@@ -1,4 +1,4 @@
-PDF: Project_24I-3118_B.pdf (81 pages)
+PDF: Project_24I-3118_B.pdf (82 pages)
 
 OK   expected  unit tests                       /440 tests: 433 passed, 7 strict xfail/  -> '440 tests: 433 passed, 7 strict xfail'
 OK   expected  statement coverage               /statement 489/489/  -> 'statement 489/489'
@@ -14,11 +14,10 @@ OK   expected  perf p95 run set 2               /k6 run set 2 \(quiet machine\) 
 OK   expected  RC-2 actual                      /max p95 175\.4 ms \(1 VU\), 328\.0 ms \(5 VUs\)/  -> 'max p95 175.4 ms (1 VU), 328.0 ms (5 VUs)'
 OK   expected  access counts                    /5 allowed, 6 denied, 1 mixed/  -> '5 allowed, 6 denied, 1 mixed'
 OK   expected  defect records                   /37 defect records \(36 unique\)/  -> '37 defect records (36 unique)'
-OK   expected  open defects                     /32 open \(10 Major\)/  -> '32 open (10 Major)'
+OK   expected  open defects                     /31 open \(9 Major\)/  -> '31 open (9 Major)'
 OK   expected  defect density                   /density 10\.09/KLOC/  -> 'density 10.09/KLOC'
 OK   expected  requirements coverage            /requirements coverage 17/17/  -> 'requirements coverage 17/17'
-OK   expected  RC-1 count                       /6 open Major defects on R-01/R-05/R-06/  -> '6 open Major defects on R-01/R-05/R-06'
-OK   expected  RC-1 id DEF-A1-001               /DEF\-A1\-001/  -> 'DEF-A1-001'
+OK   expected  RC-1 count                       /5 open Major defects on R-01/R-05/R-06/  -> '5 open Major defects on R-01/R-05/R-06'
 OK   expected  RC-1 id DEF-A1-004               /DEF\-A1\-004/  -> 'DEF-A1-004'
 OK   expected  RC-1 id DEF-A2-001               /DEF\-A2\-001/  -> 'DEF-A2-001'
 OK   expected  RC-1 id DEF-A2-014               /DEF\-A2\-014/  -> 'DEF-A2-014'
