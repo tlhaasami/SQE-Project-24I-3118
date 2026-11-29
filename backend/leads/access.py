@@ -37,6 +37,9 @@ def may_delete_lead(profile, lead):
     """Narrower than reading or editing: admins (superusers included) and the
     lead's creator. An assignee may open and edit a lead but not destroy it,
     which includes merging it away into another lead."""
+    # Sample data seeded for a new org may be cleaned up by anyone.
+    if lead.is_sample:
+        return True
     return is_org_admin(profile) or profile.user_id == lead.created_by_id
 
 
