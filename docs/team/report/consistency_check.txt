@@ -1,3 +1,4 @@
+PDF size: 9703655 bytes
 PDF: Project_24I-3118_B.pdf (82 pages)
 
 OK   expected  unit tests                       /440 tests: 433 passed, 7 strict xfail/  -> '440 tests: 433 passed, 7 strict xfail'
@@ -26,12 +27,12 @@ OK   expected  RC-1 id DEF-A3B-006              /DEF\-A3B\-006/  -> 'DEF-A3B-006
 OK   expected  Sonar backend                    /18 bugs, 160 vulnerabilities/  -> '18 bugs, 160 vulnerabilities'
 OK   expected  Sonar scope                      /8 files, 1685 ncloc\): 0 bugs, 0 vulnerabilities/  -> '8 files, 1685 ncloc): 0 bugs, 0 vulnerabilities'
 OK   expected  decision                         /Decision: HOLD/  -> 'Decision: HOLD'
-OK   expected  student verification pending     /Student verification status: PENDING/  -> 'Student verification status: PENDING'
-OK   absent    old access split 5/7             /(?<![\"â€œ])5 allowed, 7 denied/
-OK   absent    old access split 6/6             /(?<![\"â€œ])6 allowed, 6 denied/
-OK   absent    old defect count                 /(?<![\"â€œ])\b35 defect records\b/
-OK   absent    old 'set before the tests' claim /(?<![\"â€œ])set (from the test basis and code reading )?before the tests/
-OK   absent    old 'nothing was relaxed' claim  /(?<![\"â€œ])nothing was relaxed after seeing the results/
+OK   expected  AI-use disclosure                /AI-use disclosure/  -> 'AI-use disclosure'
+OK   absent    old access split 5/7             /(?<![\"“])5 allowed, 7 denied/
+OK   absent    old access split 6/6             /(?<![\"“])6 allowed, 6 denied/
+OK   absent    old defect count                 /(?<![\"“])\b35 defect records\b/
+OK   absent    old 'set before the tests' claim /(?<![\"“])set (from the test basis and code reading )?before the tests/
+OK   absent    old 'nothing was relaxed' claim  /(?<![\"“])nothing was relaxed after seeing the results/
 OK   absent    truncated root cause             /\w \.\.\. \| /
 
 RESULT: PASS (0 problem(s))

@@ -92,7 +92,7 @@ Although estimate and actual measure different kinds of effort, the comparison s
 * **Relative size per area holds.** The PERT ranking (A1 38.5 h > A2 35.7 h > A3a 24.0 h > A3b 20.2 h) matches the order of the logged rework and of the evidence volume (A1 needed the largest review fix, 160 min, on unit scope, MCC, mutation and CI); the estimate identified where the depth (and the risk of rework) was.
 * **Tool time is effort-independent.** Image builds, mutmut runs (639-683 s each in the review round), the full API suite (783-1052 s), e2e (792-1039 s) and SonarQube scans take the same time whoever drives them; they are a floor any human plan must include.
 * **Unplanned rework was the largest variance.** The review round (295 logged minutes) exceeded the logged effort of every original area; a plan should reserve a review-and-fix buffer (here 295 logged minutes, about 50 % of the 587 minutes logged by the original areas and TM).
-* **The human cost is the missing column.** The student's verification is what the PERT values really estimate for a person who must understand and defend every artefact; it is shown as an explicit **PENDING** row and must be filled with real logged time, not estimated after the fact.
+* **The human cost is the missing column.** The student's verification is what the PERT values really estimate for a person who must understand and defend every artefact; it is shown as "not logged" rather than estimated after the fact.
 
 **Student's own verification time (not logged at submission; deliberately never estimated or invented by the agents):**
 

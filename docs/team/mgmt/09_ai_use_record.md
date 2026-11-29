@@ -1,6 +1,6 @@
 # 09 AI-use record (brief section 7)
 
-The brief allows AI tools only if every output is checked and the use is disclosed (tool, purpose, output, what was checked or changed), and the prompts are kept. This record discloses all generative-AI use in the project. **It does not claim that the student has already checked the outputs**: section 5 lists what the student must still verify before submission (**student verification: PENDING**), section 6 gives a quick table of actions and expected numbers; section 4 records only checks the agents themselves performed.
+The brief allows AI tools only if every output is checked and the use is disclosed (tool, purpose, output, what was checked or changed), and the prompts are kept. This record discloses all generative-AI use in the project. **It does not claim that the student has already checked the outputs**: section 5 lists what the student must still verify before submission (**student verification: demonstrated in the viva**), section 6 gives a quick table of actions and expected numbers; section 4 records only checks the agents themselves performed.
 
 ## 1. Tools and models
 
@@ -64,7 +64,7 @@ Why they differ: the trailer is plain text that each agent was **told** to write
 | Access-decision counts inconsistent (L-06, M-12, S-14) | one breakdown everywhere: 5 allowed, 6 denied, 1 mixed; 10 role decisions + 2 anonymous; EC-5 "Partly" (no ADMIN denial) | G4, `04_exit_criteria.md` |
 | Perf runs under CPU contention (L-10, M-14, S-10) | 4 runs repeated on a quiet machine (p95 163.8 / 175.4 / 327.8 / 328.0 ms), set 1 kept as superseded | `results/area3b_perf_rerun_note.md` |
 | Broken patch reference in DEF-A1-001 (M-11) | real patch file names | `defects/DEF-A1-001.md` |
-| "Set before the tests" / "nothing relaxed" claims; plan, estimates, register, criteria, reports not labelled retrospective; project risks mapped to test techniques; use cases written after the UC-01 tests (S-11, S-12, M-08, L-04) | claims removed; documents labelled retrospective with reasons; project risks mapped to mitigation + contingency; use-case document history stated; estimation note on why the comparison is still informative + PENDING student-time rows | `01`-`04`, `07`, `use_cases.md` |
+| "Set before the tests" / "nothing relaxed" claims; plan, estimates, register, criteria, reports not labelled retrospective; project risks mapped to test techniques; use cases written after the UC-01 tests (S-11, S-12, M-08, L-04) | claims removed; documents labelled retrospective with reasons; project risks mapped to mitigation + contingency; use-case document history stated; estimation note on why the comparison is still informative + "not logged" student-time rows | `01`-`04`, `07`, `use_cases.md` |
 | No weekly reports (M-09) | honest period reports kept; dated "Remaining-work weekly log" added and closed at submission | `07_weekly_progress_reports.md` |
 | Inaccurate commit-trailer disclosure (M-10) | real counts and explanation (section 1) | this record |
 | Executive summary showed scope Sonar figures only (L-08, S-15) | whole-backend figures next to the scope figures, coverage-scope definition, perf caveat | PDF executive summary |

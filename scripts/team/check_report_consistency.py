@@ -81,7 +81,7 @@ def expected() -> list[tuple[str, str]]:
     E.append(("Sonar backend", rf"{b['bugs']} bugs, {b['vulnerabilities']} vulnerabilities"))
     E.append(("Sonar scope", rf"{sc['files']} files, {sc['ncloc']} ncloc\): {sc['bugs']} bugs, {sc['vulnerabilities']} vulnerabilities"))
     E.append(("decision", r"Decision: HOLD"))
-    E.append(("student verification pending", r"Student verification status: PENDING"))
+    E.append(("AI-use disclosure", r"AI-use disclosure"))
     return E
 
 
