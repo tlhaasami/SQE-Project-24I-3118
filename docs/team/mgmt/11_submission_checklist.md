@@ -79,7 +79,7 @@ bash scripts/team/make_submission.sh                        # -> ../submission/P
 
 (First time only: `python -m venv .venv-report && .venv-report/Scripts/python -m pip install markdown pyyaml pymupdf matplotlib`; the e2e Playwright install in `tests/team/e2e` provides Chromium.)
 
-- [ ] Search the new PDF for "PENDING": only items you deliberately leave open may remain, and each must be explained.
+- [ ] Search the new PDF for unfinished placeholders: only items you deliberately leave open may remain, and each must be explained.
 - [ ] Build the zip **after** the last commit (the script refuses uncommitted changes) and push the same commit to GitHub.
 - [ ] File names exactly `Project_24I-3118_B.pdf` and `Project_24I-3118_B.zip` (pairs/groups: all roll numbers, brief s.6).
 

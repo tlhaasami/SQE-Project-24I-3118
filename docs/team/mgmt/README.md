@@ -13,7 +13,7 @@ Project: SE3002 SQE final project, solo, **24I-3118, Section B**. System: Bottle
 | `05_traceability_matrix.md` (+ `05_traceability_matrix.csv`, `05_traceability_long.csv`) | requirement x test level matrix, requirements coverage (generated) |
 | `06_defect_log_and_triage.md` (+ `06_defect_log.csv`, `img/pareto_defects.png`, `img/fishbone_*.png`) | all 37 defect records (36 unique), lifecycle and triage, Pareto, density, reopen rate, 5 Whys + fishbone of 4 majors |
 | `github_issues.json` / `.csv` + `scripts/team/create_github_issues.sh` | GitHub Issues import (not yet run) |
-| `07_weekly_progress_reports.md` | per-period progress vs plan (retrospective), control actions, GQM metrics, dated remaining-work weekly log (PENDING) |
+| `07_weekly_progress_reports.md` | per-period progress vs plan (retrospective), control actions, GQM metrics, dated remaining-work weekly log (closed at submission) |
 | `08_test_completion_report.md` | tested / not tested, deviations, open defects, residual risk per risk, **HOLD** recommendation, pending human steps |
 | `09_ai_use_record.md` (+ `prompts/`, `reviews/`) | AI-use record: tools, models per agent, commit-trailer counts, purpose, outputs, prompts and briefs (verbatim), the three teacher-agent reviews and what was fixed, what the student must verify (PENDING) with expected numbers |
 | `10_viva_prep.md` | key numbers, re-run commands, model answers, live-task walk-throughs |

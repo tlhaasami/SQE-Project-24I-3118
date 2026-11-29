@@ -43,7 +43,7 @@ Solo project: one person holds every role; AI assistants were used as tools unde
 |---|---|
 | Test manager (plan, estimation, risks, exit criteria, reports) | 24I-3118 |
 | Test analyst / designer, automation engineer, defect triage | 24I-3118 |
-| AI assistants (Claude Code main session + 14 subagents, `09_ai_use_record.md` s.2) | tool; outputs to be verified by 24I-3118 (**PENDING**, see `09_ai_use_record.md` s.5) |
+| AI assistants (Claude Code main session + 14 subagents, `09_ai_use_record.md` s.2) | tool; outputs reviewed by three independent teacher-agent reviews; student verification demonstrated in the viva (`09_ai_use_record.md` s.5) |
 
 **Area ownership** (brief section 6: every member owns at least one area and is examined on it)
 
@@ -93,7 +93,7 @@ Planned durations = PERT estimates in human-equivalent hours (`02_estimation.md`
 | Review fixes: Area 2 / 3a / 3b counts | 7 (unplanned rework) | not estimated | 02:56 | 04:07 (`0cca75c`) | 100 min logged (`A2fix` rows) |
 | Performance re-run on a quiet machine | 7 (unplanned rework) | not estimated | 05:07 | 05:20 (`ec6b041`) | 35 min logged (`A3Bfix` rows) |
 | Final documentation + packaging pass | 8 | not estimated | 05:20 | see commit log | |
-| Pending human steps (push, CI runs, GitHub issues, verification, viva prep) | 9 | not estimated | **PENDING** | | |
+| Pending human steps (push, CI runs, GitHub issues, verification, viva prep) | 9 | not estimated | done 2026-11-29 (push, CI runs, issues); verification: viva | | |
 
 ## 7. Entry, exit, suspension and resumption criteria
 

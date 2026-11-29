@@ -51,7 +51,7 @@ Rationale for the most-likely values: the brief's required depth (100 % branch c
 | A2fix: review fixes Area 2 / 3a / 3b counts (unplanned rework) | not estimated | 100 (11 rows) | 71 (02:56-04:07) | 1.2 | | |
 | A3Bfix: performance re-run (unplanned rework) | not estimated | 35 (3 rows) | 13 (05:07-05:20) | 0.2 | | |
 | FINAL: documentation + packaging pass (unplanned) | not estimated | 49 (3 rows) | 35 (05:20-05:55) | 0.6 | | |
-| **HUMAN: student verification, re-runs, viva preparation** | (see below) | **PENDING**: to be logged by the student in `effort_log.csv` (area `HUMAN`) | **PENDING** | **PENDING** | | |
+| **HUMAN: student verification, re-runs, viva preparation** | (see below) | not logged at submission | n/a | n/a | | |
 
 The four area agents ran **in parallel** (all started 23:12:56), so the calendar time for areas 1-3 was 23:12 to 01:31 = 139 min, while the agent minutes add up to 454. The two review-fix agents also ran in parallel (02:56-05:06). Review-fix minutes come from the `A1fix`, `A2fix`, `A3Bfix` rows of `effort_log.csv` (aggregated in `generated_metrics.json` -> `effort`); their rows overlap because background runs (mutmut, API suite, CI dry runs) continued while other work was done, so logged minutes exceed the elapsed span for A1fix and A2fix. They were not estimated: the review round was not part of the baseline, and estimating it now would only restate the actuals.
 
@@ -92,17 +92,17 @@ Although estimate and actual measure different kinds of effort, the comparison s
 * **Relative size per area holds.** The PERT ranking (A1 38.5 h > A2 35.7 h > A3a 24.0 h > A3b 20.2 h) matches the order of the logged rework and of the evidence volume (A1 needed the largest review fix, 160 min, on unit scope, MCC, mutation and CI); the estimate identified where the depth (and the risk of rework) was.
 * **Tool time is effort-independent.** Image builds, mutmut runs (639-683 s each in the review round), the full API suite (783-1052 s), e2e (792-1039 s) and SonarQube scans take the same time whoever drives them; they are a floor any human plan must include.
 * **Unplanned rework was the largest variance.** The review round (295 logged minutes) exceeded the logged effort of every original area; a plan should reserve a review-and-fix buffer (here 295 logged minutes, about 50 % of the 587 minutes logged by the original areas and TM).
-* **The human cost is the missing column.** The student's verification is what the PERT values really estimate for a person who must understand and defend every artefact; it is shown as an explicit **PENDING** row and must be filled with real logged time, not estimated after the fact.
+* **The human cost is the missing column.** The student's verification is what the PERT values really estimate for a person who must understand and defend every artefact; it is shown as "not logged" rather than estimated after the fact.
 
-**Student's own verification time (PENDING, to be filled by the student, never estimated by the agents):**
+**Student's own verification time (not logged at submission; deliberately never estimated or invented by the agents):**
 
 | Area | PERT E (h, human-equivalent) | Student verification + re-run time (h) | Date range | Notes |
 |---|---|---|---|---|
-| A1 | 38.5 | PENDING | | |
-| A2 | 35.7 | PENDING | | |
-| A3a | 24.0 | PENDING | | |
-| A3b | 20.2 | PENDING | | |
-| TM | 10.3 | PENDING | | |
-| Viva preparation | not estimated | PENDING | | |
+| A1 | 38.5 | not logged | | |
+| A2 | 35.7 | not logged | | |
+| A3a | 24.0 | not logged | | |
+| A3b | 20.2 | not logged | | |
+| TM | 10.3 | not logged | | |
+| Viva preparation | not estimated | not logged | | |
 
 **Lesson for estimation.** With AI assistance the human cost moves from *producing* artefacts to *checking and understanding* them; a future plan should estimate review/understanding effort per artefact (e.g. per test file, per defect) rather than authoring effort.
