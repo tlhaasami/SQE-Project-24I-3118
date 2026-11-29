@@ -259,6 +259,32 @@ def test_conversion_looks_the_lead_up_with_a_row_lock_and_edits_do_not(
     assert seen == [locked]
 
 
+@pytest.mark.req("FR-08", "FR-10", "BR-03")
+@pytest.mark.technique("EP")
+@pytest.mark.parametrize("flag", ["abc", [1]], ids=["word", "array"])
+def test_put_ignores_an_invalid_is_converted_and_takes_no_lock(flag, org, admin, make_lead, monkeypatch):
+    """DEF-A1-001 fix: only PATCH reads ``is_converted`` (a non-boolean is its
+    400); PUT ignores the field as before, so it neither fails nor locks
+    (kills ``_converting`` returning True on the invalid flag)."""
+    seen = []
+    real = lead_views.get_object_or_404
+
+    def spy(qs, **kw):
+        seen.append(bool(qs.query.select_for_update))
+        return real(qs, **kw)
+
+    monkeypatch.setattr(lead_views, "get_object_or_404", spy)
+    lead = make_lead(org, admin, status="in process", email="put-flag@unit.example.com")
+    resp = client_for(admin).put(f"/api/leads/{lead.id}/",
+                                 {"first_name": "K", "status": "in process", "is_converted": flag},
+                                 format="json")
+    assert resp.status_code == 200, resp.content
+    assert resp.json()["message"] == "Lead updated Successfully"
+    lead.refresh_from_db()
+    assert lead.status == "in process"
+    assert seen == [False]
+
+
 # ------------------------------------------------- invalid body: exact error envelope
 @pytest.mark.req("FR-09")
 @pytest.mark.technique("EP")
