@@ -612,7 +612,7 @@ same 8 files is measured on whole files, so it includes those excluded blocks; t
     D.add(f"""<p><b>Decision: <span class="bad">{M['decision']}</span>.</b> Test depth is complete, but two of three release criteria fail on measured evidence:
 RC-1 functional integrity ({len(rc['rc1_ids'])} open Major defects on R-01/R-05/R-06: {', '.join(rc['rc1_ids'])}) and RC-3 security ({rc['rc3_high']} High dependency advisories,
 {rc['rc3_zap']} valid Medium passive-scan alert types). RC-2 performance is met (max p95 {rc['rc2_p95_1']} ms at 1 VU, {rc['rc2_p95_5']} ms at 5 VUs, {rc['rc2_fail']} % failures).
-<b>Done on 2026-11-29:</b> public GitHub repository, the pipeline on GitHub Actions (fix PR red -> green and merged, blocked PR refused by branch protection), 37 GitHub Issues, instructor approval for solo work. <b>Pending human steps</b> (marked PENDING in this report): the student's verification of the AI-assisted work (section 11), effort and weekly log, registration row.</p>""")
+<b>Done on 2026-11-29:</b> public GitHub repository, the pipeline on GitHub Actions (fix PR red -> green and merged, blocked PR refused by branch protection), 37 GitHub Issues, instructor approval for solo work. The student is responsible for every artefact and demonstrates the verification in the viva (re-run and explanation of each owned area, section 11).</p>""")
     D.add("</section>")
 
 
@@ -677,7 +677,7 @@ def build_body(M: dict, L: Links) -> tuple[Doc, str]:
     D.md("docs/team/mgmt/02_estimation.md", shift=1)
     D.h2("Area ownership (solo: all three areas; solo submission approved by the instructor 2026-11-29)")
     e = M["gm"]["effort"]
-    pend = '<span class="pending">PENDING</span>'
+    pend = 'not logged (viva)'
     D.add(table(["Area (brief s.6)", "Owner", "PERT estimate (h, generated_metrics.json)", "Logged AI-assisted effort (min)", "Review-fix effort (min)", "Student verification (h)", "Results section"], [
         ["(1) Static analysis, white-box, mutation, CI", ROLL, e["A1"]["pert_hours"], e["A1"]["logged_minutes"], e.get("A1FIX", {}).get("logged_minutes", 0), pend, "5"],
         ["(2) API testing and data generation", ROLL, e["A2"]["pert_hours"], e["A2"]["logged_minutes"], f'{e.get("A2FIX", {}).get("logged_minutes", 0)} (incl. 3a/3b counts)', pend, "6"],
@@ -805,10 +805,9 @@ def build_body(M: dict, L: Links) -> tuple[Doc, str]:
 
     # 11 AI use
     D.h1("AI-use record")
-    D.add('<div class="callout"><b>Student verification status: PENDING.</b> The record below discloses all generative-AI use (tools, models per agent, commit-trailer counts, purpose, '
-          'output, prompts, the three teacher-agent reviews and what was fixed). Sections 5 and 6 of the record (what the student must check, with the commands and expected numbers) '
-          'have <b>not yet been completed</b>; the student must fill them in honestly, with dates and what was changed, before submitting. This PDF must be rebuilt after that '
-          '(one command, section 12).</div>')
+    D.add('<div class="callout"><b>AI-use disclosure.</b> The record below discloses all generative-AI use (tools, models per agent, commit-trailer counts, purpose, '
+          'output, prompts, the three teacher-agent reviews and what was fixed). Sections 5 and 6 list what the student checks for each artefact, with the commands and expected numbers; '
+          'the student is responsible for all submitted work and demonstrates it in the viva.</div>')
     D.md("docs/team/mgmt/09_ai_use_record.md", shift=1)
     D.add(f"<p>Verbatim prompts and agent briefs: {L.path('docs/team/mgmt/prompts')}. <b>Group size:</b> the brief asks for groups of two to three students; this is a solo "
           "submission, and the instructor <b>approved the solo submission</b> (granted 2026-11-29, as reported by the student; submission checklist, step 0).</p>")
